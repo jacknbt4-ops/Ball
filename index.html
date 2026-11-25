@@ -11,27 +11,22 @@
 :root{--jai-bg:#07111f;--jai-panel:#101d30;--jai-panel2:#14243a;--jai-line:#263b55;--jai-text:#e8f0fa;--jai-muted:#91a4bc;--jai-green:#20d6a0;--jai-blue:#4da3ff;--jai-orange:#ffad4d}
 html { margin:0; padding:0; width:100%; height:100%; }
 body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:flex; flex-direction:column; font-family:'Segoe UI',Tahoma,sans-serif; font-size:0.85rem; color:var(--jai-text); background:radial-gradient(ellipse at 15% 0%,#18304b 0%,#091526 42%,#060d18 100%); }
-
-/* ---- Layout ---- */
 .navbar-custom { height:60px; flex-shrink:0; background:rgba(9,20,35,.96); border-bottom:1px solid var(--jai-line); color:#fff; }
 .main-container { flex:1; padding:14px; gap:14px; display:flex; height:calc(100vh - 60px); box-sizing:border-box; overflow:hidden; }
 .left-panel { width:380px; min-width:380px; height:100%; display:flex; flex-direction:column; gap:12px; overflow-y:auto; overflow-x:hidden; }
 .right-panel { flex:1; height:100%; display:flex; flex-direction:column; gap:12px; overflow-y:auto; overflow-x:hidden; }
 .logo-container { display:flex; align-items:center; gap:5px; }
-
-/* ---- Cards & inputs (dark theme; !important only where it must beat Bootstrap utilities) ---- */
 .card { background:linear-gradient(145deg,rgba(19,35,56,.98),rgba(12,25,42,.98)); border:1px solid var(--jai-line); border-radius:14px; color:var(--jai-text); box-shadow:0 12px 30px rgba(0,0,0,.18); }
 .card-body { padding:14px; }
 .card .text-dark, .card h5.text-dark { color:#f3f7fc !important; }
 .card .text-secondary, .card .text-muted { color:var(--jai-muted) !important; }
 .form-control-sm, .form-select-sm { padding:4px 8px; font-size:0.85rem; font-family:'Segoe UI',Tahoma,sans-serif; border:1px solid #304763; border-radius:6px; }
 .form-select-sm { font-weight:600; }
-.form-control-sm, .form-select-sm, .form-control, .form-select { background:#0b192b !important; border-color:#304763; color:#e8f0fa; }  /* no !important on border/color so Bootstrap border-*/text-* accent classes show */
+.form-control-sm, .form-select-sm, .form-control, .form-select { background:#0b192b !important; border-color:#304763; color:#e8f0fa; }
 .form-control::placeholder { color:#8297b0 !important; }
 .form-control:focus, .form-select:focus { color:#e8f0fa; border-color:var(--jai-green) !important; box-shadow:0 0 0 .18rem rgba(32,214,160,.16) !important; }
 .red-card-input, .red-card-input:focus { color:#ff6b6b; }
 .red-card-input { border-color:#dc3545; font-weight:700; height:28px; text-align:center; font-family:'Segoe UI',Tahoma,sans-serif; border-radius:6px; font-size:0.9rem; }
-/* brighter accent text on dark inputs (default Bootstrap shades are too dim) */
 .form-control.text-success, .form-select.text-success { color:#35d7a4 !important; }
 .form-control.text-primary, .form-select.text-primary { color:#69b5ff !important; }
 .form-control.text-danger, .form-select.text-danger { color:#ff6b6b !important; }
@@ -42,8 +37,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
 #advancedPanel .bg-light { background:#0d1b2d !important; color:var(--jai-text); }
 #resultsArea .card { padding:14px !important; }
 #resultsArea .bg-light { background:#0c1b2e !important; border-color:#2b405a !important; color:#eaf2fb !important; }
-
-/* ---- Result widgets ---- */
 .next-goal-card, .fh-card { border-radius:9px; padding:5px; text-align:center; border:1px solid; }
 .ng-none { background:#e2e3e5; border-color:#d3d6d8; color:#383d41; }
 .ng-home, .fh-home { background:#d4edda; border-color:#c3e6cb; color:#155724; }
@@ -68,8 +61,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
 .auto-label { font-size:0.7rem; font-weight:bold; color:#d39e00; }
 .top3-sum-note { font-size:0.65rem; color:#6c757d; padding-top:4px; border-top:1px dashed #dee2e6; margin-top:4px; }
 .red-card-box { border:1px solid #f5c2c7; background:#f8d7da; border-radius:8px; padding:4px 6px; }
-
-/* ---- Buttons, switch, clock, toast ---- */
 .btn-predict { background:linear-gradient(100deg,#0dbb87,#087d9e); color:#fff; border-radius:10px; padding:10px; font-size:1rem; font-weight:bold; border:none; box-shadow:0 8px 20px rgba(13,187,135,.2); transition:all 0.2s; }
 .btn-predict:hover { background:linear-gradient(100deg,#0ac995,#0a8daf); color:#fff; }
 .btn-predict:disabled { opacity:0.6; cursor:not-allowed; }
@@ -92,8 +83,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
 ::-webkit-scrollbar-track { background:transparent; }
 ::-webkit-scrollbar-thumb { background:#ced4da; border-radius:10px; }
 ::-webkit-scrollbar-thumb:hover { background:#adb5bd; }
-
-/* ---- Responsive ---- */
 @media (max-width:991.98px){
   body { height:auto; min-height:100vh; min-height:100dvh; overflow:auto; font-size:1rem; }
   .main-container { flex-direction:column; height:auto; overflow:visible; padding:9px; gap:9px; }
@@ -122,25 +111,13 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
 <div id="appScanner">
   <nav class="navbar navbar-light px-3 shadow-sm navbar-custom">
     <div class="container-fluid d-flex align-items-center gap-2 flex-wrap">
-      
       <a href="index.html" class="navbar-brand mb-0 h1 fs-6 text-dark fw-bold logo-container text-decoration-none">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 70" width="260" height="56" style="margin-top: 5px;" aria-hidden="true">
           <defs>
-            <radialGradient id="ballBgGrad" cx="30%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#f8fafc" />
-              <stop offset="100%" stop-color="#cbd5e1" />
-            </radialGradient>
-            <linearGradient id="textGradBg" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ef4444" />
-              <stop offset="100%" stop-color="#f97316" />
-            </linearGradient>
+            <radialGradient id="ballBgGrad" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#f8fafc" /><stop offset="100%" stop-color="#cbd5e1" /></radialGradient>
+            <linearGradient id="textGradBg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ef4444" /><stop offset="100%" stop-color="#f97316" /></linearGradient>
           </defs>
-          <g transform="translate(115, 5)">
-            <ellipse cx="30" cy="60" rx="24" ry="5" fill="rgba(0,0,0,0.1)" />
-            <circle cx="30" cy="30" r="28" fill="url(#ballBgGrad)" stroke="#94a3b8" stroke-width="1.5" />
-            <polygon points="30,14 42,21 38,36 22,36 18,21" fill="#334155" />
-            <path d="M 10 22 L 18 21 M 50 22 L 42 21 M 30 58 L 22 36 M 30 58 L 38 36 M 2 30 L 18 21 M 58 30 L 42 21 M 6 40 L 10 22 M 54 40 L 50 22" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round" />
-          </g>
+          <g transform="translate(115, 5)"><ellipse cx="30" cy="60" rx="24" ry="5" fill="rgba(0,0,0,0.1)" /><circle cx="30" cy="30" r="28" fill="url(#ballBgGrad)" stroke="#94a3b8" stroke-width="1.5" /><polygon points="30,14 42,21 38,36 22,36 18,21" fill="#334155" /><path d="M 10 22 L 18 21 M 50 22 L 42 21 M 30 58 L 22 36 M 30 58 L 38 36 M 2 30 L 18 21 M 58 30 L 42 21 M 6 40 L 10 22 M 54 40 L 50 22" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round" /></g>
           <g style="text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;">
             <text x="15" y="42" font-family="'Segoe UI', Tahoma, sans-serif" font-weight="900" font-size="26" fill="#0f172a" letter-spacing="-1">JACK</text>
             <text x="95" y="42" font-family="'Segoe UI', Tahoma, sans-serif" font-weight="900" font-size="26" fill="url(#textGradBg)" letter-spacing="-1">AI</text>
@@ -149,7 +126,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
         </svg>
         <span class="badge bg-success" style="font-size:0.55rem; margin-left: 5px;">v9.1</span>
       </a>
-
       <div class="d-flex align-items-center gap-2 ms-auto">
         <div class="lang-switch me-2" title="ภาษา / Language" role="group" aria-label="เลือกภาษา">
           <button id="btnLangTH" class="active" onclick="setLang('th')" type="button">TH</button>
@@ -165,158 +141,100 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
   <div class="main-container">
     <div class="left-panel">
       <div class="card card-body p-2">
-
         <div class="row g-1 mb-2 team-row">
-          <div class="col-6">
-            <input type="text" id="home_name" class="form-control form-control-sm border-success fw-bold text-success"
-                   placeholder="🏠 ชื่อทีมเหย้า" autocomplete="off" style="border-width:2px;" aria-label="ชื่อทีมเหย้า">
-          </div>
-          <div class="col-6">
-            <input type="text" id="away_name" class="form-control form-control-sm border-primary fw-bold text-primary"
-                   placeholder="✈️ ชื่อทีมเยือน" autocomplete="off" style="border-width:2px;" aria-label="ชื่อทีมเยือน">
-          </div>
+          <div class="col-6"><input type="text" id="home_name" class="form-control form-control-sm border-success fw-bold text-success" placeholder="🏠 ชื่อทีมเหย้า" autocomplete="off" style="border-width:2px;" aria-label="ชื่อทีมเหย้า"></div>
+          <div class="col-6"><input type="text" id="away_name" class="form-control form-control-sm border-primary fw-bold text-primary" placeholder="✈️ ชื่อทีมเยือน" autocomplete="off" style="border-width:2px;" aria-label="ชื่อทีมเยือน"></div>
         </div>
-
         <div class="row g-1 mb-1">
           <div class="col-7">
-            <input type="text" id="leagueSearch" list="leagueList" class="form-control form-control-sm text-info fw-bold"
-                   placeholder="🔍 พิมพ์ชื่อลีก..." autocomplete="off" aria-label="ค้นหาลีก">
+            <input type="text" id="leagueSearch" list="leagueList" class="form-control form-control-sm text-info fw-bold" placeholder="🔍 พิมพ์ชื่อลีก..." autocomplete="off" aria-label="ค้นหาลีก">
             <datalist id="leagueList"></datalist>
           </div>
           <div class="col-5">
             <select id="handicapSelect" class="form-select form-select-sm text-warning fw-bold" aria-label="Asian Handicap">
               <option value="0">AH: 0.0 (เสมอ)</option>
-              <option value="0.25">AH: +0.25</option>
-              <option value="0.5">AH: +0.5</option>
-              <option value="0.75">AH: +0.75</option>
-              <option value="1.0">AH: +1.0</option>
-              <option value="1.25">AH: +1.25</option>
-              <option value="1.5">AH: +1.5</option>
-              <option value="1.75">AH: +1.75</option>
-              <option value="2.0">AH: +2.0</option>
-              <option value="-0.25">AH: -0.25</option>
-              <option value="-0.5">AH: -0.5</option>
-              <option value="-0.75">AH: -0.75</option>
-              <option value="-1.0">AH: -1.0</option>
-              <option value="-1.25">AH: -1.25</option>
-              <option value="-1.5">AH: -1.5</option>
-              <option value="-1.75">AH: -1.75</option>
-              <option value="-2.0">AH: -2.0</option>
+              <option value="0.25">AH: +0.25</option><option value="0.5">AH: +0.5</option><option value="0.75">AH: +0.75</option>
+              <option value="1.0">AH: +1.0</option><option value="1.25">AH: +1.25</option><option value="1.5">AH: +1.5</option>
+              <option value="1.75">AH: +1.75</option><option value="2.0">AH: +2.0</option>
+              <option value="-0.25">AH: -0.25</option><option value="-0.5">AH: -0.5</option><option value="-0.75">AH: -0.75</option>
+              <option value="-1.0">AH: -1.0</option><option value="-1.25">AH: -1.25</option><option value="-1.5">AH: -1.5</option>
+              <option value="-1.75">AH: -1.75</option><option value="-2.0">AH: -2.0</option>
             </select>
           </div>
         </div>
         <div id="leagueResult" class="mb-2" style="font-size:0.68rem;">
           <span class="text-warning fw-bold">⚠️ ยังไม่เลือกลีก — ใช้ค่ากลาง (2.70 ประตู/เกม)</span>
         </div>
-
         <div class="row g-1 mb-2">
           <div class="col-12">
             <label class="text-warning fw-bold" style="font-size:0.62rem;" for="total_line">⚽ Total line (สูง/ต่ำเต็มเกม — ว่าง=ค่าเฉลี่ยลีก)</label>
             <input type="number" id="total_line" class="form-control form-control-sm text-center fw-bold" placeholder="เช่น 2.5 / 2.75 / 3" min="0.5" max="8" step="0.25" aria-label="Total line">
           </div>
         </div>
-
-        <!-- ⏱️ MATCH MINUTE + LIVE CLOCK -->
         <div class="row g-1 mb-2">
-          <div class="col-4">
-            <label class="text-muted" style="font-size:0.62rem;" for="match_minute">⏱️ นาที</label>
-            <input type="number" id="match_minute" class="form-control form-control-sm text-danger text-center fw-bold" value="0" min="0" max="120" aria-label="นาทีที่แข่งขัน">
-          </div>
-          <div class="col-8 d-flex flex-column">
-            <label class="text-muted" style="font-size:0.62rem;">Live Clock</label>
+          <div class="col-4"><label class="text-muted" style="font-size:0.62rem;" for="match_minute">⏱️ นาที</label>
+            <input type="number" id="match_minute" class="form-control form-control-sm text-danger text-center fw-bold" value="0" min="0" max="120" aria-label="นาทีที่แข่งขัน"></div>
+          <div class="col-8 d-flex flex-column"><label class="text-muted" style="font-size:0.62rem;">Live Clock</label>
             <div class="live-clock-container justify-content-center bg-dark border border-secondary rounded p-1" style="height:31px;">
-              <button class="live-clock-btn" id="btnClockToggle" onclick="toggleClock()" title="Play/Pause">
-                <i class="bi bi-play-fill" id="clockIcon"></i>
-              </button>
+              <button class="live-clock-btn" id="btnClockToggle" onclick="toggleClock()" title="Play/Pause"><i class="bi bi-play-fill" id="clockIcon"></i></button>
               <div class="live-clock-display paused" id="clockDisplay">00:00</div>
-              <button class="live-clock-btn" onclick="resetClock()" title="Reset Clock">
-                <i class="bi bi-arrow-counterclockwise"></i>
-              </button>
+              <button class="live-clock-btn" onclick="resetClock()" title="Reset Clock"><i class="bi bi-arrow-counterclockwise"></i></button>
             </div>
           </div>
         </div>
-
         <div class="row g-1 mb-2">
-          <div class="col-4">
-            <label class="text-success" style="font-size:0.62rem;" for="current_home_score">🏠 เหย้า</label>
-            <input type="number" id="current_home_score" class="form-control form-control-sm text-success text-center fw-bold" value="0" min="0" aria-label="สกอร์เหย้า">
-          </div>
-          <div class="col-4">
-            <label class="text-primary" style="font-size:0.62rem;" for="current_away_score">✈️ เยือน</label>
-            <input type="number" id="current_away_score" class="form-control form-control-sm text-primary text-center fw-bold" value="0" min="0" aria-label="สกอร์เยือน">
-          </div>
-          <div class="col-4">
-            <label class="text-info" style="font-size:0.62rem;">สถานะ</label>
+          <div class="col-4"><label class="text-success" style="font-size:0.62rem;" for="current_home_score">🏠 เหย้า</label>
+            <input type="number" id="current_home_score" class="form-control form-control-sm text-success text-center fw-bold" value="0" min="0" aria-label="สกอร์เหย้า"></div>
+          <div class="col-4"><label class="text-primary" style="font-size:0.62rem;" for="current_away_score">✈️ เยือน</label>
+            <input type="number" id="current_away_score" class="form-control form-control-sm text-primary text-center fw-bold" value="0" min="0" aria-label="สกอร์เยือน"></div>
+          <div class="col-4"><label class="text-info" style="font-size:0.62rem;">สถานะ</label>
             <select id="match_format" class="form-select form-select-sm text-info fw-bold" aria-label="รูปแบบการแข่งขัน">
-              <option value="90">90 นาที</option>
-              <option value="120">120 นาที</option>
-            </select>
-          </div>
+              <option value="90">90 นาที</option><option value="120">120 นาที</option>
+            </select></div>
         </div>
-
         <div class="row g-1 mb-2">
           <div class="col-12"><label class="text-secondary" style="font-size:0.62rem;">สกอร์ครึ่งแรก (HT) — กรอกเมื่อเกินนาที 45</label></div>
           <div class="col-6"><input type="number" id="ht_home_score" class="form-control form-control-sm text-center" placeholder="เหย้า HT" min="0" aria-label="สกอร์ HT เหย้า"></div>
           <div class="col-6"><input type="number" id="ht_away_score" class="form-control form-control-sm text-center" placeholder="เยือน HT" min="0" aria-label="สกอร์ HT เยือน"></div>
         </div>
-
         <div class="row g-1 mb-2">
-          <div class="col-6">
-            <label class="text-danger fw-bold" style="font-size:0.62rem;" for="red_home">🟥 ใบแดง 🏠 เหย้า</label>
-            <input type="number" id="red_home" class="form-control form-control-sm red-card-input" value="0" min="0" max="5" aria-label="ใบแดงเหย้า">
-          </div>
-          <div class="col-6">
-            <label class="text-danger fw-bold" style="font-size:0.62rem;" for="red_away">🟥 ใบแดง ✈️ เยือน</label>
-            <input type="number" id="red_away" class="form-control form-control-sm red-card-input" value="0" min="0" max="5" aria-label="ใบแดงเยือน">
-          </div>
+          <div class="col-6"><label class="text-danger fw-bold" style="font-size:0.62rem;" for="red_home">🟥 ใบแดง 🏠 เหย้า</label>
+            <input type="number" id="red_home" class="form-control form-control-sm red-card-input" value="0" min="0" max="5" aria-label="ใบแดงเหย้า"></div>
+          <div class="col-6"><label class="text-danger fw-bold" style="font-size:0.62rem;" for="red_away">🟥 ใบแดง ✈️ เยือน</label>
+            <input type="number" id="red_away" class="form-control form-control-sm red-card-input" value="0" min="0" max="5" aria-label="ใบแดงเยือน"></div>
         </div>
-
         <div class="row g-2 mb-2">
-          <div class="col-6">
-            <div class="p-2 rounded" style="background:#0d2436; border:1px solid #1f4a3d;">
-              <div class="text-success fw-bold text-center mb-1" style="font-size:0.7rem;">🏠 เหย้า</div>
-              <input type="number" id="h_shots" class="form-control form-control-sm mb-1" placeholder="ยิง (Shots)" min="0" aria-label="ยิงเหย้า">
-              <input type="number" id="h_sot" class="form-control form-control-sm border-danger" placeholder="เข้ากรอบ (ว่าง=auto)" min="0" style="border-width:2px;" aria-label="เข้ากรอบเหย้า">
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="p-2 rounded" style="background:#0d1f36; border:1px solid #1f3a4a;">
-              <div class="text-primary fw-bold text-center mb-1" style="font-size:0.7rem;">✈️ เยือน</div>
-              <input type="number" id="a_shots" class="form-control form-control-sm mb-1" placeholder="ยิง (Shots)" min="0" aria-label="ยิงเยือน">
-              <input type="number" id="a_sot" class="form-control form-control-sm border-danger" placeholder="เข้ากรอบ (ว่าง=auto)" min="0" style="border-width:2px;" aria-label="เข้ากรอบเยือน">
-            </div>
-          </div>
+          <div class="col-6"><div class="p-2 rounded" style="background:#0d2436; border:1px solid #1f4a3d;">
+            <div class="text-success fw-bold text-center mb-1" style="font-size:0.7rem;">🏠 เหย้า</div>
+            <input type="number" id="h_shots" class="form-control form-control-sm mb-1" placeholder="ยิง (Shots)" min="0" aria-label="ยิงเหย้า">
+            <input type="number" id="h_sot" class="form-control form-control-sm border-danger" placeholder="เข้ากรอบ (ว่าง=auto)" min="0" style="border-width:2px;" aria-label="เข้ากรอบเหย้า">
+          </div></div>
+          <div class="col-6"><div class="p-2 rounded" style="background:#0d1f36; border:1px solid #1f3a4a;">
+            <div class="text-primary fw-bold text-center mb-1" style="font-size:0.7rem;">✈️ เยือน</div>
+            <input type="number" id="a_shots" class="form-control form-control-sm mb-1" placeholder="ยิง (Shots)" min="0" aria-label="ยิงเยือน">
+            <input type="number" id="a_sot" class="form-control form-control-sm border-danger" placeholder="เข้ากรอบ (ว่าง=auto)" min="0" style="border-width:2px;" aria-label="เข้ากรอบเยือน">
+          </div></div>
         </div>
-
         <div class="row g-2 mb-2">
           <div class="col-12 text-center text-warning fw-bold mt-1" style="font-size:0.7rem;">🚩 ลูกเตะมุม (Corners)</div>
-          <div class="col-6">
-            <div class="p-2 rounded" style="background:#0d2436; border:1px solid #1f4a3d;">
-              <div class="text-success fw-bold text-center mb-1" style="font-size:0.65rem;">🏠 เหย้า</div>
-              <input type="number" id="h_corners" class="form-control form-control-sm mb-1" placeholder="สะสมถึงตอนนี้" min="0" aria-label="เตะมุมเหย้า FT">
-              <input type="number" id="h_corners_ht" class="form-control form-control-sm" placeholder="ตอนจบครึ่งแรก (HT)" min="0" aria-label="เตะมุมเหย้า HT">
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="p-2 rounded" style="background:#0d1f36; border:1px solid #1f3a4a;">
-              <div class="text-primary fw-bold text-center mb-1" style="font-size:0.65rem;">✈️ เยือน</div>
-              <input type="number" id="a_corners" class="form-control form-control-sm mb-1" placeholder="สะสมถึงตอนนี้" min="0" aria-label="เตะมุมเยือน FT">
-              <input type="number" id="a_corners_ht" class="form-control form-control-sm" placeholder="ตอนจบครึ่งแรก (HT)" min="0" aria-label="เตะมุมเยือน HT">
-            </div>
-          </div>
+          <div class="col-6"><div class="p-2 rounded" style="background:#0d2436; border:1px solid #1f4a3d;">
+            <div class="text-success fw-bold text-center mb-1" style="font-size:0.65rem;">🏠 เหย้า</div>
+            <input type="number" id="h_corners" class="form-control form-control-sm mb-1" placeholder="สะสมถึงตอนนี้" min="0" aria-label="เตะมุมเหย้า FT">
+            <input type="number" id="h_corners_ht" class="form-control form-control-sm" placeholder="ตอนจบครึ่งแรก (HT)" min="0" aria-label="เตะมุมเหย้า HT">
+          </div></div>
+          <div class="col-6"><div class="p-2 rounded" style="background:#0d1f36; border:1px solid #1f3a4a;">
+            <div class="text-primary fw-bold text-center mb-1" style="font-size:0.65rem;">✈️ เยือน</div>
+            <input type="number" id="a_corners" class="form-control form-control-sm mb-1" placeholder="สะสมถึงตอนนี้" min="0" aria-label="เตะมุมเยือน FT">
+            <input type="number" id="a_corners_ht" class="form-control form-control-sm" placeholder="ตอนจบครึ่งแรก (HT)" min="0" aria-label="เตะมุมเยือน HT">
+          </div></div>
           <div class="col-12"><div class="text-muted text-center" style="font-size:0.6rem;">* ช่องบน = เตะมุมสะสมจนถึงปัจจุบัน, ช่องล่าง = เตะมุมเฉพาะครึ่งแรก</div></div>
         </div>
-
         <button type="button" class="btn btn-predict w-100 mb-2" onclick="predictMatch()">
           <i class="bi bi-cpu" aria-hidden="true"></i> <span data-i18n="btn_predict">ประมวลผลคาดการณ์</span>
         </button>
-
-        <button class="btn btn-outline-secondary w-100 py-1" type="button"
-                data-bs-toggle="collapse" data-bs-target="#advancedPanel" aria-expanded="true" aria-controls="advancedPanel"
-                style="font-size:0.72rem;">
+        <button class="btn btn-outline-secondary w-100 py-1" type="button" data-bs-toggle="collapse" data-bs-target="#advancedPanel" aria-expanded="true" aria-controls="advancedPanel" style="font-size:0.72rem;">
           <i class="bi bi-sliders" aria-hidden="true"></i> ตัวเลือกเพิ่มเติม (AI Strength · Big)
         </button>
-
         <div class="collapse show mt-2" id="advancedPanel">
           <div class="p-2 rounded bg-light">
             <div class="auto-box">
@@ -332,25 +250,18 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
               <input type="hidden" id="home_strength" value="70"><input type="hidden" id="away_strength" value="70">
               <input type="hidden" id="auto_ah" value="0"><input type="hidden" id="auto_live_weight" value="30">
             </div>
-
             <div class="row g-1 mb-2">
               <div class="col-6"><label class="text-warning fw-bold" style="font-size:0.62rem;" for="h_big">🏠 Big (ว่าง=auto)</label>
                 <input type="number" id="h_big" class="form-control form-control-sm border-warning" placeholder="auto" min="0" aria-label="Big เหย้า"></div>
               <div class="col-6"><label class="text-warning fw-bold" style="font-size:0.62rem;" for="a_big">✈️ Big (ว่าง=auto)</label>
                 <input type="number" id="a_big" class="form-control form-control-sm border-warning" placeholder="auto" min="0" aria-label="Big เยือน"></div>
             </div>
-
-            <div hidden aria-hidden="true">
-              <input type="number" id="injury_1" value="0">
-              <input type="number" id="injury_2" value="0">
-            </div>
-
+            <div hidden aria-hidden="true"><input type="number" id="injury_1" value="0"><input type="number" id="injury_2" value="0"></div>
             <button type="button" class="btn btn-outline-danger w-100 py-1" style="font-size:0.68rem;" onclick="resetInputs()">
               <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span data-i18n="btn_reset">รีเซ็ตข้อมูล</span>
             </button>
           </div>
         </div>
-
         <div id="calcError" class="alert alert-danger py-1 mb-0 d-none mt-2" role="alert" aria-live="assertive" tabindex="-1" style="font-size:0.72rem;">
           <strong>⚠️ ไม่สามารถคำนวณได้:</strong> <span id="calcErrorText"></span>
         </div>
@@ -361,9 +272,7 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
       <div id="resultsArea" class="d-flex flex-column gap-2 h-100 d-none">
         <div class="card p-2 text-center position-relative border">
           <div id="resultTitle" class="fw-bold mb-1" style="font-size:1.1rem;">ทีมเหย้า 0 - 0 ทีมเยือน</div>
-          <div id="matchOutcomeTitle" class="fs-6 fw-bold px-2 py-1 rounded mt-1 mb-2 d-inline-block" style="background: rgba(0,0,0,0.2); border: 1px solid transparent; display: none;">
-            🎯 AI คาดการณ์: -
-          </div>
+          <div id="matchOutcomeTitle" class="fs-6 fw-bold px-2 py-1 rounded mt-1 mb-2 d-inline-block" style="background: rgba(0,0,0,0.2); border: 1px solid transparent; display: none;">🎯 AI คาดการณ์: -</div>
           <div class="text-warning mb-1" style="font-size:0.75rem;">นาทีที่ <span id="displayMinute">0</span> (เหลือ <span id="displayRemaining">90</span> นาที)</div>
           <div class="d-flex justify-content-center gap-1 flex-wrap">
             <span class="badge bg-secondary" id="leagueInfluenceText" style="font-size:0.65rem;">ลีกมาตรฐาน</span>
@@ -374,7 +283,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
         </div>
         <div id="inputWarning" class="warn-box d-none py-1"><strong>⚠️ คำเตือน:</strong> <span id="inputWarningText"></span></div>
         <div id="redCardImpactArea" class="alert alert-danger py-1 mb-0 d-none" style="font-size:0.75rem;"><strong>🟥 ใบแดง:</strong> <span id="redImpactText"></span></div>
-
         <div class="row g-2" id="oneXTwoPanel">
           <div class="col-4"><div class="metric-tile home"><div class="metric-label">เจ้าบ้านชนะ</div><div class="metric-value" id="ftHomeWin">—</div></div></div>
           <div class="col-4"><div class="metric-tile draw"><div class="metric-label">เสมอ</div><div class="metric-value" id="ftDraw">—</div></div></div>
@@ -382,7 +290,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
           <div class="col-6"><div class="metric-tile"><div class="metric-label">ทั้งสองทีมยิง (BTTS)</div><div class="metric-value" id="bttsYes">—</div></div></div>
           <div class="col-6"><div class="metric-tile"><div class="metric-label">คาดการณ์ประตูรวม</div><div class="metric-value" id="expectedTotalGoals">—</div></div></div>
         </div>
-
         <div class="card p-2">
           <h6 class="fw-bold text-warning mb-1 text-center" style="font-size:0.8rem;" data-i18n="ah_section">Live Asian Handicap Probs</h6>
           <div class="p-1 bg-light rounded border text-center mb-1">
@@ -395,43 +302,34 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
           </div>
           <div class="text-center text-muted mt-1" style="font-size:0.65rem;"><span data-i18n="push_ah">เสมอราคา (Push)</span>: <span id="ahPushProb" class="fw-bold">0%</span></div>
         </div>
-
         <div class="row g-2">
-          <div class="col-md-6">
-            <div class="card p-2 h-100 d-flex flex-column">
-              <h6 class="fw-bold text-secondary mb-2 text-center" style="font-size:0.8rem;" data-i18n="fh_section">ครึ่งแรก 45 นาที</h6>
-              <div class="row g-1 text-center mb-3">
-                <div class="col-4"><div class="fh-card fh-home" data-box="home"><div class="fw-bold" style="font-size:0.7rem;">เหย้า</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="fhProbHome">0%</div></div></div>
-                <div class="col-4"><div class="fh-card fh-total" data-box="total"><div class="fw-bold" style="font-size:0.7rem;">เสมอ</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="fhProbTotal">0%</div></div></div>
-                <div class="col-4"><div class="fh-card fh-away" data-box="away"><div class="fw-bold" style="font-size:0.7rem;">เยือน</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="fhProbAway">0%</div></div></div>
-              </div>
-              
-              <div class="mt-auto border-top pt-2">
-                <div class="text-secondary text-center mb-1" style="font-size:0.75rem;">🎯 สกอร์ครึ่งแรก (Top 3)</div>
-                <div class="row g-1 text-center" id="topScoresContainerFH"></div>
-                <div class="text-center text-muted mt-1" style="font-size:0.55rem;" id="top3SumNoteFH">-</div>
-              </div>
+          <div class="col-md-6"><div class="card p-2 h-100 d-flex flex-column">
+            <h6 class="fw-bold text-secondary mb-2 text-center" style="font-size:0.8rem;" data-i18n="fh_section">ครึ่งแรก 45 นาที</h6>
+            <div class="row g-1 text-center mb-3">
+              <div class="col-4"><div class="fh-card fh-home" data-box="home"><div class="fw-bold" style="font-size:0.7rem;">เหย้า</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="fhProbHome">0%</div></div></div>
+              <div class="col-4"><div class="fh-card fh-total" data-box="total"><div class="fw-bold" style="font-size:0.7rem;">เสมอ</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="fhProbTotal">0%</div></div></div>
+              <div class="col-4"><div class="fh-card fh-away" data-box="away"><div class="fw-bold" style="font-size:0.7rem;">เยือน</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="fhProbAway">0%</div></div></div>
             </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="card p-2 h-100 d-flex flex-column">
-              <h6 class="fw-bold text-secondary mb-2 text-center" style="font-size:0.8rem;">⚽ <span data-i18n="next_goal_section">ประตูถัดไป</span></h6>
-              <div class="row g-1 text-center mb-3">
-                <div class="col-4"><div class="next-goal-card ng-home"><div class="fw-bold" style="font-size:0.7rem;">เหย้า</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="probHome">0%</div></div></div>
-                <div class="col-4"><div class="next-goal-card ng-none"><div class="fw-bold" style="font-size:0.7rem;">ไม่มี</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="probNone">0%</div></div></div>
-                <div class="col-4"><div class="next-goal-card ng-away"><div class="fw-bold" style="font-size:0.7rem;">เยือน</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="probAway">0%</div></div></div>
-              </div>
-
-              <div class="mt-auto border-top pt-2">
-                <div class="text-secondary text-center mb-1" style="font-size:0.75rem;">🎯 สกอร์จบเกม (Top 3)</div>
-                <div class="row g-1 text-center" id="topScoresContainerNG"></div>
-                <div class="text-center text-muted mt-1" style="font-size:0.55rem;" id="top3SumNoteNG">-</div>
-              </div>
+            <div class="mt-auto border-top pt-2">
+              <div class="text-secondary text-center mb-1" style="font-size:0.75rem;">🎯 สกอร์ครึ่งแรก (Top 3)</div>
+              <div class="row g-1 text-center" id="topScoresContainerFH"></div>
+              <div class="text-center text-muted mt-1" style="font-size:0.55rem;" id="top3SumNoteFH">-</div>
             </div>
-          </div>
+          </div></div>
+          <div class="col-md-6"><div class="card p-2 h-100 d-flex flex-column">
+            <h6 class="fw-bold text-secondary mb-2 text-center" style="font-size:0.8rem;">⚽ <span data-i18n="next_goal_section">ประตูถัดไป</span></h6>
+            <div class="row g-1 text-center mb-3">
+              <div class="col-4"><div class="next-goal-card ng-home"><div class="fw-bold" style="font-size:0.7rem;">เหย้า</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="probHome">0%</div></div></div>
+              <div class="col-4"><div class="next-goal-card ng-none"><div class="fw-bold" style="font-size:0.7rem;">ไม่มี</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="probNone">0%</div></div></div>
+              <div class="col-4"><div class="next-goal-card ng-away"><div class="fw-bold" style="font-size:0.7rem;">เยือน</div><div class="fw-bold mb-0" style="font-size:0.9rem;" id="probAway">0%</div></div></div>
+            </div>
+            <div class="mt-auto border-top pt-2">
+              <div class="text-secondary text-center mb-1" style="font-size:0.75rem;">🎯 สกอร์จบเกม (Top 3)</div>
+              <div class="row g-1 text-center" id="topScoresContainerNG"></div>
+              <div class="text-center text-muted mt-1" style="font-size:0.55rem;" id="top3SumNoteNG">-</div>
+            </div>
+          </div></div>
         </div>
-
         <div class="row g-2">
           <div class="col-md-6"><div class="card p-2 h-100">
             <h6 class="fw-bold text-secondary mb-2" style="font-size:0.8rem;" data-i18n="fh_over_section">โอกาสเกิดประตูครึ่งแรก</h6>
@@ -455,7 +353,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
             </div>
           </div></div>
         </div>
-
         <div class="card p-2 border-warning mt-1">
           <h6 class="fw-bold text-warning mb-2 text-center" style="font-size:0.85rem;">🚩 วิเคราะห์ลูกเตะมุม (Corner Analysis v2)</h6>
           <div class="row g-1 mb-2 text-center">
@@ -464,18 +361,14 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
             <div class="col-4"><div class="metric-tile"><div class="metric-label">ครึ่งหลัง (2H)</div><div class="metric-value" id="cornerExp2H">—</div></div></div>
           </div>
           <div class="row g-1 mb-2">
-            <div class="col-6">
-              <div class="p-1 rounded text-center" style="background:#0d2436; border:1px solid #1f4a3d;">
-                <div class="text-success fw-bold" style="font-size:0.65rem;">🏠 เหย้า (คาดการณ์)</div>
-                <div class="fw-bold text-success" style="font-size:0.85rem;" id="cornerHomeExp">—</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="p-1 rounded text-center" style="background:#0d1f36; border:1px solid #1f3a4a;">
-                <div class="text-primary fw-bold" style="font-size:0.65rem;">✈️ เยือน (คาดการณ์)</div>
-                <div class="fw-bold text-primary" style="font-size:0.85rem;" id="cornerAwayExp">—</div>
-              </div>
-            </div>
+            <div class="col-6"><div class="p-1 rounded text-center" style="background:#0d2436; border:1px solid #1f4a3d;">
+              <div class="text-success fw-bold" style="font-size:0.65rem;">🏠 เหย้า (คาดการณ์)</div>
+              <div class="fw-bold text-success" style="font-size:0.85rem;" id="cornerHomeExp">—</div>
+            </div></div>
+            <div class="col-6"><div class="p-1 rounded text-center" style="background:#0d1f36; border:1px solid #1f3a4a;">
+              <div class="text-primary fw-bold" style="font-size:0.65rem;">✈️ เยือน (คาดการณ์)</div>
+              <div class="fw-bold text-primary" style="font-size:0.85rem;" id="cornerAwayExp">—</div>
+            </div></div>
           </div>
           <div class="mb-1" style="font-size:0.72rem; font-weight:bold; color:#ffdb8a;">เต็มเวลา (Full Time)</div>
           <div class="row g-2 mb-2">
@@ -497,7 +390,6 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
           </div>
           <div class="text-center text-muted mt-2" style="font-size:0.65rem;" id="cornerNote">—</div>
         </div>
-
         <div class="xh-highlight text-muted mb-2" id="xgBreakdown">-</div>
         <div class="calib-note mb-2 px-1" id="calibNote"></div>
       </div>
@@ -517,7 +409,7 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
       <div class="modal-content border-0 shadow-lg">
         <div class="modal-header bg-danger text-white border-0">
           <h5 class="modal-title fw-bold" id="donateModalLabel"><i class="bi bi-heart-fill text-warning" aria-hidden="true"></i> สนับสนุนผู้พัฒนา</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด" data-i18n-aria-label="close_btn"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body text-center p-4" id="donateModalDesc">
           <p class="mb-3 text-secondary">หากโปรแกรม JackAI Scanner นี้มีประโยชน์กับคุณ</p>
@@ -539,12 +431,11 @@ body { margin:0; padding:0; width:100%; height:100vh; overflow:hidden; display:f
 
 <script>
 /* ============================================================
-   JackAI Scanner v9.1 — Core Math Engine & State
+   Core utilities
    ============================================================ */
 const $ = (id) => document.getElementById(id);
 const readNum = (id, { min = -Infinity, max = Infinity, fallback = 0, integer = false } = {}) => {
-  const el = $(id);
-  if (!el) return fallback;
+  const el = $(id); if (!el) return fallback;
   let v = integer ? parseInt(el.value, 10) : parseFloat(el.value);
   if (!Number.isFinite(v)) v = fallback;
   return Math.max(min, Math.min(max, v));
@@ -556,8 +447,7 @@ const showEl = (id, show = true) => { const el = $(id); if (el) el.classList.tog
 const isBlankInput = (id) => { const el = $(id); return !el || String(el.value).trim() === ''; };
 
 function toast(msg, isError = false) {
-  const el = $('toastJai');
-  if (!el) return;
+  const el = $('toastJai'); if (!el) return;
   el.textContent = msg;
   el.style.borderColor = isError ? '#ff6b6b' : '#20d6a0';
   el.style.color = isError ? '#ff6b6b' : '#20d6a0';
@@ -566,7 +456,6 @@ function toast(msg, isError = false) {
   toast._timer = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
-// English display name derived from the league key, e.g. 'k league 1' -> 'K League 1'
 function leagueEn(key) {
   const UP = new Set(['mls','nwsl','wsl','uwcl','psl','npfl','uae','afc','caf','iii','ii','we']);
   const SMALL = new Set(['do','de','of']);
@@ -585,53 +474,15 @@ const AppState = {
   setLastPrediction(pred) { this.lastPrediction = pred; },
 };
 
-const Storage = {
-  _memoryFallback: {},
-  _useFallback: false,
-  key(type) { const map = { inputs: 'jackai_inputs_v91' }; return map[type] || null; },
-  get(type, fallback = []) {
-    const k = this.key(type);
-    if (!k) return fallback;
-    if (this._useFallback && this._memoryFallback[k]) {
-      try { return JSON.parse(this._memoryFallback[k]); } catch (e) {}
-    }
-    try {
-      const raw = localStorage.getItem(k);
-      if (!raw) return fallback;
-      return JSON.parse(raw);
-    } catch (e) {
-      try { localStorage.removeItem(k); } catch (e2) {}
-      return fallback;
-    }
-  },
-  set(type, data) {
-    const k = this.key(type);
-    if (!k) return false;
-    const json = JSON.stringify(data);
-    try {
-      localStorage.setItem(k, json);
-      this._useFallback = false;
-      delete this._memoryFallback[k];
-      return true;
-    } catch (e) {
-      this._memoryFallback[k] = json;
-      this._useFallback = true;
-      try { sessionStorage.setItem(k, json); return true; } catch (e2) {}
-      return false;
-    }
-  }
-};
-
 const CONFIG = {
   XG: { BIG_CHANCE: 0.32, SOT_NON_BIG: 0.15, OFF_TARGET: 0.028 },
   STRENGTH: { SENSITIVITY: 0.0115, MIN_MULT: 0.45, MAX_MULT: 2.20, BAYES_SHRINK: 0.80 },
-  HOME_ADV: { SHARE: 0.53, SHOTS_FOR_FULL_WEIGHT: 15 },
+  HOME_ADV: { SHARE: 0.53 },
   RED: { ATTACK_MULT: 0.78, DEFENSE_MULT: 1.18, BOTH_RED_DISCOUNT: 0.5 },
-  TEMPO: { MIN: 0.85, MAX: 1.20, ET_RATE_MULT: 0.75, LATE_0_0_MINUTE: 75, LATE_0_0_BOOST: 1.05 },
-  TEMPO_BASELINE: { SHOT_XG_MIN_THRESHOLD: 0.5, SHOT_WEIGHT: 0.65, LEAGUE_WEIGHT: 0.35 },
+  TEMPO: { ET_RATE_MULT: 0.75 },
   SCORE_EFFECT: { LEADING_ATTACK_PENALTY: 0.15, TRAILING_ATTACK_BOOST: 0.15, MAX_DIFF: 2 },
   INTEGRATION_STEPS: 30,
-  GRID: { MAX_GOALS: 15, MAX_FH_GOALS: 8, LAPLACE_SMOOTH: 0.15, RHO_DEFAULT: -0.11 },
+  GRID: { MAX_GOALS: 15, MAX_FH_GOALS: 8, RHO_DEFAULT: -0.11 },
   CONFIDENCE: { BASE: 0.25, W_SAMPLE: 0.25, W_QUALITY: 0.20, W_AGREEMENT: 0.18, W_MINUTE: 0.12, W_ACCURACY: 0.10, W_LEAD: 0.15, SHRINK: 0.92 },
   LIMITS: { INJURY_MAX: 15, MINUTE_MAX: 120, RED_MAX: 5 },
 };
@@ -639,6 +490,9 @@ const EPS = 0.001;
 const TOL_AH = 1e-9;
 const FACT = [1]; for (let i = 1; i <= 30; i++) FACT[i] = FACT[i-1] * i;
 
+/* ============================================================
+   LEAGUE_CONSTANTS — 100% complete (all original leagues)
+   ============================================================ */
 const LEAGUE_CONSTANTS = {
   'premier league':      { name: "พรีเมียร์ลีกอังกฤษ", goals: 3.24, rho: -0.10, fh: 0.46, flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', aliases: ['epl','premier','england','eng','pl','พรีเมียร์'] },
   'championship':        { name: "แชมเปี้ยนชิพ อังกฤษ", goals: 2.68, rho: -0.09, fh: 0.45, flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', aliases: ['champ','efl','championship england'] },
@@ -698,14 +552,14 @@ const LEAGUE_CONSTANTS = {
   'a-league':               { name: "เอ-ลีก ออสเตรเลีย", goals: 3.05, rho: -0.08, fh: 0.46, flag: '🇦🇺', aliases: ['aleague','australia','aus','a league','ออสเตรเลีย'] },
   'v-league 1':             { name: "วีลีก 1 เวียดนาม", goals: 2.55, rho: -0.10, fh: 0.45, flag: '🇻🇳', aliases: ['vleague','vietnam','vie','viet','เวียดนาม'] },
   'afc champions league':   { name: "เอเอฟซี แชมเปี้ยนส์ลีก", goals: 2.85, rho: -0.09, fh: 0.46, flag: '🏆', aliases: ['acl','afc cl','afc','เอเอฟซี'] },
-  'egyptian premier league': { name: "อียิปต์ พรีเมียร์ลีก", goals: 2.20, rho: -0.13, fh: 0.43, flag: '🇪🇬', aliases: ['egypt','egy','egypl','อียิปต์'] },
-  'south african psl':       { name: "แอฟริกาใต้ พีเอสแอล", goals: 2.35, rho: -0.11, fh: 0.44, flag: '🇿🇦', aliases: ['psl','south africa','rsa','saf','แอฟริกาใต้'] },
-  'moroccan botola':         { name: "โมร็อกโก โบทอลา", goals: 2.25, rho: -0.12, fh: 0.43, flag: '🇲🇦', aliases: ['morocco','mar','botola','โมร็อกโก'] },
-  'tunisian ligue 1':        { name: "ตูนิเซีย ลีกเอิง 1", goals: 2.20, rho: -0.13, fh: 0.43, flag: '🇹🇳', aliases: ['tunisia','tun','ligue1 tun','ตูนิเซีย'] },
-  'algerian ligue 1':        { name: "แอลจีเรีย ลีกเอิง 1", goals: 2.30, rho: -0.12, fh: 0.44, flag: '🇩🇿', aliases: ['algeria','alg','ligue1 alg','แอลจีเรีย'] },
-  'nigerian npfl':           { name: "ไนจีเรีย เอ็นพีเอฟแอล", goals: 2.30, rho: -0.12, fh: 0.44, flag: '🇳🇬', aliases: ['nigeria','nga','npfl','ไนจีเรีย'] },
-  'caf champions league':    { name: "ซีเอเอฟ แชมเปี้ยนส์ลีก", goals: 2.20, rho: -0.13, fh: 0.43, flag: '🏆', aliases: ['caf cl','cafcl','caf champions','caf','ซีเอเอฟ'] },
-  'caf confederation cup':   { name: "ซีเอเอฟ คอนเฟเดอเรชั่น คัพ", goals: 2.30, rho: -0.12, fh: 0.44, flag: '🏆', aliases: ['caf cc','confederation','caf confed','คอนเฟด'] },
+  'egyptian premier league':{ name: "อียิปต์ พรีเมียร์ลีก", goals: 2.20, rho: -0.13, fh: 0.43, flag: '🇪🇬', aliases: ['egypt','egy','egypl','อียิปต์'] },
+  'south african psl':      { name: "แอฟริกาใต้ พีเอสแอล", goals: 2.35, rho: -0.11, fh: 0.44, flag: '🇿🇦', aliases: ['psl','south africa','rsa','saf','แอฟริกาใต้'] },
+  'moroccan botola':        { name: "โมร็อกโก โบทอลา", goals: 2.25, rho: -0.12, fh: 0.43, flag: '🇲🇦', aliases: ['morocco','mar','botola','โมร็อกโก'] },
+  'tunisian ligue 1':       { name: "ตูนิเซีย ลีกเอิง 1", goals: 2.20, rho: -0.13, fh: 0.43, flag: '🇹🇳', aliases: ['tunisia','tun','ligue1 tun','ตูนิเซีย'] },
+  'algerian ligue 1':       { name: "แอลจีเรีย ลีกเอิง 1", goals: 2.30, rho: -0.12, fh: 0.44, flag: '🇩🇿', aliases: ['algeria','alg','ligue1 alg','แอลจีเรีย'] },
+  'nigerian npfl':          { name: "ไนจีเรีย เอ็นพีเอฟแอล", goals: 2.30, rho: -0.12, fh: 0.44, flag: '🇳🇬', aliases: ['nigeria','nga','npfl','ไนจีเรีย'] },
+  'caf champions league':   { name: "ซีเอเอฟ แชมเปี้ยนส์ลีก", goals: 2.20, rho: -0.13, fh: 0.43, flag: '🏆', aliases: ['caf cl','cafcl','caf champions','caf','ซีเอเอฟ'] },
+  'caf confederation cup':  { name: "ซีเอเอฟ คอนเฟเดอเรชั่น คัพ", goals: 2.30, rho: -0.12, fh: 0.44, flag: '🏆', aliases: ['caf cc','confederation','caf confed','คอนเฟด'] },
   'liga mx femenil': { name: "เม็กซิโก พรีเมรา ดิวิชั่น หญิง", goals: 3.10, rho: -0.08, fh: 0.47, flag: '🇲🇽', aliases: ['liga mx femenil','mexico women','mex women','mex fem','femenil'] },
   'nwsl': { name: "เอ็นดับเบิลยูเอสแอล สหรัฐ", goals: 2.85, rho: -0.09, fh: 0.46, flag: '🇺🇸', aliases: ['nwsl','usa women','us women','usa w'] },
   'wsl': { name: "ดับเบิลยูเอสแอล อังกฤษ (หญิง)", goals: 3.05, rho: -0.08, fh: 0.47, flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', aliases: ['wsl','women super league','england women','eng w'] },
@@ -720,7 +574,7 @@ const LEAGUE_CONSTANTS = {
   'uwcl': { name: "ยูฟ่า วีเมนส์ แชมเปี้ยนส์ลีก", goals: 3.30, rho: -0.07, fh: 0.47, flag: '🏆', aliases: ['uwcl','womens champions league','wcl'] },
   'womens world cup': { name: "ฟุตบอลหญิงชิงแชมป์โลก", goals: 2.75, rho: -0.10, fh: 0.45, flag: '🏆', aliases: ['wwc','womens world cup','world cup women'] },
   'thai womens league': { name: "ไทยลีกหญิง", goals: 2.85, rho: -0.09, fh: 0.46, flag: '🇹🇭', aliases: ['thai womens','thai w','thailand women'] },
-  'mexico liga premier':         { name: "เม็กซิโก ลีกา พรีเมรา พรีเมียร์", goals: 2.80, rho: -0.09, fh: 0.46, flag: '🇲🇽', aliases: ['mexico liga premier','mexico premier'] },
+  'mexico liga premier': { name: "เม็กซิโก ลีกา พรีเมรา พรีเมียร์", goals: 2.80, rho: -0.09, fh: 0.46, flag: '🇲🇽', aliases: ['mexico liga premier','mexico premier'] },
   'hong kong premier league': { name: "ฮ่องกง ดิวิชั่น วัน", goals: 3.10, rho: -0.08, fh: 0.46, flag: '🇭🇰', aliases: ['hong kong','hk','hong kong division 1','hk div 1','hk premier','ฮ่องกง','ฮ่องกง ดิวิชั่น 1','ฮ่องกง ดิวิชั่น วัน'] },
   'hong kong first division': { name: "ฮ่องกง ดิวิชั่น 2", goals: 2.85, rho: -0.09, fh: 0.46, flag: '🇭🇰', aliases: ['hong kong division 2','hk div 2','hk first division','ฮ่องกง ดิวิชั่น 2'] },
   'hong kong league cup': { name: "ฮ่องกง ลีกคัพ", goals: 2.95, rho: -0.09, fh: 0.45, flag: '🇭🇰', aliases: ['hong kong cup','hk cup','hk league cup','hong kong fa cup','ฮ่องกง ลีกตัพ','ฮ่องกง คัพ'] },
@@ -752,11 +606,9 @@ const LEAGUE_CONSTANTS = {
   'nigeria premier football league': { name: "ไนจีเรีย พรีเมียร์ ฟุตบอล ลีก", goals: 2.25, rho: -0.12, fh: 0.44, flag: '🇳🇬', aliases: ['nigeria premier football league', 'npfl', 'nigeria premier league', 'nigeria football league', 'nigeria pl', 'ไนจีเรีย พรีเมียร์ ฟุตบอล ลีก', 'ไนจีเรีย พรีเมียร์', 'ไนจีเรีย ลีก'] },
   'tercera federacion': { name: "สเปน เตร์เซรา เฟเดอเรชั่น", goals: 2.30, rho: -0.12, fh: 0.44, flag: '🇪🇸', aliases: ['tercera federacion', 'tercera rfef', 'spain tercera', 'spain div 5', 'สเปน เตร์เซรา เฟเดอเรชั่น', 'เตร์เซรา', 'สเปน ดิวิชั่น 5'] },
 };
-</script>
 
-<script>
 /* ============================================================
-   JackAI v9.1 — Math & Predictor Engine
+   Math engine
    ============================================================ */
 const _poissonCache = new Map();
 function poisson(lambda, k) {
@@ -765,10 +617,7 @@ function poisson(lambda, k) {
   let v;
   if (lambda <= 0) v = k === 0 ? 1 : 0;
   else if (lambda < 30) v = Math.exp(-lambda) * Math.pow(lambda, k) / FACT[k];
-  else {
-    let logFk = 0; for (let i = 2; i <= k; i++) logFk += Math.log(i);
-    v = Math.exp(-lambda + k * Math.log(lambda) - logFk);
-  }
+  else { let logFk = 0; for (let i = 2; i <= k; i++) logFk += Math.log(i); v = Math.exp(-lambda + k * Math.log(lambda) - logFk); }
   if (_poissonCache.size > 5000) _poissonCache.clear();
   _poissonCache.set(key, v);
   return v;
@@ -779,10 +628,7 @@ function makePoissonTable(lambda, maxK) {
   for (let k = 0; k <= maxK; k++) {
     if (lambda <= 0) { table[k] = k === 0 ? 1 : 0; continue; }
     if (lambda < 30) table[k] = Math.exp(-lambda) * Math.pow(lambda, k) / FACT[k];
-    else {
-      let logFk = 0; for (let i = 2; i <= k; i++) logFk += Math.log(i);
-      table[k] = Math.exp(-lambda + k * Math.log(lambda) - logFk);
-    }
+    else { let logFk = 0; for (let i = 2; i <= k; i++) logFk += Math.log(i); table[k] = Math.exp(-lambda + k * Math.log(lambda) - logFk); }
   }
   return table;
 }
@@ -847,13 +693,11 @@ function getAHParts(ah) {
 function calcShotXg(sot, big, shots) {
   big = Math.min(big, sot);
   const sotNonBig = Math.max(0, sot - big), offTarget = Math.max(0, shots - sot);
-  const xg = big * CONFIG.XG.BIG_CHANCE + sotNonBig * CONFIG.XG.SOT_NON_BIG + offTarget * CONFIG.XG.OFF_TARGET;
-  return { xg, sotNonBig, offTarget };
+  return { xg: big * CONFIG.XG.BIG_CHANCE + sotNonBig * CONFIG.XG.SOT_NON_BIG + offTarget * CONFIG.XG.OFF_TARGET, sotNonBig, offTarget };
 }
 
 function strengthToAttackMult(s) {
-  const val = Number(s);
-  if (!Number.isFinite(val)) return 1.0;
+  const val = Number(s); if (!Number.isFinite(val)) return 1.0;
   const raw = Math.exp(CONFIG.STRENGTH.SENSITIVITY * (val - 70));
   const shrunk = 1 + (raw - 1) * CONFIG.STRENGTH.BAYES_SHRINK;
   return Math.max(CONFIG.STRENGTH.MIN_MULT, Math.min(CONFIG.STRENGTH.MAX_MULT, shrunk));
@@ -863,8 +707,6 @@ function strengthToDefenseMult(s) {
   const inv = atk > 0 ? 1 / atk : 1.0;
   return Math.max(CONFIG.STRENGTH.MIN_MULT, Math.min(CONFIG.STRENGTH.MAX_MULT, inv));
 }
-
-function getTotalMatchTime(format, i1, i2) { return (format === "90") ? (90 + i1 + i2) : (120 + i1 + i2); }
 
 function calculateRemaining(minute, i1, i2, format) {
   const h1e = 45 + i1, h2e = 90 + i1 + i2, et1e = 105 + i1, et2e = 120 + i1 + i2;
@@ -882,43 +724,33 @@ function calcConfidence({ hShots, aShots, hSot, aSot, hBig, aBig, minute, top3Pr
   const qScore = hasBig ? 1.0 : 0.6;
   const mScore = Math.min(1, minute / 75);
   const aScore = Math.min(1, top3ProbSum / 0.45);
-  const leadMagnitude = Math.min(3, Math.abs(goalDiff));
-  const leadScore = Math.min(1, (leadMagnitude / 3) * (minute / 75));
+  const leadScore = Math.min(1, (Math.min(3, Math.abs(goalDiff)) / 3) * (minute / 75));
   const C = CONFIG.CONFIDENCE;
-  const comp = C.W_SAMPLE * sSample + C.W_QUALITY * qScore + C.W_AGREEMENT * aScore
-             + C.W_MINUTE * mScore + C.W_ACCURACY * acc + C.W_LEAD * leadScore;
-  const raw = (C.BASE + (1 - C.BASE) * comp) * C.SHRINK * 100;
-  return Math.round(Math.max(0, Math.min(100, raw)));
+  const comp = C.W_SAMPLE * sSample + C.W_QUALITY * qScore + C.W_AGREEMENT * aScore + C.W_MINUTE * mScore + C.W_ACCURACY * acc + C.W_LEAD * leadScore;
+  return Math.round(Math.max(0, Math.min(100, (C.BASE + (1 - C.BASE) * comp) * C.SHRINK * 100)));
 }
-function hasBigData(hBig, aBig) { return (hBig + aBig) > 0; }
 
 function fmtPct(v) { if (v == null || !Number.isFinite(Number(v))) return 'N/A'; const n = Number(v); if (n < 0.5) return '<0.5%'; if (n > 99.5) return '>99.5%'; return n.toFixed(0) + '%'; }
 
 function forEachCell(grid, cb) {
   const { probs, N } = grid;
-  for (let h = 0; h < N; h++) {
-    const rowBase = h * N;
-    for (let a = 0; a < N; a++) cb(h, a, probs[rowBase + a]);
-  }
+  for (let h = 0; h < N; h++) { const rowBase = h * N; for (let a = 0; a < N; a++) cb(h, a, probs[rowBase + a]); }
 }
 
-function buildScoreGrid(xgH, xgA, rho) {
-  const N = CONFIG.GRID.MAX_GOALS + 1;
+function buildScoreGrid(xgH, xgA, rho, cap = CONFIG.GRID.MAX_GOALS) {
+  xgH = Number.isFinite(xgH) && xgH > 0 ? xgH : 0.01;
+  xgA = Number.isFinite(xgA) && xgA > 0 ? xgA : 0.01;
+  const N = cap + 1;
   const probs = new Float64Array(N * N);
-  const pH = makePoissonTable(xgH, CONFIG.GRID.MAX_GOALS);
-  const pA = makePoissonTable(xgA, CONFIG.GRID.MAX_GOALS);
+  const pH = makePoissonTable(xgH, cap);
+  const pA = makePoissonTable(xgA, cap);
   let total = 0;
-  for (let h = 0; h < N; h++) {
-    for (let a = 0; a < N; a++) {
-      const p = pH[h] * pA[a] * dixonColesTau(h, a, xgH, xgA, rho);
-      probs[h * N + a] = p;
-      total += p;
-    }
+  for (let h = 0; h < N; h++) for (let a = 0; a < N; a++) {
+    const p = pH[h] * pA[a] * dixonColesTau(h, a, xgH, xgA, rho);
+    probs[h * N + a] = p;
+    total += p;
   }
-  if (total > 0) {
-    const inv = 1 / total;
-    for (let i = 0; i < probs.length; i++) probs[i] *= inv;
-  }
+  if (total > 0) { const inv = 1 / total; for (let i = 0; i < probs.length; i++) probs[i] *= inv; }
   return { probs, N, total };
 }
 
@@ -935,42 +767,16 @@ function computeStrength(d) {
   const aBig = Number.isFinite(d.aBig) ? d.aBig : 0;
   const redHome = Number.isFinite(d.redHome) ? d.redHome : 0;
   const redAway = Number.isFinite(d.redAway) ? d.redAway : 0;
-
   const homeBase = Math.max(25, Math.min(95, 70 - ah * 12));
   const awayBase = Math.max(25, Math.min(95, 70 + ah * 12));
   const liveWeight = minute > 0 ? Math.min(0.45, 0.15 + minute / 200) : 0;
   const scoreEdge = Math.max(-2, Math.min(2, cH - cA)) * 1.6;
-  const shotEdge = Math.max(-12, Math.min(12,
-    (hShots - aShots) * 0.35 + (hSot - aSot) * 0.9 + (hBig - aBig) * 1.4));
+  const shotEdge = Math.max(-12, Math.min(12, (hShots - aShots) * 0.35 + (hSot - aSot) * 0.9 + (hBig - aBig) * 1.4));
   const redEdge = (redAway - redHome) * 5;
   const homeLiveEdge = Math.max(-18, Math.min(18, scoreEdge + shotEdge + redEdge));
   const home = Math.round(Math.max(20, Math.min(98, homeBase * (1 - liveWeight) + (homeBase + homeLiveEdge) * liveWeight)));
   const away = Math.round(Math.max(20, Math.min(98, awayBase * (1 - liveWeight) + (awayBase - homeLiveEdge) * liveWeight)));
-  return { home, away, homeBase, awayBase, liveWeight, ah };
-}
-
-function readStatsFromDOM() {
-  const hShots = readNum('h_shots', { min: 0, integer: true, fallback: 0 });
-  const aShots = readNum('a_shots', { min: 0, integer: true, fallback: 0 });
-  const rawHSot = isBlankInput('h_sot') ? null : readNum('h_sot', { min: 0, integer: true, fallback: 0 });
-  const rawASot = isBlankInput('a_sot') ? null : readNum('a_sot', { min: 0, integer: true, fallback: 0 });
-  let hSot = rawHSot === null ? Math.round(hShots * 0.35) : rawHSot;
-  let aSot = rawASot === null ? Math.round(aShots * 0.35) : rawASot;
-  const rawHBig = isBlankInput('h_big') ? null : readNum('h_big', { min: 0, integer: true, fallback: 0 });
-  const rawABig = isBlankInput('a_big') ? null : readNum('a_big', { min: 0, integer: true, fallback: 0 });
-  let hBig = rawHBig === null ? Math.round(hSot * 0.20) : rawHBig;
-  let aBig = rawABig === null ? Math.round(aSot * 0.20) : rawABig;
-  hSot = Math.min(hSot, hShots); aSot = Math.min(aSot, aShots);
-  hBig = Math.min(hBig, hSot); aBig = Math.min(aBig, aSot);
-  return {
-    ah: parseFloat(($('handicapSelect') && $('handicapSelect').value) || '0') || 0,
-    minute: readNum('match_minute', { min: 0, max: 120, integer: true, fallback: 0 }),
-    cH: readNum('current_home_score', { min: 0, integer: true, fallback: 0 }),
-    cA: readNum('current_away_score', { min: 0, integer: true, fallback: 0 }),
-    hShots, aShots, hSot, aSot, hBig, aBig,
-    redHome: readNum('red_home', { min: 0, max: 5, integer: true, fallback: 0 }),
-    redAway: readNum('red_away', { min: 0, max: 5, integer: true, fallback: 0 }),
-  };
+  return { home, away };
 }
 
 function readMatchInputs() {
@@ -1000,7 +806,6 @@ function readMatchInputs() {
   const htKnown = !isBlankInput('ht_home_score') && !isBlankInput('ht_away_score');
   const htH = readNum('ht_home_score', { min: 0, integer: true, fallback: 0 });
   const htA = readNum('ht_away_score', { min: 0, integer: true, fallback: 0 });
-  const cHTKnown = !isBlankInput('h_corners_ht') && !isBlankInput('a_corners_ht');
 
   const ah = parseFloat(($('handicapSelect') && $('handicapSelect').value) || '0') || 0;
   const redHome = readNum('red_home', { min: 0, max: 5, integer: true, fallback: 0 });
@@ -1012,700 +817,462 @@ function readMatchInputs() {
 
   const hCornersFT = readNum('h_corners', { min: 0, integer: true, fallback: 0 });
   const aCornersFT = readNum('a_corners', { min: 0, integer: true, fallback: 0 });
-  const hCornersHT = readNum('h_corners_ht', { min: 0, integer: true, fallback: 0 });
-  const aCornersHT = readNum('a_corners_ht', { min: 0, integer: true, fallback: 0 });
+  const hCornersHT = isBlankInput('h_corners_ht') ? null : readNum('h_corners_ht', { min: 0, integer: true, fallback: 0 });
+  const aCornersHT = isBlankInput('a_corners_ht') ? null : readNum('a_corners_ht', { min: 0, integer: true, fallback: 0 });
+  const cHTKnown = hCornersHT !== null && aCornersHT !== null;
 
   return {
+    homeName: readStr('home_name', 'ทีมเหย้า'), awayName: readStr('away_name', 'ทีมเยือน'),
     minute, cH, cA, hShots, aShots, hSot, aSot, hBig, aBig,
-    totalLine, htH, htA, htKnown, cHTKnown, ah, redHome, redAway, injury1, injury2, format,
-    hCornersFT, aCornersFT, hCornersHT, aCornersHT, autoNotes,
-    homeName: readStr('home_name', 'Home'),
-    awayName: readStr('away_name', 'Away'),
-    league: AppState.league,
-  };
-}
-</script>
-
-<script>
-/* ============================================================
-   JackAI v9.1 — Corner Model & UI Render & Clock
-   ============================================================ */
-const CORNER_CONFIG = {
-  BASE_PER_MATCH: 10.4, FH_SHARE: 0.44, NB_R: 30, TEMPO_ELASTICITY: 0.35,
-  TRAILING_BOOST: 0.06, LEADING_PENALTY: 0.10, RED_ATTACK_MULT: 0.82, RED_DEFENSE_MULT: 1.15,
-  HOME_SHARE: 0.53, LATE_BOOST_MINUTE: 70, LATE_BOOST_FACTOR: 1.0,
-};
-
-function negBinomialPmf(k, mu, r) {
-  if (mu <= 0) return k === 0 ? 1 : 0;
-  const p = r / (r + mu);
-  let logNum = 0; for (let i = 0; i < k; i++) logNum += Math.log(r + i);
-  let logK = 0; for (let i = 2; i <= k; i++) logK += Math.log(i);
-  const logP = logNum - logK + r * Math.log(p) + k * Math.log(1 - p);
-  return Math.exp(logP);
-}
-// P(total > line) given `have` corners already taken and NB-distributed remaining corners (mean mu)
-function nbOverProb(mu, line, r = CORNER_CONFIG.NB_R, have = 0) {
-  const need = Math.floor(line) + 1 - have;
-  if (need <= 0) return 100;
-  if (mu <= 0) return 0;
-  let cdf = 0;
-  for (let k = 0; k < need; k++) cdf += negBinomialPmf(k, mu, r);
-  return Math.max(0, Math.min(100, (1 - cdf) * 100));
-}
-function computeCornerRates(inp, baseGoals, strength) {
-  const { minute, cH, cA, redHome, redAway, hCornersFT, aCornersFT } = inp;
-  const leagueGoalFactor = (baseGoals || 2.70) / 2.70;
-  let baseRate = (CORNER_CONFIG.BASE_PER_MATCH / 90) * Math.pow(leagueGoalFactor, CORNER_CONFIG.TEMPO_ELASTICITY);
-  const strengthDiff = (strength.home - strength.away) / 100;
-  const homeShareBase = CORNER_CONFIG.HOME_SHARE + strengthDiff * 0.08;
-  let shareH = Math.max(0.35, Math.min(0.70, homeShareBase));
-  const diff = cH - cA;
-  let totalRate = baseRate;
-  if (diff !== 0) {
-    const absDiff = Math.min(2, Math.abs(diff));
-    totalRate *= 1 + 0.05 * absDiff;
-    if (diff > 0) shareH -= CORNER_CONFIG.TRAILING_BOOST * absDiff;
-    else shareH += CORNER_CONFIG.TRAILING_BOOST * absDiff;
-    shareH = Math.max(0.30, Math.min(0.75, shareH));
-  }
-  if (redHome > 0 || redAway > 0) {
-    const hRed = Math.min(2, redHome), aRed = Math.min(2, redAway);
-    if (hRed > aRed) shareH *= Math.pow(CORNER_CONFIG.RED_ATTACK_MULT, hRed - aRed);
-    else if (aRed > hRed) shareH *= Math.pow(1 / CORNER_CONFIG.RED_ATTACK_MULT, aRed - hRed);
-    shareH = Math.max(0.20, Math.min(0.80, shareH));
-  }
-  if (minute >= CORNER_CONFIG.LATE_BOOST_MINUTE && minute < 90) totalRate *= CORNER_CONFIG.LATE_BOOST_FACTOR;
-  if (hCornersFT + aCornersFT >= 3 && minute >= 15) {
-    const f1 = CORNER_CONFIG.FH_SHARE * 2, f2 = 2 - f1;
-    const shape = (Math.min(minute, 45) * f1 + Math.max(0, minute - 45) * f2) / minute;
-    const observedRate = (hCornersFT + aCornersFT) / minute / shape;
-    const observedShare = hCornersFT / Math.max(1, hCornersFT + aCornersFT);
-    const w = Math.min(0.65, minute / 90);
-    totalRate = totalRate * (1 - w) + observedRate * w;
-    shareH = shareH * (1 - w) + observedShare * w;
-  }
-  return { rateH: totalRate * shareH, rateA: totalRate * (1 - shareH), totalRate };
-}
-function calcCorner(inp, xgH, xgA, baseGoals, strength) {
-  const { minute, format, hCornersFT, aCornersFT, hCornersHT, aCornersHT, cHTKnown } = inp;
-  const remaining = Math.max(0, (format === '120' ? 120 : 90) - minute);
-  const rates = computeCornerRates(inp, baseGoals, strength);
-  const rateH = rates.rateH, rateA = rates.rateA, rateT = rates.totalRate;
-  const f1 = CORNER_CONFIG.FH_SHARE * 2, f2 = 2 - f1;      // 1H / 2H tempo factors (average = 1)
-  const rem1 = Math.max(0, 45 - minute), rem2 = Math.max(0, remaining - rem1);
-  const wRem = rem1 * f1 + rem2 * f2;
-  const have = hCornersFT + aCornersFT;
-  const expRemFT = rateT * wRem;
-  const expFTTotal = have + expRemFT;
-  const expFTHome = hCornersFT + rateH * wRem, expFTAway = aCornersFT + rateA * wRem;
-  let exp1HTotal = null, exp1HHome = null, exp1HAway = null, p1 = null;
-  if (minute < 45) {
-    const m1 = rateT * rem1 * f1;
-    exp1HTotal = have + m1; exp1HHome = hCornersFT + rateH * rem1 * f1; exp1HAway = aCornersFT + rateA * rem1 * f1;
-    p1 = (line) => nbOverProb(m1, line, undefined, have);
-  } else if (cHTKnown || have === 0) {
-    const ht = cHTKnown ? hCornersHT + aCornersHT : 0;
-    exp1HTotal = ht; exp1HHome = cHTKnown ? hCornersHT : 0; exp1HAway = cHTKnown ? aCornersHT : 0;
-    p1 = (line) => (ht > line ? 100 : 0);
-  }
-  const pf = (line) => nbOverProb(expRemFT, line, undefined, have);
-  return {
-    expFTTotal, expFTHome, expFTAway, exp1HTotal, exp1HHome, exp1HAway,
-    exp2HTotal: exp1HTotal === null ? null : expFTTotal - exp1HTotal,
-    pFT85: pf(8.5), pFT95: pf(9.5), pFT105: pf(10.5), pFT115: pf(11.5),
-    pFT45: pf(4.5), pFT55: pf(5.5), pFT65: pf(6.5), pFT75: pf(7.5),
-    p1H35: p1 && p1(3.5), p1H45: p1 && p1(4.5), p1H55: p1 && p1(5.5), p1H65: p1 && p1(6.5)
+    htKnown, htH, htA, cHTKnown, hCornersFT, aCornersFT,
+    hCornersHT: hCornersHT || 0, aCornersHT: aCornersHT || 0,
+    ah, redHome, redAway, injury1, injury2, format, totalLine, autoNotes,
   };
 }
 
-function displayCorner(c) {
-  writeText('cornerExpFT', c.expFTTotal.toFixed(1));
-  writeText('cornerExp1H', c.exp1HTotal == null ? '—' : c.exp1HTotal.toFixed(1));
-  writeText('cornerExp2H', c.exp2HTotal == null ? '—' : c.exp2HTotal.toFixed(1));
-  writeText('cornerHomeExp', c.expFTHome.toFixed(1));
-  writeText('cornerAwayExp', c.expFTAway.toFixed(1));
-  const setRow = (id, barId, pct) => {
-    const el = $(id), bar = $(barId);
-    if (pct == null) {
-      if (el) { el.textContent = '—'; el.className = 'fw-bold text-muted'; }
-      if (bar) { bar.style.width = '0%'; bar.className = 'progress-bar bg-secondary'; }
-      return;
-    }
-    const cObj = pickColor(pct);
-    if (el) { el.textContent = pct.toFixed(1) + '%'; el.className = 'fw-bold ' + cObj.text; }
-    if (bar) { bar.style.width = Math.min(100, Math.max(0, pct)) + '%'; bar.className = 'progress-bar ' + cObj.bar; bar.setAttribute('aria-valuenow', pct.toFixed(0)); }
-  };
-  setRow('cornerFT85', 'cornerFT85Bar', c.pFT85);
-  setRow('cornerFT95', 'cornerFT95Bar', c.pFT95);
-  setRow('cornerFT105', 'cornerFT105Bar', c.pFT105);
-  setRow('cornerFT115', 'cornerFT115Bar', c.pFT115);
-  setRow('corner1H35', 'corner1H35Bar', c.p1H35);
-  setRow('corner1H45', 'corner1H45Bar', c.p1H45);
-  setRow('corner1H55', 'corner1H55Bar', c.p1H55);
-  setRow('corner1H65', 'corner1H65Bar', c.p1H65);
-  setRow('cornerFT45', 'cornerFT45Bar', c.pFT45);
-  setRow('cornerFT55', 'cornerFT55Bar', c.pFT55);
-  setRow('cornerFT65', 'cornerFT65Bar', c.pFT65);
-  setRow('cornerFT75', 'cornerFT75Bar', c.pFT75);
-  if ($('cornerNote')) $('cornerNote').innerHTML = `หมายเหตุ: ค่าคาดการณ์คำนวณจากแบบจำลอง Negative Binomial (r=30) • สูตรปรับตามทีมนำ/ตาม, ใบแดง, และเวลา`;
+/* ============================================================
+   League search
+   ============================================================ */
+function normalizeKey(s) { return String(s || '').toLowerCase().trim().replace(/\s+/g, ' '); }
+
+function findLeague(query) {
+  const q = normalizeKey(query);
+  if (!q) return null;
+  for (const [key, data] of Object.entries(LEAGUE_CONSTANTS)) {
+    if (normalizeKey(key) === q || normalizeKey(data.name) === q) return { key, data };
+    if ((data.aliases || []).some(a => normalizeKey(a) === q)) return { key, data };
+  }
+  for (const [key, data] of Object.entries(LEAGUE_CONSTANTS)) {
+    if (normalizeKey(key).includes(q) || normalizeKey(data.name).includes(q)) return { key, data };
+    if ((data.aliases || []).some(a => normalizeKey(a).includes(q))) return { key, data };
+  }
+  return null;
 }
 
-/* ============================================================
-   MAIN PREDICT LOGIC
-   ============================================================ */
-function predictMatch() {
-  clearTimeout(window._predictDebounce);
-  window._predictDebounce = setTimeout(() => {
-    const inputs = readMatchInputs();
-    showEl('calcError', false);
-    showEl('emptyState', false);
-    showEl('resultsArea', true);
-
-    // 1. คำนวณ Strength
-    const stats = readStatsFromDOM();
-    const strength = computeStrength(stats);
-    
-    if ($('homeStrengthDisplay')) $('homeStrengthDisplay').innerText = strength.home;
-    if ($('awayStrengthDisplay')) $('awayStrengthDisplay').innerText = strength.away;
-
-    // 2. คำนวณ xG
-    const hShotXg = calcShotXg(inputs.hSot, inputs.hBig, inputs.hShots);
-    const aShotXg = calcShotXg(inputs.aSot, inputs.aBig, inputs.aShots);
-    const hAtk = strengthToAttackMult(strength.home);
-    const aAtk = strengthToAttackMult(strength.away);
-    const hDef = strengthToDefenseMult(strength.home);
-    const aDef = strengthToDefenseMult(strength.away);
-
-    const hNet = hShotXg.xg * hAtk * aDef;
-    const aNet = aShotXg.xg * aAtk * hDef;
-    const smoothedH = hNet + CONFIG.GRID.LAPLACE_SMOOTH;
-    const smoothedA = aNet + CONFIG.GRID.LAPLACE_SMOOTH;
-    const shotRatio = smoothedH / (smoothedH + smoothedA);
-    const shotWeight = Math.min(1, (inputs.hShots + inputs.aShots) / CONFIG.HOME_ADV.SHOTS_FOR_FULL_WEIGHT);
-    // Prior from the handicap line: AH>0 = home receives goals, so market supremacy ~ -AH
-    const noStats = inputs.hShots + inputs.aShots === 0;
-    const totalBase = inputs.totalLine != null ? inputs.totalLine : inputs.league.avgGoals;   // full-game expected goals
-    const lamH0 = Math.max(0.15, (totalBase - inputs.ah) / 2);
-    const lamA0 = Math.max(0.15, (totalBase + inputs.ah) / 2);
-    const priorRatio = Math.min(0.88, Math.max(0.12, lamH0 / (lamH0 + lamA0)));
-    const hRatio = shotWeight * shotRatio + (1 - shotWeight) * priorRatio;
-    const aRatio = 1 - hRatio;
-
-    const timeData = calculateRemaining(inputs.minute, inputs.injury1, inputs.injury2, inputs.format);
-    const baseXgPerMin = totalBase / 90;
-    let expGoals = expectedGoalsIntegrated(inputs.minute, timeData.remaining, inputs.format, inputs.injury1, inputs.injury2, baseXgPerMin);
-    
-    let xgH = expGoals * hRatio;
-    let xgA = expGoals * aRatio;
-    const diff = inputs.cH - inputs.cA;
-    if (diff > 0) { xgH *= (1 - 0.15 * Math.min(2, diff)); xgA *= (1 + 0.15 * Math.min(2, diff)); }
-    else if (diff < 0) { xgA *= (1 - 0.15 * Math.min(2, -diff)); xgH *= (1 + 0.15 * Math.min(2, -diff)); }
-
-    xgH *= Math.pow(CONFIG.RED.ATTACK_MULT, inputs.redHome) * Math.pow(CONFIG.RED.DEFENSE_MULT, inputs.redAway);
-    xgA *= Math.pow(CONFIG.RED.ATTACK_MULT, inputs.redAway) * Math.pow(CONFIG.RED.DEFENSE_MULT, inputs.redHome);
-
-    // 3. Grid & Probabilities
-    const grid = buildScoreGrid(xgH, xgA, inputs.league.rho);
-    let pOver05 = 0, pOver15 = 0, pOver25 = 0, pOver35 = 0, pOver45 = 0, pOver55 = 0, pOver65 = 0;
-    let btts = 0;
-    let fhHome = 0, fhDraw = 0, fhAway = 0, fhOver05 = 0, fhOver15 = 0, fhOver25 = 0, fhOver35 = 0;
-    let homeWin = 0, draw = 0, awayWin = 0;
-    
-    const ahParts = getAHParts(inputs.ah);
-    let pAHH = 0, pAHA = 0, pAHPush = 0;
-
-    let topScoresFT = [];
-    let topScoresFH = [];
-
-    // ========== คำนวณครึ่งแรก (First Half) อย่างถูกต้อง ==========
-    const fhMinute = Math.min(45, inputs.minute);
-    const fhRemaining = Math.max(0, 45 - fhMinute);
-
-    // คำนวณ xG ที่เหลือในครึ่งแรก
-    let fhXgH = 0, fhXgA = 0;
-    if (inputs.minute < 45 && fhRemaining > 0) {
-      // share of the remaining expected goals that falls inside the 1H window (time-shaped), scaled by league 1H share
-      const fhRaw = expectedGoalsIntegrated(inputs.minute, Math.max(0, 45 + inputs.injury1 - inputs.minute), inputs.format, inputs.injury1, inputs.injury2, baseXgPerMin);
-      const fhFrac = expGoals > 0 ? Math.min(1, fhRaw / expGoals) : 0;
-      const fhScale = (inputs.league.fhShare || 0.44) / 0.44;
-      fhXgH = Math.min(xgH * fhFrac * fhScale, 3.5);
-      fhXgA = Math.min(xgA * fhFrac * fhScale, 3.5);
-    }
-
-    // สร้างกริดสกอร์ครึ่งแรกแยก (normalize จริง)
-    if (inputs.minute < 45) {
-      const fhGrid = buildScoreGrid(fhXgH, fhXgA, inputs.league.rho);
-      forEachCell(fhGrid, (h, a, p) => {
-        const htH = inputs.cH + h;
-        const htA = inputs.cA + a;
-        const htTotal = htH + htA;
-
-        if (htH > htA) fhHome += p;
-        else if (htA > htH) fhAway += p;
-        else fhDraw += p;
-
-        if (htTotal > 0.5) fhOver05 += p;
-        if (htTotal > 1.5) fhOver15 += p;
-        if (htTotal > 2.5) fhOver25 += p;
-        if (htTotal > 3.5) fhOver35 += p;
-
-        if (h < 6 && a < 6) {
-          topScoresFH.push({ score: `${htH}-${htA}`, p: p });
-        }
-      });
-    }
-
-    forEachCell(grid, (h, a, p) => {
-      const ftH = inputs.cH + h, ftA = inputs.cA + a;
-      const ftTotal = ftH + ftA;
-      
-      if (ftTotal > 0.5) pOver05 += p; if (ftTotal > 1.5) pOver15 += p; if (ftTotal > 2.5) pOver25 += p;
-      if (ftTotal > 3.5) pOver35 += p; if (ftTotal > 4.5) pOver45 += p; if (ftTotal > 5.5) pOver55 += p; if (ftTotal > 6.5) pOver65 += p;
-      if (ftH > 0 && ftA > 0) btts += p;
-
-      if (ftH > ftA) homeWin += p; else if (ftA > ftH) awayWin += p; else draw += p;
-
-      let ahOut = 0;
-      if (ahParts.isQuarter) {
-        ahOut = (calcAHOutcome(ftH, ftA, ahParts.parts[0]) + calcAHOutcome(ftH, ftA, ahParts.parts[1])) / 2;
-      } else {
-        ahOut = calcAHOutcome(ftH, ftA, inputs.ah);
-      }
-      if (Math.abs(ahOut - 0.5) < EPS) { pAHH += p * 0.5; pAHPush += p * 0.5; }
-      else if (Math.abs(ahOut + 0.5) < EPS) { pAHA += p * 0.5; pAHPush += p * 0.5; }
-      else if (ahOut > EPS) pAHH += p;
-      else if (ahOut < -EPS) pAHA += p;
-      else pAHPush += p;
-
-      if (h < 6 && a < 6) topScoresFT.push({ score: `${ftH}-${ftA}`, p: p });
-    });
-
-    topScoresFT.sort((a, b) => b.p - a.p);
-    const top3FT = topScoresFT.slice(0, 3);
-    const top3SumFT = top3FT.reduce((s, i) => s + i.p, 0);
-
-    topScoresFH.sort((a, b) => b.p - a.p);
-    const top3FH = topScoresFH.slice(0, 3);
-    const top3SumFH = top3FH.reduce((s, i) => s + i.p, 0);
-
-    // 4. อัปเดต UI
-    writeText('resultTitle', `${inputs.homeName} ${inputs.cH} - ${inputs.cA} ${inputs.awayName}`);
-    writeText('displayMinute', inputs.minute);
-    writeText('displayRemaining', Math.round(timeData.remaining));
-    const lgName = (curLang === 'en' && inputs.league.en) ? inputs.league.en : inputs.league.text;
-    writeText('leagueInfluenceText', inputs.totalLine != null ? `${lgName} · O/U ${inputs.totalLine}` : lgName);
-    
-    writeText('ftHomeWin', fmtPct(homeWin * 100));
-    writeText('ftDraw', fmtPct(draw * 100));
-    writeText('ftAwayWin', fmtPct(awayWin * 100));
-    writeText('bttsYes', fmtPct(btts * 100));
-    writeText('expectedTotalGoals', (xgH + xgA).toFixed(2));
-
-    writeText('ahCurrentRate', inputs.ah === 0 ? 'เสมอ (0.0)' : (inputs.ah > 0 ? `เยือนต่อ ${inputs.ah.toFixed(2)}` : `เหย้าต่อ ${Math.abs(inputs.ah).toFixed(2)}`));
-    writeText('ahHomeProb', fmtPct(pAHH * 100));
-    writeText('ahAwayProb', fmtPct(pAHA * 100));
-    writeText('ahPushProb', fmtPct(pAHPush * 100));
-
-    const colors = ['bg-success text-white', 'bg-warning text-dark', 'bg-secondary text-white'];
-    const icons = ['🥇', '🥈', '🥉'];
-    
-    let topHtmlFT = '', topHtmlFH = '';
-    top3FT.forEach((item, i) => {
-      topHtmlFT += `<div class="col-4"><div class="score-box ${colors[i]} shadow-sm">
-        <div class="fw-bold mb-0" style="font-size:0.65rem;">${icons[i]}</div>
-        <div class="fw-extrabold mb-0" style="font-size:1rem;">${item.score}</div>
-        <div class="fw-bold" style="font-size:0.7rem;">${fmtPct(item.p * 100)}</div>
-      </div></div>`;
-    });
-    top3FH.forEach((item, i) => {
-      topHtmlFH += `<div class="col-4"><div class="score-box ${colors[i]} shadow-sm">
-        <div class="fw-bold mb-0" style="font-size:0.65rem;">${icons[i]}</div>
-        <div class="fw-extrabold mb-0" style="font-size:1rem;">${item.score}</div>
-        <div class="fw-bold" style="font-size:0.7rem;">${fmtPct(item.p * 100)}</div>
-      </div></div>`;
-    });
-
-    if ($('topScoresContainerFH')) $('topScoresContainerFH').innerHTML = inputs.minute >= 45 ? '<div class="col-12 text-muted text-center" style="font-size:0.8rem;">จบครึ่งแรกแล้ว</div>' : topHtmlFH;
-    writeText('top3SumNoteFH', inputs.minute >= 45 ? '-' : `Top 3 รวม = ${fmtPct(top3SumFH * 100)}`);
-
-    if ($('topScoresContainerNG')) $('topScoresContainerNG').innerHTML = topHtmlFT;
-    writeText('top3SumNoteNG', `Top 3 รวม = ${fmtPct(top3SumFT * 100)}`);
-
-    const xgSum = xgH + xgA;
-    const pNone = Math.min(1, Math.max(0, grid.probs[0]));
-    const pHN = xgSum > 0 ? xgH / xgSum * (1 - pNone) : 0;
-    const pAN = xgSum > 0 ? xgA / xgSum * (1 - pNone) : 0;
-    writeText('probHome', fmtPct(pHN * 100));
-    writeText('probNone', fmtPct(pNone * 100));
-    writeText('probAway', fmtPct(pAN * 100));
-
-    // แสดงผลครึ่งแรก
-    const fhDone = inputs.minute >= 45;
-    const htOK = fhDone && (inputs.htKnown || (inputs.cH + inputs.cA === 0));
-    const htH0 = inputs.htKnown ? inputs.htH : 0, htA0 = inputs.htKnown ? inputs.htA : 0;
-    if (fhDone) {
-      if (htOK) {
-        writeText('fhProbHome', htH0 > htA0 ? '100%' : '0%');
-        writeText('fhProbTotal', htH0 === htA0 ? '100%' : '0%');
-        writeText('fhProbAway', htA0 > htH0 ? '100%' : '0%');
-      } else { ['fhProbHome', 'fhProbTotal', 'fhProbAway'].forEach(id => writeText(id, '—')); }
-    } else {
-      const fhSum = fhHome + fhDraw + fhAway;
-      if (fhSum > 0) {
-        writeText('fhProbHome', fmtPct((fhHome / fhSum) * 100));
-        writeText('fhProbTotal', fmtPct((fhDraw / fhSum) * 100));
-        writeText('fhProbAway', fmtPct((fhAway / fhSum) * 100));
-      } else {
-        writeText('fhProbHome', '—');
-        writeText('fhProbTotal', '—');
-        writeText('fhProbAway', '—');
-      }
-    }
-
-    const setFt = (id, bar, val, trig) => {
-      const v = trig ? 100 : val * 100;
-      if ($(id)) { $(id).innerText = fmtPct(v); $(id).className = 'fw-bold ' + pickColor(v).text; }
-      if ($(bar)) { $(bar).style.width = v + '%'; $(bar).className = 'progress-bar ' + pickColor(v).bar; }
-    };
-    setFt('ftOver05', 'ftOver05Bar', pOver05, inputs.cH + inputs.cA > 0.5);
-    setFt('ftOver15', 'ftOver15Bar', pOver15, inputs.cH + inputs.cA > 1.5);
-    setFt('ftOver25', 'ftOver25Bar', pOver25, inputs.cH + inputs.cA > 2.5);
-    setFt('ftOver35', 'ftOver35Bar', pOver35, inputs.cH + inputs.cA > 3.5);
-    setFt('ftOver45', 'ftOver45Bar', pOver45, inputs.cH + inputs.cA > 4.5);
-    setFt('ftOver55', 'ftOver55Bar', pOver55, inputs.cH + inputs.cA > 5.5);
-    setFt('ftOver65', 'ftOver65Bar', pOver65, inputs.cH + inputs.cA > 6.5);
-
-    const setFh = (id, bar, val, line) => {
-      let v = null;
-      if (!fhDone) v = (inputs.cH + inputs.cA > line ? 1 : val) * 100;
-      else if (htOK) v = (htH0 + htA0 > line ? 100 : 0);
-      if ($(id)) { $(id).innerText = v === null ? '—' : fmtPct(v); $(id).className = 'fw-bold ' + (v === null ? 'text-muted' : pickColor(v).text); }
-      if ($(bar)) { $(bar).style.width = (v === null ? 0 : v) + '%'; $(bar).className = 'progress-bar ' + (v === null ? 'bg-secondary' : pickColor(v).bar); }
-    };
-    const needHT = fhDone && (!htOK || !(inputs.cHTKnown || inputs.hCornersFT + inputs.aCornersFT === 0));
-    showEl('inputWarning', needHT || noStats);
-    writeText('inputWarningText', needHT ? 'กรอกสกอร์และเตะมุมครึ่งแรก (HT) เพื่อคำนวณตลาดครึ่งแรกหลังนาที 45'
-      : (inputs.minute === 0 ? (inputs.totalLine != null ? 'โหมดก่อนแข่ง: คำนวณจากราคาต่อ (AH) และ Total line ยังไม่ใช้สถิติการยิง' : 'โหมดก่อนแข่ง: คำนวณจากราคาต่อ (AH) และค่าเฉลี่ยลีก ยังไม่ใช้สถิติการยิง')
-      : 'ยังไม่มีสถิติการยิง: ผลอิงราคาต่อ (AH) และค่าเฉลี่ยลีกเป็นหลัก'));
-    setFh('fhOver05', 'fhOver05Bar', fhOver05, 0.5);
-    setFh('fhOver15', 'fhOver15Bar', fhOver15, 1.5);
-    setFh('fhOver25', 'fhOver25Bar', fhOver25, 2.5);
-    setFh('fhOver35', 'fhOver35Bar', fhOver35, 3.5);
-
-    const cornerData = calcCorner(inputs, xgH, xgA, totalBase, strength);
-    displayCorner(cornerData);
-
-    if ($('xgBreakdown')) {
-      $('xgBreakdown').innerHTML = `
-        <div class="d-flex justify-content-between border-bottom pb-1 mb-1">
-            <span>🏠 เหย้า xG: <strong>${xgH.toFixed(2)}</strong></span>
-            <span class="text-success">${noStats ? 'AH prior ' + (hRatio * 100).toFixed(0) + '%' : hShotXg.xg.toFixed(2) + ' × atk' + hAtk.toFixed(2) + ' × def' + aDef.toFixed(2)}</span>
-        </div>
-        <div class="d-flex justify-content-between">
-            <span>✈️ เยือน xG: <strong>${xgA.toFixed(2)}</strong></span>
-            <span class="text-primary">${noStats ? 'AH prior ' + ((1 - hRatio) * 100).toFixed(0) + '%' : aShotXg.xg.toFixed(2) + ' × atk' + aAtk.toFixed(2) + ' × def' + hDef.toFixed(2)}</span>
-        </div>
-        <div class="text-center mt-1 text-xs">รวม ${(xgH + xgA).toFixed(2)} xG ใน ${Math.round(timeData.remaining)} นาที</div>
-      `;
-    }
-
-    if (window.innerWidth < 992) {
-      const el = $('resultsArea');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, 50);
-}
-
-/* ============================================================
-   UI INTERACTIONS: LEAGUE, SAVE, CLOCK
-   ============================================================ */
 function populateLeagueList() {
-  const dl = $('leagueList');
-  if (!dl) return;
+  const dl = $('leagueList'); if (!dl) return;
   dl.innerHTML = '';
-  Object.entries(LEAGUE_CONSTANTS).forEach(([key, lg]) => {
+  for (const [key, data] of Object.entries(LEAGUE_CONSTANTS)) {
     const opt = document.createElement('option');
-    opt.value = `${leagueEn(key)} — ${lg.name}`;          // searchable in both languages
-    opt.textContent = `${lg.flag || '🌐'} ${lg.goals} ประตู/เกม`;
+    opt.value = `${data.flag} ${data.name}`;
+    opt.label = key;
     dl.appendChild(opt);
-  });
-}
-
-function tryAutoMatchLeague(query) {
-  if (!query || query.trim().length < 2) return;
-  const q = query.trim().toLowerCase();
-  const exact = Object.entries(LEAGUE_CONSTANTS).find(([key, val]) => {
-    if (val.name.toLowerCase() === q) return true;
-    if (key === q) return true;
-    if (`${leagueEn(key)} — ${val.name}`.toLowerCase() === q) return true;
-    if (val.aliases && val.aliases.some(a => a.toLowerCase() === q)) return true;
-    return false;
-  });
-
-  if (exact) {
-    AppState.setLeague(exact[0], exact[1]);
-    handleLeagueInput();
   }
 }
 
 function handleLeagueInput() {
-  const el = $('leagueResult');
-  const lg = AppState.league;
-  if (lg.key === 'default' || !LEAGUE_CONSTANTS[lg.key]) {
+  const q = $('leagueSearch') ? $('leagueSearch').value : '';
+  const found = findLeague(q);
+  const resEl = $('leagueResult'); if (!resEl) return;
+  if (found) {
+    AppState.setLeague(found.key, found.data);
+    resEl.innerHTML = `<span class="text-success fw-bold">✅ ${found.data.flag} ${found.data.name} — เฉลี่ย ${found.data.goals.toFixed(2)} ประตู/เกม (FH ${(found.data.fh*100).toFixed(0)}%)</span>`;
+  } else {
     AppState.setDefaultLeague();
-    if (el) el.innerHTML = '<span class="text-warning fw-bold" style="font-size:0.65rem;">⚠️ ยังไม่เลือกลีก — ใช้ค่ากลาง (2.70 ประตู/เกม)</span>';
-  } else {
-    const v = LEAGUE_CONSTANTS[lg.key];
-    AppState.setLeague(lg.key, v);
-    if (el) el.innerHTML = `<span class="text-info fw-bold" style="font-size:0.65rem;"><i class="bi bi-check-circle-fill"></i> ${v.flag || '🌐'} ${curLang === 'en' ? leagueEn(lg.key) : leagueEn(lg.key) + ' — ' + v.name} (${v.goals} ประตู/เกม)</span>`;
+    resEl.innerHTML = `<span class="text-warning fw-bold">⚠️ ไม่พบลีก — ใช้ค่ากลาง (2.70 ประตู/เกม)</span>`;
   }
 }
 
-const INPUT_IDS = [
-  'home_name', 'away_name', 'leagueSearch', 'handicapSelect', 
-  'match_minute', 'current_home_score', 'current_away_score',
-  'red_home', 'red_away', 'h_shots', 'h_sot', 'a_shots', 'a_sot',
-  'h_corners', 'h_corners_ht', 'a_corners', 'a_corners_ht',
-  'h_big', 'a_big', 'match_format', 'ht_home_score', 'ht_away_score', 'total_line'
-];
+/* ============================================================
+   Live Clock
+   ============================================================ */
+const Clock = {
+  seconds: 0, running: false, timerId: null,
+  tick() {
+    if (!this.running) return;
+    this.seconds++;
+    const m = Math.floor(this.seconds / 60), s = this.seconds % 60;
+    const d = $('clockDisplay');
+    if (d) { d.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; d.classList.remove('paused'); }
+    writeVal('match_minute', Math.min(120, m));
+  },
+  start() {
+    if (this.running) return;
+    this.running = true;
+    const icon = $('clockIcon'); if (icon) icon.className = 'bi bi-pause-fill';
+    const d = $('clockDisplay'); if (d) d.classList.remove('paused');
+    this.timerId = setInterval(() => this.tick(), 1000);
+  },
+  pause() {
+    this.running = false;
+    if (this.timerId) clearInterval(this.timerId);
+    this.timerId = null;
+    const icon = $('clockIcon'); if (icon) icon.className = 'bi bi-play-fill';
+    const d = $('clockDisplay'); if (d) d.classList.add('paused');
+  },
+  reset() {
+    this.pause(); this.seconds = 0;
+    const d = $('clockDisplay'); if (d) { d.textContent = '00:00'; d.classList.add('paused'); }
+    writeVal('match_minute', 0);
+  }
+};
+function toggleClock() { Clock.running ? Clock.pause() : Clock.start(); }
+function resetClock() { Clock.reset(); }
 
-function saveInputs() {
-  const data = {};
-  INPUT_IDS.forEach(id => { const el = $(id); if (el) data[id] = el.value; });
-  data['selectedLeagueKey'] = AppState.league.key;
-  Storage.set('inputs', data);
+/* ============================================================
+   Corner model
+   ============================================================ */
+function poissonAtLeast(lambda, threshold) {
+  const k = Math.floor(threshold) + 1;
+  let cdf = 0;
+  for (let i = 0; i < k; i++) cdf += poisson(lambda, i);
+  return Math.max(0, Math.min(1, 1 - cdf));
 }
 
-function restoreInputs() {
-  const data = Storage.get('inputs', null);
-  if (!data) return;
-  INPUT_IDS.forEach(id => { 
-    if (data[id] !== undefined && $(id)) writeVal(id, data[id]); 
-  });
-  if (data['selectedLeagueKey'] && LEAGUE_CONSTANTS[data['selectedLeagueKey']]) {
-    AppState.setLeague(data['selectedLeagueKey'], LEAGUE_CONSTANTS[data['selectedLeagueKey']]);
+function computeCorners(inputs, remaining) {
+  const BASE_PER_90 = 5.5;
+  const minute = inputs.minute;
+  const obsH = inputs.hCornersFT / Math.max(1, minute);
+  const obsA = inputs.aCornersFT / Math.max(1, minute);
+  const liveWeight = minute > 20 ? Math.min(0.6, minute / 150) : 0;
+  const rateH = obsH * liveWeight + (BASE_PER_90 / 90) * (1 - liveWeight);
+  const rateA = obsA * liveWeight + (BASE_PER_90 / 90) * (1 - liveWeight);
+  const expH = inputs.hCornersFT + rateH * remaining;
+  const expA = inputs.aCornersFT + rateA * remaining;
+  const expFT = expH + expA;
+  let exp1H, exp2H;
+  if (inputs.cHTKnown) {
+    exp1H = inputs.hCornersHT + inputs.aCornersHT;
+    exp2H = Math.max(0, expFT - exp1H);
+  } else { exp1H = expFT * 0.46; exp2H = expFT * 0.54; }
+  const linesFT = [4.5, 5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5];
+  const lines1H = [3.5, 4.5, 5.5, 6.5];
+  const ftOver = {}, h1Over = {};
+  for (const l of linesFT) ftOver[l] = poissonAtLeast(expFT, l) * 100;
+  for (const l of lines1H) h1Over[l] = poissonAtLeast(exp1H, l) * 100;
+  return { expH, expA, expFT, exp1H, exp2H, ftOver, h1Over };
+}
+
+/* ============================================================
+   Predictor
+   ============================================================ */
+function predictMatch() {
+  try {
+    const errEl = $('calcError'); if (errEl) errEl.classList.add('d-none');
     handleLeagueInput();
+    const inp = readMatchInputs();
+    const totalTime = inp.format === '90' ? 90 : 120;
+    if (inp.minute > totalTime + 15) throw new Error('นาทีเกินช่วงการแข่งขัน');
+
+    const lg = AppState.league;
+    const timing = calculateRemaining(inp.minute, inp.injury1, inp.injury2, inp.format);
+
+    const strength = computeStrength({
+      ah: inp.ah, minute: inp.minute, cH: inp.cH, cA: inp.cA,
+      hShots: inp.hShots, aShots: inp.aShots, hSot: inp.hSot, aSot: inp.aSot,
+      hBig: inp.hBig, aBig: inp.aBig, redHome: inp.redHome, redAway: inp.redAway,
+    });
+    writeText('homeStrengthDisplay', strength.home);
+    writeText('awayStrengthDisplay', strength.away);
+
+    const atkH = strengthToAttackMult(strength.home);
+    const atkA = strengthToAttackMult(strength.away);
+    const defH = strengthToDefenseMult(strength.home);
+    const defA = strengthToDefenseMult(strength.away);
+
+    const homeShare = CONFIG.HOME_ADV.SHARE, awayShare = 1 - homeShare;
+
+    let redMultH = 1, redMultA = 1;
+    if (inp.redHome > 0 && inp.redAway > 0) {
+      redMultH = 1 - CONFIG.RED.BOTH_RED_DISCOUNT * 0.1;
+      redMultA = 1 - CONFIG.RED.BOTH_RED_DISCOUNT * 0.1;
+    } else if (inp.redHome > 0) {
+      redMultH = Math.pow(CONFIG.RED.ATTACK_MULT, inp.redHome);
+      redMultA = Math.pow(CONFIG.RED.DEFENSE_MULT, inp.redHome);
+    } else if (inp.redAway > 0) {
+      redMultA = Math.pow(CONFIG.RED.ATTACK_MULT, inp.redAway);
+      redMultH = Math.pow(CONFIG.RED.DEFENSE_MULT, inp.redAway);
+    }
+
+    const diff = Math.max(-CONFIG.SCORE_EFFECT.MAX_DIFF, Math.min(CONFIG.SCORE_EFFECT.MAX_DIFF, inp.cH - inp.cA));
+    let scoreMultH = 1, scoreMultA = 1;
+    if (diff > 0) { scoreMultH = 1 - CONFIG.SCORE_EFFECT.LEADING_ATTACK_PENALTY * diff; scoreMultA = 1 + CONFIG.SCORE_EFFECT.TRAILING_ATTACK_BOOST * diff; }
+    else if (diff < 0) { scoreMultA = 1 - CONFIG.SCORE_EFFECT.LEADING_ATTACK_PENALTY * Math.abs(diff); scoreMultH = 1 + CONFIG.SCORE_EFFECT.TRAILING_ATTACK_BOOST * Math.abs(diff); }
+
+    const rawXgH_full = lg.avgGoals * homeShare * atkH * defA * redMultH * scoreMultH;
+    const rawXgA_full = lg.avgGoals * awayShare * atkA * defH * redMultA * scoreMultA;
+
+    const xgH = expectedGoalsIntegrated(inp.minute, timing.remaining, inp.format, inp.injury1, inp.injury2, rawXgH_full / 90);
+    const xgA = expectedGoalsIntegrated(inp.minute, timing.remaining, inp.format, inp.injury1, inp.injury2, rawXgA_full / 90);
+
+    const grid = buildScoreGrid(xgH, xgA, lg.rho);
+
+    const finalProbs = new Map();
+    let pHomeWin = 0, pDraw = 0, pAwayWin = 0, bttsYes = 0;
+    let fhHome = 0, fhDraw = 0, fhAway = 0;
+
+    const fhRemaining = Math.max(0, Math.min(timing.remaining, timing.half1_end - inp.minute));
+    const fhFrac = timing.remaining > 0 ? fhRemaining / timing.remaining : 0;
+    const fhXgH = xgH * fhFrac * (lg.fhShare / 0.46);
+    const fhXgA = xgA * fhFrac * (lg.fhShare / 0.46);
+
+    forEachCell(grid, (h, a, p) => {
+      if (p <= 0) return;
+      const fh = inp.cH + h, fa = inp.cA + a;
+      finalProbs.set(fh + '-' + fa, (finalProbs.get(fh + '-' + fa) || 0) + p);
+      if (fh > fa) pHomeWin += p; else if (fh === fa) pDraw += p; else pAwayWin += p;
+      if (fh > 0 && fa > 0) bttsYes += p;
+    });
+    const tot1x2 = pHomeWin + pDraw + pAwayWin || 1;
+    pHomeWin /= tot1x2; pDraw /= tot1x2; pAwayWin /= tot1x2;
+
+    const ahParts = getAHParts(inp.ah);
+    let ahHome = 0, ahAway = 0, ahPush = 0;
+    forEachCell(grid, (h, a, p) => {
+      if (p <= 0) return;
+      const fh = inp.cH + h, fa = inp.cA + a;
+      if (ahParts.isQuarter) {
+        let score = 0;
+        for (const part of ahParts.parts) score += calcAHOutcome(fh, fa, part);
+        score /= ahParts.parts.length;
+        if (score > 0.01) ahHome += p; else if (score < -0.01) ahAway += p; else ahPush += p;
+      } else {
+        const o = calcAHOutcome(fh, fa, inp.ah);
+        if (o > 0) ahHome += p; else if (o < 0) ahAway += p; else ahPush += p;
+      }
+    });
+
+    if (fhRemaining > 0) {
+      const fhGrid = buildScoreGrid(fhXgH, fhXgA, lg.rho, CONFIG.GRID.MAX_FH_GOALS);
+      forEachCell(fhGrid, (h, a, p) => {
+        const fh = inp.cH + h, fa = inp.cA + a;
+        if (fh > fa) fhHome += p; else if (fh === fa) fhDraw += p; else fhAway += p;
+      });
+    } else {
+      const baseH = inp.htKnown ? inp.htH : inp.cH;
+      const baseA = inp.htKnown ? inp.htA : inp.cA;
+      if (baseH > baseA) fhHome = 1; else if (baseH === baseA) fhDraw = 1; else fhAway = 1;
+    }
+
+    const pNoMore = Math.exp(-(xgH + xgA));
+    const pAtLeast1 = 1 - pNoMore;
+    let nextHome = 0, nextAway = 0, nextNone = pNoMore;
+    if (pAtLeast1 > 0 && (xgH + xgA) > 0) {
+      nextHome = (xgH / (xgH + xgA)) * pAtLeast1;
+      nextAway = (xgA / (xgH + xgA)) * pAtLeast1;
+    }
+
+    const overProb = (line) => {
+      let s = 0;
+      forEachCell(grid, (h, a, p) => { if (inp.cH + h + inp.cA + a > line) s += p; });
+      return s * 100;
+    };
+    const ftOver = {}; for (const l of [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5]) ftOver[l] = overProb(l);
+
+    const fhOver = { 0.5: 0, 1.5: 0, 2.5: 0, 3.5: 0 };
+    if (fhRemaining > 0) {
+      const fhGrid = buildScoreGrid(fhXgH, fhXgA, lg.rho, CONFIG.GRID.MAX_FH_GOALS);
+      forEachCell(fhGrid, (h, a, p) => {
+        const tot = inp.cH + h + inp.cA + a;
+        for (const l of [0.5, 1.5, 2.5, 3.5]) if (tot > l) fhOver[l] += p;
+      });
+      for (const l of [0.5, 1.5, 2.5, 3.5]) fhOver[l] *= 100;
+    }
+
+    const sortedFinal = [...finalProbs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const top3Sum = sortedFinal.reduce((s, [, p]) => s + p, 0);
+
+    const conf = calcConfidence({
+      hShots: inp.hShots, aShots: inp.aShots, hSot: inp.hSot, aSot: inp.aSot,
+      hBig: inp.hBig, aBig: inp.aBig, minute: inp.minute, top3ProbSum: top3Sum,
+      goalDiff: inp.cH - inp.cA,
+    });
+
+    const corner = computeCorners(inp, timing.remaining);
+    AppState.setLastPrediction({ inp, grid, pHomeWin, pDraw, pAwayWin, conf, xgH, xgA });
+
+    renderResults({
+      inp, lg, timing, xgH, xgA, pHomeWin, pDraw, pAwayWin, bttsYes,
+      ahHome, ahAway, ahPush, fhHome, fhDraw, fhAway, nextHome, nextAway, nextNone,
+      ftOver, fhOver, sortedFinal, top3Sum, conf, corner,
+      homeStrength: strength.home, awayStrength: strength.away,
+    });
+
+    showEl('resultsArea', true); showEl('emptyState', false);
+    toast('✅ ประมวลผลสำเร็จ');
+  } catch (e) {
+    console.error(e);
+    const errEl = $('calcError');
+    if (errEl) { errEl.classList.remove('d-none'); const t = $('calcErrorText'); if (t) t.textContent = e.message || String(e); }
+    toast('⚠️ ' + (e.message || 'เกิดข้อผิดพลาด'), true);
   }
 }
 
+/* ============================================================
+   Rendering
+   ============================================================ */
+function renderResults(r) {
+  const { inp, lg, timing } = r;
+  writeText('resultTitle', `${inp.homeName} ${inp.cH} - ${inp.cA} ${inp.awayName}`);
+  writeText('displayMinute', inp.minute);
+  writeText('displayRemaining', Math.max(0, Math.round(timing.remaining)));
+
+  const outEl = $('matchOutcomeTitle');
+  if (outEl) {
+    outEl.style.display = 'inline-block';
+    let label = 'เสมอ';
+    if (r.pHomeWin > r.pDraw && r.pHomeWin > r.pAwayWin) label = `🏠 ${inp.homeName} ชนะ`;
+    else if (r.pAwayWin > r.pDraw && r.pAwayWin > r.pHomeWin) label = `✈️ ${inp.awayName} ชนะ`;
+    outEl.textContent = `🎯 AI คาดการณ์: ${label} (${fmtPct(Math.max(r.pHomeWin, r.pDraw, r.pAwayWin) * 100)})`;
+  }
+
+  writeText('leagueInfluenceText', `${lg.flag} ${lg.text}`);
+  writeText('confidenceBadge', `Confidence: ${r.conf}%`);
+  writeText('ftHomeWin', fmtPct(r.pHomeWin * 100));
+  writeText('ftDraw', fmtPct(r.pDraw * 100));
+  writeText('ftAwayWin', fmtPct(r.pAwayWin * 100));
+  writeText('bttsYes', fmtPct(r.bttsYes * 100));
+  writeText('expectedTotalGoals', (r.xgH + r.xgA + inp.cH + inp.cA).toFixed(2));
+
+  writeText('ahCurrentRate', inp.ah.toFixed(2));
+  writeText('ahHomeProb', fmtPct(r.ahHome * 100));
+  writeText('ahAwayProb', fmtPct(r.ahAway * 100));
+  writeText('ahPushProb', fmtPct(r.ahPush * 100));
+
+  const fhTot = (r.fhHome + r.fhDraw + r.fhAway) || 1;
+  writeText('fhProbHome', fmtPct(r.fhHome / fhTot * 100));
+  writeText('fhProbTotal', fmtPct(r.fhDraw / fhTot * 100));
+  writeText('fhProbAway', fmtPct(r.fhAway / fhTot * 100));
+
+  writeText('probHome', fmtPct(r.nextHome * 100));
+  writeText('probNone', fmtPct(r.nextNone * 100));
+  writeText('probAway', fmtPct(r.nextAway * 100));
+
+  const ng = $('topScoresContainerNG');
+  if (ng) {
+    ng.innerHTML = r.sortedFinal.map(([k, p]) => {
+      const [h, a] = k.split('-');
+      return `<div class="col-4"><div class="score-box" style="background:#102a43;"><div class="fw-bold" style="font-size:1rem;">${h}-${a}</div><div style="font-size:0.7rem;color:#8fd3ff;">${fmtPct(p * 100)}</div></div></div>`;
+    }).join('');
+  }
+  writeText('top3SumNoteNG', `รวม Top3: ${fmtPct(r.top3Sum * 100)}`);
+
+  const fhC = $('topScoresContainerFH');
+  if (fhC) {
+    const fhRemaining = Math.max(0, Math.min(timing.remaining, timing.half1_end - inp.minute));
+    const fhFrac = timing.remaining > 0 ? fhRemaining / timing.remaining : 0;
+    const fhGridSimple = buildScoreGrid(
+      Math.max(0.01, r.xgH * fhFrac * (lg.fhShare / 0.46)),
+      Math.max(0.01, r.xgA * fhFrac * (lg.fhShare / 0.46)),
+      lg.rho, CONFIG.GRID.MAX_FH_GOALS
+    );
+    const fhScores = new Map();
+    forEachCell(fhGridSimple, (h, a, p) => {
+      const k = (inp.cH + h) + '-' + (inp.cA + a);
+      fhScores.set(k, (fhScores.get(k) || 0) + p);
+    });
+    const top3 = [...fhScores.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    fhC.innerHTML = top3.map(([k, p]) => {
+      const [h, a] = k.split('-');
+      return `<div class="col-4"><div class="score-box" style="background:#102a43;"><div class="fw-bold" style="font-size:1rem;">${h}-${a}</div><div style="font-size:0.7rem;color:#8fd3ff;">${fmtPct(p * 100)}</div></div></div>`;
+    }).join('');
+    writeText('top3SumNoteFH', `รวม Top3: ${fmtPct(top3.reduce((s, [, p]) => s + p, 0) * 100)}`);
+  }
+
+  const setBar = (id, prob) => {
+    const txt = $(id); if (txt) txt.textContent = fmtPct(prob);
+    const bar = $(id + 'Bar');
+    if (bar) {
+      bar.className = 'progress-bar ' + pickColor(prob).bar;
+      bar.style.width = Math.max(0, Math.min(100, prob)) + '%';
+      bar.setAttribute('aria-valuenow', Math.round(prob));
+    }
+  };
+  setBar('fhOver05', r.fhOver[0.5] || 0); setBar('fhOver15', r.fhOver[1.5] || 0);
+  setBar('fhOver25', r.fhOver[2.5] || 0); setBar('fhOver35', r.fhOver[3.5] || 0);
+  setBar('ftOver05', r.ftOver[0.5] || 0); setBar('ftOver15', r.ftOver[1.5] || 0);
+  setBar('ftOver25', r.ftOver[2.5] || 0); setBar('ftOver35', r.ftOver[3.5] || 0);
+  setBar('ftOver45', r.ftOver[4.5] || 0); setBar('ftOver55', r.ftOver[5.5] || 0);
+  setBar('ftOver65', r.ftOver[6.5] || 0);
+
+  writeText('cornerExpFT', r.corner.expFT.toFixed(1));
+  writeText('cornerExp1H', r.corner.exp1H.toFixed(1));
+  writeText('cornerExp2H', r.corner.exp2H.toFixed(1));
+  writeText('cornerHomeExp', r.corner.expH.toFixed(1));
+  writeText('cornerAwayExp', r.corner.expA.toFixed(1));
+  const cFT = r.corner.ftOver, c1H = r.corner.h1Over;
+  const setCorner = (id, prob) => {
+    const t = $(id); if (t) t.textContent = fmtPct(prob);
+    const b = $(id + 'Bar');
+    if (b) { b.className = 'progress-bar ' + pickColor(prob).bar; b.style.width = Math.max(0, Math.min(100, prob)) + '%'; }
+  };
+  setCorner('cornerFT45', cFT[4.5]); setCorner('cornerFT55', cFT[5.5]);
+  setCorner('cornerFT65', cFT[6.5]); setCorner('cornerFT75', cFT[7.5]);
+  setCorner('cornerFT85', cFT[8.5]); setCorner('cornerFT95', cFT[9.5]);
+  setCorner('cornerFT105', cFT[10.5]); setCorner('cornerFT115', cFT[11.5]);
+  setCorner('corner1H35', c1H[3.5]); setCorner('corner1H45', c1H[4.5]);
+  setCorner('corner1H55', c1H[5.5]); setCorner('corner1H65', c1H[6.5]);
+  writeText('cornerNote', inp.cHTKnown ? 'ใช้ข้อมูลเตะมุม HT จริง' : 'ประมาณการจากอัตราสะสม (ยังไม่กรอก HT)');
+
+  writeText('xgBreakdown', `xG คาดการณ์ช่วงที่เหลือ — เหย้า ${r.xgH.toFixed(2)} | เยือน ${r.xgA.toFixed(2)} | AI Strength ${r.homeStrength}/${r.awayStrength}`);
+
+  if (inp.autoNotes.length) { showEl('inputWarning', true); writeText('inputWarningText', inp.autoNotes.join(' · ')); }
+  else showEl('inputWarning', false);
+
+  if (inp.redHome > 0 || inp.redAway > 0) {
+    showEl('redCardImpactArea', true);
+    writeText('redImpactText', `เหย้า ${inp.redHome} ใบ · เยือน ${inp.redAway} ใบ — ปรับ attack/defense multiplier แล้ว`);
+  } else showEl('redCardImpactArea', false);
+}
+
+/* ============================================================
+   Reset / Donate / i18n
+   ============================================================ */
 function resetInputs() {
-  if (!confirm('ล้างข้อมูลและโหลดค่าเริ่มต้นใหม่?')) return;
-  Storage.set('inputs', {});
-  location.reload();
+  ['home_name','away_name','leagueSearch','total_line','match_minute','current_home_score',
+   'current_away_score','ht_home_score','ht_away_score','red_home','red_away',
+   'h_shots','h_sot','a_shots','a_sot','h_corners','h_corners_ht','a_corners','a_corners_ht',
+   'h_big','a_big'].forEach(id => writeVal(id, ''));
+  writeVal('match_minute', 0); writeVal('current_home_score', 0); writeVal('current_away_score', 0);
+  writeVal('red_home', 0); writeVal('red_away', 0);
+  AppState.setDefaultLeague(); handleLeagueInput();
+  Clock.reset();
+  showEl('resultsArea', false); showEl('emptyState', true);
+  toast('🔄 รีเซ็ตข้อมูลแล้ว');
 }
 
-/* Live Clock */
-let clockInterval = null;
-let clockSeconds = 0;
-let isClockRunning = false;
-
-function updateClockDisplay() {
-  const min = Math.floor(clockSeconds / 60);
-  const sec = clockSeconds % 60;
-  const display = $('clockDisplay');
-  if (display) {
-    display.textContent = `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-    if (min >= 45 && min < 46) display.className = 'live-clock-display paused';
-    else if (min >= 90) display.className = 'live-clock-display paused';
-    else display.className = 'live-clock-display';
-  }
-  writeVal('match_minute', min);
+function openDonateModal() {
+  const el = $('donateModal');
+  if (el && window.bootstrap) new bootstrap.Modal(el).show();
+}
+function copyDonateNumber() {
+  const num = '094-475-4282';
+  if (navigator.clipboard) navigator.clipboard.writeText(num).then(() => toast('📋 คัดลอกเบอร์แล้ว')).catch(() => toast('คัดลอกไม่สำเร็จ', true));
+  else toast('เบอร์: ' + num);
 }
 
-function toggleClock() {
-  const icon = $('clockIcon');
-  if (isClockRunning) {
-    clearInterval(clockInterval);
-    isClockRunning = false;
-    if (icon) icon.className = 'bi bi-play-fill';
-  } else {
-    const startMin = readNum('match_minute', { min: 0, max: 120, integer: true, fallback: 0 });
-    if (Math.abs(Math.floor(clockSeconds / 60) - startMin) >= 1) clockSeconds = startMin * 60;
-    if (clockSeconds >= 90 * 60) { toast('หมดเวลาแข่งขันแล้ว (90:00)', true); return; }
-    
-    isClockRunning = true;
-    if (icon) icon.className = 'bi bi-pause-fill';
-    
-    clockInterval = setInterval(() => {
-      clockSeconds++;
-      const m = Math.floor(clockSeconds / 60);
-      if (m === 45 && clockSeconds % 60 === 0) {
-        clearInterval(clockInterval); isClockRunning = false;
-        if (icon) icon.className = 'bi bi-play-fill';
-        toast('จบครึ่งแรก (45:00)');
-      }
-      if (m >= 90) {
-        clearInterval(clockInterval); isClockRunning = false;
-        if (icon) icon.className = 'bi bi-play-fill';
-        toast('จบเกม (90:00)');
-      }
-      updateClockDisplay();
-    }, 1000);
-  }
-}
-
-function resetClock() {
-  clearInterval(clockInterval); isClockRunning = false;
-  const icon = $('clockIcon'); if (icon) icon.className = 'bi bi-play-fill';
-  clockSeconds = readNum('match_minute', { min: 0, max: 120, integer: true, fallback: 0 }) * 60;
-  updateClockDisplay();
+const I18N = {
+  th: { btn_donate: 'สนับสนุน', btn_predict: 'ประมวลผลคาดการณ์', btn_reset: 'รีเซ็ตข้อมูล',
+        ah_section: 'Live Asian Handicap Probs', home_wins_ah: 'เหย้าชนะราคา', away_wins_ah: 'เยือนชนะราคา',
+        push_ah: 'เสมอราคา (Push)', fh_section: 'ครึ่งแรก 45 นาที', next_goal_section: 'ประตูถัดไป',
+        fh_over_section: 'โอกาสเกิดประตูครึ่งแรก', ft_over_section: 'โอกาสเกิดประตูเต็มเวลา' },
+  en: { btn_donate: 'Donate', btn_predict: 'Predict', btn_reset: 'Reset',
+        ah_section: 'Live Asian Handicap Probs', home_wins_ah: 'Home covers', away_wins_ah: 'Away covers',
+        push_ah: 'Push', fh_section: 'First Half (45\')', next_goal_section: 'Next Goal',
+        fh_over_section: '1H Over Probabilities', ft_over_section: 'FT Over Probabilities' },
+};
+let _lang = 'th';
+function setLang(lang) {
+  _lang = lang === 'en' ? 'en' : 'th';
+  const thBtn = $('btnLangTH'), enBtn = $('btnLangEN');
+  if (thBtn) thBtn.classList.toggle('active', _lang === 'th');
+  if (enBtn) enBtn.classList.toggle('active', _lang === 'en');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (I18N[_lang][k]) el.textContent = I18N[_lang][k];
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   populateLeagueList();
-  restoreInputs();
-
-  const leagueSearch = $('leagueSearch');
-  if (leagueSearch) {
-    leagueSearch.addEventListener('input', (e) => tryAutoMatchLeague(e.target.value));
-    leagueSearch.addEventListener('change', (e) => { tryAutoMatchLeague(e.target.value); saveInputs(); });
-  }
-
-  INPUT_IDS.forEach(id => {
-    const el = $(id);
-    if (el && id !== 'leagueSearch') el.addEventListener('change', saveInputs);
+  const ls = $('leagueSearch'); if (ls) ls.addEventListener('input', handleLeagueInput);
+  const hm = $('match_minute');
+  if (hm) hm.addEventListener('change', () => {
+    const m = readNum('match_minute', { min: 0, max: 120, integer: true, fallback: 0 });
+    Clock.pause(); Clock.seconds = m * 60;
+    const d = $('clockDisplay'); if (d) d.textContent = `${String(m).padStart(2,'0')}:00`;
   });
-
-  const minInput = $('match_minute');
-  if (minInput) {
-    minInput.addEventListener('change', () => {
-       if (!isClockRunning) {
-          clockSeconds = readNum('match_minute', { min: 0, max: 120, integer: true, fallback: 0 }) * 60;
-          updateClockDisplay();
-       }
-    });
-  }
-
-  const autoCalc = () => {
-    const stats = readStatsFromDOM();
-    const str = computeStrength(stats);
-    if ($('homeStrengthDisplay')) $('homeStrengthDisplay').innerText = str.home;
-    if ($('awayStrengthDisplay')) $('awayStrengthDisplay').innerText = str.away;
-  };
-  
-  INPUT_IDS.forEach(id => {
-    const el = $(id);
-    if (el) el.addEventListener('input', autoCalc);
-  });
-  autoCalc();
-
-  // โหลดข้อมูลนาฬิกาเริ่มต้น
-  clockSeconds = readNum('match_minute', { min: 0, max: 120, integer: true, fallback: 0 }) * 60;
-  updateClockDisplay();
-});
-</script>
-<script>
-/* ===== Language switch (TH/EN) + Donate modal ===== */
-const EN = {
-'สนับสนุน':'Support','AH: 0.0 (เสมอ)':'AH: 0.0 (Level)','⚠️ ยังไม่เลือกลีก — ใช้ค่ากลาง (2.70 ประตู/เกม)':'⚠️ No league selected — using default (2.70 goals/game)',
-'⏱️ นาที':'⏱️ Min','🏠 เหย้า':'🏠 Home','✈️ เยือน':'✈️ Away','สถานะ':'Format','90 นาที':'90 min','120 นาที':'120 min',
-'🟥 ใบแดง 🏠 เหย้า':'🟥 Red 🏠 Home','🟥 ใบแดง ✈️ เยือน':'🟥 Red ✈️ Away','🚩 ลูกเตะมุม (Corners)':'🚩 Corners',
-'* ช่องบน = เตะมุมสะสมจนถึงปัจจุบัน, ช่องล่าง = เตะมุมเฉพาะครึ่งแรก':'* Top box = corners so far, bottom box = first-half corners only',
-'ประมวลผลคาดการณ์':'Run Prediction','ตัวเลือกเพิ่มเติม (AI Strength · Big)':'More options (AI Strength · Big)','AI Strength อัตโนมัติ':'Auto AI Strength',
-'คำนวณจาก AH และสถิติการแข่งขันที่มีอยู่':'Calculated from AH and available match stats','🏠 Big (ว่าง=auto)':'🏠 Big (blank=auto)','✈️ Big (ว่าง=auto)':'✈️ Big (blank=auto)',
-'รีเซ็ตข้อมูล':'Reset data','⚠️ ไม่สามารถคำนวณได้:':'⚠️ Cannot calculate:','ทีมเหย้า 0 - 0 ทีมเยือน':'Home 0 - 0 Away','🎯 AI คาดการณ์: -':'🎯 AI prediction: -',
-'นาทีที่':'Minute','(เหลือ':'(remaining','นาที)':'min)','ลีกมาตรฐาน':'Default league','Tempo: ปกติ':'Tempo: Normal','⚠️ คำเตือน:':'⚠️ Warning:','🟥 ใบแดง:':'🟥 Red card:',
-'เจ้าบ้านชนะ':'Home win','เสมอ':'Draw','ทีมเยือนชนะ':'Away win','ทั้งสองทีมยิง (BTTS)':'Both teams score (BTTS)','คาดการณ์ประตูรวม':'Expected total goals',
-'อัตราต่อรอง':'Handicap line','เหย้าชนะราคา':'Home covers','เยือนชนะราคา':'Away covers','เสมอราคา (Push)':'Push','ครึ่งแรก 45 นาที':'First half (45 min)',
-'เหย้า':'Home','เยือน':'Away','🎯 สกอร์ครึ่งแรก (Top 3)':'🎯 1H score (Top 3)','ประตูถัดไป':'Next goal','ไม่มี':'None','🎯 สกอร์จบเกม (Top 3)':'🎯 Final score (Top 3)',
-'โอกาสเกิดประตูครึ่งแรก':'First-half goal chances','โอกาสเกิดประตูเต็มเวลา':'Full-time goal chances','🚩 วิเคราะห์ลูกเตะมุม (Corner Analysis v2)':'🚩 Corner Analysis v2',
-'คาดการณ์เต็มเวลา':'Full-time forecast','ครึ่งแรก (1H)':'First half (1H)','ครึ่งหลัง (2H)':'Second half (2H)','🏠 เหย้า (คาดการณ์)':'🏠 Home (forecast)','✈️ เยือน (คาดการณ์)':'✈️ Away (forecast)',
-'เต็มเวลา (Full Time)':'Full Time','กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"':'Enter data and press "Run Prediction"','ผลวิเคราะห์จะแสดงตรงนี้':'Results will appear here',
-'สนับสนุนผู้พัฒนา':'Support the developer','หากโปรแกรม JackAI Scanner นี้มีประโยชน์กับคุณ':'If JackAI Scanner is useful to you','พร้อมเพย์ / ทรูมันนี่ วอลเล็ท':'PromptPay / TrueMoney Wallet',
-'คัดลอกเบอร์โอนเงิน':'Copy transfer number','ขอบคุณที่สนับสนุนครับ ❤️':'Thank you for your support ❤️','จบครึ่งแรกแล้ว':'First half is over',
-'กรุณาระบุจำนวนการยิงอย่างน้อย 1 ครั้ง':'Please enter at least 1 shot','หมดเวลาแข่งขันแล้ว (90:00)':'Full time reached (90:00)','จบครึ่งแรก (45:00)':'Half-time (45:00)','จบเกม (90:00)':'Full time (90:00)',
-'หมายเหตุ: ค่าคาดการณ์คำนวณจากแบบจำลอง Negative Binomial (r=30) • สูตรปรับตามทีมนำ/ตาม, ใบแดง, และเวลา':'Note: forecasts use a Negative Binomial model (r=30), adjusted for leading/trailing team, red cards and time',
-/* attributes */
-'เลือกภาษา':'Select language','🏠 ชื่อทีมเหย้า':'🏠 Home team name','ชื่อทีมเหย้า':'Home team name','✈️ ชื่อทีมเยือน':'✈️ Away team name','ชื่อทีมเยือน':'Away team name',
-'🔍 พิมพ์ชื่อลีก...':'🔍 Type league name...','ค้นหาลีก':'Search league','นาทีที่แข่งขัน':'Match minute','สกอร์เหย้า':'Home score','สกอร์เยือน':'Away score','รูปแบบการแข่งขัน':'Match format',
-'ใบแดงเหย้า':'Home red cards','ใบแดงเยือน':'Away red cards','ยิง (Shots)':'Shots','ยิงเหย้า':'Home shots','ยิงเยือน':'Away shots','เข้ากรอบ (ว่าง=auto)':'On target (blank=auto)',
-'เข้ากรอบเหย้า':'Home shots on target','เข้ากรอบเยือน':'Away shots on target','สะสมถึงตอนนี้':'Total so far','ตอนจบครึ่งแรก (HT)':'At half-time (HT)',
-'เตะมุมเหย้า FT':'Home corners FT','เตะมุมเหย้า HT':'Home corners HT','เตะมุมเยือน FT':'Away corners FT','เตะมุมเยือน HT':'Away corners HT','Big เหย้า':'Home big chances','Big เยือน':'Away big chances',
-'สนับสนุนผู้พัฒนา ':'Support the developer','ปิด':'Close','⚽ Total line (สูง/ต่ำเต็มเกม — ว่าง=ค่าเฉลี่ยลีก)':'⚽ Full-game total line (blank = league average)','เช่น 2.5 / 2.75 / 3':'e.g. 2.5 / 2.75 / 3','โหมดก่อนแข่ง: คำนวณจากราคาต่อ (AH) และ Total line ยังไม่ใช้สถิติการยิง':'Pre-match mode: based on the handicap (AH) and total line; shot stats not used','โหมดก่อนแข่ง: คำนวณจากราคาต่อ (AH) และค่าเฉลี่ยลีก ยังไม่ใช้สถิติการยิง':'Pre-match mode: based on the handicap (AH) and league average; shot stats not used','ยังไม่มีสถิติการยิง: ผลอิงราคาต่อ (AH) และค่าเฉลี่ยลีกเป็นหลัก':'No shot stats yet: result relies mainly on the handicap (AH) and league average','สกอร์ครึ่งแรก (HT) — กรอกเมื่อเกินนาที 45':'Half-time score (HT) — enter after minute 45','เหย้า HT':'Home HT','เยือน HT':'Away HT','สกอร์ HT เหย้า':'Home HT score','สกอร์ HT เยือน':'Away HT score','กรอกสกอร์และเตะมุมครึ่งแรก (HT) เพื่อคำนวณตลาดครึ่งแรกหลังนาที 45':'Enter the half-time score and corners (HT) to price first-half markets after minute 45'
-};
-const RX = [[/ประตู\/เกม/g,'goals/game'],[/^สูง /,'Over '],[/เหย้าต่อ /,'Home gives '],[/เยือนต่อ /,'Away gives '],[/เสมอ \(0\.0\)/,'Level (0.0)'],[/Top 3 รวม/,'Top 3 total']];
-const ATTRS = ['placeholder','aria-label','title'];
-let curLang = 'th';
-const origText = new Map();
-
-function trText(s) {
-  const t = s.trim(); if (!t) return s;
-  let r = EN[t];
-  if (r === undefined) { r = t; for (const [a, b] of RX) r = r.replace(a, b); }
-  return r === t ? s : s.replace(t, r);
-}
-function trNode(n) {
-  if (!n || n.nodeType !== 3 || !n.parentNode) return;
-  const tag = n.parentNode.nodeName;
-  if (tag === 'SCRIPT' || tag === 'STYLE') return;
-  const out = trText(n.nodeValue);
-  if (out !== n.nodeValue) { if (!origText.has(n)) origText.set(n, n.nodeValue); n.nodeValue = out; }
-}
-function trTree(root) {
-  if (root.nodeType === 3) { trNode(root); return; }
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let n; while ((n = w.nextNode())) trNode(n);
-}
-function trAttrs(toEn) {
-  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el => {
-    el._thAttr = el._thAttr || {};
-    ATTRS.forEach(a => {
-      if (!el.hasAttribute(a)) return;
-      if (toEn) {
-        const v = el.getAttribute(a), out = trText(v);
-        if (out !== v) { if (!(a in el._thAttr)) el._thAttr[a] = v; el.setAttribute(a, out); }
-      } else if (a in el._thAttr) { el.setAttribute(a, el._thAttr[a]); delete el._thAttr[a]; }
-    });
-  });
-}
-function setLang(lang) {
-  curLang = lang === 'en' ? 'en' : 'th';
-  if (curLang === 'en') { trTree($('appScanner')); trAttrs(true); }
-  else {
-    origText.forEach((orig, n) => { if (n.isConnected) n.nodeValue = orig; });
-    origText.clear(); trAttrs(false);
-  }
-  document.documentElement.lang = curLang;
-  if (typeof handleLeagueInput === 'function') handleLeagueInput();   // re-render league line in the chosen language
-  $('btnLangTH').classList.toggle('active', curLang === 'th');
-  $('btnLangEN').classList.toggle('active', curLang === 'en');
-  try { localStorage.setItem('jackai_lang', curLang); } catch (e) {}
-}
-// Translate results/toasts that are rendered after switching to EN
-new MutationObserver(muts => {
-  if (curLang !== 'en') return;
-  muts.forEach(m => {
-    if (m.type === 'characterData') trNode(m.target);
-    else m.addedNodes.forEach(trTree);
-  });
-}).observe(document.body, { childList: true, subtree: true, characterData: true });
-
-/* Donate modal */
-function openDonateModal() {
-  const el = $('donateModal');
-  if (!el || !window.bootstrap) return;
-  bootstrap.Modal.getOrCreateInstance(el).show();
-}
-function copyDonateNumber() {
-  const box = document.querySelector('#donateModal .donate-box h4');
-  const num = box ? box.textContent.replace(/\D/g, '') : '';
-  const ok = () => toast(curLang === 'en' ? 'Number copied' : 'คัดลอกเบอร์แล้ว');
-  const fail = () => toast(curLang === 'en' ? 'Copy failed' : 'คัดลอกไม่สำเร็จ', true);
-  const fallback = () => {
-    const ta = document.createElement('textarea');
-    ta.value = num; ta.style.cssText = 'position:fixed;opacity:0;';
-    document.body.appendChild(ta); ta.select();
-    let done = false; try { done = document.execCommand('copy'); } catch (e) {}
-    ta.remove(); done ? ok() : fail();
-  };
-  if (!num) return fail();
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(ok, fallback);
-  else fallback();
-}
-document.addEventListener('DOMContentLoaded', () => {
-  let saved = 'th'; try { saved = localStorage.getItem('jackai_lang') || 'th'; } catch (e) {}
-  if (saved === 'en') setLang('en');
+  handleLeagueInput();
 });
 </script>
 </body>
