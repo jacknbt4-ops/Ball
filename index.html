@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v10.5 AI White</title>
+<title>JackAI Scanner v11.5 Precision + World Leagues</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{
@@ -13,7 +13,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;font-size:.85rem;color:var(--text);background:var(--bg);min-height:100vh}
-nav{background:#fff;border-bottom:2px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+nav{background:#fff;border-bottom:2px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);flex-wrap:wrap}
 nav .brand{font-weight:900;font-size:1.1rem;color:var(--text)}
 nav .brand span{color:var(--green)}
 .badge-v{background:#ffffff;color:var(--green);border:1.5px solid var(--green);font-size:.55rem;padding:2px 6px;border-radius:10px;margin-left:4px;vertical-align:middle;font-weight:700}
@@ -54,56 +54,30 @@ input::placeholder{color:#94a3b8;font-weight:400}
 .score-box .s{font-size:1.05rem;font-weight:900;color:var(--text)}
 .score-box .p{font-size:.62rem;color:var(--muted);font-weight:700;margin-top:1px}
 .minute-info{color:var(--orange)!important;font-weight:800;font-size:.75rem}
-
-/* ===== AI Analyzer Styles ===== */
-.ai-card{
-  background:linear-gradient(145deg,#f0fdf4 0%,#ecfeff 100%);
-  border:2px solid #10b981 !important;
-  position:relative;
-}
-.ai-card::before{
-  content:'✨ AI POWERED';
-  position:absolute;top:-10px;right:14px;
-  background:#10b981;color:#fff;
-  font-size:.55rem;font-weight:800;
-  padding:3px 10px;border-radius:10px;letter-spacing:.5px;
-}
-.ai-overall{
-  background:#fff;padding:12px 14px;border-radius:8px;
-  margin-bottom:12px;font-size:.82rem;line-height:1.5;
-  border-left:4px solid #10b981;
-  box-shadow:0 1px 2px rgba(0,0,0,.04);
-}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.stat-cell{background:#fff;border-radius:6px;padding:6px 8px;text-align:center;border:1px solid #e2e8f0}
+.stat-cell .k{font-size:.58rem;color:var(--muted);font-weight:700;text-transform:uppercase}
+.stat-cell .v{font-size:.9rem;font-weight:900;color:var(--text);margin-top:2px}
+.ai-card{background:linear-gradient(145deg,#f0fdf4 0%,#ecfeff 100%);border:2px solid #10b981 !important;position:relative}
+.ai-card::before{content:'✨ AI POWERED v11.5';position:absolute;top:-10px;right:14px;background:#10b981;color:#fff;font-size:.55rem;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.ai-overall{background:#fff;padding:12px 14px;border-radius:8px;margin-bottom:12px;font-size:.82rem;line-height:1.5;border-left:4px solid #10b981;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .ai-section{margin-bottom:12px}
 .ai-section:empty{display:none}
-.ai-section h7{
-  font-size:.7rem;color:#065f46;font-weight:800;
-  display:block;margin-bottom:6px;
-  text-transform:uppercase;letter-spacing:.5px;
-}
-.ai-item{
-  background:#fff;padding:9px 11px;border-radius:6px;
-  margin-bottom:6px;font-size:.78rem;line-height:1.55;
-  border-left:3px solid #94a3b8;
-  box-shadow:0 1px 2px rgba(0,0,0,.03);
-}
+.ai-section h7{font-size:.7rem;color:#065f46;font-weight:800;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.ai-item{background:#fff;padding:9px 11px;border-radius:6px;margin-bottom:6px;font-size:.78rem;line-height:1.55;border-left:3px solid #94a3b8;box-shadow:0 1px 2px rgba(0,0,0,.03)}
 .ai-item.good{border-color:#10b981;background:#f0fdf4}
 .ai-item.warn{border-color:#f59e0b;background:#fffbeb}
 .ai-item.bad{border-color:#ef4444;background:#fef2f2}
 .ai-item.info{border-color:#3b82f6;background:#eff6ff}
 .ai-item strong{color:#0f172a}
-.ai-copy-btn{
-  width:100%;padding:9px;background:#10b981;color:#fff;
-  border:none;border-radius:6px;font-size:.75rem;font-weight:800;
-  cursor:pointer;margin-top:6px;transition:background .15s;
-}
+.ai-copy-btn{width:100%;padding:9px;background:#10b981;color:#fff;border:none;border-radius:6px;font-size:.75rem;font-weight:800;cursor:pointer;margin-top:6px;transition:background .15s}
 .ai-copy-btn:hover{background:#059669}
 .ai-copy-btn.copied{background:#065f46}
 </style>
 </head>
 <body>
 
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v10.5 AI</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v11.5 WORLD</span></div></nav>
 
 <main>
   <div>
@@ -114,7 +88,11 @@ input::placeholder{color:#94a3b8;font-weight:400}
         <div><label>✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
       </div>
       <div class="row">
-        <div><label>🔍 ลีก</label><input id="leagueSearch" list="leagueList" placeholder="ค้นหาลีก..."><datalist id="leagueList"></datalist></div>
+        <div><label>🔍 ลีก (พิมพ์ค้นหา)</label><input id="leagueSearch" list="leagueList" placeholder="เช่น thai, wsl, u19, friendly..."><datalist id="leagueList"></datalist></div>
+      </div>
+      <div class="row r2">
+        <div><label>🏠 ความแข็งเหย้า (0–100)</label><input id="home_strength" type="number" min="0" max="100" placeholder="ว่าง=ใช้ AH"></div>
+        <div><label>✈️ ความแข็งเยือน (0–100)</label><input id="away_strength" type="number" min="0" max="100" placeholder="ว่าง=ใช้ AH"></div>
       </div>
       <div class="row">
         <div><label>Asian Handicap</label>
@@ -148,7 +126,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
       </div>
       <button class="btn-predict" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
       <button class="btn-reset" onclick="resetInputs()">↻ รีเซ็ต</button>
-      <div class="hint">* SOT ว่าง = ประมาณจาก Shots × 0.35</div>
+      <div class="hint">* SOT ว่าง = Shots × 0.35 · ความแข็งว่าง = อนุมานจาก AH</div>
     </div>
   </div>
 
@@ -157,11 +135,11 @@ input::placeholder{color:#94a3b8;font-weight:400}
       <h5 id="matchTitle">ทีมเหย้า 0-0 ทีมเยือน</h5>
       <div id="minuteInfo" class="minute-info">นาทีที่ 0 · เหลือ 90 นาที</div>
       <div style="margin-top:10px"><span class="conf" id="confBadge">Confidence: -</span></div>
+      <div class="stat-grid" id="xgStats"></div>
     </div>
 
-    <!-- AI Analyzer Card -->
     <div class="card ai-card">
-      <h6 style="color:#065f46">🤖 AI วิเคราะห์เชิงลึก</h6>
+      <h6 style="color:#065f46">🤖 AI วิเคราะห์เชิงลึก v11.5</h6>
       <div id="aiOverall" class="ai-overall">-</div>
       <div id="aiSituation" class="ai-section"></div>
       <div id="aiBets" class="ai-section"></div>
@@ -179,7 +157,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
       </div>
       <div class="row r2" style="margin-bottom:0">
         <div class="tile"><div class="lbl">BTTS</div><div class="val" id="bttsYes">-</div></div>
-        <div class="tile"><div class="lbl">xG รวม</div><div class="val" id="expGoals">-</div></div>
+        <div class="tile"><div class="lbl">xG รวม (เหลือ)</div><div class="val" id="expGoals">-</div></div>
       </div>
     </div>
 
@@ -222,6 +200,8 @@ input::placeholder{color:#94a3b8;font-weight:400}
         <div class="bar"><div id="ftO25b" style="width:0%"></div></div>
         <div class="row-flex" style="margin-top:8px"><span>Over 3.5</span><span id="ftO35">-</span></div>
         <div class="bar"><div id="ftO35b" style="width:0%"></div></div>
+        <div class="row-flex" style="margin-top:8px"><span>Over 4.5</span><span id="ftO45">-</span></div>
+        <div class="bar"><div id="ftO45b" style="width:0%"></div></div>
       </div>
       <div class="card">
         <h6>📈 Over 1H</h6>
@@ -243,7 +223,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
   <div id="empty" class="card" style="text-align:center;padding:40px 20px">
     <div style="font-size:2.5rem;opacity:.35">🧠</div>
     <div style="color:var(--muted);margin-top:10px;font-weight:600">กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"</div>
-    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">ผลวิเคราะห์จะแสดงตรงนี้</div>
+    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">รองรับ 200+ ลีก · ชาย/หญิง/เยาวชน/กระชับมิตร</div>
   </div>
 </main>
 
@@ -251,12 +231,13 @@ input::placeholder{color:#94a3b8;font-weight:400}
 const $=id=>document.getElementById(id);
 const readInt=(id,def=0)=>{const v=parseInt($(id)?.value,10);return isFinite(v)?Math.max(0,v):def;};
 const readStr=(id,def='')=>{const v=$(id)?.value?.trim();return v||def;};
+const readNum=(id,def=null)=>{const v=parseFloat($(id)?.value);return isFinite(v)?v:def;};
 const wT=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
 const show=(id,s)=>{const el=$(id);if(el)el.classList.toggle('hidden',!s);};
 const fmt=v=>{if(!isFinite(v))return '-';if(v<0.1)return '0%';if(v<0.5)return '<0.5%';if(v>99.5)return '>99.5%';return v.toFixed(0)+'%';};
 const setPct=(id,pct)=>{const v=Math.max(0,Math.min(100,pct||0));wT(id,fmt(v));const b=$(id+'b');if(b)b.style.width=v+'%';};
 
-const FACT=[1];for(let i=1;i<=25;i++)FACT[i]=FACT[i-1]*i;
+const FACT=[1];for(let i=1;i<=30;i++)FACT[i]=FACT[i-1]*i;
 function pois(l,k){if(l<=0)return k===0?1:0;return Math.exp(-l)*Math.pow(l,k)/FACT[k];}
 
 function dixonColes(h,a,lH,lA,rho){
@@ -268,7 +249,7 @@ function dixonColes(h,a,lH,lA,rho){
   else if(h===1&&a===1)t=1-rho;
   return Math.max(0.01,t);
 }
-function buildGrid(xgH,xgA,rho,cap=12){
+function buildGrid(xgH,xgA,rho,cap=14){
   const N=cap+1,probs=new Float64Array(N*N);let tot=0;
   for(let h=0;h<N;h++)for(let a=0;a<N;a++){
     const p=pois(xgH,h)*pois(xgA,a)*dixonColes(h,a,xgH,xgA,rho);
@@ -278,76 +259,219 @@ function buildGrid(xgH,xgA,rho,cap=12){
   return {probs,N};
 }
 
+/* ============================================================
+   LEAGUES DATABASE (200+)
+   ============================================================ */
 const LEAGUES={
-  'premier league':{goals:3.24,rho:-0.10,fh:0.46,name:'พรีเมียร์ลีก',aliases:['epl','england','pl']},
-  'championship':{goals:2.68,rho:-0.09,fh:0.45,name:'แชมเปี้ยนชิพ',aliases:['efl','champ']},
-  'la liga':{goals:2.58,rho:-0.12,fh:0.44,name:'ลาลีกา',aliases:['laliga','spain la liga','ลาลีกา','สเปน ลา ลีกา']},
-  'bundesliga':{goals:3.42,rho:-0.08,fh:0.47,name:'บุนเดสลีกา',aliases:['germany','buli']},
-  'serie a':{goals:2.62,rho:-0.13,fh:0.44,name:'เซเรียอา',aliases:['italy','seriea']},
-  'ligue 1':{goals:2.70,rho:-0.11,fh:0.44,name:'ลีกเอิง',aliases:['france','l1']},
-  'eredivisie':{goals:3.15,rho:-0.08,fh:0.46,name:'เอเรดิวิซี',aliases:['netherlands','dutch']},
-  'thai league':{goals:2.95,rho:-0.09,fh:0.46,name:'ไทยลีก',aliases:['thai','t1','ไทย']},
-  'j1 league':{goals:2.65,rho:-0.11,fh:0.44,name:'เจลีก J1',aliases:['j1','japan','jleague','เจลีก']},
-  'j2 league':{goals:2.55,rho:-0.10,fh:0.45,name:'เจลีก J2',aliases:['j2']},
-  'mls':{goals:3.12,rho:-0.08,fh:0.46,name:'เมเจอร์ลีกซอกเกอร์',aliases:['usa','america']},
-  'primeira liga':{goals:2.65,rho:-0.10,fh:0.45,name:'พรีเมรา ลีกา',aliases:['portugal','por']},
-  'super lig':{goals:2.95,rho:-0.08,fh:0.46,name:'ซูเปอร์ลีก',aliases:['turkey','tur']},
-  'belgian pro league':{goals:2.85,rho:-0.09,fh:0.46,name:'เบลเจี้ยน โปรลีก',aliases:['belgium','bel']},
-  'champions league':{goals:2.90,rho:-0.08,fh:0.46,name:'แชมเปี้ยนส์ลีก',aliases:['ucl','cl']},
-  'europa league':{goals:2.75,rho:-0.09,fh:0.45,name:'ยูโรปาลีก',aliases:['uel','el']},
-  'k league 1':{goals:2.55,rho:-0.10,fh:0.45,name:'เคลีก 1',aliases:['kleague','korea']},
-  'saudi pro league':{goals:3.00,rho:-0.08,fh:0.46,name:'ซาอุดี โปรลีก',aliases:['saudi','ksa']},
-  'a-league':{goals:3.05,rho:-0.08,fh:0.46,name:'เอ-ลีก',aliases:['australia','aus']},
-  'v-league 1':{goals:2.55,rho:-0.10,fh:0.45,name:'วีลีก',aliases:['vietnam','vie']},
-  'brasileirao serie a':{goals:2.45,rho:-0.10,fh:0.44,name:'บราซิเลเรียว',aliases:['brazil','brasil']},
-  'argentina primera':{goals:2.30,rho:-0.13,fh:0.43,name:'อาร์เจนตินา พรีเมรา',aliases:['argentina','arg']},
-  'copa libertadores':{goals:2.40,rho:-0.12,fh:0.43,name:'ลิเบอร์ตาดอเรส',aliases:['libertadores']},
-  'liga mx':{goals:2.85,rho:-0.09,fh:0.46,name:'ลีกา MX',aliases:['mexico','mex']},
-  'russian premier league':{goals:2.65,rho:-0.10,fh:0.45,name:'รัสเซีย พรีเมียร์',aliases:['russia','rpl']},
-  'swiss super league':{goals:3.10,rho:-0.08,fh:0.46,name:'สวิส ซูเปอร์ลีก',aliases:['switzerland','sui']},
-  'austrian bundesliga':{goals:3.05,rho:-0.08,fh:0.46,name:'ออสเตรีย บุนเดสลีกา',aliases:['austria','aut']},
-  'danish superliga':{goals:2.85,rho:-0.09,fh:0.46,name:'เดนิช ซูเปอร์ลีกา',aliases:['denmark','den']},
-  'norwegian eliteserien':{goals:3.10,rho:-0.08,fh:0.46,name:'นอร์เวย์ เอลิท',aliases:['norway','nor']},
-  'swedish allsvenskan':{goals:2.95,rho:-0.09,fh:0.46,name:'สวีดิช ออลสเวน',aliases:['sweden','swe']},
-  'polish ekstraklasa':{goals:2.65,rho:-0.10,fh:0.45,name:'โปแลนด์ เอคสตรา',aliases:['poland','pol']},
-  'greek super league':{goals:2.45,rho:-0.11,fh:0.44,name:'กรีก ซูเปอร์ลีก',aliases:['greece','gre']},
-  'serie b':{goals:2.45,rho:-0.11,fh:0.44,name:'เซเรียบี',aliases:['serieb','ita b']},
-  'bundesliga 2':{goals:2.85,rho:-0.09,fh:0.46,name:'บุนเดสลีกา 2',aliases:['buli2','ger b']},
-  'chinese super league':{goals:2.90,rho:-0.08,fh:0.46,name:'ไชนีส ซูเปอร์ลีก',aliases:['csl','china']},
-  'scottish premiership':{goals:2.65,rho:-0.10,fh:0.45,name:'สก็อตติช พรีเมียร์ชิพ',aliases:['scotland','sco','สก็อตแลนด์ พรีเมียร์ชิพ','สก็อต']},
-  'k league 2':{goals:2.60,rho:-0.10,fh:0.45,name:'เคลีก 2',aliases:['k2']},
-  'liga portugal 2':{goals:2.40,rho:-0.11,fh:0.44,name:'ลีกา โปรตุเกส 2',aliases:['liga2']},
-  'j3 league':{goals:2.90,rho:-0.08,fh:0.46,name:'เจลีก J3',aliases:['j3']},
-  'uae pro league':{goals:3.10,rho:-0.07,fh:0.46,name:'ยูเออี โปรลีก',aliases:['uae']},
-  'qatar stars league':{goals:2.95,rho:-0.08,fh:0.46,name:'กาตาร์ สตาร์สลีก',aliases:['qatar','qsl']},
-  'india delhi premier league':{goals:2.80,rho:-0.10,fh:0.45,name:'อินเดีย เดลี พรีเมียร์ ลีก',aliases:['delhi premier league','delhi pl','dpl','delhi','india delhi','indian delhi','india delhi pl','เดลี','อินเดีย เดลี','เดลี พรีเมียร์']},
-  'indonesia league cup':{goals:2.85,rho:-0.09,fh:0.45,name:'อินโดนีเซีย ลีก คัพ',aliases:['indonesia cup','indonesia league cup','liga cup indonesia','indonesia','idn','อินโดนีเซีย','อินโดนีเซีย คัพ','ลีก คัพ']},
-  'afc champions league elite':{goals:2.75,rho:-0.10,fh:0.45,name:'เอเอฟซี แชมเปี้ยนส์ ลีก อีลิท',aliases:['afc champions league elite','afc cl elite','acl elite','afc elite','afc champions','เอเอฟซี อีลิท','เอเอฟซี แชมเปี้ยนส์']},
-  'ukraine premier league':{goals:2.55,rho:-0.11,fh:0.44,name:'ยูเครน พรีเมียร์ ลีก',aliases:['ukraine','ukr','ukrainian premier league','upl','ยูเครน','ยูเครน พรีเมียร์']},
-  'uzbekistan super league':{goals:2.75,rho:-0.09,fh:0.46,name:'อุซเบกิซสถาน ซุปเปอร์ ลีก',aliases:['uzbekistan','uzb','uzbek super league','usl','อุซเบกิซสถาน','อุซเบก']},
-  'croatia cup':{goals:2.85,rho:-0.09,fh:0.46,name:'โครเอเทีย คัพ',aliases:['croatia cup','croatian cup','hrvatski kup','croatia','cro','โครเอเทีย','โครเอเชีย','โครเอเทีย คัพ']},
-  'denmark cup':{goals:3.00,rho:-0.08,fh:0.46,name:'เดนมาร์ก คัพ',aliases:['denmark cup','danish cup','dbu pokalen','denmark','den cup','เดนมาร์ก','เดนมาร์ก คัพ']},
-  'poland cup':{goals:2.85,rho:-0.09,fh:0.45,name:'โปแลนด์ คัพ',aliases:['poland cup','polish cup','puchar polski','poland','pol cup','โปแลนด์','โปแลนด์ คัพ']},
-  'germany cup':{goals:3.25,rho:-0.08,fh:0.47,name:'เยอรมันนี คัพ',aliases:['germany cup','dfb pokal','dfb','german cup','ger cup','เยอรมันนี','เยอรมัน','เดเอฟเบ','เยอรมันนี คัพ']},
-  'czech republic cup':{goals:2.95,rho:-0.09,fh:0.46,name:'สาธารณรัฐเช็ก คัพ',aliases:['czech republic cup','czech cup','pohar fas','czech','cze','สาธารณรัฐเช็ก','เช็ก คัพ']},
-  'cyprus division 1':{goals:2.55,rho:-0.10,fh:0.45,name:'ไซปรัส ดิวิชั่น 1',aliases:['cyprus','cyp','cyprus division 1','cyprus first division','cypriot first division','ไซปรัส','ไซปรัส ดิวิชั่น 1']},
-  'azerbaijan cup':{goals:2.60,rho:-0.10,fh:0.45,name:'อาร์เซอร์ไบจัน คัพ',aliases:['azerbaijan cup','azerbaijan','aze','az cup','azerbaijan kuboku','อาร์เซอร์ไบจัน','อาเซอร์ไบจาน','อาร์เซอร์ไบจัน คัพ']},
-  'czech first league':{goals:2.65,rho:-0.10,fh:0.45,name:'เช็ก เฟิสต์ ลีก',aliases:['czech first league','czech liga 1','fortuna liga','czech division 1','cze first','เช็ก','เช็ก เฟิสต์ ลีก','สาธารณรัฐเช็ก ลีก']},
-  'spain cup':{goals:2.90,rho:-0.09,fh:0.46,name:'สเปน คัพ',aliases:['spain cup','copa del rey','spanish cup','spain','esp cup','สเปน','สเปน คัพ','โกปา เดล เรย์']},
-  'holland cup':{goals:3.20,rho:-0.08,fh:0.47,name:'ฮอลแลนด์ คัพ',aliases:['holland cup','knvb beker','knvb','dutch cup','netherlands cup','ned cup','ฮอลแลนด์','ฮอลแลนด์ คัพ','เนเธอร์แลนด์ คัพ']},
-  'swiss cup':{goals:3.10,rho:-0.08,fh:0.46,name:'สวิส คัพ',aliases:['swiss cup','schweizer cup','switzerland cup','sui cup','สวิส','สวิส คัพ','สวิตเซอร์แลนด์']}
+  /* MEN · TOP EUROPE */
+  'premier league':{goals:3.24,rho:-0.10,fh:0.46,name:'พรีเมียร์ลีก อังกฤษ',homeAdv:0.55,aliases:['epl','england','pl','อังกฤษ พรีเมียร์','พรีเมียร์ลีก']},
+  'championship':{goals:2.68,rho:-0.09,fh:0.45,name:'แชมเปี้ยนชิพ',homeAdv:0.53,aliases:['efl','champ','อีเอฟแอล']},
+  'la liga':{goals:2.58,rho:-0.12,fh:0.44,name:'ลาลีกา สเปน',homeAdv:0.55,aliases:['laliga','spain la liga','ลาลีกา','สเปน']},
+  'bundesliga':{goals:3.42,rho:-0.08,fh:0.47,name:'บุนเดสลีกา',homeAdv:0.56,aliases:['germany','buli','เยอรมัน','เยอรมนี']},
+  'serie a':{goals:2.62,rho:-0.13,fh:0.44,name:'เซเรียอา อิตาลี',homeAdv:0.53,aliases:['italy','seriea','อิตาลี']},
+  'ligue 1':{goals:2.70,rho:-0.11,fh:0.44,name:'ลีกเอิง ฝรั่งเศส',homeAdv:0.54,aliases:['france','l1','ฝรั่งเศส']},
+  'eredivisie':{goals:3.15,rho:-0.08,fh:0.46,name:'เอเรดิวิซี',homeAdv:0.55,aliases:['netherlands','dutch','ฮอลแลนด์','เนเธอร์แลนด์']},
+  'primeira liga':{goals:2.65,rho:-0.10,fh:0.45,name:'พรีเมรา ลีกา โปรตุเกส',homeAdv:0.55,aliases:['portugal','por','โปรตุเกส']},
+  'super lig':{goals:2.95,rho:-0.08,fh:0.46,name:'ซูเปอร์ลีก ตุรกี',homeAdv:0.55,aliases:['turkey','tur','ตุรกี']},
+  'belgian pro league':{goals:2.85,rho:-0.09,fh:0.46,name:'เบลเจี้ยน โปรลีก',homeAdv:0.54,aliases:['belgium','bel','เบลเยียม']},
+  'scottish premiership':{goals:2.65,rho:-0.10,fh:0.45,name:'สก็อตติช พรีเมียร์ชิพ',homeAdv:0.54,aliases:['scotland','sco','สก็อต','สก็อตแลนด์']},
+  'austrian bundesliga':{goals:3.05,rho:-0.08,fh:0.46,name:'ออสเตรีย บุนเดสลีกา',homeAdv:0.54,aliases:['austria','aut','ออสเตรีย']},
+  'swiss super league':{goals:3.10,rho:-0.08,fh:0.46,name:'สวิส ซูเปอร์ลีก',homeAdv:0.54,aliases:['switzerland','sui','สวิส','สวิตเซอร์แลนด์']},
+  'danish superliga':{goals:2.85,rho:-0.09,fh:0.46,name:'เดนิช ซูเปอร์ลีกา',homeAdv:0.54,aliases:['denmark','den','เดนมาร์ก']},
+  'norwegian eliteserien':{goals:3.10,rho:-0.08,fh:0.46,name:'นอร์เวย์ เอลิท',homeAdv:0.55,aliases:['norway','nor','นอร์เวย์']},
+  'swedish allsvenskan':{goals:2.95,rho:-0.09,fh:0.46,name:'สวีดิช ออลสเวน',homeAdv:0.54,aliases:['sweden','swe','สวีเดน']},
+  'finnish veikkausliiga':{goals:2.80,rho:-0.10,fh:0.45,name:'ฟินแลนด์ ไวคคาอุสลีกา',homeAdv:0.54,aliases:['finland','veikkausliiga','ฟินแลนด์']},
+  'icelandic besta deild':{goals:2.95,rho:-0.09,fh:0.46,name:'ไอซ์แลนด์ เบสต้า เดลด์',homeAdv:0.55,aliases:['iceland','urvalsdeild','bestadeild','ไอซ์แลนด์']},
+  'polish ekstraklasa':{goals:2.65,rho:-0.10,fh:0.45,name:'โปแลนด์ เอคสตรา',homeAdv:0.53,aliases:['poland','pol','โปแลนด์']},
+  'czech first league':{goals:2.65,rho:-0.10,fh:0.45,name:'เช็ก เฟิสต์ ลีก',homeAdv:0.54,aliases:['czech first league','czech liga 1','fortuna liga','cze first','เช็ก']},
+  'slovak super liga':{goals:2.65,rho:-0.10,fh:0.45,name:'สโลวาเกีย ซูเปอร์ลีกา',homeAdv:0.54,aliases:['slovakia','fortuna liga sk','สโลวาเกีย']},
+  'hungarian nb i':{goals:2.70,rho:-0.10,fh:0.45,name:'ฮังการี เอ็นบี 1',homeAdv:0.54,aliases:['hungary','nb i','otp bank liga','ฮังการี']},
+  'slovenian prvaliga':{goals:2.70,rho:-0.10,fh:0.45,name:'สโลวีเนีย ปรวาลีกา',homeAdv:0.54,aliases:['slovenia','prvaliga','1.snl','สโลวีเนีย']},
+  'croatian hnl':{goals:2.60,rho:-0.11,fh:0.45,name:'โครเอเชีย เอชเอ็นแอล',homeAdv:0.55,aliases:['croatia hnl','hnl','croatian first league','โครเอเชีย']},
+  'serbian super liga':{goals:2.65,rho:-0.10,fh:0.45,name:'เซอร์เบีย ซูเปอร์ลีกา',homeAdv:0.54,aliases:['serbia','super liga srbije','เซอร์เบีย']},
+  'bosnian premier league':{goals:2.55,rho:-0.10,fh:0.45,name:'บอสเนีย พรีเมียร์',homeAdv:0.54,aliases:['bosnia','premijer liga bih','บอสเนีย']},
+  'macedonian first league':{goals:2.45,rho:-0.11,fh:0.44,name:'มาซิโดเนีย เฟิสต์ลีก',homeAdv:0.54,aliases:['macedonia','north macedonia','มาซิโดเนีย']},
+  'montenegrin first league':{goals:2.50,rho:-0.11,fh:0.44,name:'มอนเตเนโกร เฟิสต์ลีก',homeAdv:0.54,aliases:['montenegro','มอนเตเนโกร']},
+  'albanian superliga':{goals:2.40,rho:-0.11,fh:0.44,name:'แอลเบเนีย ซูเปอร์ลีกา',homeAdv:0.54,aliases:['albania','kategoria superiore','แอลเบเนีย']},
+  'kosovo superliga':{goals:2.45,rho:-0.11,fh:0.44,name:'โคโซโว ซูเปอร์ลีกา',homeAdv:0.54,aliases:['kosovo','โคโซโว']},
+  'bulgarian first league':{goals:2.55,rho:-0.10,fh:0.45,name:'บัลแกเรีย เฟิสต์ลีก',homeAdv:0.54,aliases:['bulgaria','parva liga','บัลแกเรีย']},
+  'romanian liga i':{goals:2.55,rho:-0.10,fh:0.45,name:'โรมาเนีย ลีกา 1',homeAdv:0.53,aliases:['romania','liga i romania','โรมาเนีย']},
+  'moldovan super liga':{goals:2.40,rho:-0.11,fh:0.44,name:'มอลโดวา ซูเปอร์ลีกา',homeAdv:0.54,aliases:['moldova','national division moldova','มอลโดวา']},
+  'greek super league':{goals:2.45,rho:-0.11,fh:0.44,name:'กรีก ซูเปอร์ลีก',homeAdv:0.53,aliases:['greece','gre','กรีซ','กรีก']},
+  'cyprus first division':{goals:2.55,rho:-0.10,fh:0.45,name:'ไซปรัส ดิวิชั่น 1',homeAdv:0.54,aliases:['cyprus','cyp','ไซปรัส']},
+  'maltese premier league':{goals:2.65,rho:-0.10,fh:0.45,name:'มอลตา พรีเมียร์',homeAdv:0.55,aliases:['malta','มอลตา']},
+  'israeli premier league':{goals:2.55,rho:-0.10,fh:0.45,name:'อิสราเอล พรีเมียร์',homeAdv:0.54,aliases:['israel','ligat haal','อิสราเอล']},
+  'russian premier league':{goals:2.65,rho:-0.10,fh:0.45,name:'รัสเซีย พรีเมียร์',homeAdv:0.54,aliases:['russia','rpl','รัสเซีย']},
+  'ukraine premier league':{goals:2.55,rho:-0.11,fh:0.44,name:'ยูเครน พรีเมียร์',homeAdv:0.52,aliases:['ukraine','ukr','upl','ยูเครน']},
+  'belarusian premier league':{goals:2.65,rho:-0.10,fh:0.45,name:'เบลารุส พรีเมียร์',homeAdv:0.54,aliases:['belarus','เบลารุส']},
+  'kazakhstan premier league':{goals:2.55,rho:-0.10,fh:0.45,name:'คาซัคสถาน พรีเมียร์',homeAdv:0.53,aliases:['kazakhstan','คาซัคสถาน']},
+  'georgian erovnuli liga':{goals:2.55,rho:-0.10,fh:0.45,name:'จอร์เจีย เอโรวนูลี',homeAdv:0.54,aliases:['georgia','erovnuli liga','จอร์เจีย']},
+  'armenian premier league':{goals:2.45,rho:-0.11,fh:0.44,name:'อาร์เมเนีย พรีเมียร์',homeAdv:0.54,aliases:['armenia','อาร์เมเนีย']},
+  'azerbaijan premier league':{goals:2.55,rho:-0.10,fh:0.45,name:'อาเซอร์ไบจาน พรีเมียร์',homeAdv:0.54,aliases:['azerbaijan','aze','อาเซอร์ไบจาน']},
+  'estonian meistriliiga':{goals:2.85,rho:-0.09,fh:0.46,name:'เอสโตเนีย ไมสทริลีกา',homeAdv:0.54,aliases:['estonia','meistriliiga','เอสโตเนีย']},
+  'latvian virsliga':{goals:2.75,rho:-0.10,fh:0.45,name:'ลัตเวีย วีร์สลีกา',homeAdv:0.54,aliases:['latvia','virsliga','ลัตเวีย']},
+  'lithuanian a lyga':{goals:2.70,rho:-0.10,fh:0.45,name:'ลิทัวเนีย เอ ลีกา',homeAdv:0.54,aliases:['lithuania','a lyga','ลิทัวเนีย']},
+  'uzbekistan super league':{goals:2.75,rho:-0.09,fh:0.46,name:'อุซเบกิสถาน ซูเปอร์ลีก',homeAdv:0.54,aliases:['uzbekistan','uzb','usl','อุซเบกิสถาน']},
+
+  /* MEN · ASIA */
+  'thai league':{goals:2.95,rho:-0.09,fh:0.46,name:'ไทยลีก',homeAdv:0.55,aliases:['thai','t1','ไทย','ไทยลีก']},
+  'thai league 2':{goals:2.75,rho:-0.10,fh:0.45,name:'ไทยลีก 2',homeAdv:0.55,aliases:['thai 2','t2','ไทยลีก 2']},
+  'j1 league':{goals:2.65,rho:-0.11,fh:0.44,name:'เจลีก J1',homeAdv:0.52,aliases:['j1','japan','jleague','เจลีก']},
+  'j2 league':{goals:2.55,rho:-0.10,fh:0.45,name:'เจลีก J2',homeAdv:0.53,aliases:['j2','เจลีก 2']},
+  'j3 league':{goals:2.90,rho:-0.08,fh:0.46,name:'เจลีก J3',homeAdv:0.53,aliases:['j3','เจลีก 3']},
+  'k league 1':{goals:2.55,rho:-0.10,fh:0.45,name:'เคลีก 1',homeAdv:0.53,aliases:['kleague','korea','เคลีก','เกาหลี']},
+  'k league 2':{goals:2.60,rho:-0.10,fh:0.45,name:'เคลีก 2',homeAdv:0.53,aliases:['k2','เคลีก 2']},
+  'chinese super league':{goals:2.90,rho:-0.08,fh:0.46,name:'ไชนีส ซูเปอร์ลีก',homeAdv:0.54,aliases:['csl','china','จีน']},
+  'chinese league one':{goals:2.60,rho:-0.10,fh:0.45,name:'จีน ลีก 1',homeAdv:0.55,aliases:['china league 1','china league one','จีน ลีก 1']},
+  'a-league':{goals:3.05,rho:-0.08,fh:0.46,name:'เอ-ลีก ออสเตรเลีย',homeAdv:0.54,aliases:['australia','aus','ออสเตรเลีย']},
+  'hong kong premier league':{goals:2.75,rho:-0.10,fh:0.45,name:'ฮ่องกง พรีเมียร์',homeAdv:0.53,aliases:['hong kong','hkpl','ฮ่องกง']},
+  'singapore premier league':{goals:2.70,rho:-0.09,fh:0.45,name:'สิงคโปร์ พรีเมียร์',homeAdv:0.54,aliases:['singapore','spl','สิงคโปร์']},
+  'malaysia super league':{goals:2.80,rho:-0.09,fh:0.45,name:'มาเลเซีย ซูเปอร์ลีก',homeAdv:0.55,aliases:['malaysia','msl','มาเลเซีย']},
+  'indonesian liga 1':{goals:2.75,rho:-0.09,fh:0.46,name:'อินโดนีเซีย ลีกา 1',homeAdv:0.55,aliases:['indonesia liga 1','liga 1 indonesia','อินโดนีเซีย']},
+  'v-league 1':{goals:2.55,rho:-0.10,fh:0.45,name:'วีลีก 1',homeAdv:0.53,aliases:['vietnam','vie','วีลีก','เวียดนาม']},
+  'vietnam v.league 2':{goals:2.55,rho:-0.10,fh:0.45,name:'วีลีก 2',homeAdv:0.53,aliases:['v-league 2','vietnam v.league 2','วีลีก 2']},
+  'myanmar national league':{goals:2.70,rho:-0.10,fh:0.45,name:'เมียนมาร์ เนชั่นแนล',homeAdv:0.55,aliases:['myanmar','mnl','เมียนมาร์','พม่า']},
+  'afc champions league elite':{goals:2.75,rho:-0.10,fh:0.45,name:'เอเอฟซี แชมเปี้ยนส์ อีลิท',homeAdv:0.52,aliases:['afc cl elite','acl elite','afc elite','afc champions','เอเอฟซี']},
+  'afc cup':{goals:2.60,rho:-0.10,fh:0.45,name:'เอเอฟซี คัพ',homeAdv:0.53,aliases:['afc cup','เอเอฟซี คัพ']},
+  'india delhi premier league':{goals:2.80,rho:-0.10,fh:0.45,name:'อินเดีย เดลี พรีเมียร์',homeAdv:0.54,aliases:['delhi premier league','delhi pl','delhi','india delhi','เดลี']},
+  'indonesia league cup':{goals:2.85,rho:-0.09,fh:0.45,name:'อินโดนีเซีย ลีก คัพ',homeAdv:0.54,aliases:['indonesia cup','liga cup indonesia','ลีก คัพ']},
+
+  /* MEN · MIDDLE EAST */
+  'saudi pro league':{goals:3.10,rho:-0.08,fh:0.46,name:'ซาอุดี โปรลีก',homeAdv:0.55,aliases:['saudi','ksa','saudi pro','ซาอุดี']},
+  'qatar stars league':{goals:2.95,rho:-0.08,fh:0.46,name:'กาตาร์ สตาร์สลีก',homeAdv:0.54,aliases:['qatar','qsl','กาตาร์']},
+  'uae pro league':{goals:3.10,rho:-0.07,fh:0.46,name:'ยูเออี โปรลีก',homeAdv:0.54,aliases:['uae','uae pro','ยูเออี']},
+  'kuwaiti premier league':{goals:2.95,rho:-0.08,fh:0.46,name:'คูเวต พรีเมียร์',homeAdv:0.54,aliases:['kuwait','kuwaiti premier','คูเวต']},
+  'bahraini premier league':{goals:2.90,rho:-0.08,fh:0.46,name:'บาห์เรน พรีเมียร์',homeAdv:0.54,aliases:['bahrain','bahraini premier','บาห์เรน']},
+  'omani professional league':{goals:2.80,rho:-0.09,fh:0.45,name:'โอมาน โปรลีก',homeAdv:0.55,aliases:['oman','omani league','โอมาน']},
+  'jordan pro league':{goals:2.75,rho:-0.09,fh:0.45,name:'จอร์แดน โปรลีก',homeAdv:0.54,aliases:['jordan','jordanian league','จอร์แดน']},
+  'iraqi premier league':{goals:2.60,rho:-0.10,fh:0.45,name:'อิรัก พรีเมียร์',homeAdv:0.54,aliases:['iraq','iraqi league','อิรัก']},
+  'iranian pro league':{goals:2.20,rho:-0.13,fh:0.44,name:'อิหร่าน โปรลีก',homeAdv:0.55,aliases:['iran','persian gulf pro','อิหร่าน']},
+  'lebanese premier league':{goals:2.55,rho:-0.10,fh:0.45,name:'เลบานอน พรีเมียร์',homeAdv:0.54,aliases:['lebanon','lebanese league','เลบานอน']},
+
+  /* MEN · AMERICAS */
+  'mls':{goals:3.12,rho:-0.08,fh:0.46,name:'เมเจอร์ลีกซอกเกอร์',homeAdv:0.56,aliases:['usa','america','สหรัฐ','อเมริกา']},
+  'usl championship':{goals:2.85,rho:-0.09,fh:0.46,name:'ยูเอสแอล แชมเปี้ยนชิพ',homeAdv:0.55,aliases:['usl','usl championship','usl champ']},
+  'canadian premier league':{goals:2.75,rho:-0.10,fh:0.45,name:'แคนาดา พรีเมียร์',homeAdv:0.54,aliases:['canada','cpl','แคนาดา']},
+  'liga mx':{goals:2.85,rho:-0.09,fh:0.46,name:'ลีกา MX',homeAdv:0.55,aliases:['mexico','mex','เม็กซิโก']},
+  'costa rica primera':{goals:2.70,rho:-0.10,fh:0.45,name:'คอสตาริกา พรีเมรา',homeAdv:0.55,aliases:['costa rica','คอสตาริกา']},
+  'colombian primera a':{goals:2.45,rho:-0.11,fh:0.44,name:'โคลอมเบีย พรีเมรา',homeAdv:0.55,aliases:['colombia','categoria primera a','โคลอมเบีย']},
+  'peruvian primera':{goals:2.55,rho:-0.11,fh:0.44,name:'เปรู พรีเมรา',homeAdv:0.55,aliases:['peru','liga 1 peru','เปรู']},
+  'ecuadorian serie a':{goals:2.65,rho:-0.10,fh:0.45,name:'เอกวาดอร์ เซเรียอา',homeAdv:0.55,aliases:['ecuador','liga pro','เอกวาดอร์']},
+  'chilean primera':{goals:2.55,rho:-0.11,fh:0.44,name:'ชิลี พรีเมรา',homeAdv:0.54,aliases:['chile','ชิลี']},
+  'uruguayan primera':{goals:2.35,rho:-0.12,fh:0.44,name:'อุรุกวัย พรีเมรา',homeAdv:0.55,aliases:['uruguay','อุรุกวัย']},
+  'paraguayan primera':{goals:2.40,rho:-0.11,fh:0.44,name:'ปารากวัย พรีเมรา',homeAdv:0.55,aliases:['paraguay','ปารากวัย']},
+  'bolivian primera':{goals:2.65,rho:-0.10,fh:0.45,name:'โบลิเวีย พรีเมรา',homeAdv:0.54,aliases:['bolivia','โบลิเวีย']},
+  'venezuelan primera':{goals:2.45,rho:-0.11,fh:0.44,name:'เวเนซุเอลา พรีเมรา',homeAdv:0.55,aliases:['venezuela','เวเนซุเอลา']},
+  'brasileirao serie a':{goals:2.45,rho:-0.10,fh:0.44,name:'บราซิเลเรียว',homeAdv:0.56,aliases:['brazil','brasil','บราซิล']},
+  'brazilian serie b':{goals:2.30,rho:-0.11,fh:0.44,name:'บราซิล เซเรียบี',homeAdv:0.56,aliases:['brasil serie b','brazil serie b','บราซิล บี']},
+  'argentina primera':{goals:2.30,rho:-0.13,fh:0.43,name:'อาร์เจนตินา พรีเมรา',homeAdv:0.54,aliases:['argentina','arg','อาร์เจนตินา']},
+  'copa libertadores':{goals:2.40,rho:-0.12,fh:0.43,name:'ลิเบอร์ตาดอเรส',homeAdv:0.55,aliases:['libertadores','copa libertadores']},
+  'copa sudamericana':{goals:2.35,rho:-0.12,fh:0.43,name:'ซูดาเมริกานา',homeAdv:0.54,aliases:['sudamericana','copa sudamericana']},
+  'concacaf champions league':{goals:2.60,rho:-0.11,fh:0.45,name:'คอนคาคาฟ แชมเปี้ยนส์',homeAdv:0.54,aliases:['concacaf','concacaf champions']},
+  'concacaf gold cup':{goals:2.60,rho:-0.11,fh:0.45,name:'โกลด์ คัพ',homeAdv:0.53,aliases:['gold cup','concacaf gold cup']},
+
+  /* MEN · AFRICA */
+  'egyptian premier league':{goals:2.10,rho:-0.13,fh:0.44,name:'อียิปต์ พรีเมียร์',homeAdv:0.55,aliases:['egypt','egyptian league','อียิปต์']},
+  'moroccan botola':{goals:2.10,rho:-0.14,fh:0.43,name:'โมร็อกโก โบโตลา',homeAdv:0.54,aliases:['morocco','botola pro','โมร็อกโก']},
+  'tunisia ligue 1':{goals:2.20,rho:-0.12,fh:0.44,name:'ตูนิเซีย ลีก 1',homeAdv:0.55,aliases:['tunisia','ตูนิเซีย']},
+  'algeria ligue 1':{goals:2.20,rho:-0.12,fh:0.44,name:'แอลจีเรีย ลีก 1',homeAdv:0.55,aliases:['algeria','แอลจีเรีย']},
+  'south african psl':{goals:2.20,rho:-0.12,fh:0.44,name:'แอฟริกาใต้ พีเอสแอล',homeAdv:0.54,aliases:['south africa','psl','sa psl','แอฟริกาใต้']},
+  'nigerian premier league':{goals:2.20,rho:-0.13,fh:0.43,name:'ไนจีเรีย พรีเมียร์',homeAdv:0.56,aliases:['nigeria','npl','ไนจีเรีย']},
+  'kenyan premier league':{goals:2.15,rho:-0.13,fh:0.43,name:'เคนยา พรีเมียร์',homeAdv:0.55,aliases:['kenya','เคนยา']},
+  'caf champions league':{goals:2.30,rho:-0.13,fh:0.43,name:'ซีเอเอฟ แชมเปี้ยนส์',homeAdv:0.55,aliases:['caf champions','caf cl']},
+  'afcon':{goals:2.15,rho:-0.13,fh:0.43,name:'แอฟริกา คัพ ออฟ เนชั่นส์',homeAdv:0.52,aliases:['africa cup','africa cup of nations','can','แอฟริกัน คัพ']},
+
+  /* MEN · INTERNATIONAL */
+  'champions league':{goals:2.90,rho:-0.08,fh:0.46,name:'แชมเปี้ยนส์ลีก',homeAdv:0.52,aliases:['ucl','cl','ยูฟ่า แชมเปี้ยนส์']},
+  'europa league':{goals:2.75,rho:-0.09,fh:0.45,name:'ยูโรปาลีก',homeAdv:0.53,aliases:['uel','el','ยูโรปา']},
+  'conference league':{goals:2.70,rho:-0.09,fh:0.45,name:'คอนเฟอเรนซ์ ลีก',homeAdv:0.53,aliases:['uecl','conference','ยูอีซีแอล']},
+  'uefa nations league':{goals:2.55,rho:-0.11,fh:0.44,name:'ยูฟ่า เนชั่นส์ ลีก',homeAdv:0.53,aliases:['nations league','unl','uefa nl']},
+  'uefa euro':{goals:2.50,rho:-0.12,fh:0.44,name:'ยูโร',homeAdv:0.52,aliases:['euro','euro 2024','euro 2028','ยูโร']},
+  'copa america':{goals:2.35,rho:-0.12,fh:0.43,name:'โคปา อเมริกา',homeAdv:0.52,aliases:['copa america','โคปา อเมริกา']},
+  'world cup':{goals:2.65,rho:-0.11,fh:0.44,name:'ฟุตบอลโลก',homeAdv:0.52,aliases:['fifa world cup','world cup 2026','wc','บอลโลก']},
+  'world cup qualifier':{goals:2.85,rho:-0.10,fh:0.45,name:'บอลโลก รอบคัดเลือก',homeAdv:0.54,aliases:['world cup qualifiers','wcq','world cup qualifying','รอบคัดเลือก']},
+  'afc asian cup':{goals:2.55,rho:-0.11,fh:0.44,name:'เอเชียน คัพ',homeAdv:0.52,aliases:['asian cup','afc asian cup','เอเชียน คัพ']},
+
+  /* WOMEN */
+  'wsl':{goals:3.05,rho:-0.09,fh:0.46,name:'วีเมนส์ ซูเปอร์ลีก (อังกฤษ)',homeAdv:0.53,aliases:['womens super league','england women','barclays wsl','women england','womens premier','women premier','หญิงอังกฤษ']},
+  'nwsl':{goals:2.85,rho:-0.10,fh:0.45,name:'เอ็นดับบลิวเอสแอล (สหรัฐ)',homeAdv:0.54,aliases:['usa women','national womens soccer league','us women','อเมริกา หญิง']},
+  'frauen bundesliga':{goals:3.30,rho:-0.08,fh:0.47,name:'เฟราเอน บุนเดสลีกา (เยอรมัน)',homeAdv:0.55,aliases:['germany women','women bundesliga','เยอรมัน หญิง']},
+  'division 1 feminine':{goals:2.95,rho:-0.10,fh:0.45,name:'ดิวิชั่น 1 เฟมินีน (ฝรั่งเศส)',homeAdv:0.55,aliases:['france women','french women','d1 feminine','women ligue 1','ฝรั่งเศส หญิง']},
+  'serie a women':{goals:2.80,rho:-0.10,fh:0.45,name:'เซเรียอา วีเมน (อิตาลี)',homeAdv:0.53,aliases:['italy women','serie a femminile','women serie a','อิตาลี หญิง']},
+  'liga f':{goals:2.75,rho:-0.11,fh:0.44,name:'ลีกา เอฟ (สเปน)',homeAdv:0.54,aliases:['spain women','primera iberdrola','women la liga','สเปน หญิง']},
+  'damallsvenskan':{goals:3.10,rho:-0.09,fh:0.46,name:'ดามัลสเวนสคาน (สวีเดน)',homeAdv:0.54,aliases:['sweden women','สวีเดน หญิง']},
+  'toppserien':{goals:3.15,rho:-0.09,fh:0.46,name:'ทอปเซเรียน (นอร์เวย์)',homeAdv:0.54,aliases:['norway women','นอร์เวย์ หญิง']},
+  'a-league women':{goals:3.20,rho:-0.08,fh:0.47,name:'เอ-ลีก วีเมน (ออสเตรเลีย)',homeAdv:0.54,aliases:['australia women','w-league','wleague','ออสเตรเลีย หญิง']},
+  'we league':{goals:2.85,rho:-0.10,fh:0.45,name:'ดับบลิวอี ลีก (ญี่ปุ่น)',homeAdv:0.53,aliases:['japan women','nadeshiko','ญี่ปุ่น หญิง']},
+  'uwcl':{goals:3.10,rho:-0.08,fh:0.46,name:'ยูฟ่า วีเมนส์ แชมเปี้ยนส์ลีก',homeAdv:0.52,aliases:['womens champions league','uefa women','women champions','วีเมนส์ ยูซีแอล']},
+  'thai womens league':{goals:3.20,rho:-0.08,fh:0.46,name:'ไทยวีเมนส์ลีก',homeAdv:0.55,aliases:['thai womens league','thai women','ไทยหญิง','ฟุตบอลหญิงไทย','ไทย หญิง']},
+  'wk league':{goals:2.75,rho:-0.10,fh:0.45,name:'ดับบลิวเค ลีก (เกาหลี)',homeAdv:0.54,aliases:['korea women','k league women','เกาหลี หญิง']},
+  'nadeshiko league':{goals:2.80,rho:-0.10,fh:0.45,name:'นาเดชิโกะ ลีก (ญี่ปุ่น)',homeAdv:0.53,aliases:['japan nadeshiko','นาเดชิโกะ']},
+  'liga mx femenil':{goals:3.00,rho:-0.09,fh:0.46,name:'ลีกา MX เฟเมนิน (เม็กซิโก)',homeAdv:0.55,aliases:['mexico women','เม็กซิโก หญิง']},
+  'brasileirao women':{goals:2.85,rho:-0.10,fh:0.45,name:'บราซิเลเรียว วีเมน',homeAdv:0.55,aliases:['brazil women','brasileirao feminino','บราซิล หญิง']},
+  'copa libertadores women':{goals:2.70,rho:-0.10,fh:0.45,name:'โคปา ลิเบอร์ตาดอเรส หญิง',homeAdv:0.54,aliases:['copa libertadores women','womens libertadores']},
+  'womens fa cup':{goals:3.30,rho:-0.08,fh:0.47,name:'วีเมนส์ เอฟเอ คัพ',homeAdv:0.54,aliases:['womens fa cup','england women cup']},
+  'womens euro':{goals:2.75,rho:-0.10,fh:0.45,name:'ยูโร หญิง',homeAdv:0.52,aliases:['womens euro','uefa womens euro','weuro','ยูโร หญิง']},
+  'womens world cup':{goals:2.90,rho:-0.09,fh:0.46,name:'ฟุตบอลโลก หญิง',homeAdv:0.52,aliases:['womens world cup','women world cup','wwc','บอลโลก หญิง']},
+  'nwsl challenge cup':{goals:2.90,rho:-0.10,fh:0.45,name:'เอ็นดับบลิวเอสแอล ชาลเลนจ์ คัพ',homeAdv:0.54,aliases:['nwsl challenge cup','challenge cup women']},
+
+  /* YOUTH U19–U23 */
+  'uefa youth league':{goals:3.30,rho:-0.08,fh:0.47,name:'ยูฟ่า ยูธ ลีก (U19)',homeAdv:0.53,aliases:['uefa youth league','youth champions league','u19 champions league','uefa youth','ยูธ ลีก']},
+  'premier league 2':{goals:3.40,rho:-0.08,fh:0.47,name:'พรีเมียร์ลีก 2 (U21)',homeAdv:0.54,aliases:['pl2','premier league 2','u21 pl','pl 2','พรีเมียร์ลีก 2']},
+  'fa youth cup':{goals:3.40,rho:-0.08,fh:0.47,name:'เอฟเอ ยูธ คัพ',homeAdv:0.54,aliases:['fa youth cup','youth fa cup']},
+  'u19 bundesliga':{goals:3.55,rho:-0.07,fh:0.48,name:'บุนเดสลีกา U19',homeAdv:0.54,aliases:['germany u19','u19 bundesliga','a-junioren bundesliga']},
+  'u17 bundesliga':{goals:3.60,rho:-0.07,fh:0.48,name:'บุนเดสลีกา U17',homeAdv:0.54,aliases:['germany u17','u17 bundesliga','b-junioren']},
+  'primavera':{goals:3.20,rho:-0.08,fh:0.47,name:'พรีมาเวรา (U19 อิตาลี)',homeAdv:0.53,aliases:['primavera','campionato primavera','italy u19']},
+  'copa del rey juvenil':{goals:3.25,rho:-0.08,fh:0.47,name:'โกปา เดล เรย์ ยูธ (สเปน)',homeAdv:0.53,aliases:['spain youth','copa del rey juvenil','juventud']},
+  'coupe gambardella':{goals:3.35,rho:-0.08,fh:0.47,name:'กุป กัมบาร์เดลลา (ฝรั่งเศส U19)',homeAdv:0.54,aliases:['france youth','coupe gambardella','u19 france']},
+  'u21 euro':{goals:2.80,rho:-0.10,fh:0.45,name:'ยูโร U21',homeAdv:0.52,aliases:['u21 euro','uefa u21','euro u21','european u21','ยูโร ยู21']},
+  'u19 euro':{goals:3.05,rho:-0.09,fh:0.46,name:'ยูโร U19',homeAdv:0.52,aliases:['u19 euro','uefa u19','euro u19','ยูโร ยู19']},
+  'u17 euro':{goals:3.15,rho:-0.08,fh:0.47,name:'ยูโร U17',homeAdv:0.52,aliases:['u17 euro','uefa u17','ยูโร ยู17']},
+  'u20 world cup':{goals:3.00,rho:-0.09,fh:0.46,name:'ฟุตบอลโลก U20',homeAdv:0.52,aliases:['u20 world cup','fifa u20','youth world cup','บอลโลก ยู20']},
+  'u17 world cup':{goals:3.20,rho:-0.08,fh:0.47,name:'ฟุตบอลโลก U17',homeAdv:0.52,aliases:['u17 world cup','fifa u17','u17 wc']},
+  'u23 asian cup':{goals:2.75,rho:-0.10,fh:0.45,name:'เอเชียน คัพ U23',homeAdv:0.52,aliases:['u23 asian cup','afc u23','asian u23']},
+  'u19 asian cup':{goals:2.90,rho:-0.09,fh:0.46,name:'เอเชียน คัพ U19',homeAdv:0.52,aliases:['u19 asian cup','afc u19']},
+  'toulon tournament':{goals:3.10,rho:-0.09,fh:0.46,name:'ตูโลน์ ทัวร์นาเมนต์ (U21)',homeAdv:0.52,aliases:['toulon','toulon tournament','maurice revello']},
+  'j league youth':{goals:3.20,rho:-0.08,fh:0.47,name:'เจลีก ยูธ',homeAdv:0.53,aliases:['japan youth','j league youth','j youth','เจลีก ยูธ']},
+  'k league youth':{goals:3.05,rho:-0.09,fh:0.46,name:'เคลีก ยูธ (เกาหลี)',homeAdv:0.53,aliases:['korea youth','k league youth','เคลีก ยูธ']},
+  'thai youth league':{goals:3.30,rho:-0.08,fh:0.47,name:'ไทย ยูธ ลีก',homeAdv:0.54,aliases:['thai youth','thailand youth','ไทยเยาวชน','เยาวชนไทย','ไทย ยูธ']},
+
+  /* CUPS */
+  'fa cup':{goals:3.10,rho:-0.08,fh:0.47,name:'เอฟเอ คัพ',homeAdv:0.54,aliases:['fa cup','emirates fa cup']},
+  'efl cup':{goals:3.05,rho:-0.09,fh:0.46,name:'อีเอฟแอล คัพ',homeAdv:0.54,aliases:['efl cup','league cup','carabao cup']},
+  'coppa italia':{goals:2.90,rho:-0.10,fh:0.46,name:'โคปปา อิตาเลีย',homeAdv:0.53,aliases:['coppa italia','italy cup']},
+  'coupe de france':{goals:3.05,rho:-0.09,fh:0.46,name:'กุป เดอ ฟรองซ์',homeAdv:0.54,aliases:['coupe de france','france cup']},
+  'taca de portugal':{goals:2.95,rho:-0.09,fh:0.46,name:'ทาซา เดอ โปรตุเกส',homeAdv:0.54,aliases:['taca de portugal','portugal cup']},
+  'turkish cup':{goals:3.05,rho:-0.09,fh:0.46,name:'เตอร์กิช คัพ',homeAdv:0.54,aliases:['turkish cup','turkiye kupasi']},
+  'copa argentina':{goals:2.85,rho:-0.10,fh:0.45,name:'โคปา อาร์เจนตินา',homeAdv:0.53,aliases:['copa argentina','argentina cup']},
+  'copa do brasil':{goals:2.70,rho:-0.10,fh:0.45,name:'โคปา ดู บราซิล',homeAdv:0.54,aliases:['copa do brasil','brazil cup']},
+  'scottish cup':{goals:3.00,rho:-0.09,fh:0.46,name:'สก็อตติช คัพ',homeAdv:0.54,aliases:['scottish cup']},
+  'germany cup':{goals:3.25,rho:-0.08,fh:0.47,name:'เยอรมันนี คัพ',homeAdv:0.55,aliases:['germany cup','dfb pokal','dfb','german cup','ger cup','เดเอฟเบ']},
+  'spain cup':{goals:2.90,rho:-0.09,fh:0.46,name:'สเปน คัพ',homeAdv:0.54,aliases:['spain cup','copa del rey','spanish cup','โกปา เดล เรย์']},
+  'holland cup':{goals:3.20,rho:-0.08,fh:0.47,name:'ฮอลแลนด์ คัพ',homeAdv:0.54,aliases:['holland cup','knvb beker','knvb','dutch cup']},
+  'swiss cup':{goals:3.10,rho:-0.08,fh:0.46,name:'สวิส คัพ',homeAdv:0.54,aliases:['swiss cup','schweizer cup']},
+  'poland cup':{goals:2.85,rho:-0.09,fh:0.45,name:'โปแลนด์ คัพ',homeAdv:0.53,aliases:['poland cup','polish cup','puchar polski']},
+  'czech republic cup':{goals:2.95,rho:-0.09,fh:0.46,name:'เช็ก คัพ',homeAdv:0.53,aliases:['czech republic cup','czech cup','pohar fas']},
+  'croatia cup':{goals:2.85,rho:-0.09,fh:0.46,name:'โครเอเชีย คัพ',homeAdv:0.53,aliases:['croatia cup','croatian cup','hrvatski kup']},
+  'denmark cup':{goals:3.00,rho:-0.08,fh:0.46,name:'เดนมาร์ก คัพ',homeAdv:0.54,aliases:['denmark cup','danish cup','dbu pokalen']},
+
+  /* FRIENDLY */
+  'club friendly':{goals:3.20,rho:-0.08,fh:0.46,name:'คลับ เฟรนด์ลี่',homeAdv:0.52,aliases:['club friendly','club friendlies','friendly','friendlies','pre-season','preseason','เฟรนด์ลี่','กระชับมิตร','อุ่นเครื่อง']},
+  'international friendly':{goals:2.85,rho:-0.10,fh:0.45,name:'นานาชาติ เฟรนด์ลี่',homeAdv:0.53,aliases:['international friendly','international friendlies','national friendly','int friendly','fifa friendly','กระชับมิตร นานาชาติ']},
+  'womens friendly':{goals:3.00,rho:-0.09,fh:0.46,name:'วีเมน เฟรนด์ลี่',homeAdv:0.52,aliases:['womens friendly','women friendly','women friendlies','กระชับมิตร หญิง']},
+  'youth friendly':{goals:3.30,rho:-0.08,fh:0.47,name:'ยูธ เฟรนด์ลี่',homeAdv:0.52,aliases:['youth friendly','youth friendlies','u19 friendly','u21 friendly','u23 friendly','กระชับมิตร เยาวชน']}
 };
 
 function findLeague(q){
   q=(q||'').toLowerCase().trim();if(!q)return null;
   for(const[k,d]of Object.entries(LEAGUES)){
-    if(k===q||(d.name&&d.name===q))return {key:k,data:d};
-    if(d.aliases&&d.aliases.some(a=>a===q))return {key:k,data:d};
+    if(k===q||(d.name&&d.name===q))return{key:k,data:d};
+    if(d.aliases&&d.aliases.some(a=>a===q))return{key:k,data:d};
   }
   for(const[k,d]of Object.entries(LEAGUES)){
-    if(q.includes(k)||k.includes(q))return {key:k,data:d};
-    if(d.name&&(q.includes(d.name)||d.name.includes(q)))return {key:k,data:d};
-    if(d.aliases&&d.aliases.some(a=>q.includes(a)||a.includes(q)))return {key:k,data:d};
+    if(q.includes(k)||k.includes(q))return{key:k,data:d};
+    if(d.name&&(q.includes(d.name)||d.name.includes(q)))return{key:k,data:d};
+    if(d.aliases&&d.aliases.some(a=>q.includes(a)||a.includes(q)))return{key:k,data:d};
   }
   return null;
 }
@@ -362,8 +486,7 @@ function populateLeagues(){
 }
 
 function strengthToMult(s){
-  const raw=Math.exp(0.0115*(s-70));
-  return Math.max(0.45,Math.min(2.2,1+(raw-1)*0.8));
+  return Math.max(0.35, Math.min(2.8, Math.pow(1.022, s - 70)));
 }
 
 function getAHParts(ah){
@@ -396,86 +519,104 @@ function computeAH(grid,cH,cA,ah){
   return{hw,aw,push};
 }
 
-/* ============================================================
-   AI Analyzer v1 — Rule-based Intelligence
-   ============================================================ */
+function shotsToXg(shots, sot){
+  return sot * 0.28 + Math.max(0, shots - sot) * 0.035;
+}
+
+function calcConfidence(minute, totalShots, totalSot, hasLeague, isFriendly){
+  let c = 20;
+  c += Math.min(22, minute * 0.28);
+  c += Math.min(28, totalShots * 1.6);
+  if (totalShots > 0) c += Math.min(10, (totalSot / totalShots) * 15);
+  if (hasLeague) c += 5;
+  if (isFriendly) c -= 10;
+  return Math.round(Math.min(95, Math.max(15, c)));
+}
+
 function generateAIAnalysis(d){
   const bets=[],warnings=[],situation=[],confReasons=[];
   const totalXg=d.xgH+d.xgA;
   const goalDiff=d.cH-d.cA;
   const totalShots=d.hShots+d.aShots;
+  const totalSot=d.hSot+d.aSot;
 
   let overall='';
   if(d.conf>=70){
-    overall=`🎯 <strong>ความมั่นใจสูง</strong> — ข้อมูลครบถ้วน (ยิงรวม ${totalShots} ครั้ง, นาที ${d.minute}) เหมาะกับการวิเคราะห์`;
+    overall=`🎯 <strong>ความมั่นใจสูง</strong> — ข้อมูลเพียงพอ (ยิง ${totalShots}, เข้ากรอบ ${totalSot}, นาที ${d.minute})`;
   }else if(d.conf>=50){
-    overall=`📊 <strong>ความมั่นใจปานกลาง</strong> — ข้อมูลพอใช้ ควรพิจารณาประกอบกับการดูเกมสด`;
+    overall=`📊 <strong>ความมั่นใจปานกลาง</strong> — ข้อมูลพอใช้ ควรดูเกมประกอบ`;
   }else{
-    overall=`⚠️ <strong>ความมั่นใจต่ำ</strong> — ข้อมูลยังน้อย (นาที ${d.minute}, ยิงรวม ${totalShots}) ควรระวังเป็นพิเศษ`;
+    overall=`⚠️ <strong>ความมั่นใจต่ำ</strong> — ข้อมูลยังน้อย ควรระวัง`;
   }
   if(d.league){
-    overall+=`<br><span style="color:#64748b;font-size:.75rem">📚 อ้างอิง: ${d.league.data.name} (xG เฉลี่ย ${d.league.data.goals.toFixed(2)})</span>`;
+    overall+=`<br><span style="color:#64748b;font-size:.75rem">📚 ${d.league.data.name} · xG เฉลี่ย ${d.league.data.goals.toFixed(2)} · Home adv ${(d.league.data.homeAdv*100).toFixed(0)}%</span>`;
   }
 
   if(d.minute>0){
     if(d.minute>=60&&goalDiff===0){
-      situation.push(`⏰ ผ่านมา ${d.minute} นาที สกอร์ยังเสมอ — เกมยิ่งท้ายยิ่งกดดัน ทีมใดทีมหนึ่งจะเปิดเกมบุก`);
+      situation.push(`⏰ ${d.minute}' เสมอ — เกมยิ่งท้ายยิ่งกดดัน`);
     }
     if(d.minute>=75&&goalDiff!==0){
       const leader=goalDiff>0?d.homeName:d.awayName;
-      situation.push(`⏰ ผ่านมา ${d.minute} นาที <strong>${leader}</strong> นำอยู่ — เกมจะเล่นช้าลง ตั้งรับมากขึ้น`);
+      situation.push(`⏰ ${d.minute}' <strong>${leader}</strong> นำ — เกมจะช้าลง`);
     }
     if(totalShots>15&&d.minute<45){
-      situation.push(`🔥 เกมเปิดแลก — ยิงรวม ${totalShots} ครั้งภายใน ${d.minute} นาที ถือว่าสูงมาก`);
+      situation.push(`🔥 เกมเปิดแลก — ยิงรวม ${totalShots} ครั้งใน ${d.minute}'`);
     }else if(totalShots<5&&d.minute>30){
-      situation.push(`😴 เกมปิด — ยิงรวมเพียง ${totalShots} ครั้งใน ${d.minute} นาที เกมเน้นรับ`);
+      situation.push(`😴 เกมปิด — ยิงรวมเพียง ${totalShots} ครั้ง`);
     }
     const shotEdge=d.hShots-d.aShots;
     if(Math.abs(shotEdge)>=5){
-      situation.push(`📊 <strong>${shotEdge>0?d.homeName:d.awayName}</strong> ครองเกมยิงมากกว่า (${Math.abs(shotEdge)} ครั้ง)`);
+      situation.push(`📊 <strong>${shotEdge>0?d.homeName:d.awayName}</strong> ยิงมากกว่า ${Math.abs(shotEdge)} ครั้ง`);
     }
-    if(d.minute>30&&d.hSot+d.aSot>=6){
-      situation.push(`⚡ มีการยิงเข้ากรอบรวม ${d.hSot+d.aSot} ครั้ง — คุณภาพเกมรุกดี`);
+    if(totalSot>=6&&d.minute>30){
+      situation.push(`⚡ เข้ากรอบรวม ${totalSot} ครั้ง — คุณภาพเกมรุกดี`);
+    }
+    if(d.cH - d.hXgObs > 0.7){
+      situation.push(`📈 <strong>${d.homeName}</strong> ทำได้เกิน xG (${d.cH} จาก xG ${d.hXgObs.toFixed(2)})`);
+    }
+    if(d.cA - d.aXgObs > 0.7){
+      situation.push(`📈 <strong>${d.awayName}</strong> ทำได้เกิน xG (${d.cA} จาก xG ${d.aXgObs.toFixed(2)})`);
     }
   }
 
   if(d.pH>0.60){
-    bets.push(`🏠 <strong>${d.homeName} ชนะ</strong> — ความน่าจะเป็น ${(d.pH*100).toFixed(0)}% (สูง)`);
+    bets.push(`🏠 <strong>${d.homeName} ชนะ</strong> — ${(d.pH*100).toFixed(0)}%`);
   }else if(d.pA>0.60){
-    bets.push(`✈️ <strong>${d.awayName} ชนะ</strong> — ความน่าจะเป็น ${(d.pA*100).toFixed(0)}% (สูง)`);
+    bets.push(`✈️ <strong>${d.awayName} ชนะ</strong> — ${(d.pA*100).toFixed(0)}%`);
   }else if(d.pD>0.35){
-    bets.push(`⚖️ <strong>เสมอ</strong> — ความน่าจะเป็น ${(d.pD*100).toFixed(0)}% (สูงผิดปกติ)`);
+    bets.push(`⚖️ <strong>เสมอ</strong> — ${(d.pD*100).toFixed(0)}% (สูงผิดปกติ)`);
   }else if(d.pH>0.50){
-    bets.push(`🏠 <strong>${d.homeName}</strong> นำ ${(d.pH*100).toFixed(0)}% — พอใช้ แต่ไม่ถึงเกณฑ์สูง`);
+    bets.push(`🏠 <strong>${d.homeName}</strong> นำ ${(d.pH*100).toFixed(0)}%`);
   }else if(d.pA>0.50){
-    bets.push(`✈️ <strong>${d.awayName}</strong> นำ ${(d.pA*100).toFixed(0)}% — พอใช้ แต่ไม่ถึงเกณฑ์สูง`);
+    bets.push(`✈️ <strong>${d.awayName}</strong> นำ ${(d.pA*100).toFixed(0)}%`);
   }else{
-    warnings.push(`⚖️ <strong>1X2 ไม่ชัด</strong> — ทั้ง 3 ผลใกล้กัน ควรเลี่ยงหรือเล่น conservative`);
+    warnings.push(`⚖️ <strong>1X2 ไม่ชัด</strong> — ทั้ง 3 ผลใกล้กัน`);
   }
 
   if(d.o25>0.60){
-    bets.push(`🔺 <strong>Over 2.5 FT</strong> — ${(d.o25*100).toFixed(0)}% (xG รวม ${totalXg.toFixed(2)} สูง)`);
+    bets.push(`🔺 <strong>Over 2.5 FT</strong> — ${(d.o25*100).toFixed(0)}% (xG ${totalXg.toFixed(2)})`);
   }else if(d.o25<0.40){
-    bets.push(`🔻 <strong>Under 2.5 FT</strong> — ${((1-d.o25)*100).toFixed(0)}% (xG รวม ${totalXg.toFixed(2)} ต่ำ)`);
+    bets.push(`🔻 <strong>Under 2.5 FT</strong> — ${((1-d.o25)*100).toFixed(0)}% (xG ${totalXg.toFixed(2)})`);
   }
   if(d.o35>0.55){
-    bets.push(`🔺 <strong>Over 3.5 FT</strong> — ${(d.o35*100).toFixed(0)}% (แนวโน้มยิงเยอะ)`);
+    bets.push(`🔺 <strong>Over 3.5 FT</strong> — ${(d.o35*100).toFixed(0)}%`);
   }else if(d.o15>0.85){
-    bets.push(`🔺 <strong>Over 1.5 FT</strong> — ${(d.o15*100).toFixed(0)}% (มั่นใจสูง)`);
+    bets.push(`🔺 <strong>Over 1.5 FT</strong> — ${(d.o15*100).toFixed(0)}%`);
   }
 
   if(d.btts>0.65){
-    bets.push(`⚽ <strong>BTTS Yes</strong> — ${(d.btts*100).toFixed(0)}% (ทั้งสองทีมมีโอกาสยิง)`);
+    bets.push(`⚽ <strong>BTTS Yes</strong> — ${(d.btts*100).toFixed(0)}%`);
   }else if(d.btts<0.35){
-    bets.push(`🚫 <strong>BTTS No</strong> — ${((1-d.btts)*100).toFixed(0)}% (โอกาสต่ำ)`);
+    bets.push(`🚫 <strong>BTTS No</strong> — ${((1-d.btts)*100).toFixed(0)}%`);
   }
 
   if(d.minute<45){
     if(d.fhO05>0.75){
-      bets.push(`⏱️ <strong>Over 0.5 1H</strong> — ${(d.fhO05*100).toFixed(0)}% (มีโอกาสเห็นประตู)`);
+      bets.push(`⏱️ <strong>Over 0.5 1H</strong> — ${(d.fhO05*100).toFixed(0)}%`);
     }
     if(d.fhO15>0.55){
-      bets.push(`⏱️ <strong>Over 1.5 1H</strong> — ${(d.fhO15*100).toFixed(0)}% (เกมเปิด)`);
+      bets.push(`⏱️ <strong>Over 1.5 1H</strong> — ${(d.fhO15*100).toFixed(0)}%`);
     }
     const fhTop=Math.max(d.fhH,d.fhA);
     if(fhTop>0.55){
@@ -490,7 +631,7 @@ function generateAIAnalysis(d){
     const p=d.ngH>d.ngA?d.ngH:d.ngA;
     bets.push(`⚽ <strong>ประตูถัดไป: ${w}</strong> — ${(p*100).toFixed(0)}%`);
   }else if(d.ngNone>0.50){
-    bets.push(`🚫 <strong>ไม่มีประตูอีก</strong> — ${(d.ngNone*100).toFixed(0)}% (เกมจะจบสกอร์เดิม)`);
+    bets.push(`🚫 <strong>ไม่มีประตูอีก</strong> — ${(d.ngNone*100).toFixed(0)}%`);
   }
 
   if(d.ahRes.hw>0.60){
@@ -498,26 +639,27 @@ function generateAIAnalysis(d){
   }else if(d.ahRes.aw>0.60){
     bets.push(`⚖️ <strong>${d.awayName} ชนะราคา</strong> — ${(d.ahRes.aw*100).toFixed(0)}%`);
   }
-  if(d.ahRes.push>0.25){
+  if(d.ahRes.push>0.30){
     warnings.push(`⚠️ AH มี Push ${(d.ahRes.push*100).toFixed(0)}% — ระวังเงินคืน`);
   }
 
-  if(d.redH>0||d.redA>0){
-    if(d.redH>d.redA){
-      warnings.push(`🟥 <strong>${d.homeName} เหลือ 10 คน</strong> — เกมรับอ่อนลง เสี่ยงเสียประตู`);
-    }else if(d.redA>d.redH){
-      warnings.push(`🟥 <strong>${d.awayName} เหลือ 10 คน</strong> — เกมรับอ่อนลง เสี่ยงเสียประตู`);
-    }
+  if(d.redH>d.redA){
+    warnings.push(`🟥 <strong>${d.homeName} เหลือ ${11-d.redH} คน</strong> — เสียเปรียบ`);
+  }else if(d.redA>d.redH){
+    warnings.push(`🟥 <strong>${d.awayName} เหลือ ${11-d.redA} คน</strong> — เสียเปรียบ`);
   }
-  if(d.ahRes.push>0.30){
-    warnings.push(`🎲 ราคา AH ใกล้เคียงมาก — โอกาส Push สูงถึง ${(d.ahRes.push*100).toFixed(0)}%`);
+
+  if(d.isFriendly){
+    warnings.push(`🎭 <strong>กระชับมิตร</strong> — ตัวจริงอาจไม่ลง ควรลดขนาดเดิมพัน`);
   }
 
   if(d.minute>=60)confReasons.push(`ผ่านเกมมาแล้ว ${d.minute} นาที`);
   if(totalShots>=15)confReasons.push(`มีข้อมูลการยิง ${totalShots} ครั้ง`);
   if(d.league)confReasons.push(`ใช้สถิติ ${d.league.data.name}`);
-  if(d.hSot>0||d.aSot>0)confReasons.push(`มีข้อมูลเข้ากรอบ`);
+  if(d.hSot>0||d.aSot>0)confReasons.push(`มีข้อมูลเข้ากรอบ ${totalSot} ครั้ง`);
   if(d.minute<15)confReasons.push(`⚠️ นาทีน้อย — ข้อมูลยังไม่พอ`);
+  if(d.manualStrength)confReasons.push(`ผู้ใช้ระบุค่าความแข็งทีมเอง`);
+  if(d.isFriendly)confReasons.push(`⚠️ เป็นกระชับมิตร — Confidence ลดลง`);
 
   return{overall,situation,bets,warnings,confReasons};
 }
@@ -525,29 +667,10 @@ function generateAIAnalysis(d){
 function renderAIAnalysis(d){
   const a=generateAIAnalysis(d);
   $('aiOverall').innerHTML=a.overall;
-
-  const sitEl=$('aiSituation');
-  if(a.situation.length){
-    sitEl.innerHTML='<h7>📊 สถานการณ์สด</h7>'+a.situation.map(s=>`<div class="ai-item info">${s}</div>`).join('');
-  }else{sitEl.innerHTML='';}
-
-  const betsEl=$('aiBets');
-  if(a.bets.length){
-    betsEl.innerHTML='<h7>💡 แนะนำเดิมพัน</h7>'+a.bets.map(s=>`<div class="ai-item good">${s}</div>`).join('');
-  }else{
-    betsEl.innerHTML='<h7>💡 แนะนำเดิมพัน</h7><div class="ai-item warn">ไม่พบตัวเลือกที่มีความน่าจะเป็นสูงพอ — ควรเลี่ยงการเดิมพันในสถานการณ์นี้</div>';
-  }
-
-  const warnEl=$('aiWarnings');
-  if(a.warnings.length){
-    warnEl.innerHTML='<h7>⚠️ ข้อควรระวัง</h7>'+a.warnings.map(s=>`<div class="ai-item bad">${s}</div>`).join('');
-  }else{warnEl.innerHTML='';}
-
-  const confEl=$('aiConfidence');
-  if(a.confReasons.length){
-    confEl.innerHTML='<h7>🔍 เหตุผลของความมั่นใจ</h7>'+a.confReasons.map(s=>`<div class="ai-item">${s}</div>`).join('');
-  }else{confEl.innerHTML='';}
-
+  $('aiSituation').innerHTML = a.situation.length ? '<h7>📊 สถานการณ์สด</h7>'+a.situation.map(s=>`<div class="ai-item info">${s}</div>`).join('') : '';
+  $('aiBets').innerHTML = a.bets.length ? '<h7>💡 แนะนำเดิมพัน</h7>'+a.bets.map(s=>`<div class="ai-item good">${s}</div>`).join('') : '<h7>💡 แนะนำเดิมพัน</h7><div class="ai-item warn">ไม่พบตัวเลือกที่มีความน่าจะเป็นสูงพอ</div>';
+  $('aiWarnings').innerHTML = a.warnings.length ? '<h7>⚠️ ข้อควรระวัง</h7>'+a.warnings.map(s=>`<div class="ai-item bad">${s}</div>`).join('') : '';
+  $('aiConfidence').innerHTML = a.confReasons.length ? '<h7>🔍 เหตุผลความมั่นใจ</h7>'+a.confReasons.map(s=>`<div class="ai-item">${s}</div>`).join('') : '';
   window._aiAnalysis={...a,d};
 }
 
@@ -560,29 +683,12 @@ function copyAnalysis(){
   lines.push('นาทีที่ '+a.d.minute+' · เหลือ '+a.d.remaining+' นาที');
   lines.push('');
   lines.push(strip(a.overall));
-  if(a.situation.length){
-    lines.push('');
-    lines.push('📊 สถานการณ์สด:');
-    a.situation.forEach(s=>lines.push('  '+strip(s)));
-  }
-  if(a.bets.length){
-    lines.push('');
-    lines.push('💡 แนะนำเดิมพัน:');
-    a.bets.forEach(s=>lines.push('  '+strip(s)));
-  }
-  if(a.warnings.length){
-    lines.push('');
-    lines.push('⚠️ ข้อควรระวัง:');
-    a.warnings.forEach(s=>lines.push('  '+strip(s)));
-  }
-  if(a.confReasons.length){
-    lines.push('');
-    lines.push('🔍 เหตุผลความมั่นใจ:');
-    a.confReasons.forEach(s=>lines.push('  '+strip(s)));
-  }
+  if(a.situation.length){lines.push('');lines.push('📊 สถานการณ์สด:');a.situation.forEach(s=>lines.push('  '+strip(s)));}
+  if(a.bets.length){lines.push('');lines.push('💡 แนะนำเดิมพัน:');a.bets.forEach(s=>lines.push('  '+strip(s)));}
+  if(a.warnings.length){lines.push('');lines.push('⚠️ ข้อควรระวัง:');a.warnings.forEach(s=>lines.push('  '+strip(s)));}
+  if(a.confReasons.length){lines.push('');lines.push('🔍 เหตุผลความมั่นใจ:');a.confReasons.forEach(s=>lines.push('  '+strip(s)));}
   lines.push('');
-  lines.push('— JackAI Scanner v10.5');
-
+  lines.push('— JackAI Scanner v11.5 WORLD');
   const text=lines.join('\n');
   if(navigator.clipboard){
     navigator.clipboard.writeText(text).then(()=>{
@@ -614,46 +720,65 @@ function predict(){
   const homeName=readStr('home_name','ทีมเหย้า');
   const awayName=readStr('away_name','ทีมเยือน');
 
-  const homeBase=Math.max(25,Math.min(95,70-ah*12));
-  const awayBase=Math.max(25,Math.min(95,70+ah*12));
-  const liveW=minute>0?Math.min(0.45,0.15+minute/200):0;
-  const scoreEdge=Math.max(-2,Math.min(2,cH-cA))*1.6;
-  const shotEdge=Math.max(-12,Math.min(12,(hShots-aShots)*0.35+(hSot-aSot)*0.9));
-  const redEdge=(redA-redH)*5;
-  const edge=Math.max(-18,Math.min(18,scoreEdge+shotEdge+redEdge));
-  const strH=homeBase*(1-liveW)+(homeBase+edge)*liveW;
-  const strA=awayBase*(1-liveW)+(awayBase-edge)*liveW;
+  const hStrIn=readNum('home_strength');
+  const aStrIn=readNum('away_strength');
+  const manualStrength = hStrIn!==null || aStrIn!==null;
 
-  const leagueGoals=league?league.data.goals:2.70;
-  const rho=league?league.data.rho:-0.11;
-  const fhShare=league?league.data.fh:0.44;
-  const HOME_SHARE=0.53;
-  const remaining=Math.max(0,90-minute);
-  const totalRate90=leagueGoals/90;
+  const preStrH = hStrIn!==null ? hStrIn : Math.max(25, Math.min(95, 70 - ah*12));
+  const preStrA = aStrIn!==null ? aStrIn : Math.max(25, Math.min(95, 70 + ah*12));
 
-  const hXgObs=hSot*0.10+Math.max(0,hShots-hSot)*0.03;
-  const aXgObs=aSot*0.10+Math.max(0,aShots-aSot)*0.03;
-  const obsW=minute>15?Math.min(0.6,minute/120):0;
+  const leagueGoals = league ? league.data.goals : 2.70;
+  const rho = league ? league.data.rho : -0.11;
+  const fhShare = league ? league.data.fh : 0.44;
+  const HOME_SHARE = league ? league.data.homeAdv : 0.54;
+  const isFriendly = !!(league && /friendly/i.test(league.key));
 
-  const priorH=totalRate90*HOME_SHARE*strengthToMult(strH);
-  const priorA=totalRate90*(1-HOME_SHARE)*strengthToMult(strA);
-  const obsH=minute>0?hXgObs/minute:0;
-  const obsA=minute>0?aXgObs/minute:0;
+  const remaining = Math.max(0, 90 - minute);
+  const totalRate90 = leagueGoals / 90;
 
-  const rateH=priorH*(1-obsW)+obsH*obsW;
-  const rateA=priorA*(1-obsW)+obsA*obsW;
+  const hXgObs = shotsToXg(hShots, hSot);
+  const aXgObs = shotsToXg(aShots, aSot);
+  const obsRateH = minute > 0 ? hXgObs / minute : 0;
+  const obsRateA = minute > 0 ? aXgObs / minute : 0;
 
-  const diff=Math.max(-2,Math.min(2,cH-cA));
-  const adjH=1-diff*0.15,adjA=1+diff*0.15;
-  const redAdjH=redH>0?Math.pow(0.78,redH)*Math.pow(1.18,redA):(redA>0?Math.pow(1.18,redA):1);
-  const redAdjA=redA>0?Math.pow(0.78,redA)*Math.pow(1.18,redH):(redH>0?Math.pow(1.18,redH):1);
+  const priorH = totalRate90 * HOME_SHARE * strengthToMult(preStrH);
+  const priorA = totalRate90 * (1 - HOME_SHARE) * strengthToMult(preStrA);
 
-  const xgH=Math.max(0.05,rateH*remaining*adjH*redAdjH);
-  const xgA=Math.max(0.05,rateA*remaining*adjA*redAdjA);
+  const sampleSize = minute + (hShots + aShots) * 3;
+  const priorWeight = 60;
+  const blendW = sampleSize / (sampleSize + priorWeight);
 
-  const grid=buildGrid(xgH,xgA,rho);
+  const rateH = priorH * (1 - blendW) + obsRateH * blendW;
+  const rateA = priorA * (1 - blendW) + obsRateA * blendW;
 
-  let pH=0,pD=0,pA=0,o05=0,o15=0,o25=0,o35=0,btts=0;
+  let xgH = rateH * remaining;
+  let xgA = rateA * remaining;
+
+  const diff = cH - cA;
+  const stateAdj = Math.min(0.25, Math.abs(diff) * 0.09);
+  if (diff > 0) {
+    xgH *= 1 - stateAdj * 0.40;
+    xgA *= 1 + stateAdj * 1.00;
+  } else if (diff < 0) {
+    xgH *= 1 + stateAdj * 1.00;
+    xgA *= 1 - stateAdj * 0.40;
+  }
+
+  if (redH > 0) {
+    xgH *= Math.pow(0.65, redH);
+    xgA *= Math.pow(1.45, redH);
+  }
+  if (redA > 0) {
+    xgA *= Math.pow(0.65, redA);
+    xgH *= Math.pow(1.45, redA);
+  }
+
+  xgH = Math.max(0.03, xgH);
+  xgA = Math.max(0.03, xgA);
+
+  const grid = buildGrid(xgH, xgA, rho);
+
+  let pH=0,pD=0,pA=0,o05=0,o15=0,o25=0,o35=0,o45=0,btts=0;
   const scoreArr=[];
   for(let h=0;h<grid.N;h++)for(let a=0;a<grid.N;a++){
     const p=grid.probs[h*grid.N+a];
@@ -663,23 +788,32 @@ function predict(){
     if(tot>=2)o15+=p;
     if(tot>=3)o25+=p;
     if(tot>=4)o35+=p;
-    if(cH+h>0&&cA+a>0)btts+=p;
-    if(h<3&&a<3)scoreArr.push({h:cH+h,a:cA+a,p});
+    if(tot>=5)o45+=p;
+    if(fh>0&&fa>0)btts+=p;
+    if(h<3&&a<3)scoreArr.push({h:fh,a:fa,p});
   }
   scoreArr.sort((a,b)=>b.p-a.p);
 
-  const ahRes=computeAH(grid,cH,cA,ah);
+  const ahRes = computeAH(grid, cH, cA, ah);
 
-  const rem1H=Math.max(0,45-minute);
+  const rem1H = Math.max(0, Math.min(45, 90) - minute);
+  const rem2H = Math.max(0, 90 - Math.max(minute, 45));
+  const fhRateMult = fhShare * 2;
+  const shRateMult = (1 - fhShare) * 2;
+  const eff1H = rem1H * fhRateMult;
+  const eff2H = rem2H * shRateMult;
+  const totalEff = eff1H + eff2H;
+
+  const xg1H_h = totalEff > 0 ? xgH * eff1H / totalEff : 0;
+  const xg1H_a = totalEff > 0 ? xgA * eff1H / totalEff : 0;
+
   let fhH=0,fhD=0,fhA=0,fh05=0,fh15=0,fh25=0;
-  if(rem1H>0&&remaining>0){
-    const xg1H_h=xgH*(rem1H/remaining)*(fhShare/0.5);
-    const xg1H_a=xgA*(rem1H/remaining)*(fhShare/0.5);
-    const grid1H=buildGrid(xg1H_h,xg1H_a,rho,5);
-    const curTot1H=cH+cA;
+  if(rem1H > 0 && totalEff > 0){
+    const grid1H = buildGrid(xg1H_h, xg1H_a, rho, 6);
+    const curTot = cH + cA;
     for(let h=0;h<grid1H.N;h++)for(let a=0;a<grid1H.N;a++){
       const p=grid1H.probs[h*grid1H.N+a];
-      const fh=cH+h, fa=cA+a, tot=curTot1H+h+a;
+      const fh=cH+h,fa=cA+a,tot=curTot+h+a;
       if(fh>fa)fhH+=p;else if(fh===fa)fhD+=p;else fhA+=p;
       if(tot>=1)fh05+=p;
       if(tot>=2)fh15+=p;
@@ -687,13 +821,15 @@ function predict(){
     }
   }
 
-  const pNone=Math.exp(-xgH-xgA);
-  const pGoal=1-pNone;
-  const ngH=pGoal>0?(xgH/(xgH+xgA))*pGoal:0;
-  const ngA=pGoal>0?(xgA/(xgH+xgA))*pGoal:0;
+  const pNone = Math.exp(-xgH - xgA);
+  const pGoal = 1 - pNone;
+  const totalXg = xgH + xgA;
+  const ngH = totalXg > 0 ? (xgH / totalXg) * pGoal : 0;
+  const ngA = totalXg > 0 ? (xgA / totalXg) * pGoal : 0;
 
-  const totalShots=hShots+aShots;
-  const conf=Math.round(Math.max(20,Math.min(95,25+totalShots*1.8+minute*0.25+(minute>0?10:0))));
+  const totalShots = hShots + aShots;
+  const totalSot = hSot + aSot;
+  const conf = calcConfidence(minute, totalShots, totalSot, !!league, isFriendly);
 
   show('empty',false);show('results',true);
 
@@ -701,11 +837,19 @@ function predict(){
   wT('minuteInfo','นาทีที่ '+minute+' · เหลือ '+remaining+' นาที'+(league?' · '+league.data.name:''));
   wT('confBadge','Confidence: '+conf+'%');
 
+  const statsEl = $('xgStats');
+  if(statsEl){
+    statsEl.innerHTML = `
+      <div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">${xgH.toFixed(2)}</div></div>
+      <div class="stat-cell"><div class="k">xG รวม</div><div class="v">${totalXg.toFixed(2)}</div></div>
+      <div class="stat-cell"><div class="k">xG เยือน</div><div class="v">${xgA.toFixed(2)}</div></div>`;
+  }
+
   wT('ftHomeWin',fmt(pH*100));
   wT('ftDraw',fmt(pD*100));
   wT('ftAwayWin',fmt(pA*100));
   wT('bttsYes',fmt(btts*100));
-  wT('expGoals',(xgH+xgA).toFixed(2));
+  wT('expGoals',totalXg.toFixed(2));
 
   wT('ahHome',fmt(ahRes.hw*100));
   wT('ahPush',fmt(ahRes.push*100));
@@ -732,9 +876,10 @@ function predict(){
   setPct('ftO15',o15*100);
   setPct('ftO25',o25*100);
   setPct('ftO35',o35*100);
+  setPct('ftO45',o45*100);
 
   const topEl=$('topScores');topEl.innerHTML='';
-  scoreArr.slice(0,6).forEach(s=>{
+  scoreArr.slice(0,9).forEach(s=>{
     const div=document.createElement('div');
     div.className='score-box';
     div.innerHTML='<div class="s">'+s.h+' - '+s.a+'</div><div class="p">'+fmt(s.p*100)+'</div>';
@@ -743,15 +888,18 @@ function predict(){
 
   renderAIAnalysis({
     minute,remaining,cH,cA,hShots,aShots,hSot,aSot,redH,redA,ah,
-    homeName,awayName,league,
-    xgH,xgA,pH,pD,pA,btts,o05,o15,o25,o35,
+    homeName,awayName,league,manualStrength,isFriendly,
+    hXgObs,aXgObs,
+    xgH,xgA,pH,pD,pA,btts,o05,o15,o25,o35,o45,
     fhH,fhD,fhA,fhO05:fh05,fhO15:fh15,fhO25:fh25,
     ngH,ngNone:pNone,ngA,ahRes,conf
   });
 }
 
 function resetInputs(){
-  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot','home_strength','away_strength'].forEach(id=>{
+    const el=$(id);if(el)el.value='';
+  });
   $('match_minute').value=0;
   $('current_home_score').value=0;
   $('current_away_score').value=0;
@@ -764,6 +912,5 @@ function resetInputs(){
 
 populateLeagues();
 </script>
-
 </body>
 </html>
