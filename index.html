@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v12.5 Precision + 200+ Leagues + Q&A + EV/Kelly</title>
+<title>JackAI Scanner v12.6 Precision + 200+ Leagues + HT Q&A + EV/Kelly</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{
@@ -63,15 +63,15 @@ input::placeholder{color:#94a3b8;font-weight:400}
 .ou-pct.under{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
 .ou-pct.finished{background:#f1f5f9;color:#64748b;border-color:#e2e8f0;font-weight:700;font-size:.68rem}
 .chat-card{background:linear-gradient(145deg,#f0f9ff 0%,#f0fdf4 100%);border:2px solid #0284c7 !important;position:relative}
-.chat-card::before{content:'💬 Q&A + EV/Kelly v12.5';position:absolute;top:-10px;right:14px;background:#0284c7;color:#fff;font-size:.55rem;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
-.chat-messages{max-height:420px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:180px;border:1px solid #e2e8f0}
+.chat-card::before{content:'💬 Q&A HT+2H v12.6';position:absolute;top:-10px;right:14px;background:#0284c7;color:#fff;font-size:.55rem;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.chat-messages{max-height:440px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:180px;border:1px solid #e2e8f0}
 .chat-msg{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-size:.78rem;line-height:1.55;max-width:92%;word-wrap:break-word;animation:fadeIn .25s}
 .chat-msg.user{background:#2563eb;color:#fff;margin-left:auto;border-bottom-right-radius:3px}
 .chat-msg.ai{background:#f0fdf4;border:1px solid #86efac;border-bottom-left-radius:3px;color:#0f172a}
 .chat-msg.ai strong{color:#065f46}
 .chat-msg.system{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;text-align:center;font-style:italic;font-size:.72rem;max-width:100%}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.chat-suggestions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;max-height:110px;overflow-y:auto}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;max-height:120px;overflow-y:auto}
 .chat-chip{padding:5px 10px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:14px;font-size:.68rem;cursor:pointer;font-weight:700;color:#0369a1;transition:background .15s;user-select:none;white-space:nowrap}
 .chat-chip:hover{background:#bae6fd}
 .chat-input-row{display:flex;gap:6px}
@@ -84,7 +84,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
 </head>
 <body>
 
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v12.5 · 200+ LEAGUES · EV/Kelly</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v12.6 · 200+ LIG · HT/2H · EV/Kelly</span></div></nav>
 
 <main>
   <div>
@@ -140,13 +140,13 @@ input::placeholder{color:#94a3b8;font-weight:400}
     </div>
 
     <div class="card chat-card">
-      <h6>💬 ถาม-ตอบ AI (Q&A + EV/Kelly/Stake)</h6>
+      <h6>💬 ถาม-ตอบ AI (Q&A + HT/2H + EV/Kelly/Stake)</h6>
       <div id="chatMessages" class="chat-messages">
-        <div class="chat-msg ai">👋 สวัสดีครับ! v12.5 — 200+ ลีก + EV/Kelly/Stake ครบ · ลองถาม "เดิมพันกลาง", "EV", "kelly", "stake"</div>
+        <div class="chat-msg ai">👋 สวัสดีครับ! v12.6 — 200+ ลีก · HT 15+ รูปแบบ · 2H · EV/Kelly/Stake ครบ<br>ลองถาม "ครึ่งแรก", "ใครนำ HT", "O1.5 HT", "ครึ่งหลัง", "EV", "kelly"</div>
       </div>
       <div class="chat-suggestions" id="chatSuggestions"></div>
       <div class="chat-input-row">
-        <input id="chatInput" placeholder="ถาม เช่น เดิมพันกลาง? EV? kelly?" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
+        <input id="chatInput" placeholder="ถาม เช่น ครึ่งแรก, ใครนำ HT, O1.5 HT, เดิมพันกลาง, EV" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
         <button onclick="sendChat()">ส่ง ➤</button>
       </div>
     </div>
@@ -202,7 +202,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
   <div id="empty" class="card" style="text-align:center;padding:40px 20px">
     <div style="font-size:2.5rem;opacity:.35">🧠</div>
     <div style="color:var(--muted);margin-top:10px;font-weight:600">กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"</div>
-    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">200+ ลีก · EV + Kelly + Stake</div>
+    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">200+ ลีก · HT 15+ · 2H · EV + Kelly + Stake</div>
   </div>
 </main>
 
@@ -235,18 +235,14 @@ function buildGrid(xgH,xgA,rho,cap=14){
   return {probs,N};
 }
 
-/* ============================================================
-   LEAGUES DATABASE — ครบ 200+ ลีก (คืนค่าครบ!)
-   ============================================================ */
+/* ===== LEAGUES DB — 200+ ลีก ครบ ===== */
 const LEAGUES={
-  /* ===== TOP 5 EUROPE ===== */
   'premier league':{goals:3.24,rho:-0.10,fh:0.46,name:'พรีเมียร์ลีก อังกฤษ',homeAdv:0.55,aliases:['epl','england','pl','อังกฤษ พรีเมียร์','พรีเมียร์ลีก']},
   'championship':{goals:2.68,rho:-0.09,fh:0.45,name:'แชมเปี้ยนชิพ',homeAdv:0.53,aliases:['efl','champ','อีเอฟแอล']},
   'la liga':{goals:2.58,rho:-0.12,fh:0.44,name:'ลาลีกา สเปน',homeAdv:0.55,aliases:['laliga','spain la liga','ลาลีกา','สเปน']},
   'bundesliga':{goals:3.42,rho:-0.08,fh:0.47,name:'บุนเดสลีกา',homeAdv:0.56,aliases:['germany','buli','เยอรมัน','เยอรมนี']},
   'serie a':{goals:2.62,rho:-0.13,fh:0.44,name:'เซเรียอา อิตาลี',homeAdv:0.53,aliases:['italy','seriea','อิตาลี']},
   'ligue 1':{goals:2.70,rho:-0.11,fh:0.44,name:'ลีกเอิง ฝรั่งเศส',homeAdv:0.54,aliases:['france','l1','ฝรั่งเศส']},
-  /* ===== WESTERN EUROPE ===== */
   'eredivisie':{goals:3.15,rho:-0.08,fh:0.46,name:'เอเรดิวิซี',homeAdv:0.55,aliases:['netherlands','dutch','ฮอลแลนด์','เนเธอร์แลนด์']},
   'primeira liga':{goals:2.65,rho:-0.10,fh:0.45,name:'พรีเมรา ลีกา โปรตุเกส',homeAdv:0.55,aliases:['portugal','por','โปรตุเกส']},
   'super lig':{goals:2.95,rho:-0.08,fh:0.46,name:'ซูเปอร์ลีก ตุรกี',homeAdv:0.55,aliases:['turkey','tur','ตุรกี']},
@@ -259,7 +255,6 @@ const LEAGUES={
   'swedish allsvenskan':{goals:2.95,rho:-0.09,fh:0.46,name:'สวีดิช ออลสเวน',homeAdv:0.54,aliases:['sweden','swe','สวีเดน']},
   'finnish veikkausliiga':{goals:2.80,rho:-0.10,fh:0.45,name:'ฟินแลนด์ ไวคคาอุสลีกา',homeAdv:0.54,aliases:['finland','veikkausliiga','ฟินแลนด์']},
   'icelandic besta deild':{goals:2.95,rho:-0.09,fh:0.46,name:'ไอซ์แลนด์ เบสต้า เดลด์',homeAdv:0.55,aliases:['iceland','urvalsdeild','bestadeild','ไอซ์แลนด์']},
-  /* ===== EASTERN EUROPE ===== */
   'polish ekstraklasa':{goals:2.65,rho:-0.10,fh:0.45,name:'โปแลนด์ เอคสตรา',homeAdv:0.53,aliases:['poland','pol','โปแลนด์']},
   'czech first league':{goals:2.65,rho:-0.10,fh:0.45,name:'เช็ก เฟิสต์ ลีก',homeAdv:0.54,aliases:['czech first league','czech liga 1','fortuna liga','cze first','เช็ก']},
   'slovak super liga':{goals:2.65,rho:-0.10,fh:0.45,name:'สโลวาเกีย ซูเปอร์ลีกา',homeAdv:0.54,aliases:['slovakia','fortuna liga sk','สโลวาเกีย']},
@@ -290,7 +285,6 @@ const LEAGUES={
   'latvian virsliga':{goals:2.75,rho:-0.10,fh:0.45,name:'ลัตเวีย วีร์สลีกา',homeAdv:0.54,aliases:['latvia','virsliga','ลัตเวีย']},
   'lithuanian a lyga':{goals:2.70,rho:-0.10,fh:0.45,name:'ลิทัวเนีย เอ ลีกา',homeAdv:0.54,aliases:['lithuania','a lyga','ลิทัวเนีย']},
   'uzbekistan super league':{goals:2.75,rho:-0.09,fh:0.46,name:'อุซเบกิสถาน ซูเปอร์ลีก',homeAdv:0.54,aliases:['uzbekistan','uzb','usl','อุซเบกิสถาน']},
-  /* ===== ASIA ===== */
   'thai league':{goals:2.95,rho:-0.09,fh:0.46,name:'ไทยลีก',homeAdv:0.55,aliases:['thai','t1','ไทย','ไทยลีก']},
   'thai league 2':{goals:2.75,rho:-0.10,fh:0.45,name:'ไทยลีก 2',homeAdv:0.55,aliases:['thai 2','t2','ไทยลีก 2']},
   'j1 league':{goals:2.65,rho:-0.11,fh:0.44,name:'เจลีก J1',homeAdv:0.52,aliases:['j1','japan','jleague','เจลีก']},
@@ -312,7 +306,6 @@ const LEAGUES={
   'afc cup':{goals:2.60,rho:-0.10,fh:0.45,name:'เอเอฟซี คัพ',homeAdv:0.53,aliases:['afc cup','เอเอฟซี คัพ']},
   'india delhi premier league':{goals:2.80,rho:-0.10,fh:0.45,name:'อินเดีย เดลี พรีเมียร์',homeAdv:0.54,aliases:['delhi premier league','delhi pl','delhi','india delhi','เดลี']},
   'indonesia league cup':{goals:2.85,rho:-0.09,fh:0.45,name:'อินโดนีเซีย ลีก คัพ',homeAdv:0.54,aliases:['indonesia cup','liga cup indonesia','ลีก คัพ']},
-  /* ===== MIDDLE EAST ===== */
   'saudi pro league':{goals:3.10,rho:-0.08,fh:0.46,name:'ซาอุดี โปรลีก',homeAdv:0.55,aliases:['saudi','ksa','saudi pro','ซาอุดี']},
   'qatar stars league':{goals:2.95,rho:-0.08,fh:0.46,name:'กาตาร์ สตาร์สลีก',homeAdv:0.54,aliases:['qatar','qsl','กาตาร์']},
   'uae pro league':{goals:3.10,rho:-0.07,fh:0.46,name:'ยูเออี โปรลีก',homeAdv:0.54,aliases:['uae','uae pro','ยูเออี']},
@@ -323,7 +316,6 @@ const LEAGUES={
   'iraqi premier league':{goals:2.60,rho:-0.10,fh:0.45,name:'อิรัก พรีเมียร์',homeAdv:0.54,aliases:['iraq','iraqi league','อิรัก']},
   'iranian pro league':{goals:2.20,rho:-0.13,fh:0.44,name:'อิหร่าน โปรลีก',homeAdv:0.55,aliases:['iran','persian gulf pro','อิหร่าน']},
   'lebanese premier league':{goals:2.55,rho:-0.10,fh:0.45,name:'เลบานอน พรีเมียร์',homeAdv:0.54,aliases:['lebanon','lebanese league','เลบานอน']},
-  /* ===== AMERICAS ===== */
   'mls':{goals:3.12,rho:-0.08,fh:0.46,name:'เมเจอร์ลีกซอกเกอร์',homeAdv:0.56,aliases:['usa','america','สหรัฐ','อเมริกา']},
   'usl championship':{goals:2.85,rho:-0.09,fh:0.46,name:'ยูเอสแอล แชมเปี้ยนชิพ',homeAdv:0.55,aliases:['usl','usl championship','usl champ']},
   'canadian premier league':{goals:2.75,rho:-0.10,fh:0.45,name:'แคนาดา พรีเมียร์',homeAdv:0.54,aliases:['canada','cpl','แคนาดา']},
@@ -344,7 +336,6 @@ const LEAGUES={
   'copa sudamericana':{goals:2.35,rho:-0.12,fh:0.43,name:'ซูดาเมริกานา',homeAdv:0.54,aliases:['sudamericana','copa sudamericana']},
   'concacaf champions league':{goals:2.60,rho:-0.11,fh:0.45,name:'คอนคาคาฟ แชมเปี้ยนส์',homeAdv:0.54,aliases:['concacaf','concacaf champions']},
   'concacaf gold cup':{goals:2.60,rho:-0.11,fh:0.45,name:'โกลด์ คัพ',homeAdv:0.53,aliases:['gold cup','concacaf gold cup']},
-  /* ===== AFRICA ===== */
   'egyptian premier league':{goals:2.10,rho:-0.13,fh:0.44,name:'อียิปต์ พรีเมียร์',homeAdv:0.55,aliases:['egypt','egyptian league','อียิปต์']},
   'moroccan botola':{goals:2.10,rho:-0.14,fh:0.43,name:'โมร็อกโก โบโตลา',homeAdv:0.54,aliases:['morocco','botola pro','โมร็อกโก']},
   'tunisia ligue 1':{goals:2.20,rho:-0.12,fh:0.44,name:'ตูนิเซีย ลีก 1',homeAdv:0.55,aliases:['tunisia','ตูนิเซีย']},
@@ -354,7 +345,6 @@ const LEAGUES={
   'kenyan premier league':{goals:2.15,rho:-0.13,fh:0.43,name:'เคนยา พรีเมียร์',homeAdv:0.55,aliases:['kenya','เคนยา']},
   'caf champions league':{goals:2.30,rho:-0.13,fh:0.43,name:'ซีเอเอฟ แชมเปี้ยนส์',homeAdv:0.55,aliases:['caf champions','caf cl']},
   'afcon':{goals:2.15,rho:-0.13,fh:0.43,name:'แอฟริกา คัพ ออฟ เนชั่นส์',homeAdv:0.52,aliases:['africa cup','africa cup of nations','can','แอฟริกัน คัพ']},
-  /* ===== INTERNATIONAL ===== */
   'champions league':{goals:2.90,rho:-0.08,fh:0.46,name:'แชมเปี้ยนส์ลีก',homeAdv:0.52,aliases:['ucl','cl','ยูฟ่า แชมเปี้ยนส์']},
   'europa league':{goals:2.75,rho:-0.09,fh:0.45,name:'ยูโรปาลีก',homeAdv:0.53,aliases:['uel','el','ยูโรปา']},
   'conference league':{goals:2.70,rho:-0.09,fh:0.45,name:'คอนเฟอเรนซ์ ลีก',homeAdv:0.53,aliases:['uecl','conference','ยูอีซีแอล']},
@@ -364,7 +354,6 @@ const LEAGUES={
   'world cup':{goals:2.65,rho:-0.11,fh:0.44,name:'ฟุตบอลโลก',homeAdv:0.52,aliases:['fifa world cup','world cup 2026','wc','บอลโลก']},
   'world cup qualifier':{goals:2.85,rho:-0.10,fh:0.45,name:'บอลโลก รอบคัดเลือก',homeAdv:0.54,aliases:['world cup qualifiers','wcq','world cup qualifying','รอบคัดเลือก']},
   'afc asian cup':{goals:2.55,rho:-0.11,fh:0.44,name:'เอเชียน คัพ',homeAdv:0.52,aliases:['asian cup','afc asian cup','เอเชียน คัพ']},
-  /* ===== WOMEN'S LEAGUES ===== */
   'wsl':{goals:3.05,rho:-0.09,fh:0.46,name:'วีเมนส์ ซูเปอร์ลีก (อังกฤษ)',homeAdv:0.53,aliases:['womens super league','england women','barclays wsl','women england','womens premier','women premier','หญิงอังกฤษ']},
   'nwsl':{goals:2.85,rho:-0.10,fh:0.45,name:'เอ็นดับบลิวเอสแอล (สหรัฐ)',homeAdv:0.54,aliases:['usa women','national womens soccer league','us women','อเมริกา หญิง']},
   'frauen bundesliga':{goals:3.30,rho:-0.08,fh:0.47,name:'เฟราเอน บุนเดสลีกา (เยอรมัน)',homeAdv:0.55,aliases:['germany women','women bundesliga','เยอรมัน หญิง']},
@@ -386,7 +375,6 @@ const LEAGUES={
   'womens euro':{goals:2.75,rho:-0.10,fh:0.45,name:'ยูโร หญิง',homeAdv:0.52,aliases:['womens euro','uefa womens euro','weuro','ยูโร หญิง']},
   'womens world cup':{goals:2.90,rho:-0.09,fh:0.46,name:'ฟุตบอลโลก หญิง',homeAdv:0.52,aliases:['womens world cup','women world cup','wwc','บอลโลก หญิง']},
   'nwsl challenge cup':{goals:2.90,rho:-0.10,fh:0.45,name:'เอ็นดับบลิวเอสแอล ชาลเลนจ์ คัพ',homeAdv:0.54,aliases:['nwsl challenge cup','challenge cup women']},
-  /* ===== YOUTH LEAGUES ===== */
   'uefa youth league':{goals:3.30,rho:-0.08,fh:0.47,name:'ยูฟ่า ยูธ ลีก (U19)',homeAdv:0.53,aliases:['uefa youth league','youth champions league','u19 champions league','uefa youth','ยูธ ลีก']},
   'premier league 2':{goals:3.40,rho:-0.08,fh:0.47,name:'พรีเมียร์ลีก 2 (U21)',homeAdv:0.54,aliases:['pl2','premier league 2','u21 pl','pl 2','พรีเมียร์ลีก 2']},
   'fa youth cup':{goals:3.40,rho:-0.08,fh:0.47,name:'เอฟเอ ยูธ คัพ',homeAdv:0.54,aliases:['fa youth cup','youth fa cup']},
@@ -406,7 +394,6 @@ const LEAGUES={
   'j league youth':{goals:3.20,rho:-0.08,fh:0.47,name:'เจลีก ยูธ',homeAdv:0.53,aliases:['japan youth','j league youth','j youth','เจลีก ยูธ']},
   'k league youth':{goals:3.05,rho:-0.09,fh:0.46,name:'เคลีก ยูธ (เกาหลี)',homeAdv:0.53,aliases:['korea youth','k league youth','เคลีก ยูธ']},
   'thai youth league':{goals:3.30,rho:-0.08,fh:0.47,name:'ไทย ยูธ ลีก',homeAdv:0.54,aliases:['thai youth','thailand youth','ไทยเยาวชน','เยาวชนไทย','ไทย ยูธ']},
-  /* ===== CUPS ===== */
   'fa cup':{goals:3.10,rho:-0.08,fh:0.47,name:'เอฟเอ คัพ',homeAdv:0.54,aliases:['fa cup','emirates fa cup']},
   'efl cup':{goals:3.05,rho:-0.09,fh:0.46,name:'อีเอฟแอล คัพ',homeAdv:0.54,aliases:['efl cup','league cup','carabao cup']},
   'coppa italia':{goals:2.90,rho:-0.10,fh:0.46,name:'โคปปา อิตาเลีย',homeAdv:0.53,aliases:['coppa italia','italy cup']},
@@ -424,7 +411,6 @@ const LEAGUES={
   'czech republic cup':{goals:2.95,rho:-0.09,fh:0.46,name:'เช็ก คัพ',homeAdv:0.53,aliases:['czech republic cup','czech cup','pohar fas']},
   'croatia cup':{goals:2.85,rho:-0.09,fh:0.46,name:'โครเอเชีย คัพ',homeAdv:0.53,aliases:['croatia cup','croatian cup','hrvatski kup']},
   'denmark cup':{goals:3.00,rho:-0.08,fh:0.46,name:'เดนมาร์ก คัพ',homeAdv:0.54,aliases:['denmark cup','danish cup','dbu pokalen']},
-  /* ===== FRIENDLY ===== */
   'club friendly':{goals:3.20,rho:-0.08,fh:0.46,name:'คลับ เฟรนด์ลี่',homeAdv:0.52,aliases:['club friendly','club friendlies','friendly','friendlies','pre-season','preseason','เฟรนด์ลี่','กระชับมิตร','อุ่นเครื่อง']},
   'international friendly':{goals:2.85,rho:-0.10,fh:0.45,name:'นานาชาติ เฟรนด์ลี่',homeAdv:0.53,aliases:['international friendly','international friendlies','national friendly','int friendly','fifa friendly','กระชับมิตร นานาชาติ']},
   'womens friendly':{goals:3.00,rho:-0.09,fh:0.46,name:'วีเมน เฟรนด์ลี่',homeAdv:0.52,aliases:['womens friendly','women friendly','women friendlies','กระชับมิตร หญิง']},
@@ -460,7 +446,7 @@ function calcConfidence(minute,tShots,tSot,hasL,isF){
   return Math.round(Math.min(95,Math.max(15,c)));
 }
 
-/* ============ EV / KELLY / STAKE ============ */
+/* ===== EV / KELLY / STAKE ===== */
 function bettingMetrics(p, market){
   const margins={'1x2':0.05,'draw':0.07,'ou':0.03,'btts':0.04,'ht':0.04,'next':0.05,'ah':0.04,'score':0.12};
   const m = margins[market]||0.05;
@@ -487,14 +473,13 @@ function pickLine(icon,name,p,market,conf){
     `Stake: ${stakeStr(st)}</span>`;
 }
 
-/* ============ CHAT ============ */
+/* ===== CHAT UI ===== */
 const CHAT_SUGGESTIONS=[
   'ใครจะชนะ?','สกอร์น่าจะเป็น?','Over หรือ Under?','BTTS?',
-  'เดิมพันกลาง?','เดิมพันปลอดภัย?','เดิมพันเสี่ยง?','EV เท่าไหร่?',
-  'kelly?','stake เท่าไหร่?','Over 2.5?','Under 2.5?',
-  'xG?','handicap?','ประตูถัดไป?','ครึ่งแรก?',
-  'แนะนำเดิมพัน?','มั่นใจแค่ไหน?','สรุป','ทำไม?',
-  'ใครนำ?','ใบแดง?','ลีกอะไร?','เกมเปิดไหม?','กลยุทธ์?','วิเคราะห์หน่อย'
+  'เดิมพันกลาง?','เดิมพันปลอดภัย?','เดิมพันเสี่ยง?','EV?','kelly?','stake?',
+  'ครึ่งแรก','ใครนำ HT','สกอร์ HT','BTTS HT','O1.5 HT','xG HT',
+  'ครึ่งหลัง','O0.5 2H','xG 2H','Over 2.5?','Under 2.5?',
+  'xG?','handicap?','ประตูถัดไป?','แนะนำเดิมพัน?','มั่นใจแค่ไหน?','สรุป','ทำไม?'
 ];
 function renderSuggestions(){
   const el=$('chatSuggestions');if(!el)return;
@@ -525,10 +510,12 @@ function answerQuestion(rawQ, d){
   const leader=gDiff>0?d.homeName:gDiff<0?d.awayName:null;
   const confLv=d.conf>=70?'✅ สูง':d.conf>=50?'📊 ปานกลาง':'⚠️ ต่ำ';
 
+  /* HELP */
   if(has('สวัสดี','hello','hi','hey','help','ทำอะไรได้','วิธี','แนะนำตัว','list','รายการ')){
-    return `สวัสดีครับ! 👋 AI v12.5 — ${d.homeName} vs ${d.awayName}\n\n📌 <strong>ถามได้ครบ:</strong>\n• <b>ผล:</b> ใครชนะ · เสมอ · ใครนำ\n• <b>ประตู:</b> OU · BTTS · สกอร์ · ประตูถัดไป\n• <b>เดิมพัน:</b> แนะนำ · ปลอดภัย · กลาง · เสี่ยง\n• <b>EV/Kelly:</b> EV · kelly · stake\n• <b>วิเคราะห์:</b> สรุป · ทำไม · กลยุทธ์\n\n🆕 v12.5: 200+ ลีก + EV/Kelly/Stake ครบ!`;
+    return `สวัสดีครับ! 👋 AI v12.6 — ${d.homeName} vs ${d.awayName}\n\n📌 <strong>ถามได้ครบ:</strong>\n• <b>FT:</b> ใครชนะ · เสมอ · OU · BTTS · สกอร์\n• <b>HT (15+):</b> ครึ่งแรก · ใครนำ HT · สกอร์ HT · BTTS HT · O/U HT ทุกเส้น · xG HT\n• <b>2H:</b> ครึ่งหลัง · O0.5 2H · xG 2H\n• <b>เดิมพัน:</b> แนะนำ · ปลอดภัย · กลาง · เสี่ยง\n• <b>EV/Kelly:</b> EV · kelly · stake\n• <b>อื่นๆ:</b> handicap · ประตูถัดไป · สรุป · ทำไม · กลยุทธ์`;
   }
 
+  /* TEAM INFO */
   if(has('ทีมเหย้า','home team','ชื่อเหย้า')){
     return `🏠 <strong>${d.homeName}</strong>\n• xG: ${d.xgH.toFixed(2)}\n• ยิง: ${d.hShots} (เข้ากรอบ ${d.hSot})\n• สกอร์: ${d.cH}\n• ชนะ: ${P(d.pH)}`;
   }
@@ -536,28 +523,168 @@ function answerQuestion(rawQ, d){
     return `✈️ <strong>${d.awayName}</strong>\n• xG: ${d.xgA.toFixed(2)}\n• ยิง: ${d.aShots} (เข้ากรอบ ${d.aSot})\n• สกอร์: ${d.cA}\n• ชนะ: ${P(d.pA)}`;
   }
   if(has('ลีก','league','รายการ')){
-    if(!d.league) return `🔍 ไม่ได้ระบุลีก — ใช้ค่ากลาง (2.70 ประตู/เกม)\n💡 มี 200+ ลีกให้ค้นหา!`;
+    if(!d.league) return `🔍 ไม่ได้ระบุลีก — ใช้ค่ากลาง\n💡 มี 200+ ลีก!`;
     return `📚 <strong>${d.league.data.name}</strong>\n• xG เฉลี่ย: ${d.league.data.goals.toFixed(2)}/เกม\n• Home adv: ${(d.league.data.homeAdv*100).toFixed(0)}%`;
   }
   if(has('แข','strong','ความแข็ง','ระดับ')){
     const h=Math.max(25,Math.min(95,70-d.ah*12)),a=Math.max(25,Math.min(95,70+d.ah*12));
-    return `💪 <strong>ความแข็ง (จาก AH ${d.ah>0?'+'+d.ah:d.ah}):</strong>\n• ${d.homeName}: <strong>${h.toFixed(0)}</strong>/100\n• ${d.awayName}: <strong>${a.toFixed(0)}</strong>/100\n• ต่าง: ${Math.abs(h-a).toFixed(0)}`;
+    return `💪 <strong>ความแข็ง:</strong>\n• ${d.homeName}: ${h.toFixed(0)}/100\n• ${d.awayName}: ${a.toFixed(0)}/100\n• ต่าง: ${Math.abs(h-a).toFixed(0)}`;
   }
 
+  /* STATUS */
   if(has('นาที','minute','เวลา','ตอนนี้')){
     return `⏱️ <strong>นาทีที่ ${d.minute}</strong>\n• เหลือ: ${d.remaining}\n• สกอร์: ${d.cH}-${d.cA}\n• xG เหลือ: ${tXg.toFixed(2)}`;
   }
   if(has('เหลือ','remaining','กี่นาที')){
     return `⏱️ เหลือ <strong>${d.remaining} นาที</strong>\n• คาดประตูเพิ่ม: ~${tXg.toFixed(2)}\n• Chance มีประตู: ${P(1-Math.exp(-tXg))}`;
   }
-  if(has('สกอร์','score','กี่ลูก')){
+  if(has('สกอร์','score','กี่ลูก')&&!has('ครึ่ง','ht')){
     return `🎯 สกอร์: <strong>${d.homeName} ${d.cH}-${d.cA} ${d.awayName}</strong>\n• นาที ${d.minute}\n• รวม ${d.cH+d.cA} ประตู`;
   }
-  if(has('ใครนำ','leading','นำอยู่')){
+  if(has('ใครนำ','leading','นำอยู่')&&!has('ครึ่ง','ht')){
     if(!leader) return `⚖️ เสมอกัน ${d.cH}-${d.cA}`;
     return `🏆 <strong>${leader} นำ ${d.cH}-${d.cA}</strong> (+${Math.abs(gDiff)})`;
   }
 
+  /* ===== ครึ่งหลัง (2H) — ต้องมาก่อน HT ===== */
+  if(has('ครึ่งหลัง','second half','2h','ครึ่งที่ 2')){
+    if(d.minute<45){
+      return `⏱️ ครึ่งหลังยังไม่เริ่ม (นาที ${d.minute}/45)\n• รอครึ่งแรกจบก่อน\n• ลองถาม "ครึ่งแรก" ดูข้อมูล HT`;
+    }
+    if(d.minute>=90){
+      return `⏱️ เกมจบแล้ว (นาที ${d.minute})`;
+    }
+    const rem2H = 90 - Math.max(d.minute, 45);
+    const xg2H_h = Math.max(0.01, d.xgH - (d.xhXgH||0));
+    const xg2H_a = Math.max(0.01, d.xgA - (d.xhXgA||0));
+    const pNone2H = Math.exp(-xg2H_h - xg2H_a);
+    const pGoal2H = 1 - pNone2H;
+    const p1Plus = pGoal2H;
+    const p2Plus = 1 - pNone2H - (xg2H_h*Math.exp(-xg2H_h-xg2H_a)) - (xg2H_a*Math.exp(-xg2H_h-xg2H_a));
+    let ans = `⏱️ <strong>ครึ่งหลัง (2H):</strong>\n`;
+    ans += `• นาทีที่ ${d.minute} · เหลือ 2H ${rem2H}'\n`;
+    ans += `• xG 2H: ${d.homeName} ${xg2H_h.toFixed(2)} / ${d.awayName} ${xg2H_a.toFixed(2)}\n\n`;
+    ans += `<strong>O/U 2H:</strong>\n`;
+    ans += `• 0.5: O ${P(p1Plus)} / U ${P(pNone2H)}\n`;
+    ans += `• 1.5: O ${P(Math.max(0,p2Plus))} / U ${P(1-Math.max(0,p2Plus))}\n`;
+    ans += `\n💡 เหลือ ${rem2H} นาที — ${pGoal2H>0.6?'มีโอกาสสูงมีประตู':'เกมอาจปิด'}`;
+    return ans;
+  }
+
+  /* ===== ครึ่งแรก (HT) — expanded ===== */
+  if(has('ครึ่งแรก','first half','ht','1h','halftime','จบครึ่ง','htscore')){
+    if(d.minute>=45){
+      return `⏱️ ครึ่งแรกจบแล้ว (นาที ${d.minute})\n• ใช้ "ครึ่งหลัง" ดูข้อมูล 2H แทน`;
+    }
+
+    const rem1H = Math.max(0, 45 - d.minute);
+
+    /* HT Winner */
+    if(has('ใครนำ','ht winner','winner ht','ht win','นำครึ่ง','ทีมไหนนำ','ใครชนะ ht','ผล ht')){
+      const best=Math.max(d.fhH,d.fhD,d.fhA);
+      let ans=`⏱️ <strong>HT Winner (นาที ${d.minute}/45):</strong>\n`;
+      ans+=`• 🏠 ${d.homeName}: <strong>${P(d.fhH)}</strong>\n`;
+      ans+=`• ⚖️ เสมอ: <strong>${P(d.fhD)}</strong>\n`;
+      ans+=`• ✈️ ${d.awayName}: <strong>${P(d.fhA)}</strong>\n\n`;
+      if(best===d.fhH) ans+=`💡 <strong>${d.homeName} นำ HT</strong>`;
+      else if(best===d.fhA) ans+=`💡 <strong>${d.awayName} นำ HT</strong>`;
+      else ans+=`💡 <strong>เสมอ HT</strong> — ไม่มีใครนำ`;
+      return ans;
+    }
+
+    /* HT Score — Top 3 */
+    if(has('สกอร์','score ht','ht score','สกอร์ครึ่ง')){
+      if(!d.fhTopScores||!d.fhTopScores.length){
+        return `⏱️ <strong>xG HT:</strong> ${d.homeName} ${(d.xhXgH||0).toFixed(2)} / ${d.awayName} ${(d.xhXgA||0).toFixed(2)}`;
+      }
+      let ans=`⏱️ <strong>Top 3 สกอร์ครึ่งแรก (HT):</strong>\n`;
+      d.fhTopScores.forEach((s,i)=>{
+        ans+=`${i+1}. <strong>${s.h} - ${s.a}</strong> — ${P(s.p)}\n`;
+      });
+      ans+=`\n<i>สกอร์ปัจจุบัน ${d.cH}-${d.cA} · เหลือ HT ${rem1H}'</i>`;
+      return ans;
+    }
+
+    /* HT BTTS */
+    if(has('btts','bts','ทั้งสอง','ยิงทั้งคู่','both team')){
+      const pBtts1H = d.fhBtts||0;
+      let ans=`⏱️ <strong>BTTS ครึ่งแรก:</strong>\n`;
+      ans+=`• Yes: <strong>${P(pBtts1H)}</strong>\n`;
+      ans+=`• No: <strong>${P(1-pBtts1H)}</strong>\n\n`;
+      if(pBtts1H>0.25) ans+=`💡 มีโอกาส`;
+      else if(pBtts1H>0.10) ans+=`⚖️ ต่ำ`;
+      else ans+=`🚫 ต่ำมาก — ครึ่งแรกสั้น`;
+      return ans;
+    }
+
+    /* HT Next Goal */
+    if(has('ประตูถัดไป','next goal','ใครยิง','ยิงก่อน','first goal')){
+      return `⏱️ <strong>ประตูถัดไป (HT):</strong>\n• 🏠 ${d.homeName}: <strong>${P(d.fhNgH||0)}</strong>\n• 🚫 ไม่มีประตูอีก: <strong>${P(d.fhNgNone||0)}</strong>\n• ✈️ ${d.awayName}: <strong>${P(d.fhNgA||0)}</strong>`;
+    }
+
+    /* HT xG */
+    if(has('xg','คาดหวัง','expected')){
+      return `⏱️ <strong>xG ครึ่งแรก:</strong>\n• ${d.homeName}: <strong>${(d.xhXgH||0).toFixed(2)}</strong>\n• ${d.awayName}: <strong>${(d.xhXgA||0).toFixed(2)}</strong>\n• รวม: <strong>${((d.xhXgH||0)+(d.xhXgA||0)).toFixed(2)}</strong>\n\n<i>เหลือ HT ${rem1H} นาที</i>`;
+    }
+
+    /* HT Confidence */
+    if(has('มั่นใจ','confidence','แม่น')){
+      const htConf = Math.max(15, Math.round(d.conf * 0.7));
+      return `⏱️ <strong>HT Confidence:</strong> ${htConf}%\n• ต่ำกว่า FT เพราะข้อมูลจำกัด\n• นาที ${d.minute} · เหลือ HT ${rem1H}'`;
+    }
+
+    /* HT Tempo */
+    if(has('tempo','จังหวะ','เปิด','ปิด')){
+      const rate = d.minute>0 ? (d.hShots+d.aShots)/d.minute : 0;
+      const lv = rate>0.4?'🔥 เปิด':rate>0.2?'📊 ปกติ':'😴 ปิด';
+      return `⏱️ <strong>Tempo ครึ่งแรก:</strong> ${lv}\n• ยิง/นาที: ${rate.toFixed(2)}\n• รวม ${d.hShots+d.aShots} ครั้งใน ${d.minute}'`;
+    }
+
+    /* HT O/U specific lines */
+    const lineM=q.match(/(\d+(?:\.\d+)?)/);
+    const numLine=lineM?parseFloat(lineM[1]):null;
+    const wantsOver=has('over','สูง','o ');
+    const wantsUnder=has('under','ต่ำ','u ');
+    if(numLine===0.5){
+      if(wantsUnder) return pickLine('🔻','Under 0.5 HT',1-d.fhO05,'ht',d.conf);
+      return pickLine('🔺','Over 0.5 HT',d.fhO05,'ht',d.conf);
+    }
+    if(numLine===1.5){
+      if(wantsUnder) return pickLine('🔻','Under 1.5 HT',1-d.fhO15,'ht',d.conf);
+      return pickLine('🔺','Over 1.5 HT',d.fhO15,'ht',d.conf);
+    }
+    if(numLine===2.5){
+      if(wantsUnder) return pickLine('🔻','Under 2.5 HT',1-d.fhO25,'ht',d.conf);
+      return pickLine('🔺','Over 2.5 HT',d.fhO25,'ht',d.conf);
+    }
+    if(numLine===3.5){
+      return `🔺 Over 3.5 HT: ~0% — เป็นไปได้ยากมาก`;
+    }
+
+    /* HT General summary */
+    let ans=`⏱️ <strong>ครึ่งแรก (HT) — นาที ${d.minute}/45:</strong>\n\n`;
+    ans+=`<strong>1X2 HT:</strong>\n`;
+    ans+=`• 🏠 ${d.homeName}: <strong>${P(d.fhH)}</strong>\n`;
+    ans+=`• ⚖️ เสมอ: <strong>${P(d.fhD)}</strong>\n`;
+    ans+=`• ✈️ ${d.awayName}: <strong>${P(d.fhA)}</strong>\n\n`;
+    ans+=`<strong>O/U HT:</strong>\n`;
+    ans+=`• 0.5: O ${P(d.fhO05)} / U ${P(1-d.fhO05)}\n`;
+    ans+=`• 1.5: O ${P(d.fhO15)} / U ${P(1-d.fhO15)}\n`;
+    ans+=`• 2.5: O ${P(d.fhO25)} / U ${P(1-d.fhO25)}\n\n`;
+    if(d.fhTopScores&&d.fhTopScores.length){
+      ans+=`<strong>Top สกอร์ HT:</strong>\n`;
+      d.fhTopScores.slice(0,2).forEach((s,i)=>{
+        ans+=`${i+1}. ${s.h}-${s.a} (${P(s.p)})\n`;
+      });
+      ans+=`\n`;
+    }
+    ans+=`<strong>xG HT:</strong> ${d.homeName} ${(d.xhXgH||0).toFixed(2)} / ${d.awayName} ${(d.xhXgA||0).toFixed(2)}\n`;
+    ans+=`<i>เหลือ HT ${rem1H} นาที · Confidence ${d.conf}%</i>\n\n`;
+    ans+=`💡 <b>ถามต่อได้:</b> "ใครนำ HT" · "สกอร์ HT" · "O1.5 HT" · "BTTS HT"`;
+    return ans;
+  }
+
+  /* ===== 1X2 FT ===== */
   if(has('ใครชนะ','who win','winner','ทีมไหนชนะ','1x2','ผลจบ','ใครได้')){
     return `🎯 <strong>1X2 FT:</strong>\n${pickLine('🏠',d.homeName+' ชนะ',d.pH,'1x2',d.conf)}\n${pickLine('⚖️','เสมอ',d.pD,'draw',d.conf)}\n${pickLine('✈️',d.awayName+' ชนะ',d.pA,'1x2',d.conf)}`;
   }
@@ -566,16 +693,32 @@ function answerQuestion(rawQ, d){
     return pickLine('⚖️','เสมอ',d.pD,'draw',d.conf)+`\n\n<strong>ระดับ:</strong> ${lv}`;
   }
 
+  /* O/U specific lines FT */
   const lineM=q.match(/(\d+(?:\.\d+)?)/);
   const numLine=lineM?parseFloat(lineM[1]):null;
   const wantsOver=has('over','o ','สูง','ov');
   const wantsUnder=has('under','u ','ต่ำ','un');
 
-  if(numLine===0.5){if(wantsUnder)return pickLine('🔻','Under 0.5 FT',1-d.o05,'ou',d.conf);return pickLine('🔺','Over 0.5 FT',d.o05,'ou',d.conf);}
-  if(numLine===1.5){if(wantsUnder)return pickLine('🔻','Under 1.5 FT',1-d.o15,'ou',d.conf);return pickLine('🔺','Over 1.5 FT',d.o15,'ou',d.conf);}
-  if(numLine===2.5){if(wantsUnder)return pickLine('🔻','Under 2.5 FT',1-d.o25,'ou',d.conf);return pickLine('🔺','Over 2.5 FT',d.o25,'ou',d.conf);}
-  if(numLine===3.5){if(wantsUnder)return pickLine('🔻','Under 3.5 FT',1-d.o35,'ou',d.conf);return pickLine('🔺','Over 3.5 FT',d.o35,'ou',d.conf);}
-  if(numLine===4.5){if(wantsUnder)return pickLine('🔻','Under 4.5 FT',1-d.o45,'ou',d.conf);return pickLine('🔺','Over 4.5 FT',d.o45,'ou',d.conf);}
+  if(numLine===0.5&&!has('ht','1h','ครึ่ง')){
+    if(wantsUnder) return pickLine('🔻','Under 0.5 FT',1-d.o05,'ou',d.conf);
+    return pickLine('🔺','Over 0.5 FT',d.o05,'ou',d.conf);
+  }
+  if(numLine===1.5&&!has('ht','1h','ครึ่ง')){
+    if(wantsUnder) return pickLine('🔻','Under 1.5 FT',1-d.o15,'ou',d.conf);
+    return pickLine('🔺','Over 1.5 FT',d.o15,'ou',d.conf);
+  }
+  if(numLine===2.5&&!has('ht','1h','ครึ่ง')){
+    if(wantsUnder) return pickLine('🔻','Under 2.5 FT',1-d.o25,'ou',d.conf);
+    return pickLine('🔺','Over 2.5 FT',d.o25,'ou',d.conf);
+  }
+  if(numLine===3.5&&!has('ht','1h','ครึ่ง')){
+    if(wantsUnder) return pickLine('🔻','Under 3.5 FT',1-d.o35,'ou',d.conf);
+    return pickLine('🔺','Over 3.5 FT',d.o35,'ou',d.conf);
+  }
+  if(numLine===4.5&&!has('ht','1h','ครึ่ง')){
+    if(wantsUnder) return pickLine('🔻','Under 4.5 FT',1-d.o45,'ou',d.conf);
+    return pickLine('🔺','Over 4.5 FT',d.o45,'ou',d.conf);
+  }
 
   if(has('over','under','สูง','ต่ำ','ประตูรวม','กี่ลูก','o/u','ou')){
     let ans=`📈 <strong>Over/Under FT:</strong>\n\n`;
@@ -589,12 +732,7 @@ function answerQuestion(rawQ, d){
   }
 
   if(has('btts','bts','ทั้งสอง','both team','ยิงทั้งคู่')){
-    return `⚽ <strong>BTTS:</strong>\n${pickLine('✅','BTTS Yes',d.btts,'btts',d.conf)}\n${pickLine('🚫','BTTS No',1-d.btts,'btts',d.conf)}`;
-  }
-
-  if(has('ครึ่งแรก','first half','ht','1h','halftime')){
-    if(d.minute>=45) return `⏱️ ครึ่งแรกจบแล้ว (นาที ${d.minute})`;
-    return `⏱️ <strong>ครึ่งแรก (HT):</strong>\n${pickLine('🏠',d.homeName,d.fhH,'ht',d.conf)}\n${pickLine('⚖️','เสมอ',d.fhD,'ht',d.conf)}\n${pickLine('✈️',d.awayName,d.fhA,'ht',d.conf)}\n\n<strong>O/U 1H:</strong>\n🔺 O1.5: ${P(d.fhO15)} | 🔻 U1.5: ${P(1-d.fhO15)}\n🔺 O2.5: ${P(d.fhO25)} | 🔻 U2.5: ${P(1-d.fhO25)}`;
+    return `⚽ <strong>BTTS (FT):</strong>\n${pickLine('✅','BTTS Yes',d.btts,'btts',d.conf)}\n${pickLine('🚫','BTTS No',1-d.btts,'btts',d.conf)}`;
   }
 
   if(has('สกอร์น่าจะ','score predict','สกอร์จบ','final score','สกอร์','score')){
@@ -608,7 +746,7 @@ function answerQuestion(rawQ, d){
   }
 
   if(has('xg','คาดหวัง','expected')){
-    return `📊 <strong>xG:</strong>\n• ${d.homeName}: ${d.xgH.toFixed(2)}\n• ${d.awayName}: ${d.xgA.toFixed(2)}\n• รวม: <strong>${tXg.toFixed(2)}</strong>`;
+    return `📊 <strong>xG (FT):</strong>\n• ${d.homeName}: ${d.xgH.toFixed(2)}\n• ${d.awayName}: ${d.xgA.toFixed(2)}\n• รวม: <strong>${tXg.toFixed(2)}</strong>`;
   }
 
   if(has('handicap','ราคา','ah','ต่อ','รอง','push')){
@@ -616,7 +754,7 @@ function answerQuestion(rawQ, d){
   }
 
   if(has('ประตูถัดไป','next goal','ใครยิง','ยิงก่อน','first goal')){
-    return `⚽ <strong>ประตูถัดไป:</strong>\n${pickLine('🏠',d.homeName,d.ngH,'next',d.conf)}\n⚪ ไม่มีประตู: ${P(d.ngNone)}\n${pickLine('✈️',d.awayName,d.ngA,'next',d.conf)}`;
+    return `⚽ <strong>ประตูถัดไป (FT):</strong>\n${pickLine('🏠',d.homeName,d.ngH,'next',d.conf)}\n⚪ ไม่มีประตู: ${P(d.ngNone)}\n${pickLine('✈️',d.awayName,d.ngA,'next',d.conf)}`;
   }
 
   if(has('มั่นใจ','confidence','เชื่อถือ','แม่น')){
@@ -667,9 +805,9 @@ function answerQuestion(rawQ, d){
     if(!picks.length){
       const all=[{icon:'🔺',name:'Over 0.5',p:d.o05,mk:'ou'},{icon:'🔺',name:'Over 1.5',p:d.o15,mk:'ou'},{icon:'🏠',name:d.homeName+' ชนะ',p:d.pH,mk:'1x2'},{icon:'✈️',name:d.awayName+' ชนะ',p:d.pA,mk:'1x2'}];
       all.sort((a,b)=>b.p-a.p);picks.push(...all.slice(0,2));
-      let ans=`🛡️ <strong>เดิมพันปลอดภัย (closest available):</strong>\n\n`;
+      let ans=`🛡️ <strong>เดิมพันปลอดภัย:</strong>\n\n`;
       picks.forEach(p=>{ans+=pickLine(p.icon,p.name,p.p,p.mk,d.conf)+'\n';});
-      ans+=`\n<i>⚠️ ไม่มี >65% — เลือกที่สูงสุด ณ ตอนนี้</i>`;return ans;
+      ans+=`\n<i>⚠️ ไม่มี >65% — เลือกที่สูงสุด</i>`;return ans;
     }
     let ans=`🛡️ <strong>เดิมพันปลอดภัย:</strong>\n\n`;
     picks.slice(0,4).forEach(p=>{ans+=pickLine(p.icon,p.name,p.p,p.mk,d.conf)+'\n';});
@@ -703,7 +841,7 @@ function answerQuestion(rawQ, d){
         {icon:'⚽',name:'BTTS Yes',p:d.btts,mk:'btts'}
       ];
       all.sort((a,b)=>a.p-b.p);
-      let ans=`⚠️ <strong>เดิมพันเสี่ยง (odds สูงสุด):</strong>\n\n`;
+      let ans=`⚠️ <strong>เดิมพันเสี่ยง:</strong>\n\n`;
       all.slice(0,3).forEach(p=>{ans+=pickLine(p.icon,p.name,p.p,p.mk,d.conf)+'\n';});
       ans+=`\n<i>*โอกาสต่ำ ผลตอบแทนสูง</i>`;return ans;
     }
@@ -732,7 +870,7 @@ function answerQuestion(rawQ, d){
   }
 
   if(has('ev','expected value','ความคุ้มค่า','คุ้มไหม')){
-    let ans=`📊 <strong>EV (Expected Value) — odds ทั่วไป:</strong>\n\n`;
+    let ans=`📊 <strong>EV (Expected Value):</strong>\n\n`;
     const lines=[
       {icon:'🏠',name:d.homeName+' ชนะ',p:d.pH,mk:'1x2'},
       {icon:'⚖️',name:'เสมอ',p:d.pD,mk:'draw'},
@@ -748,12 +886,12 @@ function answerQuestion(rawQ, d){
       ans+=`${l.icon} ${l.name} (${P(l.p)}) ${evTag}\n`;
       ans+=`<span class="metric-line">Fair: <b>${m.fair}</b> | Typical: <b>${m.bookie}</b> | EV: <b>${m.ev}%</b></span>\n\n`;
     });
-    ans+=`<i>📌 EV ติดลบ = bookmaker margin (~3-7%)\n💡 +EV ทำได้เมื่อเจอ odds ดีกว่า Fair ในตลาดจริง</i>`;
+    ans+=`<i>📌 EV ติดลบ = bookmaker margin (~3-7%)\n💡 +EV ทำได้เมื่อเจอ odds ดีกว่า Fair</i>`;
     return ans;
   }
 
   if(has('kelly','เคลลี่')){
-    let ans=`🎲 <strong>Kelly Criterion — % ของ bankroll:</strong>\n\n`;
+    let ans=`🎲 <strong>Kelly Criterion:</strong>\n\n`;
     const lines=[
       {icon:'🏠',name:d.homeName+' ชนะ',p:d.pH,mk:'1x2'},
       {icon:'⚖️',name:'เสมอ',p:d.pD,mk:'draw'},
@@ -769,12 +907,12 @@ function answerQuestion(rawQ, d){
       ans+=`${l.icon} ${l.name} (${P(l.p)}) ${tag}\n`;
       ans+=`<span class="metric-line">Kelly: <b>${m.kelly}%</b> | Stake: <b>${stakeStr(calcStake(l.p,d.conf))}</b></span>\n\n`;
     });
-    ans+=`<i>📌 Kelly = (odds × p - 1) / (odds - 1)\nกับ odds ทั่วไป Kelly มักเป็น 0 (bookmaker ได้เปรียบ)\n💡 ใช้ "Fair" เป็น break-even</i>`;
+    ans+=`<i>📌 Kelly = (odds × p - 1) / (odds - 1)\nกับ odds ทั่วไป Kelly มักเป็น 0</i>`;
     return ans;
   }
 
-  if(has('stake','สเตค','จำนวน','units','ยูนิท','1-5')){
-    let ans=`💰 <strong>Stake แนะนำ (1-5 units):</strong>\n\n`;
+  if(has('stake','สเตค','จำนวน','units','ยูนิท')){
+    let ans=`💰 <strong>Stake (1-5 units):</strong>\n\n`;
     const lines=[
       {icon:'🏠',name:d.homeName+' ชนะ',p:d.pH,mk:'1x2'},
       {icon:'⚖️',name:'เสมอ',p:d.pD,mk:'draw'},
@@ -782,8 +920,7 @@ function answerQuestion(rawQ, d){
       {icon:'🔺',name:'Over 2.5',p:d.o25,mk:'ou'},
       {icon:'🔻',name:'Under 2.5',p:1-d.o25,mk:'ou'},
       {icon:'⚽',name:'BTTS Yes',p:d.btts,mk:'btts'},
-      {icon:'🚫',name:'BTTS No',p:1-d.btts,mk:'btts'},
-      {icon:'🎯',name:'สกอร์ Top 1',p:d.topScores&&d.topScores[0]?d.topScores[0].p:0,mk:'score'}
+      {icon:'🚫',name:'BTTS No',p:1-d.btts,mk:'btts'}
     ];
     lines.forEach(l=>{
       const s=calcStake(l.p,d.conf);
@@ -832,7 +969,7 @@ function answerQuestion(rawQ, d){
     return `📋 <strong>สรุป:</strong>\n• ${d.homeName} <strong>${d.cH}-${d.cA}</strong> ${d.awayName}\n• นาที ${d.minute} เหลือ ${d.remaining}\n• xG: ${d.xgH.toFixed(2)} vs ${d.xgA.toFixed(2)}\n• 1X2: ${P(d.pH)}/${P(d.pD)}/${P(d.pA)}\n• O2.5: ${P(d.o25)} · BTTS: ${P(d.btts)}\n• Confidence ${d.conf}%`;
   }
 
-  return `🤔 ไม่เข้าใจ "${rawQ}"\n\n📌 ลอง:\n• "ใครชนะ" · "สกอร์"\n• "เดิมพันกลาง" · "ปลอดภัย" · "เสี่ยง"\n• "EV" · "kelly" · "stake"\n• "O2.5" · "U2.5" · "BTTS"\n• "ประตูถัดไป" · "ครึ่งแรก" · "สรุป"`;
+  return `🤔 ไม่เข้าใจ "${rawQ}"\n\n📌 ลอง:\n• "ใครชนะ" · "สกอร์"\n• "ครึ่งแรก" · "ใครนำ HT" · "O1.5 HT"\n• "ครึ่งหลัง" · "O0.5 2H"\n• "เดิมพันกลาง" · "ปลอดภัย" · "เสี่ยง"\n• "EV" · "kelly" · "stake"\n• "ประตูถัดไป" · "สรุป"`;
 }
 
 function predict(){
@@ -921,15 +1058,28 @@ function predict(){
   const totalEff=eff1H+eff2H;
   const xg1H_h=totalEff>0?xgH*eff1H/totalEff:0;
   const xg1H_a=totalEff>0?xgA*eff1H/totalEff:0;
+
+  /* Patch A: HT data + HT Top scores + HT next goal + HT BTTS */
   let fhH=0,fhD=0,fhA=0,fh05=0,fh15=0,fh25=0;
+  let fhScoreArr=[];
   if(rem1H>0&&totalEff>0){
-    const g1=buildGrid(xg1H_h,xg1H_a,rho,6);const curTot=cH+cA;
+    const g1=buildGrid(xg1H_h,xg1H_a,rho,8);const curTot=cH+cA;
     for(let h=0;h<g1.N;h++)for(let a=0;a<g1.N;a++){
       const p=g1.probs[h*g1.N+a];const fh=cH+h,fa=cA+a,tot=curTot+h+a;
       if(fh>fa)fhH+=p;else if(fh===fa)fhD+=p;else fhA+=p;
       if(tot>=1)fh05+=p;if(tot>=2)fh15+=p;if(tot>=3)fh25+=p;
+      if(h<4&&a<4) fhScoreArr.push({h:fh,a:fa,p});
     }
   }
+  fhScoreArr.sort((a,b)=>b.p-a.p);
+  const fhTop = fhScoreArr.slice(0,3);
+  const pNone1H = Math.exp(-xg1H_h - xg1H_a);
+  const pGoal1H = 1 - pNone1H;
+  const total1H = xg1H_h + xg1H_a;
+  const fhNgH_p = total1H>0 ? (xg1H_h/total1H)*pGoal1H : 0;
+  const fhNgA_p = total1H>0 ? (xg1H_a/total1H)*pGoal1H : 0;
+  const fhBtts_p = (1-Math.exp(-xg1H_h))*(1-Math.exp(-xg1H_a));
+
   const pNone=Math.exp(-xgH-xgA);
   const totalXg=xgH+xgA;
   const pGoal=1-pNone;
@@ -968,10 +1118,14 @@ function predict(){
     topEl.appendChild(div);
   });
 
+  /* Patch B: fields ครบ */
   window._matchData={minute,remaining,cH,cA,hShots,aShots,hSot,aSot,redH,redA,ah,
     homeName,awayName,league,isFriendly,hXgObs,aXgObs,xgH,xgA,pH,pD,pA,btts,o05,o15,o25,o35,o45,
-    fhH,fhD,fhA,fhO05:fh05,fhO15:fh15,fhO25:fh25,ngH,ngNone:pNone,ngA,ahRes,conf,topScores:scoreArr};
-  addChatMessage(`✅ อัปเดตข้อมูลแล้ว — ${homeName} ${cH}-${cA} ${awayName} นาที ${minute}' (${Object.keys(LEAGUES).length} ลีกโหลด)`, 'system');
+    fhH,fhD,fhA,fhO05:fh05,fhO15:fh15,fhO25:fh25,ngH,ngNone:pNone,ngA,ahRes,conf,topScores:scoreArr,
+    fhTopScores:fhTop, xhXgH:xg1H_h, xhXgA:xg1H_a,
+    fhNgH:fhNgH_p, fhNgA:fhNgA_p, fhNgNone:pNone1H, fhBtts:fhBtts_p};
+
+  addChatMessage(`✅ อัปเดตข้อมูลแล้ว — ${homeName} ${cH}-${cA} ${awayName} นาที ${minute}' (${Object.keys(LEAGUES).length} ลีก · HT + 2H พร้อม)`, 'system');
 }
 
 function resetInputs(){
@@ -980,12 +1134,12 @@ function resetInputs(){
   $('red_home').value=0;$('red_away').value=0;$('handicapSelect').value='0';
   show('results',false);show('empty',true);window._matchData=null;
   const cm=$('chatMessages');
-  if(cm) cm.innerHTML='<div class="chat-msg ai">👋 สวัสดีครับ! v12.5 · 200+ ลีก · EV/Kelly/Stake ครบ</div>';
+  if(cm) cm.innerHTML='<div class="chat-msg ai">👋 สวัสดีครับ! v12.6 · 200+ ลีก · HT/2H · EV/Kelly/Stake</div>';
 }
 
 populateLeagues();
 renderSuggestions();
-console.log('✅ JackAI v12.5 loaded — Leagues:', Object.keys(LEAGUES).length);
+console.log('✅ JackAI v12.6 loaded — Leagues:', Object.keys(LEAGUES).length);
 </script>
 </body>
 </html>
