@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v12.7 Precision + 200+ Leagues + HT Q&A + Stoppage + Corners + EV/Kelly</title>
+<title>JackAI Scanner v12.8 — O/U 1H 0.5-3.5 · FT 0.5-7.5 · Teams AI</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{
@@ -62,11 +62,10 @@ input::placeholder{color:#94a3b8;font-weight:400}
 .ou-pct{text-align:center;padding:5px 4px;border-radius:6px;font-weight:900;font-size:.76rem;border:1.5px solid}
 .ou-pct.over{background:#fef3c7;color:#92400e;border-color:#fcd34d}
 .ou-pct.under{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
-.ou-pct.finished{background:#f1f5f9;color:#64748b;border-color:#e2e8f0;font-weight:700;font-size:.68rem}
 .ou-pct.corner-o{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
 .ou-pct.corner-u{background:#fce7f3;color:#9d174d;border-color:#f9a8d4}
 .chat-card{background:linear-gradient(145deg,#f0f9ff 0%,#f0fdf4 100%);border:2px solid #0284c7 !important;position:relative}
-.chat-card::before{content:'💬 Q&A HT+2H v12.7';position:absolute;top:-10px;right:14px;background:#0284c7;color:#fff;font-size:.55rem;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.chat-card::before{content:'💬 Q&A HT+2H v12.8';position:absolute;top:-10px;right:14px;background:#0284c7;color:#fff;font-size:.55rem;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
 .chat-messages{max-height:440px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:180px;border:1px solid #e2e8f0}
 .chat-msg{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-size:.78rem;line-height:1.55;max-width:92%;word-wrap:break-word;animation:fadeIn .25s}
 .chat-msg.user{background:#2563eb;color:#fff;margin-left:auto;border-bottom-right-radius:3px}
@@ -84,23 +83,34 @@ input::placeholder{color:#94a3b8;font-weight:400}
 .metric-line{display:block;font-size:.7rem;color:#475569;margin-top:2px;font-family:'Courier New',monospace}
 .metric-line b{color:#0284c7}
 .extra-time-info{font-size:.68rem;color:var(--purple);font-weight:700;background:var(--purple-bg);padding:3px 8px;border-radius:8px;display:inline-block;margin-top:6px}
-.sec-divider{font-size:.6rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 6px;padding-top:8px;border-top:1px dashed var(--line)}
 </style>
 </head>
 <body>
 
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v12.7 · 200+ LIG · HT/2H · Corners · Stoppage · EV/Kelly</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v12.8 · O/U 1H 0.5-3.5 · FT 0.5-7.5 · Teams AI</span></div></nav>
 
 <main>
   <div>
     <div class="card">
       <h5>📋 ข้อมูลการแข่งขัน</h5>
       <div class="row r2">
-        <div><label>🏠 ทีมเหย้า</label><input id="home_name" placeholder="Home"></div>
-        <div><label>✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
+        <div>
+          <label>🏠 ทีมเหย้า</label>
+          <div style="display:flex;gap:4px">
+            <input id="home_name" placeholder="Home">
+            <button onclick="autoFillTeam('home')" title="AI ประเมินจากชื่อทีม" style="padding:0 8px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button>
+          </div>
+        </div>
+        <div>
+          <label>✈️ ทีมเยือน</label>
+          <div style="display:flex;gap:4px">
+            <input id="away_name" placeholder="Away">
+            <button onclick="autoFillTeam('away')" title="AI ประเมินจากชื่อทีม" style="padding:0 8px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button>
+          </div>
+        </div>
       </div>
       <div class="row">
-        <div><label>🔍 ลีก (พิมพ์ค้นหา 200+ ลีก)</label><input id="leagueSearch" list="leagueList" placeholder="เช่น thai, wsl, u19, cyprus, serbian..."><datalist id="leagueList"></datalist></div>
+        <div><label>🔍 ลีก (พิมพ์ค้นหา 200+ ลีก)</label><input id="leagueSearch" list="leagueList" placeholder="เช่น thai, wsl, u19, slovenia..."><datalist id="leagueList"></datalist></div>
       </div>
       <div class="row">
         <div><label>Asian Handicap (ใช้คำนวณความแข็งทีมอัตโนมัติ)</label>
@@ -140,7 +150,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
       </div>
       <button class="btn-predict" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
       <button class="btn-reset" onclick="resetInputs()">↻ รีเซ็ต</button>
-      <div class="hint">* 200+ ลีก · AH strength auto · SOT ว่าง = Shots × 0.35 · Corners auto-rate จากลีก</div>
+      <div class="hint">* O/U 1H 0.5–3.5 · FT 0.5–7.5 · Teams AI · 200+ ลีก</div>
     </div>
   </div>
 
@@ -156,11 +166,11 @@ input::placeholder{color:#94a3b8;font-weight:400}
     <div class="card chat-card">
       <h6>💬 ถาม-ตอบ AI (Q&A + HT/2H + Corners + Stoppage + EV/Kelly/Stake)</h6>
       <div id="chatMessages" class="chat-messages">
-        <div class="chat-msg ai">👋 สวัสดีครับ! v12.7 — 200+ ลีก · HT 15+ · 2H · Corners · Stoppage · EV/Kelly/Stake<br>ลองถาม "ครึ่งแรก", "ใครนำ HT", "O1.5 HT", "เตะมุม", "O9.5 corners", "ทดเวลา", "EV", "kelly"</div>
+        <div class="chat-msg ai">👋 สวัสดีครับ! v12.8 — O/U 1H 0.5–3.5 · FT 0.5–7.5 · Teams AI<br>ลองถาม "O3.5 HT", "O5.5", "O6.5", "O7.5", "Under 5.5", "EV", "kelly"</div>
       </div>
       <div class="chat-suggestions" id="chatSuggestions"></div>
       <div class="chat-input-row">
-        <input id="chatInput" placeholder="ถาม เช่น ครึ่งแรก, เตะมุม, O9.5 corners, ทดเวลา, EV" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
+        <input id="chatInput" placeholder="ถาม เช่น O3.5 HT, O5.5, Under 6.5, EV" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
         <button onclick="sendChat()">ส่ง ➤</button>
       </div>
     </div>
@@ -192,6 +202,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
           <div class="ou-num">0.5</div><div class="ou-pct over" id="fhO05">-</div><div class="ou-pct under" id="fhU05">-</div>
           <div class="ou-num">1.5</div><div class="ou-pct over" id="fhO15">-</div><div class="ou-pct under" id="fhU15">-</div>
           <div class="ou-num">2.5</div><div class="ou-pct over" id="fhO25">-</div><div class="ou-pct under" id="fhU25">-</div>
+          <div class="ou-num">3.5</div><div class="ou-pct over" id="fhO35">-</div><div class="ou-pct under" id="fhU35">-</div>
         </div>
       </div>
       <div class="card">
@@ -203,6 +214,9 @@ input::placeholder{color:#94a3b8;font-weight:400}
           <div class="ou-num">2.5</div><div class="ou-pct over" id="ftO25">-</div><div class="ou-pct under" id="ftU25">-</div>
           <div class="ou-num">3.5</div><div class="ou-pct over" id="ftO35">-</div><div class="ou-pct under" id="ftU35">-</div>
           <div class="ou-num">4.5</div><div class="ou-pct over" id="ftO45">-</div><div class="ou-pct under" id="ftU45">-</div>
+          <div class="ou-num">5.5</div><div class="ou-pct over" id="ftO55">-</div><div class="ou-pct under" id="ftU55">-</div>
+          <div class="ou-num">6.5</div><div class="ou-pct over" id="ftO65">-</div><div class="ou-pct under" id="ftU65">-</div>
+          <div class="ou-num">7.5</div><div class="ou-pct over" id="ftO75">-</div><div class="ou-pct under" id="ftU75">-</div>
         </div>
       </div>
     </div>
@@ -241,15 +255,15 @@ input::placeholder{color:#94a3b8;font-weight:400}
   <div id="empty" class="card" style="text-align:center;padding:40px 20px">
     <div style="font-size:2.5rem;opacity:.35">🧠</div>
     <div style="color:var(--muted);margin-top:10px;font-weight:600">กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"</div>
-    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">200+ ลีก · HT 15+ · 2H · Corners · Stoppage · EV + Kelly + Stake</div>
+    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">O/U 1H 0.5–3.5 · FT 0.5–7.5 · Teams AI · EV + Kelly + Stake</div>
   </div>
 </main>
 
 <script>
 /* ============================================================
-   JACKAI SCANNER v12.7
-   - Stoppage time (HT/FT)
-   - Corners (HT/FT) with league-based rates
+   JACKAI SCANNER v12.8
+   - O/U 1H 0.5-3.5 · FT 0.5-7.5
+   - Teams AI (auto-fill)
    ============================================================ */
 
 const $ = id => document.getElementById(id);
@@ -269,7 +283,6 @@ function poissonCDF(l, k) {
   return sum;
 }
 function overLineProb(lambda, current, line) {
-  // P(total > line) = P(Poisson(lambda) >= ceil(line) - current)
   const need = Math.ceil(line) - current;
   if (need <= 0) return 1;
   return 1 - poissonCDF(lambda, need - 1);
@@ -293,6 +306,22 @@ function buildGrid(xgH, xgA, rho, cap=14) {
   }
   if (tot > 0) { const inv = 1 / tot; for (let i = 0; i < probs.length; i++) probs[i] *= inv; }
   return { probs, N };
+}
+
+function strengthToMult(s) { return clamp(Math.pow(1.022, s - 70), 0.35, 2.8); }
+function shotsToXg(shots, sot) { return sot * 0.28 + Math.max(0, shots - sot) * 0.035; }
+function calcConfidence(minute, tShots, tSot, hasL, isF) {
+  let c = 20;
+  c += Math.min(22, minute * 0.28);
+  c += Math.min(28, tShots * 1.6);
+  if (tShots > 0) c += Math.min(10, (tSot / tShots) * 15);
+  if (hasL) c += 5;
+  if (isF) c -= 10;
+  return Math.round(clamp(c, 15, 95));
+}
+function leagueCornerRate(league) {
+  const g = league ? league.data.goals : 2.70;
+  return clamp(g * 3.8, 8, 14);
 }
 
 /* ===== LEAGUES DB ===== */
@@ -319,7 +348,7 @@ const LEAGUES = {
   'czech first league':{goals:2.65,rho:-0.10,fh:0.45,name:'เช็ก เฟิสต์ ลีก',homeAdv:0.54,aliases:['czech first league','czech liga 1','fortuna liga','cze first','เช็ก']},
   'slovak super liga':{goals:2.65,rho:-0.10,fh:0.45,name:'สโลวาเกีย ซูเปอร์ลีกา',homeAdv:0.54,aliases:['slovakia','fortuna liga sk','สโลวาเกีย']},
   'hungarian nb i':{goals:2.70,rho:-0.10,fh:0.45,name:'ฮังการี เอ็นบี 1',homeAdv:0.54,aliases:['hungary','nb i','otp bank liga','ฮังการี']},
-  'slovenian prvaliga':{goals:2.70,rho:-0.10,fh:0.45,name:'สโลวีเนีย ปรวาลีกา',homeAdv:0.54,aliases:['slovenia','prvaliga','1.snl','สโลวีเนีย']},
+  'slovenian prvaliga':{goals:2.70,rho:-0.10,fh:0.45,name:'สโลวีเนีย ลีกา 1',homeAdv:0.54,aliases:['slovenia','prvaliga','1.snl','สโลวีเนีย','สโลวีเนีย ลีกา 1','slovenia liga 1','slovenian liga 1','liga 1 slovenia']},
   'croatian hnl':{goals:2.60,rho:-0.11,fh:0.45,name:'โครเอเชีย เอชเอ็นแอล',homeAdv:0.55,aliases:['croatia hnl','hnl','croatian first league','โครเอเชีย']},
   'serbian super liga':{goals:2.65,rho:-0.10,fh:0.45,name:'เซอร์เบีย ซูเปอร์ลีกา',homeAdv:0.54,aliases:['serbia','super liga srbije','เซอร์เบีย']},
   'bosnian premier league':{goals:2.55,rho:-0.10,fh:0.45,name:'บอสเนีย พรีเมียร์',homeAdv:0.54,aliases:['bosnia','premijer liga bih','บอสเนีย']},
@@ -434,7 +463,6 @@ const LEAGUES = {
   'womens fa cup':{goals:3.30,rho:-0.08,fh:0.47,name:'วีเมนส์ เอฟเอ คัพ',homeAdv:0.54,aliases:['womens fa cup','england women cup']},
   'womens euro':{goals:2.75,rho:-0.10,fh:0.45,name:'ยูโร หญิง',homeAdv:0.52,aliases:['womens euro','uefa womens euro','weuro','ยูโร หญิง']},
   'womens world cup':{goals:2.90,rho:-0.09,fh:0.46,name:'ฟุตบอลโลก หญิง',homeAdv:0.52,aliases:['womens world cup','women world cup','wwc','บอลโลก หญิง']},
-  'nwsl challenge cup':{goals:2.90,rho:-0.10,fh:0.45,name:'เอ็นดับบลิวเอสแอล ชาลเลนจ์ คัพ',homeAdv:0.54,aliases:['nwsl challenge cup','challenge cup women']},
   'uefa youth league':{goals:3.30,rho:-0.08,fh:0.47,name:'ยูฟ่า ยูธ ลีก (U19)',homeAdv:0.53,aliases:['uefa youth league','youth champions league','u19 champions league','uefa youth','ยูธ ลีก']},
   'premier league 2':{goals:3.40,rho:-0.08,fh:0.47,name:'พรีเมียร์ลีก 2 (U21)',homeAdv:0.54,aliases:['pl2','premier league 2','u21 pl','pl 2','พรีเมียร์ลีก 2']},
   'fa youth cup':{goals:3.40,rho:-0.08,fh:0.47,name:'เอฟเอ ยูธ คัพ',homeAdv:0.54,aliases:['fa youth cup','youth fa cup']},
@@ -477,6 +505,48 @@ const LEAGUES = {
   'youth friendly':{goals:3.30,rho:-0.08,fh:0.47,name:'ยูธ เฟรนด์ลี่',homeAdv:0.52,aliases:['youth friendly','youth friendlies','u19 friendly','u21 friendly','u23 friendly','กระชับมิตร เยาวชน']}
 };
 
+/* ===== TEAMS DB ===== */
+const TEAMS = {
+  'man city':{name:'Manchester City',league:'premier league',str:92,xgFor:2.35,xgAg:0.95,corners:6.8,aliases:['manchester city','แมนเชสเตอร์ ซิตี้','แมนซิตี้','mancity']},
+  'arsenal':{name:'Arsenal',league:'premier league',str:88,xgFor:2.10,xgAg:1.05,corners:6.5,aliases:['อาร์เซนอล','อาร์เซน่อล','ปืนใหญ่']},
+  'liverpool':{name:'Liverpool',league:'premier league',str:88,xgFor:2.15,xgAg:1.10,corners:6.9,aliases:['ลิเวอร์พูล','หงส์แดง','lfc']},
+  'man utd':{name:'Manchester United',league:'premier league',str:80,xgFor:1.65,xgAg:1.35,corners:5.9,aliases:['manchester united','แมนยู','แมนเชสเตอร์ ยูไนเต็ด','mu']},
+  'chelsea':{name:'Chelsea',league:'premier league',str:82,xgFor:1.80,xgAg:1.25,corners:6.2,aliases:['เชลซี','สิงห์บลู']},
+  'tottenham':{name:'Tottenham',league:'premier league',str:80,xgFor:1.75,xgAg:1.40,corners:6.0,aliases:['สเปอร์','ท็อตแนม','spurs']},
+  'newcastle':{name:'Newcastle',league:'premier league',str:79,xgFor:1.70,xgAg:1.30,corners:6.1,aliases:['นิวคาสเซิล','สาลิกา']},
+  'aston villa':{name:'Aston Villa',league:'premier league',str:78,xgFor:1.65,xgAg:1.35,corners:5.8,aliases:['แอสตัน วิลลา','วิลลา']},
+  'real madrid':{name:'Real Madrid',league:'la liga',str:92,xgFor:2.30,xgAg:0.95,corners:6.6,aliases:['เรอัล มาดริด','ราชันชุดขาว','madrid']},
+  'barcelona':{name:'Barcelona',league:'la liga',str:88,xgFor:2.20,xgAg:1.05,corners:6.8,aliases:['บาร์เซโลนา','บาร์ซ่า','บาร์ซา','barca']},
+  'atletico madrid':{name:'Atletico Madrid',league:'la liga',str:84,xgFor:1.75,xgAg:1.00,corners:5.5,aliases:['แอตเลติโก','แอตมาดริด','atletico']},
+  'bayern':{name:'Bayern Munich',league:'bundesliga',str:93,xgFor:2.60,xgAg:0.90,corners:7.1,aliases:['บาเยิร์น','บาเยิร์น มิวนิค','bayern munich']},
+  'dortmund':{name:'Borussia Dortmund',league:'bundesliga',str:84,xgFor:2.00,xgAg:1.20,corners:6.3,aliases:['ดอร์ทมุนด์','ดอร์ทมุนท์','bvb']},
+  'leverkusen':{name:'Bayer Leverkusen',league:'bundesliga',str:85,xgFor:2.10,xgAg:1.05,corners:6.4,aliases:['เลเวอร์คูเซน','ไบเออร์']},
+  'inter':{name:'Inter Milan',league:'serie a',str:87,xgFor:2.00,xgAg:0.95,corners:6.2,aliases:['อินเตอร์','อินเตอร์ มิลาน','inter milan','งูใหญ่']},
+  'ac milan':{name:'AC Milan',league:'serie a',str:83,xgFor:1.75,xgAg:1.15,corners:6.0,aliases:['เอซี มิลาน','มิลาน','milan']},
+  'juventus':{name:'Juventus',league:'serie a',str:82,xgFor:1.60,xgAg:1.00,corners:5.7,aliases:['ยูเวนตุส','ยูเว่','ม้าลาย','juve']},
+  'napoli':{name:'Napoli',league:'serie a',str:82,xgFor:1.70,xgAg:1.10,corners:5.9,aliases:['นาโปลี']},
+  'psg':{name:'Paris Saint-Germain',league:'ligue 1',str:91,xgFor:2.40,xgAg:0.90,corners:6.9,aliases:['ปารีส แซงต์ แชร์กแมง','ปารีส','paris']},
+  'marseille':{name:'Marseille',league:'ligue 1',str:78,xgFor:1.60,xgAg:1.30,corners:5.8,aliases:['มาร์กเซย','มาร์เซย์']},
+  'lyon':{name:'Lyon',league:'ligue 1',str:76,xgFor:1.55,xgAg:1.35,corners:5.7,aliases:['ลียง']},
+  'buriram':{name:'Buriram United',league:'thai league',str:80,xgFor:2.05,xgAg:0.95,corners:6.5,aliases:['บุรีรัมย์','บุรีรัมย์ ยูไนเต็ด','ปราสาทสายฟ้า']},
+  'bangkok united':{name:'Bangkok United',league:'thai league',str:76,xgFor:1.70,xgAg:1.15,corners:6.0,aliases:['แบงค็อก ยูไนเต็ด','แบงคอก','ทรู แบงค็อก','แท็กซี่']},
+  'muangthong':{name:'Muangthong United',league:'thai league',str:72,xgFor:1.55,xgAg:1.35,corners:5.8,aliases:['เมืองทอง','เมืองทอง ยูไนเต็ด','กิเลนผยอง']},
+  'chonburi':{name:'Chonburi',league:'thai league',str:68,xgFor:1.35,xgAg:1.45,corners:5.5,aliases:['ชลบุรี','ฉลามชล']},
+  'port fc':{name:'Port FC',league:'thai league',str:70,xgFor:1.50,xgAg:1.40,corners:5.6,aliases:['การท่าเรือ','การท่าเรือ เอฟซี','สิงห์เจ้าท่า']},
+  'bg pathum':{name:'BG Pathum United',league:'thai league',str:71,xgFor:1.55,xgAg:1.35,corners:5.7,aliases:['บีจี ปทุม','บีจี','ปทุม united']},
+  'al hilal':{name:'Al Hilal',league:'saudi pro league',str:86,xgFor:2.20,xgAg:1.00,corners:6.4,aliases:['อัล ฮิลาล','ฮิลาล']},
+  'al nassr':{name:'Al Nassr',league:'saudi pro league',str:84,xgFor:2.10,xgAg:1.10,corners:6.2,aliases:['อัล นาสเซอร์','นาสเซอร์']},
+  'al ittihad':{name:'Al Ittihad',league:'saudi pro league',str:83,xgFor:2.00,xgAg:1.10,corners:6.1,aliases:['อัล อิตติฮัด']},
+  'al ahli':{name:'Al Ahli',league:'saudi pro league',str:80,xgFor:1.85,xgAg:1.20,corners:6.0,aliases:['อัล อาห์ลี']},
+  'yokohama fm':{name:'Yokohama F. Marinos',league:'j1 league',str:76,xgFor:1.70,xgAg:1.25,corners:6.0,aliases:['โยโกฮามา','มารินอส']},
+  'kawasaki':{name:'Kawasaki Frontale',league:'j1 league',str:75,xgFor:1.65,xgAg:1.25,corners:6.1,aliases:['คาวาซากิ','ฟรอนตาเล']},
+  'ulsan':{name:'Ulsan Hyundai',league:'k league 1',str:76,xgFor:1.65,xgAg:1.15,corners:5.9,aliases:['อุลซาน','ฮุนได']},
+  'jeonbuk':{name:'Jeonbuk Hyundai',league:'k league 1',str:75,xgFor:1.60,xgAg:1.20,corners:5.8,aliases:['ชอนบุก','จอนบุก']},
+  'arsenal w':{name:'Arsenal WFC',league:'wsl',str:82,xgFor:2.00,xgAg:1.05,corners:6.2,aliases:['arsenal women','อาร์เซนอล หญิง']},
+  'chelsea w':{name:'Chelsea WFC',league:'wsl',str:85,xgFor:2.20,xgAg:0.95,corners:6.4,aliases:['chelsea women','เชลซี หญิง']},
+  'man city w':{name:'Man City WFC',league:'wsl',str:81,xgFor:1.95,xgAg:1.10,corners:6.1,aliases:['man city women','แมนซิตี้ หญิง']},
+};
+
 function findLeague(q) {
   q = (q || '').toLowerCase().trim(); if (!q) return null;
   for (const [k, d] of Object.entries(LEAGUES)) {
@@ -490,6 +560,59 @@ function findLeague(q) {
   }
   return null;
 }
+
+function findTeam(q) {
+  q = (q || '').toLowerCase().trim(); if (!q) return null;
+  for (const [k, t] of Object.entries(TEAMS)) {
+    if (k === q) return { key: k, data: t };
+    if (t.name && t.name.toLowerCase() === q) return { key: k, data: t };
+    if (t.aliases && t.aliases.some(a => a.toLowerCase() === q)) return { key: k, data: t };
+  }
+  for (const [k, t] of Object.entries(TEAMS)) {
+    if (k.includes(q) || q.includes(k)) return { key: k, data: t };
+    if (t.name && (t.name.toLowerCase().includes(q) || q.includes(t.name.toLowerCase()))) return { key: k, data: t };
+    if (t.aliases && t.aliases.some(a => a.toLowerCase().includes(q) || q.includes(a.toLowerCase()))) return { key: k, data: t };
+  }
+  return null;
+}
+
+function autoFillTeam(side) {
+  const nameInput = $(side + '_name');
+  const nameVal = nameInput?.value?.trim();
+  if (!nameVal) { alert('กรอกชื่อทีมก่อนครับ'); return; }
+  const t = findTeam(nameVal);
+  if (!t) {
+    alert(`❌ ไม่พบ "${nameVal}" ในฐานข้อมูลทีม\n\n💡 เพิ่มทีมได้ที่ object TEAMS ในโค้ด\nหรือกรอกค่าด้วยมือ (Shots/SOT/Corners) แล้วกดประมวลผล`);
+    return;
+  }
+  const d = t.data;
+  nameInput.value = d.name;
+  const leagueInput = $('leagueSearch');
+  if (leagueInput && !leagueInput.value.trim() && d.league) {
+    const lg = LEAGUES[d.league];
+    if (lg) leagueInput.value = lg.name + ' (' + d.league + ')';
+  }
+  const estShots = Math.round(d.xgFor / 0.1208);
+  const estSot = Math.round(estShots * 0.35);
+  if (side === 'home') {
+    if (!$('h_shots').value) $('h_shots').value = estShots;
+    if (!$('h_sot').value)   $('h_sot').value   = estSot;
+    if (!$('h_corners').value || $('h_corners').value === '0') $('h_corners').value = Math.round(d.corners / 2);
+  } else {
+    if (!$('a_shots').value) $('a_shots').value = estShots;
+    if (!$('a_sot').value)   $('a_sot').value   = estSot;
+    if (!$('a_corners').value || $('a_corners').value === '0') $('a_corners').value = Math.round(d.corners / 2);
+  }
+  let fb = $(side + '_team_fb');
+  if (!fb) {
+    fb = document.createElement('div');
+    fb.id = side + '_team_fb';
+    fb.style.cssText = 'font-size:.62rem;color:#059669;font-weight:700;margin-top:3px';
+    nameInput.parentNode.appendChild(fb);
+  }
+  fb.textContent = `✅ ${d.name} · str ${d.str} · xG ${d.xgFor.toFixed(2)}`;
+}
+
 function populateLeagues() {
   const dl = $('leagueList'); if (!dl) return;
   for (const [k, d] of Object.entries(LEAGUES)) {
@@ -498,25 +621,6 @@ function populateLeagues() {
     dl.appendChild(opt);
   }
 }
-function strengthToMult(s) { return clamp(Math.pow(1.022, s - 70), 0.35, 2.8); }
-function shotsToXg(shots, sot) { return sot * 0.28 + Math.max(0, shots - sot) * 0.035; }
-function calcConfidence(minute, tShots, tSot, hasL, isF) {
-  let c = 20;
-  c += Math.min(22, minute * 0.28);
-  c += Math.min(28, tShots * 1.6);
-  if (tShots > 0) c += Math.min(10, (tSot / tShots) * 15);
-  if (hasL) c += 5;
-  if (isF) c -= 10;
-  return Math.round(clamp(c, 15, 95));
-}
-
-/* ===== Corners helper ===== */
-function leagueCornerRate(league) {
-  // empirical: corners/game ≈ goals × 3.8, clamp 8–14
-  const g = league ? league.data.goals : 2.70;
-  return clamp(g * 3.8, 8, 14);
-}
-
 /* ===== EV / KELLY / STAKE ===== */
 function bettingMetrics(p, market) {
   const margins = { '1x2': 0.05, 'draw': 0.07, 'ou': 0.03, 'btts': 0.04, 'ht': 0.04, 'next': 0.05, 'ah': 0.04, 'score': 0.12, 'corner': 0.05 };
@@ -548,8 +652,9 @@ function pickLine(icon, name, p, market, conf) {
 const CHAT_SUGGESTIONS = [
   'ใครจะชนะ?','สกอร์น่าจะเป็น?','Over หรือ Under?','BTTS?',
   'เดิมพันกลาง?','เดิมพันปลอดภัย?','เดิมพันเสี่ยง?','EV?','kelly?','stake?',
-  'ครึ่งแรก','ใครนำ HT','สกอร์ HT','BTTS HT','O1.5 HT','xG HT',
+  'ครึ่งแรก','ใครนำ HT','สกอร์ HT','BTTS HT','O1.5 HT','O2.5 HT','O3.5 HT','xG HT',
   'ครึ่งหลัง','O0.5 2H','xG 2H','Over 2.5?','Under 2.5?',
+  'O3.5?','O4.5?','O5.5?','O6.5?','O7.5?','Under 4.5?','Under 5.5?','Under 6.5?','Under 7.5?',
   'เตะมุม','เตะมุม HT','O9.5 corners','O10.5 corners','Under 9.5 corners',
   'ทดเวลา','stoppage','จบเกมกี่โมง',
   'xG?','handicap?','ประตูถัดไป?','แนะนำเดิมพัน?','มั่นใจแค่ไหน?','สรุป','ทำไม?'
@@ -590,7 +695,7 @@ function answerQuestion(rawQ, d) {
 
   /* HELP */
   if (has('สวัสดี','hello','hi','hey','help','ทำอะไรได้','วิธี','แนะนำตัว','list','รายการ')) {
-    return `สวัสดีครับ! 👋 AI v12.7 — ${d.homeName} vs ${d.awayName}\n\n📌 <strong>ถามได้ครบ:</strong>\n• <b>FT:</b> ใครชนะ · เสมอ · OU · BTTS · สกอร์\n• <b>HT:</b> ครึ่งแรก · ใครนำ HT · สกอร์ HT · BTTS HT · O/U HT\n• <b>2H:</b> ครึ่งหลัง · O0.5 2H · xG 2H\n• <b>🚩 เตะมุม:</b> เตะมุม · O9.5 corners · เตะมุม HT\n• <b>⏱️ ทดเวลา:</b> ทดเวลา · stoppage · จบเกมกี่โมง\n• <b>เดิมพัน:</b> แนะนำ · ปลอดภัย · กลาง · เสี่ยง\n• <b>EV/Kelly:</b> EV · kelly · stake\n• <b>อื่นๆ:</b> handicap · ประตูถัดไป · สรุป · ทำไม`;
+    return `สวัสดีครับ! 👋 AI v12.8 — ${d.homeName} vs ${d.awayName}\n\n📌 <strong>ถามได้ครบ:</strong>\n• <b>FT:</b> ใครชนะ · เสมอ · OU 0.5-7.5 · BTTS · สกอร์\n• <b>HT:</b> ครึ่งแรก · ใครนำ HT · สกอร์ HT · BTTS HT · O/U HT 0.5-3.5\n• <b>2H:</b> ครึ่งหลัง · O0.5 2H · xG 2H\n• <b>🚩 เตะมุม:</b> เตะมุม · O9.5 corners · เตะมุม HT\n• <b>⏱️ ทดเวลา:</b> ทดเวลา · stoppage · จบเกมกี่โมง\n• <b>เดิมพัน:</b> แนะนำ · ปลอดภัย · กลาง · เสี่ยง\n• <b>EV/Kelly:</b> EV · kelly · stake\n• <b>อื่นๆ:</b> handicap · ประตูถัดไป · สรุป · ทำไม`;
   }
 
   /* TEAM INFO */
@@ -605,8 +710,7 @@ function answerQuestion(rawQ, d) {
     return `📚 <strong>${d.league.data.name}</strong>\n• xG เฉลี่ย: ${d.league.data.goals.toFixed(2)}/เกม\n• Home adv: ${(d.league.data.homeAdv*100).toFixed(0)}%\n• เตะมุม/เกม: ~${d.cornerPerGame.toFixed(1)}`;
   }
   if (has('แข','strong','ความแข็ง','ระดับ')) {
-    const h = clamp(70 - d.ah * 12, 25, 95), a = clamp(70 + d.ah * 12, 25, 95);
-    return `💪 <strong>ความแข็ง:</strong>\n• ${d.homeName}: ${h.toFixed(0)}/100\n• ${d.awayName}: ${a.toFixed(0)}/100\n• ต่าง: ${Math.abs(h-a).toFixed(0)}`;
+    return `💪 <strong>ความแข็ง:</strong>\n• ${d.homeName}: ${d.strH.toFixed(0)}/100\n• ${d.awayName}: ${d.strA.toFixed(0)}/100\n• ต่าง: ${Math.abs(d.strH-d.strA).toFixed(0)}`;
   }
 
   /* STATUS */
@@ -614,17 +718,17 @@ function answerQuestion(rawQ, d) {
     return `⏱️ <strong>นาทีที่ ${d.minute}</strong>\n• เหลือ: ${d.remaining} นาที (รวมทดเวลา)\n• สกอร์: ${d.cH}-${d.cA}\n• ทดเวลา: HT +${d.htStoppage}' / FT +${d.ftStoppage}'\n• จบเกมคาดที่: ${90 + d.ftStoppage}'`;
   }
   if (has('เหลือ','remaining','กี่นาที')) {
-    return `⏱️ เหลือ <strong>${d.remaining} นาที</strong> (รวม FT +${d.ftStoppage}')\n• คาดประตูเพิ่ม: ~${tXg.toFixed(2)}\n• Chance มีประตู: ${P(1 - Math.exp(-tXg))}`;
+    return `⏱️ เหลือ <strong>${d.remaining} นาที</strong> (รวม FT +${d.ftStoppage}')\n• คาดประตูเพิ่ม: ~${(d.xgH_rem+d.xgA_rem).toFixed(2)}\n• Chance มีประตู: ${P(1 - Math.exp(-(d.xgH_rem+d.xgA_rem)))}`;
   }
   if (has('สกอร์','score','กี่ลูก') && !has('ครึ่ง','ht')) {
     return `🎯 สกอร์: <strong>${d.homeName} ${d.cH}-${d.cA} ${d.awayName}</strong>\n• นาที ${d.minute}\n• รวม ${d.cH+d.cA} ประตู`;
   }
 
-  /* ===== TEST TIME (Stoppage) ===== */
+  /* STOPPAGE */
   if (has('ทดเวลา','stoppage','injury','จบเกมกี่','จบกี่โมง','extra time')) {
     const htEnd = 45 + d.htStoppage;
     const ftEnd = 90 + d.ftStoppage;
-    return `⏱️ <strong>ทดเวลาทด (Stoppage Time):</strong>\n\n` +
+    return `⏱️ <strong>ทดเวลา (Stoppage Time):</strong>\n\n` +
       `• HT: <strong>+${d.htStoppage}'</strong> → จบ 1H ที่ <b>${htEnd}'</b>\n` +
       `• FT: <strong>+${d.ftStoppage}'</strong> → จบเกมที่ <b>${ftEnd}'</b>\n\n` +
       `<strong>สถานะ:</strong>\n` +
@@ -634,26 +738,23 @@ function answerQuestion(rawQ, d) {
       `<i>💡 stoppage มีผลกับ xG: ยิ่งนาน ยิ่งมีโอกาสประตูเพิ่ม</i>`;
   }
 
-  /* ===== CORNERS ===== */
+  /* CORNERS */
   if (has('เตะมุม','corner','corners','ck') && !has('ครึ่ง','ht','1h')) {
     const lineM = q.match(/(\d+\.?\d*)/);
     const numLine = lineM ? parseFloat(lineM[1]) : null;
     const wantsUnder = has('under','ต่ำ','u ');
     const wantsOver = has('over','สูง','o ') || !wantsUnder;
 
-    // specific line queries
     if (numLine !== null) {
-      // HT corner line
       if (has('ht','ครึ่ง')) {
         const k = 'o' + numLine;
         const probOver = d.htCorners ? (d.htCorners[k] !== undefined ? d.htCorners[k] : null) : null;
-        if (probOver === null) return `⏱️ ครึ่งแรกจบแล้ว — ไม่มีข้อมูล HT corners`;
+        if (probOver === null) return `⏱️ ไม่มีข้อมูล HT corners สำหรับเส้นนี้`;
         const p = wantsUnder ? 1 - probOver : probOver;
         const name = (wantsUnder ? 'Under' : 'Over') + ' ' + numLine + ' HT Corners';
         return pickLine('🚩', name, p, 'corner', d.conf) +
           `\n\n<strong>ข้อมูล:</strong>\n• เตะมุมปัจจุบัน: ${d.hCorners + d.aCorners}\n• คาดว่า HT สะสม: ~${d.htCorners.totalExpected.toFixed(1)}`;
       }
-      // FT corner line
       const key = 'o' + numLine;
       const probOver = d.ftCorners && d.ftCorners[key] !== undefined ? d.ftCorners[key] : null;
       if (probOver === null) {
@@ -665,7 +766,6 @@ function answerQuestion(rawQ, d) {
         `\n\n<strong>ข้อมูล:</strong>\n• ปัจจุบัน: ${d.hCorners}-${d.aCorners} (รวม ${d.hCorners + d.aCorners})\n• คาดเพิ่ม: ~${d.ftCorners.remExpected.toFixed(1)}\n• คาด FT รวม: ~${d.ftCorners.expected.toFixed(1)}`;
     }
 
-    // general corner summary
     let ans = `🚩 <strong>เตะมุม (Corners):</strong>\n\n`;
     ans += `• ปัจจุบัน: <strong>${d.hCorners}-${d.aCorners}</strong> (รวม ${d.hCorners + d.aCorners})\n`;
     ans += `• อัตราลีก: ~${d.cornerPerGame.toFixed(1)}/เกม\n`;
@@ -686,32 +786,28 @@ function answerQuestion(rawQ, d) {
     return ans;
   }
 
-  /* ===== ครึ่งหลัง (2H) ===== */
+  /* 2H */
   if (has('ครึ่งหลัง','second half','2h','ครึ่งที่ 2')) {
     if (d.minute < 45) return `⏱️ ครึ่งหลังยังไม่เริ่ม (นาที ${d.minute}/45)\n• รอครึ่งแรกจบก่อน`;
     if (d.minute >= 90 + d.ftStoppage) return `⏱️ เกมจบแล้ว (นาที ${d.minute}')`;
     const rem2H = Math.max(0, 90 + d.ftStoppage - Math.max(d.minute, 45 + d.htStoppage));
-    const xg2H_h = Math.max(0.01, d.xgH - (d.xhXgH || 0));
-    const xg2H_a = Math.max(0.01, d.xgA - (d.xhXgA || 0));
+    const xg2H_h = Math.max(0.01, d.xgH * (1 - (d.league?.data?.fh || 0.45)));
+    const xg2H_a = Math.max(0.01, d.xgA * (1 - (d.league?.data?.fh || 0.45)));
     const pNone2H = Math.exp(-xg2H_h - xg2H_a);
     const pGoal2H = 1 - pNone2H;
-    const p2Plus = 1 - pNone2H - (xg2H_h * Math.exp(-xg2H_h - xg2H_a)) - (xg2H_a * Math.exp(-xg2H_h - xg2H_a));
     let ans = `⏱️ <strong>ครึ่งหลัง (2H):</strong>\n`;
     ans += `• นาทีที่ ${d.minute} · เหลือ 2H ${rem2H}'\n`;
     ans += `• xG 2H: ${d.homeName} ${xg2H_h.toFixed(2)} / ${d.awayName} ${xg2H_a.toFixed(2)}\n\n`;
     ans += `<strong>O/U 2H:</strong>\n`;
     ans += `• 0.5: O ${P(pGoal2H)} / U ${P(pNone2H)}\n`;
-    ans += `• 1.5: O ${P(Math.max(0, p2Plus))} / U ${P(1 - Math.max(0, p2Plus))}\n`;
     ans += `\n💡 ${pGoal2H > 0.6 ? 'มีโอกาสสูงมีประตู' : 'เกมอาจปิด'}`;
     return ans;
   }
 
-  /* ===== ครึ่งแรก (HT) ===== */
+  /* HT */
   if (has('ครึ่งแรก','first half','ht','1h','halftime','จบครึ่ง','htscore')) {
-    if (d.minute > 45) return `⏱️ ครึ่งแรกจบแล้ว (นาที ${d.minute}')\n• ใช้ "ครึ่งหลัง" ดูข้อมูล 2H`;
-    if (d.htIsOver) return `⏱️ ครึ่งแรกจบแล้ว`;
+    if (d.minute > 45 + d.htStoppage) return `⏱️ ครึ่งแรกจบแล้ว (นาที ${d.minute}')\n• ใช้ "ครึ่งหลัง" ดูข้อมูล 2H`;
 
-    // HT Winner
     if (has('ใครนำ','ht winner','winner ht','ht win','นำครึ่ง','ทีมไหนนำ','ใครชนะ ht','ผล ht')) {
       const best = Math.max(d.fhH, d.fhD, d.fhA);
       let ans = `⏱️ <strong>HT Winner (นาที ${d.minute}/45):</strong>\n`;
@@ -724,7 +820,6 @@ function answerQuestion(rawQ, d) {
       return ans;
     }
 
-    // HT Score
     if (has('สกอร์','score ht','ht score','สกอร์ครึ่ง')) {
       if (!d.fhTopScores || !d.fhTopScores.length) {
         return `⏱️ <strong>xG HT:</strong> ${d.homeName} ${(d.xhXgH||0).toFixed(2)} / ${d.awayName} ${(d.xhXgA||0).toFixed(2)}`;
@@ -735,7 +830,6 @@ function answerQuestion(rawQ, d) {
       return ans;
     }
 
-    // HT BTTS
     if (has('btts','bts','ทั้งสอง','ยิงทั้งคู่','both team')) {
       const pBtts1H = d.fhBtts || 0;
       let ans = `⏱️ <strong>BTTS ครึ่งแรก:</strong>\n• Yes: <strong>${P(pBtts1H)}</strong>\n• No: <strong>${P(1-pBtts1H)}</strong>\n\n`;
@@ -745,50 +839,33 @@ function answerQuestion(rawQ, d) {
       return ans;
     }
 
-    // HT Next Goal
     if (has('ประตูถัดไป','next goal','ใครยิง','ยิงก่อน','first goal')) {
       return `⏱️ <strong>ประตูถัดไป (HT):</strong>\n• 🏠 ${d.homeName}: <strong>${P(d.fhNgH||0)}</strong>\n• 🚫 ไม่มีประตูอีก: <strong>${P(d.fhNgNone||0)}</strong>\n• ✈️ ${d.awayName}: <strong>${P(d.fhNgA||0)}</strong>`;
     }
 
-    // HT xG
     if (has('xg','คาดหวัง','expected')) {
       return `⏱️ <strong>xG ครึ่งแรก:</strong>\n• ${d.homeName}: <strong>${(d.xhXgH||0).toFixed(2)}</strong>\n• ${d.awayName}: <strong>${(d.xhXgA||0).toFixed(2)}</strong>\n• รวม: <strong>${((d.xhXgH||0)+(d.xhXgA||0)).toFixed(2)}</strong>\n\n<i>เหลือ HT ${d.rem1H}' (ทดเวลา +${d.htStoppage}')</i>`;
     }
 
-    // HT confidence
     if (has('มั่นใจ','confidence','แม่น')) {
       const htConf = Math.max(15, Math.round(d.conf * 0.7));
       return `⏱️ <strong>HT Confidence:</strong> ${htConf}%\n• ต่ำกว่า FT เพราะข้อมูลจำกัด\n• นาที ${d.minute} · เหลือ HT ${d.rem1H}'`;
     }
 
-    // HT Tempo
     if (has('tempo','จังหวะ','เปิด','ปิด')) {
       const rate = d.minute > 0 ? (d.hShots + d.aShots) / d.minute : 0;
       const lv = rate > 0.4 ? '🔥 เปิด' : rate > 0.2 ? '📊 ปกติ' : '😴 ปิด';
       return `⏱️ <strong>Tempo ครึ่งแรก:</strong> ${lv}\n• ยิง/นาที: ${rate.toFixed(2)}\n• รวม ${d.hShots + d.aShots} ครั้งใน ${d.minute}'`;
     }
 
-    // HT corner
-    if (has('เตะมุม','corner')) {
-      if (!d.htCorners) return `⏱️ ครึ่งแรกจบแล้ว`;
-      let ans = `🚩 <strong>เตะมุม HT:</strong>\n`;
-      ans += `• คาดสะสม: ~${d.htCorners.totalExpected.toFixed(1)}\n`;
-      ans += `• คาดเพิ่มใน HT: ~${d.htCorners.remExpected.toFixed(1)}\n\n`;
-      ans += `<strong>O/U HT:</strong>\n`;
-      ans += `• 2.5: O ${P(d.htCorners.o25)} / U ${P(1-d.htCorners.o25)}\n`;
-      ans += `• 3.5: O ${P(d.htCorners.o35)} / U ${P(1-d.htCorners.o35)}\n`;
-      ans += `• 4.5: O ${P(d.htCorners.o45)} / U ${P(1-d.htCorners.o45)}`;
-      return ans;
-    }
-
-    // HT O/U specific lines
+    // HT O/U specific lines 0.5 - 3.5
     const lineM = q.match(/(\d+\.?\d*)/);
     const numLine = lineM ? parseFloat(lineM[1]) : null;
     const wantsUnder = has('under','ต่ำ','u ');
     if (numLine === 0.5) return wantsUnder ? pickLine('🔻','Under 0.5 HT', 1 - d.fhO05, 'ht', d.conf) : pickLine('🔺','Over 0.5 HT', d.fhO05, 'ht', d.conf);
     if (numLine === 1.5) return wantsUnder ? pickLine('🔻','Under 1.5 HT', 1 - d.fhO15, 'ht', d.conf) : pickLine('🔺','Over 1.5 HT', d.fhO15, 'ht', d.conf);
     if (numLine === 2.5) return wantsUnder ? pickLine('🔻','Under 2.5 HT', 1 - d.fhO25, 'ht', d.conf) : pickLine('🔺','Over 2.5 HT', d.fhO25, 'ht', d.conf);
-    if (numLine === 3.5) return `🔺 Over 3.5 HT: ~0% — เป็นไปได้ยากมาก`;
+    if (numLine === 3.5) return wantsUnder ? pickLine('🔻','Under 3.5 HT', 1 - d.fhO35, 'ht', d.conf) : pickLine('🔺','Over 3.5 HT', d.fhO35, 'ht', d.conf);
 
     // HT General summary
     let ans = `⏱️ <strong>ครึ่งแรก (HT) — นาที ${d.minute}/45:</strong>\n\n`;
@@ -799,14 +876,15 @@ function answerQuestion(rawQ, d) {
     ans += `<strong>O/U HT:</strong>\n`;
     ans += `• 0.5: O ${P(d.fhO05)} / U ${P(1-d.fhO05)}\n`;
     ans += `• 1.5: O ${P(d.fhO15)} / U ${P(1-d.fhO15)}\n`;
-    ans += `• 2.5: O ${P(d.fhO25)} / U ${P(1-d.fhO25)}\n\n`;
+    ans += `• 2.5: O ${P(d.fhO25)} / U ${P(1-d.fhO25)}\n`;
+    ans += `• 3.5: O ${P(d.fhO35)} / U ${P(1-d.fhO35)}\n\n`;
     if (d.htCorners) ans += `<strong>HT Corners:</strong> ~${d.htCorners.totalExpected.toFixed(1)} (O2.5: ${P(d.htCorners.o25)})\n\n`;
     ans += `<strong>xG HT:</strong> ${d.homeName} ${(d.xhXgH||0).toFixed(2)} / ${d.awayName} ${(d.xhXgA||0).toFixed(2)}\n`;
     ans += `<i>เหลือ HT ${d.rem1H}' (รวม +${d.htStoppage}' stoppage) · Confidence ${d.conf}%</i>`;
     return ans;
   }
 
-  /* ===== 1X2 FT ===== */
+  /* 1X2 FT */
   if (has('ใครชนะ','who win','winner','ทีมไหนชนะ','1x2','ผลจบ','ใครได้')) {
     return `🎯 <strong>1X2 FT:</strong>\n${pickLine('🏠', d.homeName + ' ชนะ', d.pH, '1x2', d.conf)}\n${pickLine('⚖️', 'เสมอ', d.pD, 'draw', d.conf)}\n${pickLine('✈️', d.awayName + ' ชนะ', d.pA, '1x2', d.conf)}`;
   }
@@ -815,41 +893,38 @@ function answerQuestion(rawQ, d) {
     return pickLine('⚖️', 'เสมอ', d.pD, 'draw', d.conf) + `\n\n<strong>ระดับ:</strong> ${lv}`;
   }
 
-  /* FT O/U specific lines */
+  /* FT O/U specific lines 0.5 - 7.5 */
   const lineM = q.match(/(\d+\.?\d*)/);
   const numLine = lineM ? parseFloat(lineM[1]) : null;
   const wantsUnder = has('under','u ','ต่ำ','un');
   const wantsOver = has('over','o ','สูง','ov');
+  const isFT = !has('ht','1h','ครึ่ง') && !has('corner','เตะมุม');
 
-  if (numLine === 0.5 && !has('ht','1h','ครึ่ง') && !has('corner','เตะมุม')) {
-    if (wantsUnder) return pickLine('🔻', 'Under 0.5 FT', 1 - d.o05, 'ou', d.conf);
-    return pickLine('🔺', 'Over 0.5 FT', d.o05, 'ou', d.conf);
-  }
-  if (numLine === 1.5 && !has('ht','1h','ครึ่ง') && !has('corner','เตะมุม')) {
-    if (wantsUnder) return pickLine('🔻', 'Under 1.5 FT', 1 - d.o15, 'ou', d.conf);
-    return pickLine('🔺', 'Over 1.5 FT', d.o15, 'ou', d.conf);
-  }
-  if (numLine === 2.5 && !has('ht','1h','ครึ่ง') && !has('corner','เตะมุม')) {
-    if (wantsUnder) return pickLine('🔻', 'Under 2.5 FT', 1 - d.o25, 'ou', d.conf);
-    return pickLine('🔺', 'Over 2.5 FT', d.o25, 'ou', d.conf);
-  }
-  if (numLine === 3.5 && !has('ht','1h','ครึ่ง') && !has('corner','เตะมุม')) {
-    if (wantsUnder) return pickLine('🔻', 'Under 3.5 FT', 1 - d.o35, 'ou', d.conf);
-    return pickLine('🔺', 'Over 3.5 FT', d.o35, 'ou', d.conf);
-  }
-  if (numLine === 4.5 && !has('ht','1h','ครึ่ง') && !has('corner','เตะมุม')) {
-    if (wantsUnder) return pickLine('🔻', 'Under 4.5 FT', 1 - d.o45, 'ou', d.conf);
-    return pickLine('🔺', 'Over 4.5 FT', d.o45, 'ou', d.conf);
-  }
+  if (isFT && numLine === 0.5) return wantsUnder ? pickLine('🔻', 'Under 0.5 FT', 1 - d.o05, 'ou', d.conf) : pickLine('🔺', 'Over 0.5 FT', d.o05, 'ou', d.conf);
+  if (isFT && numLine === 1.5) return wantsUnder ? pickLine('🔻', 'Under 1.5 FT', 1 - d.o15, 'ou', d.conf) : pickLine('🔺', 'Over 1.5 FT', d.o15, 'ou', d.conf);
+  if (isFT && numLine === 2.5) return wantsUnder ? pickLine('🔻', 'Under 2.5 FT', 1 - d.o25, 'ou', d.conf) : pickLine('🔺', 'Over 2.5 FT', d.o25, 'ou', d.conf);
+  if (isFT && numLine === 3.5) return wantsUnder ? pickLine('🔻', 'Under 3.5 FT', 1 - d.o35, 'ou', d.conf) : pickLine('🔺', 'Over 3.5 FT', d.o35, 'ou', d.conf);
+  if (isFT && numLine === 4.5) return wantsUnder ? pickLine('🔻', 'Under 4.5 FT', 1 - d.o45, 'ou', d.conf) : pickLine('🔺', 'Over 4.5 FT', d.o45, 'ou', d.conf);
+  if (isFT && numLine === 5.5) return wantsUnder ? pickLine('🔻', 'Under 5.5 FT', 1 - d.o55, 'ou', d.conf) : pickLine('🔺', 'Over 5.5 FT', d.o55, 'ou', d.conf);
+  if (isFT && numLine === 6.5) return wantsUnder ? pickLine('🔻', 'Under 6.5 FT', 1 - d.o65, 'ou', d.conf) : pickLine('🔺', 'Over 6.5 FT', d.o65, 'ou', d.conf);
+  if (isFT && numLine === 7.5) return wantsUnder ? pickLine('🔻', 'Under 7.5 FT', 1 - d.o75, 'ou', d.conf) : pickLine('🔺', 'Over 7.5 FT', d.o75, 'ou', d.conf);
 
   if (has('over','under','สูง','ต่ำ','ประตูรวม','กี่ลูก','o/u','ou')) {
-    let ans = `📈 <strong>Over/Under FT:</strong>\n\n`;
-    ans += `🔺 <strong>Over 1.5</strong> (${P(d.o15)}): Fair ${bettingMetrics(d.o15,'ou').fair} | EV ${bettingMetrics(d.o15,'ou').ev}% | Stake ${stakeStr(calcStake(d.o15, d.conf))}\n`;
-    ans += `🔻 <strong>Under 1.5</strong> (${P(1-d.o15)}): Fair ${bettingMetrics(1-d.o15,'ou').fair} | EV ${bettingMetrics(1-d.o15,'ou').ev}%\n\n`;
-    ans += `🔺 <strong>Over 2.5</strong> (${P(d.o25)}): Fair ${bettingMetrics(d.o25,'ou').fair} | EV ${bettingMetrics(d.o25,'ou').ev}% | Stake ${stakeStr(calcStake(d.o25, d.conf))}\n`;
-    ans += `🔻 <strong>Under 2.5</strong> (${P(1-d.o25)}): Fair ${bettingMetrics(1-d.o25,'ou').fair} | EV ${bettingMetrics(1-d.o25,'ou').ev}%\n\n`;
-    ans += `🔺 <strong>Over 3.5</strong> (${P(d.o35)}): Fair ${bettingMetrics(d.o35,'ou').fair} | EV ${bettingMetrics(d.o35,'ou').ev}%\n`;
-    ans += `🔻 <strong>Under 3.5</strong> (${P(1-d.o35)}): Fair ${bettingMetrics(1-d.o35,'ou').fair} | EV ${bettingMetrics(1-d.o35,'ou').ev}%`;
+    let ans = `📈 <strong>Over/Under FT (0.5–7.5):</strong>\n\n`;
+    ans += `🔺 O0.5 ${P(d.o05)} · 🔻 U0.5 ${P(1-d.o05)}\n`;
+    ans += `🔺 O1.5 ${P(d.o15)} · 🔻 U1.5 ${P(1-d.o15)}\n`;
+    ans += `🔺 O2.5 ${P(d.o25)} · 🔻 U2.5 ${P(1-d.o25)}\n`;
+    ans += `🔺 O3.5 ${P(d.o35)} · 🔻 U3.5 ${P(1-d.o35)}\n`;
+    ans += `🔺 O4.5 ${P(d.o45)} · 🔻 U4.5 ${P(1-d.o45)}\n`;
+    ans += `🔺 O5.5 ${P(d.o55)} · 🔻 U5.5 ${P(1-d.o55)}\n`;
+    ans += `🔺 O6.5 ${P(d.o65)} · 🔻 U6.5 ${P(1-d.o65)}\n`;
+    ans += `🔺 O7.5 ${P(d.o75)} · 🔻 U7.5 ${P(1-d.o75)}\n\n`;
+    ans += `💡 เส้นที่คุ้มสุด (EV สูง): `;
+    const best = [
+      {n:'O1.5',p:d.o15,mk:'ou'},{n:'O2.5',p:d.o25,mk:'ou'},{n:'U2.5',p:1-d.o25,mk:'ou'},
+      {n:'O3.5',p:d.o35,mk:'ou'},{n:'U1.5',p:1-d.o15,mk:'ou'}
+    ].sort((a,b) => b.p - a.p)[0];
+    ans += `<strong>${best.n}</strong> (${P(best.p)})`;
     return ans;
   }
 
@@ -943,6 +1018,7 @@ function answerQuestion(rawQ, d) {
     if (d.pA >= 0.30 && d.pA <= 0.55) picks.push({ icon: '✈️', name: d.awayName + ' ชนะ', p: d.pA, mk: '1x2' });
     if (d.o35 >= 0.30) picks.push({ icon: '🔺', name: 'Over 3.5 FT', p: d.o35, mk: 'ou' });
     if (d.o45 >= 0.20) picks.push({ icon: '🔺', name: 'Over 4.5 FT', p: d.o45, mk: 'ou' });
+    if (d.o55 >= 0.10) picks.push({ icon: '🔺', name: 'Over 5.5 FT', p: d.o55, mk: 'ou' });
     if (1 - d.o15 >= 0.25) picks.push({ icon: '🔻', name: 'Under 1.5 FT', p: 1 - d.o15, mk: 'ou' });
     if (d.btts >= 0.45 && d.btts <= 0.75) picks.push({ icon: '⚽', name: 'BTTS Yes', p: d.btts, mk: 'btts' });
     if (1 - d.btts >= 0.45 && 1 - d.btts <= 0.75) picks.push({ icon: '🚫', name: 'BTTS No', p: 1 - d.btts, mk: 'btts' });
@@ -950,10 +1026,6 @@ function answerQuestion(rawQ, d) {
     if (d.topScores && d.topScores[0] && d.topScores[0].p >= 0.10) {
       const s = d.topScores[0];
       picks.push({ icon: '🎯', name: 'สกอร์ ' + s.h + '-' + s.a, p: s.p, mk: 'score' });
-    }
-    if (Math.max(d.ngH, d.ngA) >= 0.30) {
-      const w = d.ngH > d.ngA ? d.homeName : d.awayName;
-      picks.push({ icon: '⚽', name: 'ประตูถัดไป: ' + w, p: Math.max(d.ngH, d.ngA), mk: 'next' });
     }
     if (!picks.length) {
       const all = [
@@ -981,427 +1053,422 @@ function answerQuestion(rawQ, d) {
     if (d.pH > 0.60) picks.push({ icon: '🏠', name: d.homeName + ' ชนะ', p: d.pH, mk: '1x2' });
     if (d.pA > 0.60) picks.push({ icon: '✈️', name: d.awayName + ' ชนะ', p: d.pA, mk: '1x2' });
     if (d.pD > 0.40 && d.minute > 60) picks.push({ icon: '⚖️', name: 'เสมอ', p: d.pD, mk: 'draw' });
-    if (d.o25 > 0.60) picks.push({ icon: '🔺', name: 'Over 2.5', p: d.o25, mk: 'ou' });
-    if (d.o25 < 0.40) picks.push({ icon: '🔻', name: 'Under 2.5', p: 1 - d.o25, mk: 'ou' });
-    if (d.btts > 0.65) picks.push({ icon: '⚽', name: 'BTTS Yes', p: d.btts, mk: 'btts' });
-    if (d.btts < 0.35) picks.push({ icon: '🚫', name: 'BTTS No', p: 1 - d.btts, mk: 'btts' });
-    if (d.ahRes.hw > 0.60) picks.push({ icon: '⚖️', name: d.homeName + ' AH', p: d.ahRes.hw, mk: 'ah' });
-    if (d.ahRes.aw > 0.60) picks.push({ icon: '⚖️', name: d.awayName + ' AH', p: d.ahRes.aw, mk: 'ah' });
-    if (d.ngNone > 0.55) picks.push({ icon: '🚫', name: 'ไม่มีประตูอีก', p: d.ngNone, mk: 'next' });
-    if (d.ftCorners && d.ftCorners.o95 > 0.60) picks.push({ icon: '🚩', name: 'Over 9.5 Corners', p: d.ftCorners.o95, mk: 'corner' });
-    if (d.ftCorners && (1 - d.ftCorners.o95) > 0.60) picks.push({ icon: '🚩', name: 'Under 9.5 Corners', p: 1 - d.ftCorners.o95, mk: 'corner' });
-    if (!picks.length) return `🤔 ไม่เจอ >60% — ลอง "เดิมพันกลาง" หรือ "เดิมพันเสี่ยง"`;
-    picks.sort((a, b) => {
-      const sa = calcStake(a.p, d.conf), sb = calcStake(b.p, d.conf);
-      if (sa !== sb) return sb - sa;
-      return parseFloat(bettingMetrics(b.p, b.mk).ev) - parseFloat(bettingMetrics(a.p, a.mk).ev);
-    });
-    let ans = `💡 <strong>แนะนำเดิมพัน:</strong>\n\n`;
-    picks.slice(0, 5).forEach(p => { ans += pickLine(p.icon, p.name, p.p, p.mk, d.conf) + '\n'; });
+    if (d.o15 > 0.70) picks.push({ icon: '🔺', name: 'Over 1.5', p: d.o15, mk: 'ou' });
+    if (d.o25 > 0.55) picks.push({ icon: '🔺', name: 'Over 2.5', p: d.o25, mk: 'ou' });
+    if (1 - d.o25 > 0.55) picks.push({ icon: '🔻', name: 'Under 2.5', p: 1 - d.o25, mk: 'ou' });
+    if (d.o35 > 0.40) picks.push({ icon: '🔺', name: 'Over 3.5', p: d.o35, mk: 'ou' });
+    if (d.btts > 0.60) picks.push({ icon: '⚽', name: 'BTTS Yes', p: d.btts, mk: 'btts' });
+    if (1 - d.btts > 0.60) picks.push({ icon: '🚫', name: 'BTTS No', p: 1 - d.btts, mk: 'btts' });
+    if (!picks.length) {
+      const all = [{ icon: '🔺', name: 'Over 1.5', p: d.o15, mk: 'ou' }, { icon: '🔻', name: 'Under 2.5', p: 1 - d.o25, mk: 'ou' }, { icon: '⚽', name: 'BTTS Yes', p: d.btts, mk: 'btts' }];
+      all.sort((a, b) => b.p - a.p);
+      let ans = `🎯 <strong>แนะนำเดิมพัน:</strong>\n\n`;
+      all.slice(0, 3).forEach(p => { ans += pickLine(p.icon, p.name, p.p, p.mk, d.conf) + '\n'; });
+      ans += `\n<i>⚠️ ไม่มีตัวเลือกเด่น — เลือกโอกาสสูงสุด</i>`;
+      return ans;
+    }
+    let ans = `🎯 <strong>แนะนำเดิมพัน:</strong>\n\n`;
+    picks.slice(0, 4).forEach(p => { ans += pickLine(p.icon, p.name, p.p, p.mk, d.conf) + '\n'; });
+    ans += `\n<i>*อ้างอิงจาก xG + สถิติ + ลีก</i>`;
     return ans;
   }
 
-  if (has('ev','expected value','ความคุ้มค่า','คุ้มไหม')) {
-    let ans = `📊 <strong>EV (Expected Value):</strong>\n\n`;
-    const lines = [
-      { icon: '🏠', name: d.homeName + ' ชนะ', p: d.pH, mk: '1x2' },
-      { icon: '⚖️', name: 'เสมอ', p: d.pD, mk: 'draw' },
-      { icon: '✈️', name: d.awayName + ' ชนะ', p: d.pA, mk: '1x2' },
-      { icon: '🔺', name: 'Over 2.5', p: d.o25, mk: 'ou' },
-      { icon: '🔻', name: 'Under 2.5', p: 1 - d.o25, mk: 'ou' },
-      { icon: '⚽', name: 'BTTS Yes', p: d.btts, mk: 'btts' }
+  if (has('ev','expected value','มูลค่า')) {
+    const cands = [
+      {n:'O1.5',p:d.o15,mk:'ou'},{n:'O2.5',p:d.o25,mk:'ou'},{n:'U2.5',p:1-d.o25,mk:'ou'},
+      {n:'O3.5',p:d.o35,mk:'ou'},{n:'BTTS Yes',p:d.btts,mk:'btts'},
+      {n:d.homeName+' ชนะ',p:d.pH,mk:'1x2'},{n:d.awayName+' ชนะ',p:d.pA,mk:'1x2'}
     ];
-    lines.forEach(l => {
-      const m = bettingMetrics(l.p, l.mk);
-      const evTag = parseFloat(m.ev) > -3 ? '🔥' : '';
-      ans += `${l.icon} ${l.name} (${P(l.p)}) ${evTag}\n`;
-      ans += `<span class="metric-line">Fair: <b>${m.fair}</b> | Typical: <b>${m.bookie}</b> | EV: <b>${m.ev}%</b></span>\n\n`;
+    let ans = `📊 <strong>EV Analysis:</strong>\n\n`;
+    cands.forEach(c => {
+      const m = bettingMetrics(c.p, c.mk);
+      ans += `${c.n}: p=${(c.p*100).toFixed(0)}% | Fair ${m.fair} | EV ${m.ev}% | Kelly ${m.kelly}%\n`;
     });
-    ans += `<i>📌 EV ติดลบ = bookmaker margin (~3-7%)</i>`;
+    ans += `\n<i>EV บวก = คุ้มในระยะยาว</i>`;
     return ans;
   }
 
-  if (has('kelly','เคลลี่')) {
-    let ans = `🎲 <strong>Kelly Criterion:</strong>\n\n`;
-    const lines = [
-      { icon: '🏠', name: d.homeName + ' ชนะ', p: d.pH, mk: '1x2' },
-      { icon: '⚖️', name: 'เสมอ', p: d.pD, mk: 'draw' },
-      { icon: '✈️', name: d.awayName + ' ชนะ', p: d.pA, mk: '1x2' },
-      { icon: '🔺', name: 'Over 2.5', p: d.o25, mk: 'ou' },
-      { icon: '🔻', name: 'Under 2.5', p: 1 - d.o25, mk: 'ou' },
-      { icon: '⚽', name: 'BTTS Yes', p: d.btts, mk: 'btts' }
-    ];
-    lines.forEach(l => {
-      const m = bettingMetrics(l.p, l.mk);
-      const k = parseFloat(m.kelly);
-      ans += `${l.icon} ${l.name} (${P(l.p)}) ${k > 0 ? '✅' : '❌'}\n`;
-      ans += `<span class="metric-line">Kelly: <b>${m.kelly}%</b> | Stake: <b>${stakeStr(calcStake(l.p, d.conf))}</b></span>\n\n`;
-    });
-    ans += `<i>📌 Kelly = (odds × p - 1) / (odds - 1)</i>`;
+  if (has('kelly','เคเล่ย์','kelly criterion')) {
+    const m = bettingMetrics(d.o25, 'ou');
+    return `🎰 <strong>Kelly Criterion:</strong>\n\n• Over 2.5: Kelly <strong>${m.kelly}%</strong> ของ bankroll\n• Fair odds: ${m.fair}\n• Typical bookie: ${m.bookie}\n• EV: ${m.ev}%\n\n<i>💡 Kelly ครึ่งนึง (Half-Kelly) ปลอดภัยกว่า</i>`;
+  }
+
+  if (has('stake','สเตค','เดิมเท่าไหร่','หน่วย')) {
+    const st = calcStake(d.o25, d.conf);
+    return `💰 <strong>Stake Suggestion:</strong>\n\n• Over 2.5 (${P(d.o25)}): ${stakeStr(st)}\n• Confidence: ${d.conf}%\n\n<i>1u = 1-2% ของ bankroll</i>`;
+  }
+
+  if (has('สรุป','summary','ภาพรวม','ทั้งหมด','ทำไม','why','เหตุผล')) {
+    let ans = `📋 <strong>สรุป — ${d.homeName} vs ${d.awayName}</strong>\n`;
+    ans += `⏱️ นาที ${d.minute} · ${d.cH}-${d.cA} · xG ${d.xgH.toFixed(2)}-${d.xgA.toFixed(2)}\n`;
+    ans += `📊 Confidence: ${d.conf}% (${confLv})\n\n`;
+    ans += `<strong>1X2:</strong> 🏠${P(d.pH)} ⚖️${P(d.pD)} ✈️${P(d.pA)}\n`;
+    ans += `<strong>O/U FT:</strong> O1.5 ${P(d.o15)} · O2.5 ${P(d.o25)} · O3.5 ${P(d.o35)}\n`;
+    ans += `<strong>BTTS:</strong> Yes ${P(d.btts)} · No ${P(1-d.btts)}\n`;
+    ans += `<strong>HT:</strong> 🏠${P(d.fhH)} ⚖️${P(d.fhD)} ✈️${P(d.fhA)}\n`;
+    ans += `<strong>O/U HT:</strong> O0.5 ${P(d.fhO05)} · O1.5 ${P(d.fhO15)} · O2.5 ${P(d.fhO25)} · O3.5 ${P(d.fhO35)}\n`;
+    if (d.htCorners) ans += `<strong>Corners HT:</strong> ~${d.htCorners.totalExpected.toFixed(1)} · FT ~${d.ftCorners.expected.toFixed(1)}\n`;
+    ans += `\n<strong>💡 เด่นสุด:</strong> `;
+    const best = [
+      {n:'O1.5',p:d.o15},{n:'O2.5',p:d.o25},{n:'U2.5',p:1-d.o25},
+      {n:'BTTS Yes',p:d.btts},{n:'BTTS No',p:1-d.btts},{n:'O3.5',p:d.o35}
+    ].sort((a,b) => Math.abs(b.p-0.55) - Math.abs(a.p-0.55))[0];
+    ans += `<strong>${best.n}</strong> (${P(best.p)})`;
     return ans;
   }
 
-  if (has('stake','สเตค','จำนวน','units','ยูนิท')) {
-    let ans = `💰 <strong>Stake (1-5 units):</strong>\n\n`;
-    const lines = [
-      { icon: '🏠', name: d.homeName + ' ชนะ', p: d.pH, mk: '1x2' },
-      { icon: '⚖️', name: 'เสมอ', p: d.pD, mk: 'draw' },
-      { icon: '✈️', name: d.awayName + ' ชนะ', p: d.pA, mk: '1x2' },
-      { icon: '🔺', name: 'Over 2.5', p: d.o25, mk: 'ou' },
-      { icon: '🔻', name: 'Under 2.5', p: 1 - d.o25, mk: 'ou' },
-      { icon: '⚽', name: 'BTTS Yes', p: d.btts, mk: 'btts' },
-      { icon: '🚩', name: 'Over 9.5 Corners', p: d.ftCorners ? d.ftCorners.o95 : 0.5, mk: 'corner' }
-    ];
-    lines.forEach(l => {
-      const s = calcStake(l.p, d.conf);
-      ans += `${l.icon} ${l.name} (${P(l.p)}): <strong>${stakeStr(s)}</strong>\n`;
-    });
-    ans += `\n<i>📌 1u = 1% ของ bankroll</i>`;
-    return ans;
-  }
-
-  if (has('ระวัง','warning','จุดเสี่ยง')) {
-    const w = [];
-    if (d.isFriendly) w.push(`🎭 กระชับมิตร`);
-    if (d.minute < 15) w.push(`⏱️ นาทีน้อย`);
-    if (d.redH !== d.redA) w.push(`🟥 ใบแดงไม่สมดุล`);
-    if (d.conf < 40) w.push(`⚠️ Confidence ต่ำ ${d.conf}%`);
-    if (!w.length) return `✅ ไม่มีข้อควรระวัง`;
-    return `⚠️ <strong>ข้อควรระวัง:</strong>\n` + w.map(p => '• ' + p).join('\n');
-  }
-
-  if (has('ยิง','shot','จำนวนยิง')) {
-    return `📊 <strong>การยิง:</strong>\n• 🏠 ${d.homeName}: ${d.hShots} (เข้ากรอบ ${d.hSot})\n• ✈️ ${d.awayName}: ${d.aShots} (เข้ากรอบ ${d.aSot})\n• รวม: ${tShots} · แม่น ${tShots > 0 ? ((tSot / tShots) * 100).toFixed(0) : 0}%`;
-  }
-
-  if (has('เปิด','open','ปิด','closed','tempo','จังหวะ')) {
-    const rate = d.minute > 0 ? tShots / d.minute : 0;
-    const lv = rate > 0.35 ? '🔥 เกมเปิด' : rate > 0.20 ? '📊 ปกติ' : '😴 เกมปิด';
-    return `🎮 <strong>สถานะเกม:</strong> ${lv}\n• ยิง/นาที: ${rate.toFixed(2)}\n• รวม ${tShots} ครั้ง`;
-  }
-
-  if (has('กลยุทธ์','strategy','วางแผน','how to play')) {
-    let s = `🎯 <strong>กลยุทธ์:</strong>\n`;
-    if (d.minute < 30) s += `• ⏱️ เพิ่งเริ่ม — รอข้อมูล\n• 📊 เน้น O/U 1H\n`;
-    else if (d.minute < 60) s += `• ⏱️ กลางเกม — เห็นแนวโน้ม\n• 🎯 เน้น 1X2 + OU FT\n`;
-    else s += `• ⏱️ ท้ายเกม — ผลชัด\n• 🎯 เน้น Under/เสมอ\n`;
-    if (d.o25 < 0.40) s += `• 🔻 Under 2.5 มีโอกาสสูง\n`;
-    if (d.o25 > 0.60) s += `• 🔺 Over 2.5 มีโอกาสสูง\n`;
-    return s;
-  }
-  if (has('วิเคราะห์','analysis','think','ประเมิน')) {
-    return `🔍 <strong>วิเคราะห์:</strong>\n• สกอร์ ${d.cH}-${d.cA} นาที ${d.minute}\n• xG: ${d.xgH.toFixed(2)} vs ${d.xgA.toFixed(2)}\n• 1X2: ${P(d.pH)}/${P(d.pD)}/${P(d.pA)}\n• O2.5: ${P(d.o25)} · BTTS: ${P(d.btts)}\n• เตะมุม: ${d.hCorners + d.aCorners} (คาด FT ~${d.ftCorners.expected.toFixed(1)})\n• Confidence: ${d.conf}% (${confLv})`;
-  }
-  if (has('ทำไม','why','เพราะ','เหตุผล')) {
-    return `📊 <strong>เหตุผล:</strong>\n• xG รวม ${tXg.toFixed(2)}\n• นาที ${d.minute} เหลือ ${d.remaining}'\n• สกอร์ ${d.cH}-${d.cA}\n• ยิง/นาที: ${d.minute > 0 ? (tShots / d.minute).toFixed(2) : 0}\n• Confidence ${d.conf}%`;
-  }
-  if (has('สรุป','summary','ภาพรวม','ตอนนี้','overview')) {
-    return `📋 <strong>สรุป:</strong>\n• ${d.homeName} <strong>${d.cH}-${d.cA}</strong> ${d.awayName}\n• นาที ${d.minute} เหลือ ${d.remaining}'\n• xG: ${d.xgH.toFixed(2)} vs ${d.xgA.toFixed(2)}\n• 1X2: ${P(d.pH)}/${P(d.pD)}/${P(d.pA)}\n• O2.5: ${P(d.o25)} · BTTS: ${P(d.btts)}\n• เตะมุม: ${d.hCorners + d.aCorners}\n• ทดเวลา: HT +${d.htStoppage}' / FT +${d.ftStoppage}'\n• Confidence ${d.conf}%`;
-  }
-
-  return `🤔 ไม่เข้าใจ "${rawQ}"\n\n📌 ลอง:\n• "ใครชนะ" · "สกอร์"\n• "ครึ่งแรก" · "ใครนำ HT" · "O1.5 HT"\n• "ครึ่งหลัง" · "O0.5 2H"\n• "เตะมุม" · "O9.5 corners" · "เตะมุม HT"\n• "ทดเวลา" · "stoppage"\n• "เดิมพันกลาง" · "ปลอดภัย" · "เสี่ยง"\n• "EV" · "kelly" · "stake"\n• "ประตูถัดไป" · "สรุป"`;
+  /* FALLBACK */
+  return `❓ ไม่เข้าใจคำถาม "${rawQ}"\n\n💡 ลองถาม:\n• "ใครจะชนะ" · "สกอร์" · "O2.5" · "O3.5 HT"\n• "เตะมุม" · "ทดเวลา" · "EV" · "สรุป"\n• "Over 5.5" · "Under 6.5" · "O7.5"\n\nหรือพิมพ์ "help" ดูทั้งหมด`;
 }
 
-/* ===== AH Calculator ===== */
-function calcAH(grid, cH, cA, ah) {
-  const N = grid.N;
-  if (Math.abs(ah * 4) % 2 === 1) {
-    // quarter line (.25, .75) -> split into two half-lines
-    const lower = ah - 0.25;
-    const upper = ah + 0.25;
-    const r1 = calcAH(grid, cH, cA, lower);
-    const r2 = calcAH(grid, cH, cA, upper);
-    return {
-      hw: (r1.hw + r2.hw) / 2,
-      push: (r1.push + r2.push) / 2,
-      aw: (r1.aw + r2.aw) / 2
-    };
+/* ============================================================
+   PREDICT — ประมวลผลคาดการณ์ทั้งหมด
+   ============================================================ */
+function calcAhResult(grid, cH, cA, ah) {
+  let hw = 0, aw = 0, push = 0;
+  for (let h = 0; h < grid.N; h++) {
+    for (let a = 0; a < grid.N; a++) {
+      const p = grid.probs[h * grid.N + a];
+      if (p <= 0) continue;
+      const diff = (cH + h) - (cA + a) + ah;
+      if (diff > 0.001) hw += p;
+      else if (diff < -0.001) aw += p;
+      else push += p;
+    }
   }
-  let hw = 0, push = 0, aw = 0;
-  for (let h = 0; h < N; h++) for (let a = 0; a < N; a++) {
-    const p = grid.probs[h * N + a];
-    const finalH = cH + h, finalA = cA + a;
-    const adjMargin = (finalH - finalA) + ah;
-    if (adjMargin > 0) hw += p;
-    else if (adjMargin === 0) push += p;
-    else aw += p;
-  }
-  return { hw, push, aw };
+  return { hw, aw, push };
 }
 
-/* ===== PREDICT (main) ===== */
 function predict() {
-  // --- Read inputs ---
-  const minute = readInt('match_minute');
-  const cH = readInt('current_home_score');
-  const cA = readInt('current_away_score');
-  const hShots = readInt('h_shots');
-  const aShots = readInt('a_shots');
-  const hSot = $('h_sot').value ? readInt('h_sot') : Math.round(hShots * 0.35);
-  const aSot = $('a_sot').value ? readInt('a_sot') : Math.round(aShots * 0.35);
-  const ah = parseFloat($('handicapSelect').value) || 0;
-  const redH = readInt('red_home');
-  const redA = readInt('red_away');
-  const league = findLeague(readStr('leagueSearch', ''));
-  const homeName = readStr('home_name', 'ทีมเหย้า');
-  const awayName = readStr('away_name', 'ทีมเยือน');
-
-  // NEW: corners & stoppage
+  // ---------- อ่านค่าจากฟอร์ม ----------
+  const homeName = readStr('home_name', 'Home');
+  const awayName = readStr('away_name', 'Away');
+  const leagueQ  = readStr('leagueSearch', '');
+  const ah       = parseFloat($('handicapSelect')?.value || '0') || 0;
+  const minute   = clamp(readInt('match_minute', 0), 0, 120);
+  const cH       = readInt('current_home_score', 0);
+  const cA       = readInt('current_away_score', 0);
+  const hShots   = readInt('h_shots', 0);
+  const aShots   = readInt('a_shots', 0);
   const hCorners = readInt('h_corners', 0);
   const aCorners = readInt('a_corners', 0);
   const htStoppage = clamp(readInt('ht_stoppage', 2), 0, 15);
   const ftStoppage = clamp(readInt('ft_stoppage', 4), 0, 20);
+  const redHome  = readInt('red_home', 0);
+  const redAway  = readInt('red_away', 0);
 
-  // --- Time model with stoppage ---
-  const remaining = Math.max(0, 90 + ftStoppage - minute);
-  const rem1H = minute <= 45 ? Math.max(0, 45 - minute + htStoppage) : 0;
-  const htIsOver = minute > 45;
+  const hSotRaw = $('h_sot')?.value?.trim();
+  const aSotRaw = $('a_sot')?.value?.trim();
+  const hSot = hSotRaw === '' || hSotRaw == null ? Math.round(hShots * 0.35) : readInt('h_sot', 0);
+  const aSot = aSotRaw === '' || aSotRaw == null ? Math.round(aShots * 0.35) : readInt('a_sot', 0);
 
-  // --- Team strengths ---
-  const preStrH = clamp(70 - ah * 12, 25, 95);
-  const preStrA = clamp(70 + ah * 12, 25, 95);
-  const leagueGoals = league ? league.data.goals : 2.70;
-  const rho = league ? league.data.rho : -0.11;
-  const HOME_SHARE = league ? league.data.homeAdv : 0.54;
-  const isFriendly = !!(league && /friendly/i.test(league.key));
+  // ---------- ลีก ----------
+  const league = findLeague(leagueQ);
+  const lgGoals = league ? league.data.goals : 2.70;
+  const lgRho   = league ? league.data.rho   : -0.10;
+  const lgFH    = league ? league.data.fh    : 0.45;
+  const lgHomeAdv = league ? league.data.homeAdv : 0.54;
+  const cornerPerGame = leagueCornerRate(league);
 
-  // --- xG (with stoppage-adjusted remaining) ---
-  const totalRate90 = leagueGoals / 90;
-  const hXgObs = shotsToXg(hShots, hSot);
-  const aXgObs = shotsToXg(aShots, aSot);
-  const obsRateH = minute > 0 ? hXgObs / minute : 0;
-  const obsRateA = minute > 0 ? aXgObs / minute : 0;
-  const priorH = totalRate90 * HOME_SHARE * strengthToMult(preStrH);
-  const priorA = totalRate90 * (1 - HOME_SHARE) * strengthToMult(preStrA);
-  const sampleSize = minute + (hShots + aShots) * 3;
-  const blendW = sampleSize / (sampleSize + 60);
-  const rateH = priorH * (1 - blendW) + obsRateH * blendW;
-  const rateA = priorA * (1 - blendW) + obsRateA * blendW;
+  // ---------- เวลา ----------
+  const ftEnd = 90 + ftStoppage;
+  const htEnd = 45 + htStoppage;
+  const remaining = Math.max(0, ftEnd - minute);
+  const rem1H = minute < htEnd ? Math.max(0, htEnd - minute) : 0;
+  const htIsOver = minute >= htEnd;
+  const isFinished = minute >= ftEnd;
 
-  let xgH = rateH * remaining;
-  let xgA = rateA * remaining;
-  const diff = cH - cA;
-  const stateAdj = Math.min(0.25, Math.abs(diff) * 0.09);
-  if (diff > 0) { xgH *= 1 - stateAdj * 0.40; xgA *= 1 + stateAdj * 1.00; }
-  else if (diff < 0) { xgH *= 1 + stateAdj * 1.00; xgA *= 1 - stateAdj * 0.40; }
-  if (redH > 0) { xgH *= Math.pow(0.65, redH); xgA *= Math.pow(1.45, redH); }
-  if (redA > 0) { xgA *= Math.pow(0.65, redA); xgH *= Math.pow(1.45, redA); }
-  xgH = Math.max(0.03, xgH); xgA = Math.max(0.03, xgA);
+  const fracRemaining = clamp(remaining / 90, 0, 1);
+  const fracRem1H = minute < htEnd ? clamp(rem1H / 45, 0, 1) : 0;
+  const fracPlayed = clamp(Math.min(minute, 90) / 90, 0, 1);
 
-  // --- FT grid ---
-  const grid = buildGrid(xgH, xgA, rho);
-  let pH = 0, pD = 0, pA = 0, o05 = 0, o15 = 0, o25 = 0, o35 = 0, o45 = 0, btts = 0;
-  const scoreArr = [];
-  for (let h = 0; h < grid.N; h++) for (let a = 0; a < grid.N; a++) {
-    const p = grid.probs[h * grid.N + a];
-    const fh = cH + h, fa = cA + a, tot = fh + fa;
-    if (fh > fa) pH += p; else if (fh === fa) pD += p; else pA += p;
-    if (tot >= 1) o05 += p;
-    if (tot >= 2) o15 += p;
-    if (tot >= 3) o25 += p;
-    if (tot >= 4) o35 += p;
-    if (tot >= 5) o45 += p;
-    if (fh > 0 && fa > 0) btts += p;
-    if (h < 3 && a < 3) scoreArr.push({ h: fh, a: fa, p });
+  // ---------- Strength จาก AH ----------
+  const ahOffset = -ah * 12;
+  const baseStr = 70;
+  const strH = clamp(baseStr + ahOffset, 20, 95);
+  const strA = clamp(baseStr - ahOffset, 20, 95);
+
+  // ---------- xG base ----------
+  const hXgFromShots = shotsToXg(hShots, hSot);
+  const aXgFromShots = shotsToXg(aShots, aSot);
+  const hasShotData = (hShots + aShots) > 0;
+
+  const lgPerTeam = lgGoals / 2;
+  const homeAdvMult = 1 + (lgHomeAdv - 0.5) * 2;
+  const awayAdvMult = 1 - (lgHomeAdv - 0.5) * 2;
+
+  const strMultH = strengthToMult(strH);
+  const strMultA = strengthToMult(strA);
+  const redMultH = Math.pow(0.85, redHome);
+  const redMultA = Math.pow(0.85, redAway);
+
+  let xgH_full = lgPerTeam * homeAdvMult * strMultH * redMultH;
+  let xgA_full = lgPerTeam * awayAdvMult * strMultA * redMultA;
+
+  if (hasShotData) {
+    const scale = fracPlayed > 0.05 ? 1 / fracPlayed : 1;
+    const hProj = hXgFromShots * scale;
+    const aProj = aXgFromShots * scale;
+    xgH_full = 0.65 * hProj + 0.35 * xgH_full;
+    xgA_full = 0.65 * aProj + 0.35 * xgA_full;
   }
-  scoreArr.sort((a, b) => b.p - a.p);
-  const topScores = scoreArr.slice(0, 3);
 
-  // --- HT grid (only if not over) ---
-  let fhH = 0, fhD = 0, fhA = 0, fhO05 = 0, fhO15 = 0, fhO25 = 0, fhBtts = 0;
+  xgH_full = clamp(xgH_full, 0.15, 5.0);
+  xgA_full = clamp(xgA_full, 0.15, 5.0);
+
+  // ---------- xG ที่เหลือ ----------
+  const xgH_rem = xgH_full * fracRemaining;
+  const xgA_rem = xgA_full * fracRemaining;
+  const xg1H_h_rem = xgH_full * lgFH * fracRem1H;
+  const xg1H_a_rem = xgA_full * lgFH * fracRem1H;
+  const xhXgH = minute > 0 ? xgH_full * lgFH * clamp(Math.min(minute, htEnd) / 45, 0, 1) : 0;
+  const xhXgA = minute > 0 ? xgA_full * lgFH * clamp(Math.min(minute, htEnd) / 45, 0, 1) : 0;
+  const fracRem2H = clamp((ftEnd - Math.max(minute, htEnd)) / 45, 0, 1);
+
+  // ---------- Dixon-Coles grid (FT) ----------
+  const gridFT = buildGrid(xgH_rem, xgA_rem, lgRho, 14);
+  let pH = 0, pD = 0, pA = 0;
+  let pBtts = 0;
+  const scoreProbs = [];
+  for (let h = 0; h < gridFT.N; h++) {
+    for (let a = 0; a < gridFT.N; a++) {
+      const p = gridFT.probs[h * gridFT.N + a];
+      if (p <= 0) continue;
+      const fh = cH + h, fa = cA + a;
+      if (fh > fa) pH += p;
+      else if (fh === fa) pD += p;
+      else pA += p;
+      if (h >= 1 && a >= 1) pBtts += p;
+      scoreProbs.push({ h: fh, a: fa, p });
+    }
+  }
+  scoreProbs.sort((x, y) => y.p - x.p);
+  const topScores = scoreProbs.slice(0, 3);
+
+  // ---------- O/U FT (0.5 - 7.5) ----------
+  const totalCurrent = cH + cA;
+  const lambdaFT = xgH_rem + xgA_rem;
+  const o05 = overLineProb(lambdaFT, totalCurrent, 0.5);
+  const o15 = overLineProb(lambdaFT, totalCurrent, 1.5);
+  const o25 = overLineProb(lambdaFT, totalCurrent, 2.5);
+  const o35 = overLineProb(lambdaFT, totalCurrent, 3.5);
+  const o45 = overLineProb(lambdaFT, totalCurrent, 4.5);
+  const o55 = overLineProb(lambdaFT, totalCurrent, 5.5);
+  const o65 = overLineProb(lambdaFT, totalCurrent, 6.5);
+  const o75 = overLineProb(lambdaFT, totalCurrent, 7.5);
+
+  // ---------- O/U 1H (0.5 - 3.5) ----------
+  const total1H = minute < htEnd ? (cH + cA) : 0;
+  const lambda1H = xg1H_h_rem + xg1H_a_rem;
+  let fhO05 = 0, fhO15 = 0, fhO25 = 0, fhO35 = 0;
+  if (minute < htEnd) {
+    fhO05 = overLineProb(lambda1H, total1H, 0.5);
+    fhO15 = overLineProb(lambda1H, total1H, 1.5);
+    fhO25 = overLineProb(lambda1H, total1H, 2.5);
+    fhO35 = overLineProb(lambda1H, total1H, 3.5);
+  } else {
+    const fhFinished = cH + cA;
+    fhO05 = fhFinished > 0.5 ? 1 : 0;
+    fhO15 = fhFinished > 1.5 ? 1 : 0;
+    fhO25 = fhFinished > 2.5 ? 1 : 0;
+    fhO35 = fhFinished > 3.5 ? 1 : 0;
+  }
+
+  // ---------- 1X2 ครึ่งแรก ----------
+  let fhH = 0, fhD = 0, fhA = 0, fhBtts = 0;
   let fhNgH = 0, fhNgA = 0, fhNgNone = 0;
   let fhTopScores = [];
-  let xhXgH = 0, xhXgA = 0;
-
-  if (!htIsOver) {
-    const htFrac = remaining > 0 ? rem1H / remaining : 0;
-    xhXgH = xgH * htFrac;
-    xhXgA = xgA * htFrac;
-    const htGrid = buildGrid(xhXgH, xhXgA, rho, 6);
-    const fhScoreArr = [];
-    for (let h = 0; h < htGrid.N; h++) for (let a = 0; a < htGrid.N; a++) {
-      const p = htGrid.probs[h * htGrid.N + a];
-      const fh = cH + h, fa = cA + a, tot = fh + fa;
-      if (fh > fa) fhH += p; else if (fh === fa) fhD += p; else fhA += p;
-      if (tot >= 1) fhO05 += p;
-      if (tot >= 2) fhO15 += p;
-      if (tot >= 3) fhO25 += p;
-      if (fh > 0 && fa > 0) fhBtts += p;
-      if (h === 0 && a === 0) fhNgNone += p;
-      else if (h > 0 && a === 0) fhNgH += p;
-      else if (h === 0 && a > 0) fhNgA += p;
-      else {
-        const ratio = xhXgH / (xhXgH + xhXgA + 0.001);
-        fhNgH += p * ratio;
-        fhNgA += p * (1 - ratio);
+  if (minute < htEnd) {
+    const grid1H = buildGrid(xg1H_h_rem, xg1H_a_rem, lgRho, 10);
+    const fhScoreProbs = [];
+    for (let h = 0; h < grid1H.N; h++) {
+      for (let a = 0; a < grid1H.N; a++) {
+        const p = grid1H.probs[h * grid1H.N + a];
+        if (p <= 0) continue;
+        const fh = cH + h, fa = cA + a;
+        if (fh > fa) fhH += p;
+        else if (fh === fa) fhD += p;
+        else fhA += p;
+        if (h >= 1 && a >= 1) fhBtts += p;
+        fhScoreProbs.push({ h: fh, a: fa, p });
       }
-      if (h < 3 && a < 3) fhScoreArr.push({ h: fh, a: fa, p });
     }
-    fhScoreArr.sort((a, b) => b.p - a.p);
-    fhTopScores = fhScoreArr.slice(0, 3);
+    fhScoreProbs.sort((x, y) => y.p - x.p);
+    fhTopScores = fhScoreProbs.slice(0, 3);
+
+    const total1H_xg = xg1H_h_rem + xg1H_a_rem;
+    if (total1H_xg > 0.001) {
+      fhNgH = xg1H_h_rem / total1H_xg;
+      fhNgA = xg1H_a_rem / total1H_xg;
+      fhNgNone = Math.exp(-total1H_xg);
+      const ngSum = fhNgH + fhNgA + fhNgNone;
+      if (ngSum > 0) { fhNgH /= ngSum; fhNgA /= ngSum; fhNgNone /= ngSum; }
+    } else {
+      fhNgNone = 1;
+    }
   }
 
-  // --- FT next goal ---
-  const ngNone = Math.exp(-xgH - xgA);
-  const ngTotal = 1 - ngNone;
-  const ngRatio = xgH / (xgH + xgA + 0.001);
-  const ngH = ngTotal * ngRatio;
-  const ngA = ngTotal * (1 - ngRatio);
+  // ---------- Next goal FT ----------
+  const totalFT_xg = lambdaFT;
+  let ngH = 0, ngA = 0, ngNone = 1;
+  if (totalFT_xg > 0.001) {
+    ngH = xgH_rem / totalFT_xg;
+    ngA = xgA_rem / totalFT_xg;
+    ngNone = Math.exp(-totalFT_xg);
+    const ngSum = ngH + ngA + ngNone;
+    if (ngSum > 0) { ngH /= ngSum; ngA /= ngSum; ngNone /= ngSum; }
+  }
 
-  // --- AH ---
-  const ahRes = calcAH(grid, cH, cA, ah);
+  // ---------- AH result ----------
+  const ahRes = calcAhResult(gridFT, cH, cA, ah);
 
-  // --- Confidence ---
-  const tShots = hShots + aShots;
-  const tSot = hSot + aSot;
-  const conf = calcConfidence(minute, tShots, tSot, !!league, isFriendly);
-
-  // --- CORNERS ---
-  const cornerPerGame = leagueCornerRate(league);
-  const cornerPerMin = cornerPerGame / 90;
-  const currentCorners = hCorners + aCorners;
-  const remCornersExpected = cornerPerMin * remaining;
-
-  // FT corner O/U lines
+  // ---------- Corners ----------
+  const cornersPlayed = hCorners + aCorners;
+  const cornersRemaining = cornerPerGame * fracRemaining;
+  const cornersExpected = hasShotData
+    ? Math.max(cornersPlayed, cornersPlayed + cornersRemaining)
+    : cornerPerGame * (1 - fracPlayed) + cornersPlayed;
   const ftCorners = {
-    current: currentCorners,
-    perGame: cornerPerGame,
-    perMin: cornerPerMin,
-    remExpected: remCornersExpected,
-    expected: currentCorners + remCornersExpected,
-    o75: overLineProb(remCornersExpected, currentCorners, 7.5),
-    o85: overLineProb(remCornersExpected, currentCorners, 8.5),
-    o95: overLineProb(remCornersExpected, currentCorners, 9.5),
-    o105: overLineProb(remCornersExpected, currentCorners, 10.5),
-    o115: overLineProb(remCornersExpected, currentCorners, 11.5)
+    expected: cornersExpected,
+    remExpected: cornersRemaining,
+    homeTotal: (cornerPerGame / 2) * homeAdvMult + hCorners * 0.5,
+    awayTotal: (cornerPerGame / 2) * awayAdvMult + aCorners * 0.5,
   };
+  const lambdaCorners = cornersRemaining;
+  const cornerNeed = (line) => Math.max(0, Math.ceil(line) - cornersPlayed);
+  const overCorner = (line) => {
+    const need = cornerNeed(line);
+    if (need <= 0) return 1;
+    return 1 - poissonCDF(lambdaCorners, need - 1);
+  };
+  ftCorners.o75  = overCorner(7.5);
+  ftCorners.o85  = overCorner(8.5);
+  ftCorners.o95  = overCorner(9.5);
+  ftCorners.o105 = overCorner(10.5);
+  ftCorners.o115 = overCorner(11.5);
 
-  // Team corner split
-  const homeCornerShare = clamp(0.5 + (preStrH - preStrA) / 200, 0.35, 0.65);
-  const remCornersH = cornerPerMin * homeCornerShare * remaining;
-  const remCornersA = cornerPerMin * (1 - homeCornerShare) * remaining;
-  ftCorners.homeCurrent = hCorners;
-  ftCorners.awayCurrent = aCorners;
-  ftCorners.homeRem = remCornersH;
-  ftCorners.awayRem = remCornersA;
-  ftCorners.homeTotal = hCorners + remCornersH;
-  ftCorners.awayTotal = aCorners + remCornersA;
-
-  // HT corners (only if not over)
   let htCorners = null;
-  if (!htIsOver) {
-    const htCurrentApprox = Math.round(currentCorners * Math.min(1, minute / 45));
-    const htRemExpected = cornerPerMin * rem1H;
+  if (minute < htEnd) {
+    const lambdaHTCorners = (cornerPerGame * lgFH) * fracRem1H;
+    const htCornerTotal = cornersPlayed;
+    const htNeed = (line) => Math.max(0, Math.ceil(line) - htCornerTotal);
+    const htOver = (line) => {
+      const need = htNeed(line);
+      if (need <= 0) return 1;
+      return 1 - poissonCDF(lambdaHTCorners, need - 1);
+    };
     htCorners = {
-      current: htCurrentApprox,
-      remExpected: htRemExpected,
-      totalExpected: htCurrentApprox + htRemExpected,
-      o25: overLineProb(htRemExpected, htCurrentApprox, 2.5),
-      o35: overLineProb(htRemExpected, htCurrentApprox, 3.5),
-      o45: overLineProb(htRemExpected, htCurrentApprox, 4.5),
-      o55: overLineProb(htRemExpected, htCurrentApprox, 5.5)
+      totalExpected: htCornerTotal + lambdaHTCorners,
+      remExpected: lambdaHTCorners,
+      o25: htOver(2.5),
+      o35: htOver(3.5),
+      o45: htOver(4.5),
     };
   }
 
-  // --- Store data for Q&A ---
-  window._matchData = {
-    minute, remaining, rem1H, htIsOver,
-    htStoppage, ftStoppage,
-    cH, cA, hShots, aShots, hSot, aSot, redH, redA,
-    homeName, awayName, league, ah, conf, isFriendly,
-    xgH, xgA,
-    pH, pD, pA, o05, o15, o25, o35, o45, btts,
+  // ---------- Confidence ----------
+  const tShots = hShots + aShots;
+  const tSot = hSot + aSot;
+  const conf = calcConfidence(minute, tShots, tSot, !!league, isFinished);
+
+  // ---------- data object ----------
+  const d = {
+    homeName, awayName, minute, cH, cA, hShots, aShots, hSot, aSot,
+    hCorners, aCorners, htStoppage, ftStoppage, redHome, redAway,
+    remaining, rem1H, htIsOver, isFinished, ftEnd, htEnd,
+    xgH: xgH_full, xgA: xgA_full, xhXgH, xhXgA,
+    xgH_rem, xgA_rem,
+    pH, pD, pA, btts: pBtts,
+    topScores,
+    o05, o15, o25, o35, o45, o55, o65, o75,
+    fhH, fhD, fhA, fhBtts, fhNgH, fhNgA, fhNgNone,
+    fhO05, fhO15, fhO25, fhO35,
+    fhTopScores,
     ngH, ngA, ngNone,
-    topScores, ahRes,
-    fhH, fhD, fhA, fhO05, fhO15, fhO25, fhBtts,
-    fhNgH, fhNgA, fhNgNone, fhTopScores,
-    xhXgH, xhXgA,
-    hCorners, aCorners,
-    cornerPerGame,
-    ftCorners, htCorners
+    ah, ahRes,
+    league, cornerPerGame,
+    ftCorners, htCorners,
+    conf, strH, strA,
   };
+  window._matchData = d;
 
-  // --- Update UI ---
+  // ============================================================
+  // RENDER UI
+  // ============================================================
+  show('results', true);
+  show('empty', false);
+
   wT('matchTitle', `${homeName} ${cH}-${cA} ${awayName}`);
-  wT('minuteInfo', `นาทีที่ ${minute}' · เหลือ ${remaining}' (รวม FT +${ftStoppage}')`);
-
-  // Stoppage info badge
+  wT('minuteInfo', `นาทีที่ ${minute} · เหลือ ${remaining} นาที`);
   const stoppageEl = $('stoppageInfo');
   if (stoppageEl) {
     stoppageEl.classList.remove('hidden');
-    stoppageEl.textContent = `⏱️ HT +${htStoppage}' (จบ 1H ที่ ${45+htStoppage}') · FT +${ftStoppage}' (จบเกมที่ ${90+ftStoppage}')`;
+    stoppageEl.textContent = `⏱️ HT +${htStoppage}' · FT +${ftStoppage}' · จบเกม ~${ftEnd}'`;
   }
-
   wT('confBadge', `Confidence: ${conf}%`);
 
-  // xG stat grid
-  const xgEl = $('xgStats');
-  if (xgEl) {
-    xgEl.innerHTML = `
-      <div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">${xgH.toFixed(2)}</div></div>
-      <div class="stat-cell"><div class="k">xG รวม</div><div class="v">${(xgH + xgA).toFixed(2)}</div></div>
-      <div class="stat-cell"><div class="k">xG เยือน</div><div class="v">${xgA.toFixed(2)}</div></div>
-      <div class="stat-cell"><div class="k">ยิงรวม</div><div class="v">${tShots}</div></div>
-      <div class="stat-cell"><div class="k">เข้ากรอบ</div><div class="v">${tSot}</div></div>
-      <div class="stat-cell"><div class="k">เตะมุม</div><div class="v">${currentCorners}</div></div>
+  const xgStats = $('xgStats');
+  if (xgStats) {
+    xgStats.innerHTML = `
+      <div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">${xgH_full.toFixed(2)}</div></div>
+      <div class="stat-cell"><div class="k">xG เยือน</div><div class="v">${xgA_full.toFixed(2)}</div></div>
+      <div class="stat-cell"><div class="k">xG รวม</div><div class="v">${(xgH_full + xgA_full).toFixed(2)}</div></div>
     `;
   }
 
-  // HT tiles
   wT('fhHome', fmt(fhH));
   wT('fhDraw', fmt(fhD));
   wT('fhAway', fmt(fhA));
-
-  // Next goal tiles
   wT('ngHome', fmt(ngH));
   wT('ngNone', fmt(ngNone));
   wT('ngAway', fmt(ngA));
 
-  // 1H O/U
+  // O/U 1H — 0.5 / 1.5 / 2.5 / 3.5
   wT('fhO05', fmt(fhO05)); wT('fhU05', fmt(1 - fhO05));
   wT('fhO15', fmt(fhO15)); wT('fhU15', fmt(1 - fhO15));
   wT('fhO25', fmt(fhO25)); wT('fhU25', fmt(1 - fhO25));
+  wT('fhO35', fmt(fhO35)); wT('fhU35', fmt(1 - fhO35));
 
-  // FT O/U
+  // O/U FT — 0.5 ถึง 7.5
   wT('ftO05', fmt(o05)); wT('ftU05', fmt(1 - o05));
   wT('ftO15', fmt(o15)); wT('ftU15', fmt(1 - o15));
   wT('ftO25', fmt(o25)); wT('ftU25', fmt(1 - o25));
   wT('ftO35', fmt(o35)); wT('ftU35', fmt(1 - o35));
   wT('ftO45', fmt(o45)); wT('ftU45', fmt(1 - o45));
+  wT('ftO55', fmt(o55)); wT('ftU55', fmt(1 - o55));
+  wT('ftO65', fmt(o65)); wT('ftU65', fmt(1 - o65));
+  wT('ftO75', fmt(o75)); wT('ftU75', fmt(1 - o75));
 
-  // FT corners
-  wT('ckO75', fmt(ftCorners.o75)); wT('ckU75', fmt(1 - ftCorners.o75));
-  wT('ckO85', fmt(ftCorners.o85)); wT('ckU85', fmt(1 - ftCorners.o85));
-  wT('ckO95', fmt(ftCorners.o95)); wT('ckU95', fmt(1 - ftCorners.o95));
+  // Corners FT
+  wT('ckO75', fmt(ftCorners.o75));  wT('ckU75', fmt(1 - ftCorners.o75));
+  wT('ckO85', fmt(ftCorners.o85));  wT('ckU85', fmt(1 - ftCorners.o85));
+  wT('ckO95', fmt(ftCorners.o95));  wT('ckU95', fmt(1 - ftCorners.o95));
   wT('ckO105', fmt(ftCorners.o105)); wT('ckU105', fmt(1 - ftCorners.o105));
   wT('ckO115', fmt(ftCorners.o115)); wT('ckU115', fmt(1 - ftCorners.o115));
 
-  // Corner stat grid
-  const ckEl = $('cornerStats');
-  if (ckEl) {
-    ckEl.innerHTML = `
-      <div class="stat-cell"><div class="k">🏠 เหย้า</div><div class="v">${ftCorners.homeTotal.toFixed(1)}</div></div>
-      <div class="stat-cell"><div class="k">รวม (คาด)</div><div class="v">${ftCorners.expected.toFixed(1)}</div></div>
-      <div class="stat-cell"><div class="k">✈️ เยือน</div><div class="v">${ftCorners.awayTotal.toFixed(1)}</div></div>
+  const cornerStats = $('cornerStats');
+  if (cornerStats) {
+    cornerStats.innerHTML = `
+      <div class="stat-cell"><div class="k">ปัจจุบัน</div><div class="v">${hCorners}-${aCorners}</div></div>
+      <div class="stat-cell"><div class="k">คาด FT</div><div class="v">~${ftCorners.expected.toFixed(1)}</div></div>
+      <div class="stat-cell"><div class="k">คาดเพิ่ม</div><div class="v">~${ftCorners.remExpected.toFixed(1)}</div></div>
     `;
   }
 
-  // HT corners
-  const htCkCard = $('htCornerCard');
   if (htCorners) {
-    if (htCkCard) htCkCard.classList.remove('hidden');
     wT('htckO25', fmt(htCorners.o25)); wT('htckU25', fmt(1 - htCorners.o25));
     wT('htckO35', fmt(htCorners.o35)); wT('htckU35', fmt(1 - htCorners.o35));
     wT('htckO45', fmt(htCorners.o45)); wT('htckU45', fmt(1 - htCorners.o45));
-    wT('htCornerHint', `คาดสะสม HT: ~${htCorners.totalExpected.toFixed(1)} · คาดเพิ่ม: ~${htCorners.remExpected.toFixed(1)}`);
+    const hint = $('htCornerHint');
+    if (hint) hint.textContent = `คาดสะสม HT: ~${htCorners.totalExpected.toFixed(1)} · เพิ่มอีก ~${htCorners.remExpected.toFixed(1)}`;
+    show('htCornerCard', true);
   } else {
-    if (htCkCard) htCkCard.classList.add('hidden');
+    show('htCornerCard', false);
   }
 
-  // Top scores
-  const tsEl = $('topScores');
-  if (tsEl) {
-    tsEl.innerHTML = topScores.map(s => `
+  const topScoresEl = $('topScores');
+  if (topScoresEl && topScores.length) {
+    topScoresEl.innerHTML = topScores.map(s => `
       <div class="score-box">
         <div class="s">${s.h} - ${s.a}</div>
         <div class="p">${fmt(s.p)}</div>
@@ -1410,28 +1477,41 @@ function predict() {
   }
 
   renderSuggestions();
-  show('results', true);
-  show('empty', false);
 }
 
-/* ===== RESET ===== */
+/* ============================================================
+   RESET & INIT
+   ============================================================ */
 function resetInputs() {
-  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot','h_corners','a_corners'].forEach(id => { const el = $(id); if (el) el.value = ''; });
-  ['current_home_score','current_away_score','red_home','red_away'].forEach(id => { const el = $(id); if (el) el.value = 0; });
-  const m = $('match_minute'); if (m) m.value = 0;
-  const hts = $('ht_stoppage'); if (hts) hts.value = 2;
-  const fts = $('ft_stoppage'); if (fts) fts.value = 4;
-  const ah = $('handicapSelect'); if (ah) ah.value = '0';
-  const box = $('chatMessages');
-  if (box) box.innerHTML = '<div class="chat-msg ai">👋 สวัสดีครับ! v12.7 — ลองถาม "ครึ่งแรก", "เตะมุม", "ทดเวลา", "EV", "kelly"</div>';
-  window._matchData = null;
+  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot','h_corners','a_corners'].forEach(id => {
+    const el = $(id); if (el) el.value = '';
+  });
+  $('match_minute').value = 0;
+  $('current_home_score').value = 0;
+  $('current_away_score').value = 0;
+  $('ht_stoppage').value = 2;
+  $('ft_stoppage').value = 4;
+  $('red_home').value = 0;
+  $('red_away').value = 0;
+  $('handicapSelect').value = '0';
   show('results', false);
   show('empty', true);
+  window._matchData = null;
+  // ลบ feedback
+  ['home_team_fb','away_team_fb'].forEach(id => { const el = $(id); if (el) el.remove(); });
 }
 
-/* ===== INIT ===== */
-populateLeagues();
-renderSuggestions();
+function init() {
+  populateLeagues();
+  renderSuggestions();
+}
+
+// เริ่มต้นเมื่อ DOM พร้อม
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 </script>
 </body>
 </html>
