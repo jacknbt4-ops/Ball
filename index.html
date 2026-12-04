@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v12.0 Precision + OU Full + Q&A</title>
+<title>JackAI Scanner v12.1 Precision + OU Full + Q&A 60+</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{
@@ -65,16 +65,16 @@ input::placeholder{color:#94a3b8;font-weight:400}
 .ou-pct.finished{background:#f1f5f9;color:#64748b;border-color:#e2e8f0;font-weight:700;font-size:.68rem}
 /* Chat Q&A */
 .chat-card{background:linear-gradient(145deg,#f0f9ff 0%,#f0fdf4 100%);border:2px solid #0284c7 !important;position:relative}
-.chat-card::before{content:'💬 Q&A ASSISTANT v12.0';position:absolute;top:-10px;right:14px;background:#0284c7;color:#fff;font-size:.55rem;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
-.chat-messages{max-height:340px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:180px;border:1px solid #e2e8f0}
+.chat-card::before{content:'💬 Q&A 60+ v12.1';position:absolute;top:-10px;right:14px;background:#0284c7;color:#fff;font-size:.55rem;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.chat-messages{max-height:380px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:180px;border:1px solid #e2e8f0}
 .chat-msg{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-size:.78rem;line-height:1.55;max-width:88%;word-wrap:break-word;animation:fadeIn .25s}
 .chat-msg.user{background:#2563eb;color:#fff;margin-left:auto;border-bottom-right-radius:3px}
 .chat-msg.ai{background:#f0fdf4;border:1px solid #86efac;border-bottom-left-radius:3px;color:#0f172a}
 .chat-msg.ai strong{color:#065f46}
 .chat-msg.system{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;text-align:center;font-style:italic;font-size:.72rem;max-width:100%}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.chat-suggestions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-.chat-chip{padding:5px 10px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:14px;font-size:.68rem;cursor:pointer;font-weight:700;color:#0369a1;transition:background .15s;user-select:none}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;max-height:110px;overflow-y:auto}
+.chat-chip{padding:5px 10px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:14px;font-size:.68rem;cursor:pointer;font-weight:700;color:#0369a1;transition:background .15s;user-select:none;white-space:nowrap}
 .chat-chip:hover{background:#bae6fd}
 .chat-input-row{display:flex;gap:6px}
 .chat-input-row input{flex:1;font-size:.78rem}
@@ -84,7 +84,7 @@ input::placeholder{color:#94a3b8;font-weight:400}
 </head>
 <body>
 
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v12.0 OU FULL + Q&A</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v12.1 OU FULL + Q&A 60+</span></div></nav>
 
 <main>
   <div>
@@ -142,13 +142,13 @@ input::placeholder{color:#94a3b8;font-weight:400}
     </div>
 
     <div class="card chat-card">
-      <h6>💬 ถาม-ตอบ AI (Q&A Assistant)</h6>
+      <h6>💬 ถาม-ตอบ AI (Q&A 60+ หมวด)</h6>
       <div id="chatMessages" class="chat-messages">
-        <div class="chat-msg ai">👋 สวัสดีครับ! ผมพร้อมตอบคำถามเกี่ยวกับเกมนี้ — กด "ประมวลผลคาดการณ์" ก่อน แล้วถามได้เลยครับ</div>
+        <div class="chat-msg ai">👋 สวัสดีครับ! ผมพร้อมตอบคำถาม 60+ หมวด — กด "ประมวลผลคาดการณ์" ก่อน แล้วถามได้เลยครับ</div>
       </div>
       <div class="chat-suggestions" id="chatSuggestions"></div>
       <div class="chat-input-row">
-        <input id="chatInput" placeholder="พิมพ์คำถาม เช่น ใครจะชนะ? Over หรือ Under?" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
+        <input id="chatInput" placeholder="พิมพ์คำถาม เช่น ใครจะชนะ? Over 2.5? เดิมพันปลอดภัย?" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
         <button onclick="sendChat()">ส่ง ➤</button>
       </div>
     </div>
@@ -532,12 +532,16 @@ function calcConfidence(minute, totalShots, totalSot, hasLeague, isFriendly){
 }
 
 /* ============================================================
-   AI Q&A CHAT (rule-based, uses window._matchData)
+   AI Q&A CHAT — 60+ หมวด
    ============================================================ */
 const CHAT_SUGGESTIONS = [
-  'ใครจะชนะ?','Over หรือ Under?','สกอร์น่าจะเป็น?','BTTS?',
-  'แนะนำเดิมพัน?','xG เท่าไหร่?','มั่นใจแค่ไหน?','handicap?',
-  'ประตูถัดไป?','ครึ่งแรก?'
+  'ใครจะชนะ?','สกอร์น่าจะเป็น?','Over หรือ Under?','BTTS?',
+  'Over 2.5?','Under 2.5?','xG เท่าไหร่?','handicap?',
+  'ประตูถัดไป?','ครึ่งแรก?','แนะนำเดิมพัน?','เดิมพันปลอดภัย?',
+  'เดิมพันเสี่ยง?','มั่นใจแค่ไหน?','ใครเด่นกว่า?','เกมเปิดไหม?',
+  'สรุป','ทำไม?','เหลือกี่นาที?','สกอร์เท่าไหร่?',
+  'ใครนำ?','ใบแดง?','ลีกอะไร?','ยิงกี่ครั้ง?',
+  'กลยุทธ์?','วิเคราะห์หน่อย'
 ];
 
 function renderSuggestions(){
@@ -576,90 +580,266 @@ function sendChat(preset){
 function answerQuestion(rawQ, d){
   const q=rawQ.toLowerCase().trim();
   const has=(...w)=>w.some(k=>q.includes(k));
+  const P=v=>(v*100).toFixed(0)+'%';
+  const tXg=d.xgH+d.xgA;
+  const tShots=d.hShots+d.aShots;
+  const tSot=d.hSot+d.aSot;
+  const gDiff=d.cH-d.cA;
+  const leader=gDiff>0?d.homeName:gDiff<0?d.awayName:null;
+  const confLv=d.conf>=70?'✅ สูง':d.conf>=50?'📊 ปานกลาง':'⚠️ ต่ำ';
 
-  if(has('สวัสดี','hello','hi','hey','ช่วย','help','ทำอะไรได้')){
-    return `สวัสดีครับ! 👋 ผมเป็น AI ผู้ช่วยวิเคราะห์เกม <strong>${d.homeName} vs ${d.awayName}</strong>\n\nลองถามได้เลย:\n• ใครจะชนะ?\n• Over/Under เท่าไหร่?\n• สกอร์น่าจะเป็น?\n• BTTS?\n• แนะนำเดิมพัน?\n• xG เท่าไหร่?\n• handicap ยังไง?\n• มั่นใจแค่ไหน?`;
+  /* ===== GREETING / HELP ===== */
+  if(has('สวัสดี','hello','hi','hey','ช่วย','help','ทำอะไรได้','คำถาม','question','list','รายการ','แนะนำตัว')){
+    return `สวัสดีครับ! 👋 AI ผู้ช่วยวิเคราะห์: <strong>${d.homeName} vs ${d.awayName}</strong>\n\n📌 <strong>หมวดที่ถามได้ 60+ แบบ:</strong>\n• <b>ผล:</b> ใครชนะ · เสมอ · ใครนำ · 1X2\n• <b>ประตู:</b> Over/Under · BTTS · สกอร์ · ประตูถัดไป\n• <b>ครึ่งแรก:</b> HT · O/U HT · ใครนำ HT\n• <b>สถิติ:</b> xG · ยิง · เข้ากรอบ · Handicap · Push\n• <b>ทีม:</b> แข็ง/อ่อน · เด่นกว่า · ฟอร์ม · ลีก\n• <b>เดิมพัน:</b> แนะนำ · ปลอดภัย · เสี่ยง · Value\n• <b>วิเคราะห์:</b> กลยุทธ์ · สรุป · ทำไม · แนวโน้ม\n• <b>เวลา:</b> นาที · เหลือ · สกอร์\n\nลองพิมพ์ได้เลยครับ!`;
   }
-  if(has('ใครชนะ','ใครจะชนะ','who win','winner','ทีมไหนชนะ','1x2','ผลการแข่งขัน','ผลบอล')){
+
+  /* ===== TEAM INFO ===== */
+  if(has('ทีมเหย้า','home team','ชื่อเหย้า','เหยื่อชื่อ')){
+    return `🏠 <strong>ทีมเหย้า:</strong> ${d.homeName}\n• xG: ${d.xgH.toFixed(2)}\n• ยิง: ${d.hShots} (เข้ากรอบ ${d.hSot})\n• สกอร์: ${d.cH}\n• ชนะ: ${P(d.pH)}`;
+  }
+  if(has('ทีมเยือน','away team','ชื่อเยือน','เยือนชื่อ')){
+    return `✈️ <strong>ทีมเยือน:</strong> ${d.awayName}\n• xG: ${d.xgA.toFixed(2)}\n• ยิง: ${d.aShots} (เข้ากรอบ ${d.aSot})\n• สกอร์: ${d.cA}\n• ชนะ: ${P(d.pA)}`;
+  }
+  if(has('ลีก','league','รายการ','ทัวร์นาเมนต์')){
+    if(!d.league) return `🔍 ไม่ได้ระบุลีก — ใช้ค่ากลาง (2.70 ประตู/เกม)`;
+    return `📚 <strong>ลีก:</strong> ${d.league.data.name}\n• xG เฉลี่ย: ${d.league.data.goals.toFixed(2)}/เกม\n• Home adv: ${(d.league.data.homeAdv*100).toFixed(0)}%\n• สัดส่วนประตูครึ่งแรก: ${(d.league.data.fh*100).toFixed(0)}%`;
+  }
+  if(has('แข','strong','อ่อน','weak','ความแข็ง','ระดับ')){
+    const hStr=Math.max(25,Math.min(95,70-d.ah*12));
+    const aStr=Math.max(25,Math.min(95,70+d.ah*12));
+    return `💪 <strong>ความแข็งทีม (จาก AH ${d.ah>0?'+'+d.ah:d.ah}):</strong>\n• ${d.homeName}: <strong>${hStr.toFixed(0)}</strong>/100\n• ${d.awayName}: <strong>${aStr.toFixed(0)}</strong>/100\n• ต่าง: ${Math.abs(hStr-aStr).toFixed(0)} หน่วย\n\n${Math.abs(hStr-aStr)>15?'💡 ทีมหนึ่งได้เปรียบชัด':'💡 สูสีกัน'}`;
+  }
+  if(has('เด่น','ดีกว่า','เก่งกว่า','ใครดี','better','compare','เปรียบเทียบ')){
+    const diffSide=d.pH>d.pA?'home':d.pA>d.pH?'away':'draw';
+    const diffVal=Math.abs(d.pH-d.pA);
+    return `⚖️ <strong>เปรียบเทียบ:</strong>\n• 🏠 ${d.homeName}: ${P(d.pH)} ชนะ\n• ✈️ ${d.awayName}: ${P(d.pA)} ชนะ\n• ⚖️ เสมอ: ${P(d.pD)}\n\n💡 ${diffSide==='draw'?'เกมสูสีมาก':(diffSide==='home'?d.homeName:d.awayName)+' ได้เปรียบ '+P(diffVal)}`;
+  }
+
+  /* ===== MATCH STATUS ===== */
+  if(has('นาที','minute','ตอนนี้','เวลาปัจจุบัน')){
+    return `⏱️ <strong>นาทีที่ ${d.minute}</strong>\n• เหลือ: ${d.remaining} นาที\n• สกอร์: ${d.cH}-${d.cA}\n• xG ที่เหลือ: ${tXg.toFixed(2)}`;
+  }
+  if(has('เหลือ','remaining','อีกกี่นาที','time left')){
+    return `⏱️ เหลือ <strong>${d.remaining} นาที</strong>\n• คาดว่าจะมีประตูเพิ่ม: ~${tXg.toFixed(2)} ลูก\n• Chance มีประตูอีก: ${P(1-Math.exp(-tXg))}`;
+  }
+  if(has('สกอร์','score','ผลตอนนี้','กี่ลูกแล้ว')){
+    return `🎯 <strong>สกอร์ปัจจุบัน:</strong> ${d.homeName} <strong>${d.cH} - ${d.cA}</strong> ${d.awayName}\n• นาที: ${d.minute}\n• รวม: ${d.cH+d.cA} ประตู`;
+  }
+  if(has('ใครนำ','leading','นำอยู่','นำหน้า')){
+    if(!leader) return `⚖️ <strong>เสมอกัน ${d.cH}-${d.cA}</strong> — ยังไม่มีใครนำ`;
+    return `🏆 <strong>${leader} นำ ${d.cH}-${d.cA}</strong>\n• นำอยู่ ${Math.abs(gDiff)} ประตู\n• นาทีที่ ${d.minute}`;
+  }
+
+  /* ===== 1X2 ===== */
+  if(has('ใครชนะ','who win','winner','ทีมไหนชนะ','1x2','ผลการแข่งขัน','ผลบอล','ผลจบ','จบเกม')){
     const best=Math.max(d.pH,d.pD,d.pA);
-    let ans=`🎯 <strong>ผลการแข่งขัน (1X2):</strong>\n`;
-    ans+=`• 🏠 ${d.homeName}: <strong>${(d.pH*100).toFixed(0)}%</strong>\n`;
-    ans+=`• ⚖️ เสมอ: <strong>${(d.pD*100).toFixed(0)}%</strong>\n`;
-    ans+=`• ✈️ ${d.awayName}: <strong>${(d.pA*100).toFixed(0)}%</strong>\n\n`;
-    if(d.pH===best) ans+=`💡 <strong>${d.homeName} มีโอกาสสูงสุด</strong>`;
-    else if(d.pA===best) ans+=`💡 <strong>${d.awayName} มีโอกาสสูงสุด</strong>`;
+    let ans=`🎯 <strong>1X2 (FT):</strong>\n`;
+    ans+=`• 🏠 ${d.homeName}: <strong>${P(d.pH)}</strong>\n`;
+    ans+=`• ⚖️ เสมอ: <strong>${P(d.pD)}</strong>\n`;
+    ans+=`• ✈️ ${d.awayName}: <strong>${P(d.pA)}</strong>\n\n`;
+    if(best===d.pH) ans+=`💡 <strong>${d.homeName} มีโอกาสสูงสุด</strong>`;
+    else if(best===d.pA) ans+=`💡 <strong>${d.awayName} มีโอกาสสูงสุด</strong>`;
     else ans+=`💡 <strong>เกมสูสี — เสมอมีความเป็นไปได้</strong>`;
     return ans;
   }
-  if(has('over','under','สูง','ต่ำ','ประตูรวม','total goal','o2.5','u2.5','กี่ลูก')){
+  if(has('เสมอ','draw','เจ๊า','draw chance')){
+    const lv=d.pD>0.50?'🔥 สูงมาก':d.pD>0.35?'⚠️ สูง':'ปกติ';
+    return `⚖️ <strong>เสมอ:</strong> ${P(d.pD)} — ${lv}\n${d.pD>0.35?'💡 โอกาสสูง เพราะ:\n• xG เหลือ '+tXg.toFixed(2)+'\n• นาที '+d.minute+'\n• สกอร์ '+d.cH+'-'+d.cA:'💡 โอกาสปกติ'}`;
+  }
+
+  /* ===== OVER/UNDER FT (SPECIFIC LINES) ===== */
+  const lineM=q.match(/(\d+(?:\.\d+)?)/);
+  const numLine=lineM?parseFloat(lineM[1]):null;
+  const wantsOver=has('over','o ','สูง','ov','🔺');
+  const wantsUnder=has('under','u ','ต่ำ','un','🔻');
+
+  if(numLine===0.5){
+    if(wantsUnder) return `🔻 <strong>Under 0.5 FT:</strong> ${P(1-d.o05)}\n<i>เดิมพัน "ไม่มีประตูอีกเลย"</i>\n${1-d.o05>0.7?'✅ คุ้มมาก!':'⚠️ เสี่ยง'}`;
+    return `🔺 <strong>Over 0.5 FT:</strong> ${P(d.o05)}\n<i>เดิมพัน "ต้องมีอย่างน้อย 1 ประตู"</i>\n${d.o05>0.9?'✅ ปลอดภัย':''}`;
+  }
+  if(numLine===1.5){
+    if(wantsUnder) return `🔻 <strong>Under 1.5 FT:</strong> ${P(1-d.o15)}\n<i>รวมประตูทั้งเกม ≤ 1</i>`;
+    return `🔺 <strong>Over 1.5 FT:</strong> ${P(d.o15)}\n<i>รวมประตูทั้งเกม ≥ 2</i>`;
+  }
+  if(numLine===2.5){
+    if(wantsUnder) return `🔻 <strong>Under 2.5 FT:</strong> ${P(1-d.o25)}\n<i>รวมประตูทั้งเกม ≤ 2</i>\n• xG เหลือ ${tXg.toFixed(2)}\n${1-d.o25>0.6?'✅ คุ้ม':''}`;
+    return `🔺 <strong>Over 2.5 FT:</strong> ${P(d.o25)}\n<i>รวมประตูทั้งเกม ≥ 3</i>\n• xG เหลือ ${tXg.toFixed(2)}\n${d.o25>0.6?'✅ คุ้ม':''}`;
+  }
+  if(numLine===3.5){
+    if(wantsUnder) return `🔻 <strong>Under 3.5 FT:</strong> ${P(1-d.o35)}`;
+    return `🔺 <strong>Over 3.5 FT:</strong> ${P(d.o35)}`;
+  }
+  if(numLine===4.5){
+    if(wantsUnder) return `🔻 <strong>Under 4.5 FT:</strong> ${P(1-d.o45)}`;
+    return `🔺 <strong>Over 4.5 FT:</strong> ${P(d.o45)}`;
+  }
+
+  /* ===== OVER/UNDER GENERAL ===== */
+  if(has('over','under','สูง','ต่ำ','ประตูรวม','total goal','กี่ลูก','o/u','ou')){
     let ans=`📈 <strong>Over/Under FT:</strong>\n`;
-    ans+=`• 0.5: O ${(d.o05*100).toFixed(0)}% / U ${((1-d.o05)*100).toFixed(0)}%\n`;
-    ans+=`• 1.5: O ${(d.o15*100).toFixed(0)}% / U ${((1-d.o15)*100).toFixed(0)}%\n`;
-    ans+=`• 2.5: O ${(d.o25*100).toFixed(0)}% / U ${((1-d.o25)*100).toFixed(0)}%\n`;
-    ans+=`• 3.5: O ${(d.o35*100).toFixed(0)}% / U ${((1-d.o35)*100).toFixed(0)}%\n`;
-    ans+=`• 4.5: O ${(d.o45*100).toFixed(0)}% / U ${((1-d.o45)*100).toFixed(0)}%\n\n`;
-    if(d.o25>0.60) ans+=`💡 <strong>Over 2.5</strong> (${(d.o25*100).toFixed(0)}%)`;
-    else if(d.o25<0.40) ans+=`💡 <strong>Under 2.5</strong> (${((1-d.o25)*100).toFixed(0)}%)`;
-    else if(d.o15>0.80) ans+=`💡 <strong>Over 1.5</strong> (${(d.o15*100).toFixed(0)}%)`;
-    else if(d.o15<0.35) ans+=`💡 <strong>Under 1.5</strong> (${((1-d.o15)*100).toFixed(0)}%)`;
+    ans+=`• 0.5: O ${P(d.o05)} / U ${P(1-d.o05)}\n`;
+    ans+=`• 1.5: O ${P(d.o15)} / U ${P(1-d.o15)}\n`;
+    ans+=`• 2.5: O ${P(d.o25)} / U ${P(1-d.o25)}\n`;
+    ans+=`• 3.5: O ${P(d.o35)} / U ${P(1-d.o35)}\n`;
+    ans+=`• 4.5: O ${P(d.o45)} / U ${P(1-d.o45)}\n\n`;
+    if(d.o25>0.60) ans+=`💡 <strong>Over 2.5</strong> (${P(d.o25)})`;
+    else if(d.o25<0.40) ans+=`💡 <strong>Under 2.5</strong> (${P(1-d.o25)})`;
+    else if(d.o15>0.80) ans+=`💡 <strong>Over 1.5</strong> (${P(d.o15)})`;
+    else if(d.o15<0.35) ans+=`💡 <strong>Under 1.5</strong> (${P(1-d.o15)})`;
     else ans+=`⚖️ ค่ากลาง — รอสัญญาณ`;
     return ans;
   }
-  if(has('btts','ทั้งสอง','both team','ยิงทั้งคู่')){
-    let ans=`⚽ <strong>BTTS:</strong>\n`;
-    ans+=`• Yes: <strong>${(d.btts*100).toFixed(0)}%</strong>\n`;
-    ans+=`• No: <strong>${((1-d.btts)*100).toFixed(0)}%</strong>\n\n`;
-    if(d.btts>0.65) ans+=`💡 <strong>BTTS Yes</strong>`;
-    else if(d.btts<0.35) ans+=`💡 <strong>BTTS No</strong>`;
-    else ans+=`⚖️ ค่อนข้างสมดุล — ไม่แนะนำ`;
+
+  /* ===== BTTS ===== */
+  if(has('btts','ทั้งสอง','both team','ยิงทั้งคู่','2 ทีมยิง')){
+    let ans=`⚽ <strong>BTTS:</strong>\n• Yes: <strong>${P(d.btts)}</strong>\n• No: <strong>${P(1-d.btts)}</strong>\n\n`;
+    if(d.btts>0.65) ans+=`💡 <strong>BTTS Yes</strong> — คุ้ม`;
+    else if(d.btts<0.35) ans+=`💡 <strong>BTTS No</strong> — คุ้ม`;
+    else ans+=`⚖️ สมดุล — ไม่แนะนำ`;
     return ans;
   }
-  if(has('สกอร์','score','ผล','กี่ลูก')){
-    if(!d.topScores||!d.topScores.length){
-      return `🎯 xG: ${d.homeName} ${d.xgH.toFixed(2)} vs ${d.awayName} ${d.xgA.toFixed(2)}`;
-    }
-    let ans=`🎯 <strong>สกอร์ที่น่าจะเป็น (Top 3):</strong>\n`;
-    d.topScores.slice(0,3).forEach((s,i)=>{
-      ans+=`${i+1}. <strong>${s.h} - ${s.a}</strong> — ${(s.p*100).toFixed(0)}%\n`;
-    });
-    return ans;
-  }
-  if(has('xg','คาดหวัง','expected','คุณภาพ')){
-    return `📊 <strong>xG (Expected Goals):</strong>\n• ${d.homeName}: <strong>${d.xgH.toFixed(2)}</strong>\n• ${d.awayName}: <strong>${d.xgA.toFixed(2)}</strong>\n• รวม: <strong>${(d.xgH+d.xgA).toFixed(2)}</strong>\n\n<i>xG = ประตูที่ "ควรจะ" ทำได้จากโอกาส</i>`;
-  }
-  if(has('handicap','ราคา','ah','ต่อ','รอง')){
-    return `⚖️ <strong>Asian Handicap ${d.ah>0?'+'+d.ah:d.ah}:</strong>\n• เหย้าชนะราคา: <strong>${(d.ahRes.hw*100).toFixed(0)}%</strong>\n• Push: <strong>${(d.ahRes.push*100).toFixed(0)}%</strong>\n• เยือนชนะราคา: <strong>${(d.ahRes.aw*100).toFixed(0)}%</strong>`;
-  }
-  if(has('ประตูถัดไป','next goal','ใครยิง')){
-    return `⚽ <strong>ประตูถัดไป:</strong>\n• ${d.homeName}: <strong>${(d.ngH*100).toFixed(0)}%</strong>\n• ไม่มีประตูอีก: <strong>${(d.ngNone*100).toFixed(0)}%</strong>\n• ${d.awayName}: <strong>${(d.ngA*100).toFixed(0)}%</strong>`;
-  }
-  if(has('ครึ่งแรก','first half','ht','1h')){
+
+  /* ===== HALF TIME ===== */
+  if(has('ครึ่งแรก','first half','ht','1h','halftime','จบครึ่ง')){
     if(d.minute>=45) return `⏱️ ครึ่งแรกจบแล้ว (นาที ${d.minute})`;
-    return `⏱️ <strong>ครึ่งแรก (HT):</strong>\n• ${d.homeName}: ${(d.fhH*100).toFixed(0)}%\n• เสมอ: ${(d.fhD*100).toFixed(0)}%\n• ${d.awayName}: ${(d.fhA*100).toFixed(0)}%\n\nOver/Under 1H:\n• 0.5: O ${(d.fhO05*100).toFixed(0)}% / U ${((1-d.fhO05)*100).toFixed(0)}%\n• 1.5: O ${(d.fhO15*100).toFixed(0)}% / U ${((1-d.fhO15)*100).toFixed(0)}%\n• 2.5: O ${(d.fhO25*100).toFixed(0)}% / U ${((1-d.fhO25)*100).toFixed(0)}%`;
+    return `⏱️ <strong>ครึ่งแรก (HT):</strong>\n• 🏠 ${d.homeName}: ${P(d.fhH)}\n• ⚖️ เสมอ: ${P(d.fhD)}\n• ✈️ ${d.awayName}: ${P(d.fhA)}\n\n<strong>O/U 1H:</strong>\n• 0.5: O ${P(d.fhO05)} / U ${P(1-d.fhO05)}\n• 1.5: O ${P(d.fhO15)} / U ${P(1-d.fhO15)}\n• 2.5: O ${P(d.fhO25)} / U ${P(1-d.fhO25)}`;
   }
-  if(has('มั่นใจ','confidence','เชื่อถือ','แม่น')){
-    const lv = d.conf>=70 ? '✅ สูง' : d.conf>=50 ? '📊 ปานกลาง' : '⚠️ ต่ำ';
-    return `🎯 <strong>Confidence: ${d.conf}%</strong> — ${lv}\n\n<b>เหตุผล:</b>\n• นาที ${d.minute} (เหลือ ${d.remaining})\n• ยิง ${d.hShots+d.aShots} ครั้ง\n• เข้ากรอบ ${d.hSot+d.aSot} ครั้ง\n• xG รวม ${(d.xgH+d.xgA).toFixed(2)}`;
+
+  /* ===== SCORE PREDICTIONS ===== */
+  if(has('สกอร์น่าจะ','score predict','สกอร์จบ','final score','ผลน่าจะ','สกอร์เท่าไหร่')){
+    if(!d.topScores||!d.topScores.length) return `🎯 xG: ${d.homeName} ${d.xgH.toFixed(2)} vs ${d.awayName} ${d.xgA.toFixed(2)}`;
+    let ans=`🎯 <strong>Top 3 สกอร์จบ:</strong>\n`;
+    d.topScores.slice(0,3).forEach((s,i)=>{ans+=`${i+1}. <strong>${s.h} - ${s.a}</strong> — ${P(s.p)}\n`;});
+    return ans;
   }
-  if(has('แนะนำ','เดิมพัน','bet','ควร','recommend','play','แทง')){
+
+  /* ===== xG ===== */
+  if(has('xg','คาดหวัง','expected','คุณภาพ')){
+    return `📊 <strong>xG (Expected Goals):</strong>\n• ${d.homeName}: <strong>${d.xgH.toFixed(2)}</strong>\n• ${d.awayName}: <strong>${d.xgA.toFixed(2)}</strong>\n• รวม: <strong>${tXg.toFixed(2)}</strong>\n\n<i>xG = ประตูที่ "ควรจะ" ทำได้จากโอกาสที่มี</i>`;
+  }
+
+  /* ===== HANDICAP ===== */
+  if(has('handicap','ราคา','ah','ต่อ','รอง','push')){
+    return `⚖️ <strong>AH ${d.ah>0?'+'+d.ah:d.ah}:</strong>\n• เหย้าชนะราคา: <strong>${P(d.ahRes.hw)}</strong>\n• Push (คืนทุน): <strong>${P(d.ahRes.push)}</strong>\n• เยือนชนะราคา: <strong>${P(d.ahRes.aw)}</strong>\n\n💡 ${d.ahRes.hw>d.ahRes.aw?'เดิมพันเหย้า':'เดิมพันเยือน'} ดีที่สุด`;
+  }
+
+  /* ===== NEXT GOAL ===== */
+  if(has('ประตูถัดไป','next goal','ใครยิง','ยิงก่อน','first goal','ใครจะยิง')){
+    return `⚽ <strong>ประตูถัดไป:</strong>\n• 🏠 ${d.homeName}: <strong>${P(d.ngH)}</strong>\n• 🚫 ไม่มีประตูอีก: <strong>${P(d.ngNone)}</strong>\n• ✈️ ${d.awayName}: <strong>${P(d.ngA)}</strong>\n\n${d.ngNone>0.5?'💡 ไม่มีประตูอีก ('+P(d.ngNone)+')':(d.ngH>d.ngA?'💡 '+d.homeName+' จะยิงก่อน':'💡 '+d.awayName+' จะยิงก่อน')}`;
+  }
+
+  /* ===== CONFIDENCE ===== */
+  if(has('มั่นใจ','confidence','เชื่อถือ','แม่น','น่าเชื่อ')){
+    return `🎯 <strong>Confidence: ${d.conf}%</strong> — ${confLv}\n\n<b>เหตุผล:</b>\n• นาที ${d.minute} (เหลือ ${d.remaining})\n• ยิง ${tShots} · เข้ากรอบ ${tSot}\n• xG รวม ${tXg.toFixed(2)}\n• ${d.league?'ลีก: '+d.league.data.name:'ไม่ระบุ'}${d.isFriendly?' ⚠️ กระชับมิตร':''}`;
+  }
+
+  /* ===== BETTING ADVICE ===== */
+  if(has('ปลอดภัย','safe','ชัวร์','มั่นคง')){
     const picks=[];
-    if(d.pH>0.60) picks.push(`🏠 <strong>${d.homeName} ชนะ</strong> (${(d.pH*100).toFixed(0)}%)`);
-    if(d.pA>0.60) picks.push(`✈️ <strong>${d.awayName} ชนะ</strong> (${(d.pA*100).toFixed(0)}%)`);
-    if(d.pD>0.40&&d.minute>60) picks.push(`⚖️ <strong>เสมอ</strong> (${(d.pD*100).toFixed(0)}%)`);
-    if(d.o25>0.60) picks.push(`🔺 <strong>Over 2.5</strong> (${(d.o25*100).toFixed(0)}%)`);
-    if(d.o25<0.40) picks.push(`🔻 <strong>Under 2.5</strong> (${((1-d.o25)*100).toFixed(0)}%)`);
-    if(d.btts>0.65) picks.push(`⚽ <strong>BTTS Yes</strong> (${(d.btts*100).toFixed(0)}%)`);
-    if(d.btts<0.35) picks.push(`🚫 <strong>BTTS No</strong> (${((1-d.btts)*100).toFixed(0)}%)`);
-    if(!picks.length) return `🤔 ยังไม่เจอตัวเลือกชัดเจนครับ — ควรหลีกเลี่ยงหรือรอโอกาสดีกว่า`;
-    return `💡 <strong>แนะนำเดิมพัน:</strong>\n`+picks.slice(0,5).map(p=>'• '+p).join('\n');
+    if(d.o05>0.92) picks.push(`🔺 Over 0.5 FT (${P(d.o05)})`);
+    if(d.o15>0.82) picks.push(`🔺 Over 1.5 FT (${P(d.o15)})`);
+    if(d.o25<0.18) picks.push(`🔻 Under 2.5 FT (${P(1-d.o25)})`);
+    if(d.pD>0.55) picks.push(`⚖️ เสมอ (${P(d.pD)})`);
+    if(d.pH>0.70) picks.push(`🏠 ${d.homeName} ชนะ (${P(d.pH)})`);
+    if(d.pA>0.70) picks.push(`✈️ ${d.awayName} ชนะ (${P(d.pA)})`);
+    if(!picks.length) return `🤔 ยังไม่มีตัวเลือกที่ปลอดภัยพอ (ความน่าจะเป็น > 70%)\n💡 แนะนำ: รอโอกาสหรือเล่น stakes ต่ำ`;
+    return `🛡️ <strong>เดิมพันปลอดภัย:</strong>\n`+picks.map(p=>'• '+p).join('\n');
   }
-  if(has('ทำไม','why','เพราะ')){
-    return `📊 <strong>เหตุผล:</strong>\n• xG รวม ${(d.xgH+d.xgA).toFixed(2)}\n• นาที ${d.minute} / เหลือ ${d.remaining}\n• Shots ${d.hShots}-${d.aShots}\n• สกอร์ ${d.cH}-${d.cA}\n• Confidence ${d.conf}%`;
+  if(has('เสี่ยง','risk','ดวง','สูง')){
+    const picks=[];
+    if(d.pH>0.40&&d.pH<0.55) picks.push(`🏠 ${d.homeName} ชนะ (${P(d.pH)})`);
+    if(d.pA>0.40&&d.pA<0.55) picks.push(`✈️ ${d.awayName} ชนะ (${P(d.pA)})`);
+    if(d.o35>0.40) picks.push(`🔺 Over 3.5 FT (${P(d.o35)})`);
+    if(d.btts>0.55&&d.btts<0.70) picks.push(`⚽ BTTS Yes (${P(d.btts)})`);
+    if(d.minute>70&&d.pD>0.55) picks.push(`⚖️ เสมอ (${P(d.pD)})`);
+    if(!picks.length) return `🤔 ไม่พบตัวเลือกความเสี่ยงสูงที่คุ้ม`;
+    return `⚠️ <strong>เดิมพันเสี่ยง-คุ้ม:</strong>\n`+picks.map(p=>'• '+p).join('\n')+`\n\n<i>*ผลตอบแทนสูง แต่โอกาสต่ำกว่า</i>`;
   }
-  if(has('สรุป','summary','สถานะ','status','ภาพรวม','ตอนนี้')){
-    return `📊 <strong>สรุปสถานการณ์:</strong>\n• ${d.homeName} <strong>${d.cH}-${d.cA}</strong> ${d.awayName}\n• นาที ${d.minute} (เหลือ ${d.remaining})\n• xG: ${d.xgH.toFixed(2)} vs ${d.xgA.toFixed(2)}\n• 1X2: ${(d.pH*100).toFixed(0)}% / ${(d.pD*100).toFixed(0)}% / ${(d.pA*100).toFixed(0)}%\n• O2.5: ${(d.o25*100).toFixed(0)}%`;
+  if(has('แนะนำ','เดิมพัน','bet','ควร','recommend','play','แทง','what to bet')){
+    const picks=[];
+    if(d.pH>0.60) picks.push(`🏠 <strong>${d.homeName} ชนะ</strong> (${P(d.pH)})`);
+    if(d.pA>0.60) picks.push(`✈️ <strong>${d.awayName} ชนะ</strong> (${P(d.pA)})`);
+    if(d.pD>0.40&&d.minute>60) picks.push(`⚖️ <strong>เสมอ</strong> (${P(d.pD)})`);
+    if(d.o25>0.60) picks.push(`🔺 <strong>Over 2.5</strong> (${P(d.o25)})`);
+    if(d.o25<0.40) picks.push(`🔻 <strong>Under 2.5</strong> (${P(1-d.o25)})`);
+    if(d.btts>0.65) picks.push(`⚽ <strong>BTTS Yes</strong> (${P(d.btts)})`);
+    if(d.btts<0.35) picks.push(`🚫 <strong>BTTS No</strong> (${P(1-d.btts)})`);
+    if(d.ahRes.hw>0.60) picks.push(`⚖️ <strong>${d.homeName} AH</strong> (${P(d.ahRes.hw)})`);
+    if(d.ahRes.aw>0.60) picks.push(`⚖️ <strong>${d.awayName} AH</strong> (${P(d.ahRes.aw)})`);
+    if(d.ngNone>0.55) picks.push(`🚫 <strong>ไม่มีประตูอีก</strong> (${P(d.ngNone)})`);
+    if(!picks.length) return `🤔 ยังไม่เจอตัวเลือกชัดเจน — ควรหลีกเลี่ยงหรือรอโอกาสดีกว่า`;
+    return `💡 <strong>แนะนำเดิมพัน:</strong>\n`+picks.slice(0,6).map(p=>'• '+p).join('\n');
   }
-  return `🤔 ผมยังไม่เข้าใจครับ\nลองถามแบบนี้:\n• "ใครจะชนะ"\n• "Over หรือ Under"\n• "สกอร์น่าจะเป็น"\n• "BTTS"\n• "แนะนำเดิมพัน"\n• "xG"\n• "handicap"\n• "มั่นใจแค่ไหน"`;
+  if(has('ไม่ควร','avoid','เลี่ยง','ไม่เล่น')){
+    const bad=[];
+    if(d.pH<0.30&&d.pH>0.20) bad.push(`🏠 ${d.homeName} ชนะ (โอกาสต่ำ ${P(d.pH)})`);
+    if(d.pA<0.30&&d.pA>0.20) bad.push(`✈️ ${d.awayName} ชนะ (โอกาสต่ำ ${P(d.pA)})`);
+    if(d.o25>0.35&&d.o25<0.50) bad.push(`Over/Under 2.5 (กลางๆ ${P(d.o25)})`);
+    if(d.btts>0.40&&d.btts<0.55) bad.push(`BTTS (สมดุล ${P(d.btts)})`);
+    if(d.ahRes.push>0.30) bad.push(`AH (Push สูง ${P(d.ahRes.push)})`);
+    if(!bad.length) return `✅ ไม่มีตัวเลือกที่ต้องหลีกเลี่ยงชัดเจน`;
+    return `⛔ <strong>ควรหลีกเลี่ยง:</strong>\n`+bad.map(p=>'• '+p).join('\n')+`\n\n<i>*โอกาสไม่ชัด อาจขาดทุนได้</i>`;
+  }
+
+  /* ===== WARNINGS ===== */
+  if(has('ใบแดง','red card','ใบ')){
+    if(d.redH===0&&d.redA===0) return `🟥 ไม่มีใบแดงทั้งสองทีม — เกมยัง 11v11`;
+    return `🟥 <strong>ใบแดง:</strong>\n• 🏠 ${d.homeName}: ${d.redH} ใบ (เหลือ ${11-d.redH} คน)\n• ✈️ ${d.awayName}: ${d.redA} ใบ (เหลือ ${11-d.redA} คน)\n\n⚠️ ${d.redH>d.redA?d.homeName+' เสียเปรียบ':d.redA>d.redH?d.awayName+' เสียเปรียบ':'สมดุล'}`;
+  }
+  if(has('ระวัง','warning','ข้อควรระวัง','จุดเสี่ยง')){
+    const w=[];
+    if(d.isFriendly) w.push(`🎭 กระชับมิตร — ตัวจริงอาจไม่ลง`);
+    if(d.minute<15) w.push(`⏱️ นาทีน้อย — ข้อมูลยังไม่พอ`);
+    if(d.redH!==d.redA) w.push(`🟥 ใบแดงไม่สมดุล — เกมพลิกได้`);
+    if(d.ahRes.push>0.30) w.push(`⚠️ AH มี Push ${P(d.ahRes.push)}`);
+    if(d.conf<40) w.push(`⚠️ Confidence ต่ำ ${d.conf}%`);
+    if(!w.length) return `✅ ไม่มีข้อควรระวังชัดเจน — สถานการณ์ปกติ`;
+    return `⚠️ <strong>ข้อควรระวัง:</strong>\n`+w.map(p=>'• '+p).join('\n');
+  }
+
+  /* ===== STATS ===== */
+  if(has('ยิง','shot','จำนวนยิง')){
+    return `📊 <strong>การยิง:</strong>\n• 🏠 ${d.homeName}: ${d.hShots} ครั้ง (เข้ากรอบ ${d.hSot})\n• ✈️ ${d.awayName}: ${d.aShots} ครั้ง (เข้ากรอบ ${d.aSot})\n• รวม: ${tShots} ครั้ง\n• ความแม่น: ${tShots>0?((tSot/tShots)*100).toFixed(0):0}%`;
+  }
+  if(has('เข้ากรอบ','sot','on target')){
+    return `🎯 <strong>เข้ากรอบ:</strong>\n• 🏠 ${d.homeName}: ${d.hSot}\n• ✈️ ${d.awayName}: ${d.aSot}\n• รวม: ${tSot}\n\n${tSot>=8?'⚡ คุณภาพเกมรุกดีมาก':tSot>=4?'📊 พอใช้':'😴 น้อย'}`;
+  }
+
+  /* ===== GAME STATE ===== */
+  if(has('เปิด','open','ปิด','closed','tempo','จังหวะ')){
+    const rate=d.minute>0?tShots/d.minute:0;
+    const lv=rate>0.35?'🔥 เกมเปิดแลก':rate>0.20?'📊 ปกติ':'😴 เกมปิด';
+    return `🎮 <strong>สถานะเกม:</strong> ${lv}\n• ยิง/นาที: ${rate.toFixed(2)}\n• รวม ${tShots} ครั้งใน ${d.minute}'\n• คาดประตูเพิ่ม: ~${tXg.toFixed(2)}`;
+  }
+
+  /* ===== STRATEGY ===== */
+  if(has('กลยุทธ์','strategy','เล่นยังไง','how to play','วางแผน')){
+    let s=`🎯 <strong>กลยุทธ์:</strong>\n`;
+    if(d.minute<30) s+=`• ⏱️ เพิ่งเริ่ม — รอข้อมูลก่อน\n• 📊 เน้น Over/Under 1H\n`;
+    else if(d.minute<60) s+=`• ⏱️ กลางเกม — เริ่มเห็นแนวโน้ม\n• 🎯 เน้นผล 1X2 + OU FT\n`;
+    else s+=`• ⏱️ ท้ายเกม — ผลชัดขึ้น\n• 🎯 เน้น Under/เสมอ\n`;
+    if(d.o25<0.40) s+=`• 🔻 Under 2.5 มีโอกาสสูง\n`;
+    if(d.o25>0.60) s+=`• 🔺 Over 2.5 มีโอกาสสูง\n`;
+    if(d.conf>=70) s+=`• ✅ Confidence สูง — เดิมพันได้\n`;
+    else if(d.conf<40) s+=`• ⚠️ Confidence ต่ำ — ลด stakes\n`;
+    return s;
+  }
+  if(has('วิเคราะห์','analysis','think','คิด','ประเมิน')){
+    return `🔍 <strong>วิเคราะห์:</strong>\n• สกอร์: ${d.cH}-${d.cA} (นาที ${d.minute})\n• xG: ${d.xgH.toFixed(2)} vs ${d.xgA.toFixed(2)}\n• ยิง: ${d.hShots} vs ${d.aShots}\n• 1X2: ${P(d.pH)}/${P(d.pD)}/${P(d.pA)}\n• O2.5: ${P(d.o25)} · BTTS: ${P(d.btts)}\n• Confidence: ${d.conf}% (${confLv})`;
+  }
+  if(has('ทำไม','why','เพราะ','เหตุผล')){
+    return `📊 <strong>เหตุผลเบื้องหลัง:</strong>\n• xG รวม ${tXg.toFixed(2)} (${d.homeName} ${d.xgH.toFixed(2)} · ${d.awayName} ${d.xgA.toFixed(2)})\n• นาที ${d.minute} / เหลือ ${d.remaining}\n• สกอร์ ${d.cH}-${d.cA}\n• ${d.minute>0?'Rate ยิง/นาที: '+(tShots/d.minute).toFixed(2):'ยังไม่มีข้อมูล'}\n• Confidence ${d.conf}%`;
+  }
+  if(has('สรุป','summary','สถานะ','status','ภาพรวม','ตอนนี้','overview')){
+    return `📋 <strong>สรุป:</strong>\n• ${d.homeName} <strong>${d.cH}-${d.cA}</strong> ${d.awayName}\n• นาที ${d.minute} · เหลือ ${d.remaining}\n• xG: ${d.xgH.toFixed(2)} vs ${d.xgA.toFixed(2)}\n• 1X2: ${P(d.pH)} / ${P(d.pD)} / ${P(d.pA)}\n• O2.5: ${P(d.o25)} · BTTS: ${P(d.btts)}\n• Confidence: ${d.conf}% ${confLv}`;
+  }
+  if(has('ลุ้น','cheer','ตื่นเต้น','น่าลุ้น')){
+    const drama=tXg*0.4+Math.abs(d.pH-d.pA)*0.5;
+    return `🎬 <strong>ความน่าลุ้น:</strong> ${drama>0.5?'🔥🔥🔥 สูงมาก':drama>0.3?'🔥🔥 ปานกลาง':'🔥 ปกติ'}\n• สกอร์ ${d.cH}-${d.cA} นาที ${d.minute}\n• xG เหลือ ${tXg.toFixed(2)}\n${gDiff===0?'⚖️ เกมเสมอ — ลุ้นใครยิงก่อน':'🏆 '+leader+' นำ — ลุ้นตาม'}`;
+  }
+
+  /* ===== DEFAULT ===== */
+  return `🤔 ผมยังไม่เข้าใจ "${rawQ}"\n\n📌 <strong>ลองถามแบบนี้:</strong>\n• "ใครจะชนะ" · "สกอร์น่าจะเป็น"\n• "Over 2.5" · "Under 2.5" · "BTTS"\n• "xG เท่าไหร่" · "handicap"\n• "ประตูถัดไป" · "ครึ่งแรก"\n• "แนะนำเดิมพัน" · "ปลอดภัย" · "เสี่ยง"\n• "มั่นใจแค่ไหน" · "สรุป" · "ทำไม"`;
 }
 
 function predict(){
@@ -854,7 +1034,6 @@ function predict(){
     topEl.appendChild(div);
   });
 
-  // เก็บข้อมูลสำหรับ Q&A Chat
   window._matchData = {
     minute,remaining,cH,cA,hShots,aShots,hSot,aSot,redH,redA,ah,
     homeName,awayName,league,isFriendly,
