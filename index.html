@@ -706,7 +706,15 @@ function answerQuestion(rawQ, d) {
     return ans;
   }
 
-  return `❓ ไม่เข้าใจคำถาม: "${rawQ}"\n\nลองถาม:\n• ทีมชนะ FT · สกอร์ FT · Over 2.5 FT\n• Over 1.5 HT · สกอร์ HT · เตะมุม FT\n• ประตูถัดไป · แนะนำเดิมพัน · เดิมพันเสี่ยง`;
+  // ====== FALLBACK ======
+  let fb = `❓ ไม่เข้าใจคำถาม: "${rawQ}"\n\n`;
+  fb += `💡 <strong>ข้อมูลสรุปภาพรวม:</strong>\n`;
+  fb += `• สกอร์: ${d.cH}-${d.cA} (นาที ${d.minute}')\n`;
+  fb += `• 1X2: H ${P(d.pH)} / D ${P(d.pD)} / A ${P(d.pA)}\n`;
+  fb += `• Over 2.5 FT: ${P(overLineProb(tXg, d.cH+d.cA, 2.5))}\n`;
+  fb += `• BTTS: ${P(d.pBtts||0)}\n\n`;
+  fb += `ลองถาม: "ทีมชนะ FT", "สกอร์ FT", "Over 2.5 FT", "เตะมุม FT", "ประตูถัดไป"`;
+  return fb;
 }
 
 function predict() {
