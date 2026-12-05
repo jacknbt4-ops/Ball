@@ -94,7 +94,7 @@ input::placeholder{color:#8a7355;font-weight:500}
       <div class="row r2"><div><label>🏠 ยิง (Shots)</label><input id="h_shots" type="number" min="0"></div><div><label>✈️ ยิง (Shots)</label><input id="a_shots" type="number" min="0"></div></div>
       <div class="row r2"><div><label>🏠 เข้ากรอบ (ว่าง=auto)</label><input id="h_sot" type="number" min="0"></div><div><label>✈️ เข้ากรอบ (ว่าง=auto)</label><input id="a_sot" type="number" min="0"></div></div>
       <div class="row r2"><div><label>🚩 เตะมุม เหย้า</label><input id="h_corners" type="number" value="0" min="0"></div><div><label>🚩 เตะมุม เยือน</label><input id="a_corners" type="number" value="0" min="0"></div></div>
-      <div class="row r2"><div><label>⏱️ ทดเวลา HT (นาที)</label><input id="ht_stoppage" type="number" value="2" min="0" max="15"></div><div><label>⏱️ ทดเวลา FT (นาที)</label><input id="ft_stoppage" type="number" value="4" min="0" max="20"></div></div>
+      <div class="row r2"><div><label>⏱️ ทดเวลา HT (นาที)</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div><div><label>⏱️ ทดเวลา FT (นาที)</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div></div>
       <div class="row r2"><div><label>🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div><div><label>🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div></div>
       <button class="btn-predict" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
       <button class="btn-reset" onclick="resetInputs()">↻ รีเซ็ต</button>
@@ -725,8 +725,8 @@ function predict() {
     const aSot = aSotRaw ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
     const hCorners = readInt('h_corners', 0);
     const aCorners = readInt('a_corners', 0);
-    const htStoppage = readInt('ht_stoppage', 2);
-    const ftStoppage = readInt('ft_stoppage', 4);
+    const htStoppage = readInt('ht_stoppage', 0);
+    const ftStoppage = readInt('ft_stoppage', 0);
     const redH = readInt('red_home', 0);
     const redA = readInt('red_away', 0);
 
@@ -865,6 +865,8 @@ function predict() {
     if (htStoppage > 0 || ftStoppage > 0) {
       wT('stoppageInfo', `⏱️ HT +${htStoppage}' · FT +${ftStoppage}'`);
       show('stoppageInfo', true);
+    } else {
+      show('stoppageInfo', false);
     }
     wT('confBadge', `Confidence: ${conf}%`);
 
@@ -950,7 +952,7 @@ function predict() {
 
 function resetInputs() {
   const ids = ['home_name','away_name','leagueSearch','match_minute','current_home_score','current_away_score','h_shots','a_shots','h_sot','a_sot','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'];
-  ids.forEach(id => { const el = $(id); if (el) el.value = (id.includes('stoppage') ? (id === 'ht_stoppage' ? 2 : 4) : (id.includes('score') || id.includes('shots') || id.includes('sot') || id.includes('corners') || id.includes('red') || id === 'match_minute' ? 0 : '')); });
+  ids.forEach(id => { const el = $(id); if (el) el.value = (id.includes('stoppage') ? 0 : (id.includes('score') || id.includes('shots') || id.includes('sot') || id.includes('corners') || id.includes('red') || id === 'match_minute' ? 0 : '')); });
   $('handicapSelect').value = '0';
   show('results', false);
   show('empty', true);
