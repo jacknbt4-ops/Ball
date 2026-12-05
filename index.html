@@ -438,7 +438,7 @@ function answerQuestion(rawQ, d) {
   if (has('ครึ่งแรก','first half','ht','1h','halftime','จบครึ่ง','htscore')) {
     if (d.minute > 45 + d.htStoppage) return `⏱️ ครึ่งแรกจบแล้ว (นาที ${d.minute}')\n• ใช้ "ครึ่งหลัง" ดูข้อมูล 2H`;
     if (has('ใครนำ','ht winner','winner ht','ht win','นำครึ่ง','ทีมไหนนำ','ใครชนะ ht','ผล ht')) { const best = Math.max(d.fhH, d.fhD, d.fhA); let ans = `⏱️ <strong>HT Winner (นาที ${d.minute}/45):</strong>\n`; ans += `• 🏠 ${d.homeName}: <strong>${P(d.fhH)}</strong>\n`; ans += `• ⚖️ เสมอ: <strong>${P(d.fhD)}</strong>\n`; ans += `• ✈️ ${d.awayName}: <strong>${P(d.fhA)}</strong>\n\n`; if (best === d.fhH) ans += `💡 <strong>${d.homeName} นำ HT</strong>`; else if (best === d.fhA) ans += `💡 <strong>${d.awayName} นำ HT</strong>`; else ans += `💡 <strong>เสมอ HT</strong>`; return ans; }
-    if (has('สกอร์','score ht','ht score','สกอร์ครึ่ง')) { if (!d.fhTopScores || !d.fhTopScores.length) { return `⏱️ <strong>xG HT:</strong> ${d.homeName} ${(d.xhXgH||0).toFixed(2)} / ${d.awayName} ${(d.xhXgA||0).toFixed(2)}`; } let ans = `⏱️ <strong>Top 3 สกอร์ครึ่งแรก:</strong>\n`; d.fhTopScores.forEach((s, i) => { ans += `${i+1}. <strong>${s.h} - ${s.a}</strong> — ${P(s.p)}\n`; }); ans += `\n<i>สกอร์ปัจจุบัน ${d.cH}-${d.cA} · เหลือ HT ${d.rem1H}'</i>`; return ans; }
+    if (has('สกอร์','score ht','ht score','สกอร์ครึ่ง')) { if (!d.fhTopScores || !d.fhTopScores.length) { return `⏱️ <strong>xG HT:</strong> ${d.homeName} ${(d.xhXgH||0).toFixed(2)} / ${d.awayName} ${(d.xhXgA||0).toFixed(2)}`; } let ans = `⏱️ <strong>Top 3 สกอร์ครึ่งแรก:</strong>\n`; d.fhTopScores.slice(0,3).forEach((s, i) => { ans += `${i+1}. <strong>${s.h} - ${s.a}</strong> — ${P(s.p)}\n`; }); ans += `\n<i>สกอร์ปัจจุบัน ${d.cH}-${d.cA} · เหลือ HT ${d.rem1H}'</i>`; return ans; }
     if (has('btts','bts','ทั้งสอง','ยิงทั้งคู่','both team')) { const pBtts1H = d.fhBtts || 0; let ans = `⏱️ <strong>BTTS ครึ่งแรก:</strong>\n• Yes: <strong>${P(pBtts1H)}</strong>\n• No: <strong>${P(1-pBtts1H)}</strong>\n\n`; if (pBtts1H > 0.25) ans += `💡 มีโอกาส`; else if (pBtts1H > 0.10) ans += `⚖️ ต่ำ`; else ans += `🚫 ต่ำมาก — ครึ่งแรกสั้น`; return ans; }
     if (has('ประตูถัดไป','next goal','ใครยิง','ยิงก่อน','first goal')) { return `⏱️ <strong>ประตูถัดไป (HT):</strong>\n• 🏠 ${d.homeName}: <strong>${P(d.fhNgH||0)}</strong>\n• 🚫 ไม่มีประตูอีก: <strong>${P(d.fhNgNone||0)}</strong>\n• ✈️ ${d.awayName}: <strong>${P(d.fhNgA||0)}</strong>`; }
     if (has('xg','คาดหวัง','expected')) { return `⏱️ <strong>xG ครึ่งแรก:</strong>\n• ${d.homeName}: <strong>${(d.xhXgH||0).toFixed(2)}</strong>\n• ${d.awayName}: <strong>${(d.xhXgA||0).toFixed(2)}</strong>\n• รวม: <strong>${((d.xhXgH||0)+(d.xhXgA||0)).toFixed(2)}</strong>\n\n<i>เหลือ HT ${d.rem1H}' (ทดเวลา +${d.htStoppage}')</i>`; }
@@ -635,8 +635,17 @@ function answerQuestion(rawQ, d) {
   if (has('สกอร์น่าจะเป็น','น่าจะสกอร์','score predict')) {
     return `🎯 <strong>สกอร์ที่น่าจะเป็น:</strong> ${d.topScores[0]?.h || 0}-${d.topScores[0]?.a || 0} (${P(d.topScores[0]?.p || 0)})`;
   }
-  // fallback
-  return `ขออภัย ยังไม่เข้าใจคำถาม "${rawQ}"\nลองถามเรื่อง: ใครชนะ, สกอร์, Over/Under, BTTS, เตะมุม, แฮนดิแคป, แนะนำเดิมพัน`;
+
+  // ===== Fallback: always answer something useful =====
+  const pOver25 = overLineProb(tXg, d.cH + d.cA, 2.5);
+  const pBTTS = (1 - Math.exp(-d.xgH)) * (1 - Math.exp(-d.xgA));
+  return `🤔 ไม่แน่ใจคำถาม "${rawQ}" แต่สรุปให้ดังนี้:\n` +
+    `• สกอร์: ${d.cH}-${d.cA} (นาที ${d.minute}')\n` +
+    `• 1X2: เหย้า ${P(d.pH)} | เสมอ ${P(d.pD)} | เยือน ${P(d.pA)}\n` +
+    `• Over 2.5: ${P(pOver25)} | Under 2.5: ${P(1-pOver25)}\n` +
+    `• BTTS: ${P(pBTTS)}\n` +
+    `• xG รวม: ${tXg.toFixed(2)}\n\n` +
+    `<i>ลองถาม: ใครชนะ, สกอร์, Over/Under, BTTS, เตะมุม, แฮนดิแคป, แนะนำเดิมพัน, สรุป</i>`;
 }
 // ===== Q&A END =====
 
