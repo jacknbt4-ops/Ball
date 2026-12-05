@@ -7,12 +7,8 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5ede1;
-  --panel:#fffaf3;
-  --panel-alt:#f0e6d8;
-  --line:#c9b79c;
-  --text:#1a1208;
-  --muted:#5c4a32;
+  --bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;
+  --text:#1a1208;--muted:#5c4a32;
   --green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;
   --green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;
   --purple:#6d28d9;--purple-bg:#ddd6fe;
@@ -43,12 +39,9 @@ input::placeholder{color:#8a7355;font-weight:500}
 .tile{background:var(--panel-alt);border:2px solid var(--line);border-radius:8px;padding:10px;text-align:center}
 .tile .lbl{font-size:.62rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
 .tile .val{font-size:1.2rem;font-weight:900;color:var(--text);margin-top:2px}
-.tile.home{background:var(--green-bg);border-color:#34d399}
-.tile.home .val{color:#064e3b}
-.tile.draw{background:var(--yellow-bg);border-color:#f59e0b}
-.tile.draw .val{color:#78350f}
-.tile.away{background:var(--blue-bg);border-color:#60a5fa}
-.tile.away .val{color:#1e3a8a}
+.tile.home{background:var(--green-bg);border-color:#34d399}.tile.home .val{color:#064e3b}
+.tile.draw{background:var(--yellow-bg);border-color:#f59e0b}.tile.draw .val{color:#78350f}
+.tile.away{background:var(--blue-bg);border-color:#60a5fa}.tile.away .val{color:#1e3a8a}
 .hint{font-size:.67rem;color:var(--muted);margin-top:6px;font-style:italic;font-weight:600}
 .conf{display:inline-block;background:var(--green-bg);border:2px solid var(--green);color:#064e3b;padding:4px 12px;border-radius:10px;font-size:.7rem;font-weight:900}
 .hidden{display:none!important}
@@ -60,15 +53,6 @@ input::placeholder{color:#8a7355;font-weight:500}
 .stat-cell{background:#fff;border-radius:6px;padding:6px 8px;text-align:center;border:2px solid #e2d6c3}
 .stat-cell .k{font-size:.6rem;color:var(--muted);font-weight:800;text-transform:uppercase}
 .stat-cell .v{font-size:.92rem;font-weight:900;color:var(--text);margin-top:2px}
-.ou-grid{display:grid;grid-template-columns:44px 1fr 1fr;gap:5px 7px;align-items:center;margin-top:4px}
-.ou-hdr{font-size:.6rem;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.4px;text-align:center;padding-bottom:3px;border-bottom:2px solid var(--line)}
-.ou-hdr:first-child{border-bottom:none}
-.ou-num{font-size:.78rem;font-weight:900;color:var(--text);text-align:center}
-.ou-pct{text-align:center;padding:5px 4px;border-radius:6px;font-weight:900;font-size:.78rem;border:2px solid}
-.ou-pct.over{background:#fde68a;color:#78350f;border-color:#f59e0b}
-.ou-pct.under{background:#bfdbfe;color:#1e3a8a;border-color:#60a5fa}
-.ou-pct.corner-o{background:#ddd6fe;color:#4c1d95;border-color:#a78bfa}
-.ou-pct.corner-u{background:#fbcfe8;color:#831843;border-color:#f472b6}
 .chat-card{background:linear-gradient(145deg,#f0f9ff 0%,#f0fdf4 100%);border:3px solid #0369a1 !important;position:relative}
 .chat-card::before{content:'💬 Q&A HT+2H v12.8';position:absolute;top:-10px;right:14px;background:#0369a1;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
 .chat-messages{max-height:440px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:180px;border:2px solid #c9b79c}
@@ -97,7 +81,6 @@ input::placeholder{color:#8a7355;font-weight:500}
 .chart .bar.pink{background:linear-gradient(180deg,#f472b6,#db2777)}
 .chart .bar .pct{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.64rem;font-weight:900;color:var(--text);white-space:nowrap}
 .chart .lbl{font-size:.64rem;font-weight:900;color:var(--muted);margin-top:5px;text-align:center}
-.chart .bar.high{background:linear-gradient(180deg,#fbbf24,#d97706)}
 </style>
 </head>
 <body>
@@ -172,7 +155,6 @@ function poissonCDF(l, k) { if (k < 0) return 0; let sum = 0, term = Math.exp(-l
 function overLineProb(lambda, current, line) { const need = Math.ceil(line) - current; if (need <= 0) return 1; return 1 - poissonCDF(lambda, need - 1); }
 function dixonColes(h, a, lH, lA, rho) { rho = clamp(rho, -0.3, 0.3); let t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(0.01, t); }
 function buildGrid(xgH, xgA, rho, cap=14) { const N = cap + 1, probs = new Float64Array(N * N); let tot = 0; for (let h = 0; h < N; h++) for (let a = 0; a < N; a++) { const p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0) { const inv = 1 / tot; for (let i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs, N }; }
-function strengthToMult(s) { return clamp(Math.pow(1.022, s - 70), 0.35, 2.8); }
 function shotsToXg(shots, sot) { return sot * 0.28 + Math.max(0, shots - sot) * 0.035; }
 function calcConfidence(minute, tShots, tSot, hasL, isF) { let c = 20; c += Math.min(22, minute * 0.28); c += Math.min(28, tShots * 1.6); if (tShots > 0) c += Math.min(10, (tSot / tShots) * 15); if (hasL) c += 5; if (isF) c -= 10; return Math.round(clamp(c, 15, 95)); }
 function leagueCornerRate(league) { const g = league ? league.data.goals : 2.70; return clamp(g * 3.8, 8, 14); }
@@ -415,11 +397,6 @@ function answerQuestion(rawQ, d) {
   const has = (...w) => w.some(k => { const kn = k.replace(/\s+/g,'').replace(/จะ/g,''); return q.includes(k) || qn.includes(kn); });
   const P = v => (v * 100).toFixed(0) + '%';
   const tXg = d.xgH + d.xgA;
-  const tShots = d.hShots + d.aShots;
-  const tSot = d.hSot + d.aSot;
-  const gDiff = d.cH - d.cA;
-  const leader = gDiff > 0 ? d.homeName : gDiff < 0 ? d.awayName : null;
-  const confLv = d.conf >= 70 ? '✅ สูง' : d.conf >= 50 ? '📊 ปานกลาง' : '⚠️ ต่ำ';
   const fhRatio = d.league?.data?.fh || 0.45;
   const shRatio = 1 - fhRatio;
   const rem2H = Math.max(0, 90 + d.ftStoppage - Math.max(d.minute, 45 + d.htStoppage));
@@ -427,9 +404,7 @@ function answerQuestion(rawQ, d) {
   const xg2H = (d.xgH + d.xgA) * shRatio;
   const xgFh = (d.xgH + d.xgA) * fhRatio;
 
-  if (has('สวัสดี','hello','hi','hey','help','ทำอะไรได้','วิธี','แนะนำตัว','list','รายการ')) {
-    return `สวัสดีครับ! 👋 AI v12.8 — ${d.homeName} vs ${d.awayName}\n\n📌 <strong>ถามได้ครบ:</strong>\n• <b>FT:</b> ใครชนะ · เสมอ · OU 0.5-7.5 · BTTS · สกอร์ · คู่/คี่\n• <b>HT:</b> ครึ่งแรก · ใครนำ HT · สกอร์ HT · BTTS HT · O/U HT 0.5-3.5\n• <b>2H:</b> ครึ่งหลัง · O0.5 2H · xG 2H · 2H winner · 2H correct score\n• <b>🚩 เตะมุม:</b> เตะมุม · O9.5 corners · เตะมุม HT · เตะมุมทีม · first/last corner\n• <b>⏱️ ทดเวลา:</b> ทดเวลา · stoppage · จบเกมกี่โมง · injury time goal\n• <b>เดิมพัน:</b> แนะนำ · ปลอดภัย · กลาง · เสี่ยง\n• <b>EV/Kelly:</b> EV · kelly · stake\n• <b>🎯 รวมผล:</b> BTTS+result · result+O/U · HT/FT · comeback · lead HT win FT\n• <b>⚽ ทีม:</b> team total O/U · team 2+ · team clean sheet · win to nil\n• <b>🟨 ใบ:</b> cards O/U · red card · booking points\n• <b>📊 อื่นๆ:</b> AH · double chance · DNB · correct score · highest scoring half · goal timing · penalty · own goal · VAR`;
-  }
+  if (has('สวัสดี','hello','hi','hey','help','ทำอะไรได้','วิธี','แนะนำตัว','list','รายการ')) { return `สวัสดีครับ! 👋 AI v12.8 — ${d.homeName} vs ${d.awayName}\n\n📌 <strong>ถามได้ครบ:</strong>\n• <b>FT:</b> ใครชนะ · เสมอ · OU 0.5-7.5 · BTTS · สกอร์ · คู่/คี่\n• <b>HT:</b> ครึ่งแรก · ใครนำ HT · สกอร์ HT · BTTS HT · O/U HT 0.5-3.5\n• <b>2H:</b> ครึ่งหลัง · O0.5 2H · xG 2H · 2H winner · 2H correct score\n• <b>🚩 เตะมุม:</b> เตะมุม · O9.5 corners · เตะมุม HT · เตะมุมทีม · first/last corner\n• <b>⏱️ ทดเวลา:</b> ทดเวลา · stoppage · จบเกมกี่โมง · injury time goal\n• <b>เดิมพัน:</b> แนะนำ · ปลอดภัย · กลาง · เสี่ยง\n• <b>EV/Kelly:</b> EV · kelly · stake\n• <b>🎯 รวมผล:</b> BTTS+result · result+O/U · HT/FT · comeback · lead HT win FT\n• <b>⚽ ทีม:</b> team total O/U · team 2+ · team clean sheet · win to nil\n• <b>🟨 ใบ:</b> cards O/U · red card · booking points\n• <b>📊 อื่นๆ:</b> AH · double chance · DNB · correct score · highest scoring half · goal timing · penalty · own goal · VAR`; }
   if (has('ทีมเหย้า','home team','ชื่อเหย้า')) { return `🏠 <strong>${d.homeName}</strong>\n• xG: ${d.xgH.toFixed(2)}\n• ยิง: ${d.hShots} (เข้ากรอบ ${d.hSot})\n• เตะมุม: ${d.hCorners}\n• สกอร์: ${d.cH}\n• ชนะ: ${P(d.pH)}`; }
   if (has('ทีมเยือน','away team','ชื่อเยือน')) { return `✈️ <strong>${d.awayName}</strong>\n• xG: ${d.xgA.toFixed(2)}\n• ยิง: ${d.aShots} (เข้ากรอบ ${d.aSot})\n• เตะมุม: ${d.aCorners}\n• สกอร์: ${d.cA}\n• ชนะ: ${P(d.pA)}`; }
   if (has('ลีก','league','รายการ')) { if (!d.league) return `🔍 ไม่ได้ระบุลีก — ใช้ค่ากลาง\n💡 มี 200+ ลีก!`; return `📚 <strong>${d.league.data.name}</strong>\n• xG เฉลี่ย: ${d.league.data.goals.toFixed(2)}/เกม\n• Home adv: ${(d.league.data.homeAdv*100).toFixed(0)}%\n• เตะมุม/เกม: ~${d.cornerPerGame.toFixed(1)}`; }
@@ -469,11 +444,12 @@ function answerQuestion(rawQ, d) {
     if (has('มั่นใจ','confidence','แม่น')) { const htConf = Math.max(15, Math.round(d.conf * 0.7)); return `⏱️ <strong>HT Confidence:</strong> ${htConf}%\n• ต่ำกว่า FT เพราะข้อมูลจำกัด\n• นาที ${d.minute} · เหลือ HT ${d.rem1H}'`; }
     if (has('tempo','จังหวะ','เปิด','ปิด')) { const rate = d.minute > 0 ? (d.hShots + d.aShots) / d.minute : 0; const lv = rate > 0.4 ? '🔥 เปิด' : rate > 0.2 ? '📊 ปกติ' : '😴 ปิด'; return `⏱️ <strong>Tempo ครึ่งแรก:</strong> ${lv}\n• ยิง/นาที: ${rate.toFixed(2)}\n• รวม ${d.hShots + d.aShots} ครั้งใน ${d.minute}'`; }
     const lineM = q.match(/(\d+\.?\d*)/); const numLine = lineM ? parseFloat(lineM[1]) : null; const wantsUnder = has('under','ต่ำ','u ');
-    if (numLine === 0.5) return wantsUnder ? pickLine('🔻','Under 0.5 HT', 1 - d.fhO05, 'ht', d.conf) : pickLine('🔺','Over 0.5 HT', d.fhO05, 'ht', d.conf);
-    if (numLine === 1.5) return wantsUnder ? pickLine('🔻','Under 1.5 HT', 1 - d.fhO15, 'ht', d.conf) : pickLine('🔺','Over 1.5 HT', d.fhO15, 'ht', d.conf);
-    if (numLine === 2.5) return wantsUnder ? pickLine('🔻','Under 2.5 HT', 1 - d.fhO25, 'ht', d.conf) : pickLine('🔺','Over 2.5 HT', d.fhO25, 'ht', d.conf);
-    if (numLine === 3.5) return wantsUnder ? pickLine('🔻','Under 3.5 HT', 1 - d.fhO35, 'ht', d.conf) : pickLine('🔺','Over 3.5 HT', d.fhO35, 'ht', d.conf);
-    let ans = `⏱️ <strong>ครึ่งแรก (HT) — นาที ${d.minute}/45:</strong>\n\n`; ans += `<strong>1X2 HT:</strong>\n`; ans += `• 🏠 ${d.homeName}: <strong>${P(d.fhH)}</strong>\n`; ans += `• ⚖️ เสมอ: <strong>${P(d.fhD)}</strong>\n`; ans += `• ✈️ ${d.awayName}: <strong>${P(d.fhA)}</strong>\n\n`; ans += `<strong>O/U HT:</strong>\n`; ans += `• 0.5: O ${P(d.fhO05)} / U ${P(1-d.fhO05)}\n`; ans += `• 1.5: O ${P(d.fhO15)} / U ${P(1-d.fhO15)}\n`; ans += `• 2.5: O ${P(d.fhO25)} / U ${P(1-d.fhO25)}\n`; ans += `• 3.5: O ${P(d.fhO35)} / U ${P(1-d.fhO35)}\n\n`;
+    const g1H = d.cH + d.cA; const xg1Hrem = (d.xhXgH + d.xhXgA); const pOver1H = (line) => { const need = Math.ceil(line) - g1H; if (need <= 0) return 1; return 1 - poissonCDF(xg1Hrem, need - 1); };
+    if (numLine === 0.5) return wantsUnder ? pickLine('🔻','Under 0.5 HT', 1 - pOver1H(0.5), 'ht', d.conf) : pickLine('🔺','Over 0.5 HT', pOver1H(0.5), 'ht', d.conf);
+    if (numLine === 1.5) return wantsUnder ? pickLine('🔻','Under 1.5 HT', 1 - pOver1H(1.5), 'ht', d.conf) : pickLine('🔺','Over 1.5 HT', pOver1H(1.5), 'ht', d.conf);
+    if (numLine === 2.5) return wantsUnder ? pickLine('🔻','Under 2.5 HT', 1 - pOver1H(2.5), 'ht', d.conf) : pickLine('🔺','Over 2.5 HT', pOver1H(2.5), 'ht', d.conf);
+    if (numLine === 3.5) return wantsUnder ? pickLine('🔻','Under 3.5 HT', 1 - pOver1H(3.5), 'ht', d.conf) : pickLine('🔺','Over 3.5 HT', pOver1H(3.5), 'ht', d.conf);
+    let ans = `⏱️ <strong>ครึ่งแรก (HT) — นาที ${d.minute}/45:</strong>\n\n`; ans += `<strong>1X2 HT:</strong>\n`; ans += `• 🏠 ${d.homeName}: <strong>${P(d.fhH)}</strong>\n`; ans += `• ⚖️ เสมอ: <strong>${P(d.fhD)}</strong>\n`; ans += `• ✈️ ${d.awayName}: <strong>${P(d.fhA)}</strong>\n\n`; ans += `<strong>O/U 1H (total incl. scored):</strong>\n`; ans += `• 0.5: O ${P(pOver1H(0.5))} / U ${P(1-pOver1H(0.5))}\n`; ans += `• 1.5: O ${P(pOver1H(1.5))} / U ${P(1-pOver1H(1.5))}\n`; ans += `• 2.5: O ${P(pOver1H(2.5))} / U ${P(1-pOver1H(2.5))}\n`; ans += `• 3.5: O ${P(pOver1H(3.5))} / U ${P(1-pOver1H(3.5))}\n\n`;
     if (d.htCorners) ans += `<strong>HT Corners:</strong> ~${d.htCorners.totalExpected.toFixed(1)} (O2.5: ${P(d.htCorners.o25)})\n\n`;
     ans += `<strong>xG HT:</strong> ${d.homeName} ${(d.xhXgH||0).toFixed(2)} / ${d.awayName} ${(d.xhXgA||0).toFixed(2)}\n`; ans += `<i>เหลือ HT ${d.rem1H}' (รวม +${d.htStoppage}' stoppage) · Confidence ${d.conf}%</i>`;
     return ans;
@@ -589,7 +565,6 @@ function predict() {
   const homeAdv = league ? league.data.homeAdv : 0.54;
   const cornerPerGame = leagueCornerRate(league);
 
-  const hShots_rem = Math.max(0, hShots), aShots_rem = Math.max(0, aShots);
   let xgH_live = shotsToXg(hShots, hSot);
   let xgA_live = shotsToXg(aShots, aSot);
   if (hShots === 0 && aShots === 0) { xgH_live = baseGoals * homeAdv * 0.5; xgA_live = baseGoals * (1 - homeAdv) * 0.5; }
@@ -598,11 +573,10 @@ function predict() {
   const xgA_proj = clamp(xgA_live * minuteFactor * (1 + handicap * 0.15), 0.05, 6);
   const xgH_rem = xgH_proj * (remaining / 90);
   const xgA_rem = xgA_proj * (remaining / 90);
-  const xgH = xgH_rem, xgA = xgA_rem;
   const redAdjH = redH > redA ? 0.75 : redH < redA ? 1.25 : 1;
   const redAdjA = redA > redH ? 0.75 : redA < redH ? 1.25 : 1;
-  const xgH_final = clamp(xgH * redAdjH, 0.01, 8);
-  const xgA_final = clamp(xgA * redAdjA, 0.01, 8);
+  const xgH_final = clamp(xgH_rem * redAdjH, 0.01, 8);
+  const xgA_final = clamp(xgA_rem * redAdjA, 0.01, 8);
   const grid = buildGrid(xgH_final, xgA_final, rho, 14);
   const N = grid.N;
   let pH = 0, pD = 0, pA = 0, bttsYes = 0;
@@ -630,7 +604,7 @@ function predict() {
   const fhTopArr = [];
   for (let h = 0; h < fhGrid.N; h++) for (let a = 0; a < fhGrid.N; a++) {
     const p = fhGrid.probs[h*fhGrid.N+a];
-    const tot = h + a;
+    const tot = cH + cA + h + a;
     if (h > a) fhH += p; else if (h === a) fhD += p; else fhA += p;
     if (h > 0 && a > 0) fhBtts += p;
     if (tot > 0.5) fhO05 += p; if (tot > 1.5) fhO15 += p;
@@ -642,49 +616,29 @@ function predict() {
   const fhTopScores = fhTopArr.slice(0, 5);
 
   const htCornersExpected = (hCorners + aCorners) + cornerPerGame * (fhRatio * rem1H / 45);
-  const htCornersObj = {
-    totalExpected: htCornersExpected,
-    o25: 1 - poissonCDF(htCornersExpected, 1),
-    o35: 1 - poissonCDF(htCornersExpected, 2),
-    o45: 1 - poissonCDF(htCornersExpected, 3)
-  };
+  const htCornersObj = { totalExpected: htCornersExpected, o25: 1 - poissonCDF(htCornersExpected, 1), o35: 1 - poissonCDF(htCornersExpected, 2), o45: 1 - poissonCDF(htCornersExpected, 3) };
   const ftCornersExpected = (hCorners + aCorners) + cornerPerGame * (remaining / 90);
   const homeCornerRate = cornerPerGame * 0.55;
   const awayCornerRate = cornerPerGame * 0.45;
   const ftCornersObj = {
-    expected: ftCornersExpected,
-    remExpected: ftCornersExpected - (hCorners + aCorners),
-    homeTotal: hCorners + homeCornerRate * (remaining / 90),
-    awayTotal: aCorners + awayCornerRate * (remaining / 90),
-    o75: 1 - poissonCDF(ftCornersExpected, 7),
-    o85: 1 - poissonCDF(ftCornersExpected, 8),
-    o95: 1 - poissonCDF(ftCornersExpected, 9),
-    o105: 1 - poissonCDF(ftCornersExpected, 10),
-    o115: 1 - poissonCDF(ftCornersExpected, 11)
+    expected: ftCornersExpected, remExpected: ftCornersExpected - (hCorners + aCorners),
+    homeTotal: hCorners + homeCornerRate * (remaining / 90), awayTotal: aCorners + awayCornerRate * (remaining / 90),
+    o75: 1 - poissonCDF(ftCornersExpected, 7), o85: 1 - poissonCDF(ftCornersExpected, 8), o95: 1 - poissonCDF(ftCornersExpected, 9),
+    o105: 1 - poissonCDF(ftCornersExpected, 10), o115: 1 - poissonCDF(ftCornersExpected, 11)
   };
 
   const strH = clamp(50 + (hShots - aShots) * 2 + (cH - cA) * 8 + handicap * 10, 20, 95);
   const strA = clamp(50 + (aShots - hShots) * 2 + (cA - cH) * 8 - handicap * 10, 20, 95);
   const conf = calcConfidence(minute, hShots + aShots, hSot + aSot, !!league, minute > 75);
 
-  const d = {
-    homeName, awayName, league, minute, cH, cA, hShots, aShots, hSot, aSot, hCorners, aCorners,
-    htStoppage, ftStoppage, redH, redA, htIsOver, remaining, rem1H, xgH: xgH_final, xgA: xgA_final,
-    xgH_rem, xgA_rem, pH, pD, pA, btts: bttsYes, o05, o15, o25, o35, o45, o55, o65, o75,
-    topScores, fhH, fhD, fhA, fhBtts, fhO05, fhO15, fhO25, fhO35, fhNgH, fhNgNone, fhNgA,
-    fhTopScores, xhXgH, xhXgA, htCorners: htCornersObj, ftCorners: ftCornersObj,
-    cornerPerGame, strH, strA, conf, rho
-  };
+  const d = { homeName, awayName, league, minute, cH, cA, hShots, aShots, hSot, aSot, hCorners, aCorners, htStoppage, ftStoppage, redH, redA, htIsOver, remaining, rem1H, xgH: xgH_final, xgA: xgA_final, xgH_rem, xgA_rem, pH, pD, pA, btts: bttsYes, o05, o15, o25, o35, o45, o55, o65, o75, topScores, fhH, fhD, fhA, fhBtts, fhO05, fhO15, fhO25, fhO35, fhNgH, fhNgNone, fhNgA, fhTopScores, xhXgH, xhXgA, htCorners: htCornersObj, ftCorners: ftCornersObj, cornerPerGame, strH, strA, conf, rho };
   window._matchData = d;
 
   wT('matchTitle', `${homeName} ${cH}-${cA} ${awayName}`);
   wT('minuteInfo', `นาทีที่ ${minute} · เหลือ ${remaining} นาที`);
   wT('confBadge', `Confidence: ${conf}%`);
   if (minute > 45) { show('stoppageInfo', true); wT('stoppageInfo', `⏱️ ทดเวลา HT +${htStoppage}' · FT +${ftStoppage}' · จบเกมที่ ${90+ftStoppage}'`); } else show('stoppageInfo', false);
-  $('xgStats').innerHTML = `
-    <div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">${xgH_final.toFixed(2)}</div></div>
-    <div class="stat-cell"><div class="k">xG เยือน</div><div class="v">${xgA_final.toFixed(2)}</div></div>
-    <div class="stat-cell"><div class="k">xG รวม</div><div class="v">${(xgH_final+xgA_final).toFixed(2)}</div></div>`;
+  $('xgStats').innerHTML = `<div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">${xgH_final.toFixed(2)}</div></div><div class="stat-cell"><div class="k">xG เยือน</div><div class="v">${xgA_final.toFixed(2)}</div></div><div class="stat-cell"><div class="k">xG รวม</div><div class="v">${(xgH_final+xgA_final).toFixed(2)}</div></div>`;
   wT('fhHome', fmt(fhH)); wT('fhDraw', fmt(fhD)); wT('fhAway', fmt(fhA));
   wT('ngHome', fmt(fhNgH)); wT('ngNone', fmt(fhNgNone)); wT('ngAway', fmt(fhNgA));
   renderOverChart('fhChart', [{line:'0.5',p:fhO05},{line:'1.5',p:fhO15},{line:'2.5',p:fhO25},{line:'3.5',p:fhO35}], ['','blue','green','purple']);
@@ -692,10 +646,7 @@ function predict() {
   renderOverChart('ck1hChart', [{line:'2.5',p:htCornersObj.o25},{line:'3.5',p:htCornersObj.o35},{line:'4.5',p:htCornersObj.o45}], ['purple','pink','']);
   renderOverChart('ckChart', [{line:'7.5',p:ftCornersObj.o75},{line:'8.5',p:ftCornersObj.o85},{line:'9.5',p:ftCornersObj.o95},{line:'10.5',p:ftCornersObj.o105},{line:'11.5',p:ftCornersObj.o115}], ['purple','pink','','purple','pink']);
   if ($('htCornerHint')) $('htCornerHint').textContent = `คาด 1H: ~${htCornersObj.totalExpected.toFixed(1)} · ปัจจุบัน: ${hCorners + aCorners}`;
-  $('cornerStats').innerHTML = `
-    <div class="stat-cell"><div class="k">คาด FT</div><div class="v">${ftCornersObj.expected.toFixed(1)}</div></div>
-    <div class="stat-cell"><div class="k">🏠 เหย้า</div><div class="v">${ftCornersObj.homeTotal.toFixed(1)}</div></div>
-    <div class="stat-cell"><div class="k">✈️ เยือน</div><div class="v">${ftCornersObj.awayTotal.toFixed(1)}</div></div>`;
+  $('cornerStats').innerHTML = `<div class="stat-cell"><div class="k">คาด FT</div><div class="v">${ftCornersObj.expected.toFixed(1)}</div></div><div class="stat-cell"><div class="k">🏠 เหย้า</div><div class="v">${ftCornersObj.homeTotal.toFixed(1)}</div></div><div class="stat-cell"><div class="k">✈️ เยือน</div><div class="v">${ftCornersObj.awayTotal.toFixed(1)}</div></div>`;
   $('topScores').innerHTML = topScores.slice(0, 3).map(s => `<div class="score-box"><div class="s">${s.h} - ${s.a}</div><div class="p">${fmt(s.p)}</div></div>`).join('');
   show('results', true); show('empty', false);
   $('chatMessages').innerHTML = `<div class="chat-msg ai">👋 สวัสดีครับ! v12.8 — ${homeName} vs ${awayName}<br>ลองถาม "O3.5 HT", "O5.5", "สกอร์คู่/คี่", "HT/FT", "clean sheet", "EV", "kelly"</div>`;
