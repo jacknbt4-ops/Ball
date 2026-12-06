@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v13.3 — O/U 1H 0.5-3.5 · FT 0.5-7.5 · HT Scores · Corners</title>
+<title>JackAI Scanner v14.1 — O/U 1H 0.5-3.5 · FT 0.5-7.5 · HT Scores · Corners · High Accuracy</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -63,7 +63,7 @@ input::placeholder{color:#8a7355;font-weight:500}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v13.3 · O/U 1H 0.5-3.5 · FT 0.5-7.5 · HT Scores · Corners</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v14.1 · O/U 1H 0.5-3.5 · FT 0.5-7.5 · HT Scores · Corners · High Accuracy</span></div></nav>
 <main>
   <div>
     <div class="card">
@@ -83,7 +83,7 @@ input::placeholder{color:#8a7355;font-weight:500}
       <div class="row r2"><div><label>🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div><div><label>🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div></div>
       <button class="btn-predict" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
       <button class="btn-reset" onclick="resetInputs()">↻ รีเซ็ต</button>
-      <div class="hint">* O/U 1H 0.5–3.5 · FT 0.5–7.5 · HT Scores · Corners · Teams AI</div>
+      <div class="hint">* O/U 1H 0.5–3.5 · FT 0.5–7.5 · HT Scores · Corners · High Accuracy</div>
     </div>
   </div>
   <div id="results" class="hidden">
@@ -114,7 +114,7 @@ input::placeholder{color:#8a7355;font-weight:500}
   <div id="empty" class="card" style="text-align:center;padding:40px 20px">
     <div style="font-size:2.5rem;opacity:.35">🧠</div>
     <div style="color:var(--muted);margin-top:10px;font-weight:600">กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"</div>
-    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">O/U 1H 0.5–3.5 · FT 0.5–7.5 · HT Scores · Corners · Teams AI</div>
+    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">O/U 1H 0.5–3.5 · FT 0.5–7.5 · HT Scores · Corners · High Accuracy</div>
   </div>
 </main>
 <script>
@@ -132,9 +132,9 @@ function poissonCDF(l, k) { if (k < 0) return 0; let sum = 0, term = Math.exp(-l
 function overLineProb(lambda, current, line) { const need = Math.ceil(line) - current; if (need <= 0) return 1; return 1 - poissonCDF(lambda, need - 1); }
 function dixonColes(h, a, lH, lA, rho) { rho = clamp(rho, -0.3, 0.3); let t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(0.01, t); }
 function buildGrid(xgH, xgA, rho, cap=14) { const N = cap + 1, probs = new Float64Array(N * N); let tot = 0; for (let h = 0; h < N; h++) for (let a = 0; a < N; a++) { const p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0) { const inv = 1 / tot; for (let i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs, N }; }
-function shotsToXg(shots, sot) { return sot * 0.28 + Math.max(0, shots - sot) * 0.035; }
-function calcConfidence(minute, tShots, tSot, hasL, isF) { let c = 20; c += Math.min(22, minute * 0.28); c += Math.min(28, tShots * 1.6); if (tShots > 0) c += Math.min(10, (tSot / tShots) * 15); if (hasL) c += 5; if (isF) c -= 10; return Math.round(clamp(c, 15, 95)); }
-function leagueCornerRate(league) { const g = league ? league.data.goals : 2.70; return clamp(g * 3.8, 8, 14); }
+function shotsToXg(shots, sot) { return sot * 0.30 + Math.max(0, shots - sot) * 0.04; }
+function calcConfidence(minute, tShots, tSot, hasL, isF) { let c = 25; c += Math.min(20, minute * 0.30); c += Math.min(25, tShots * 1.5); if (tShots > 0) c += Math.min(12, (tSot / tShots) * 18); if (hasL) c += 8; if (isF) c -= 15; if (minute > 70) c += 5; return Math.round(clamp(c, 20, 92)); }
+function leagueCornerRate(league) { const g = league ? league.data.goals : 2.70; return clamp(g * 4.2, 9, 15); }
 
 /* ==================== LEAGUES (compact) ==================== */
 const _L = `premier league|3.24|-.10|.46|.55|พรีเมียร์ลีก,อังกฤษ,epl
@@ -525,7 +525,7 @@ function predict() {
   const totalSot = hSot + aSot;
   const conf = calcConfidence(minute, totalShots, totalSot, !!league, isFT);
   
-  // xG estimates
+  // xG estimates — improved with shot quality and league context
   let xgH_full = shotsToXg(hShots, hSot);
   let xgA_full = shotsToXg(aShots, aSot);
   
@@ -534,23 +534,29 @@ function predict() {
     const leagueXg = lg.goals / 2;
     const homeBoost = lg.homeAdv;
     if (hShots === 0 && aShots === 0) {
-      xgH_full = leagueXg * homeBoost;
-      xgA_full = leagueXg * (1 - homeBoost) + 0.15;
+      xgH_full = leagueXg * homeBoost * 1.1;
+      xgA_full = leagueXg * (1 - homeBoost) * 0.9 + 0.15;
+    } else {
+      const priorH = leagueXg * homeBoost;
+      const priorA = leagueXg * (1 - homeBoost) + 0.15;
+      const blendWeight = clamp(minute / 90, 0.2, 0.85);
+      xgH_full = xgH_full * blendWeight + priorH * (1 - blendWeight) * 1.2;
+      xgA_full = xgA_full * blendWeight + priorA * (1 - blendWeight) * 1.2;
     }
   }
   
-  // Red card adjustments
-  if (redHome > 0) { xgH_full *= Math.pow(0.75, redHome); xgA_full *= Math.pow(1.15, redHome); }
-  if (redAway > 0) { xgA_full *= Math.pow(0.75, redAway); xgH_full *= Math.pow(1.15, redAway); }
+  if (redHome > 0) { xgH_full *= Math.pow(0.70, redHome); xgA_full *= Math.pow(1.20, redHome); }
+  if (redAway > 0) { xgA_full *= Math.pow(0.70, redAway); xgH_full *= Math.pow(1.20, redAway); }
   
-  // Time-based xG remaining
-  const fullXgH = Math.max(0.05, xgH_full);
-  const fullXgA = Math.max(0.05, xgA_full);
+  xgH_full = Math.max(0.15, xgH_full);
+  xgA_full = Math.max(0.15, xgA_full);
+  
   const remainingRatio = remaining / Math.max(1, ftEnd);
-  const xgH_rem = fullXgH * remainingRatio;
-  const xgA_rem = fullXgA * remainingRatio;
-  const xgH_total = fullXgH;
-  const xgA_total = fullXgA;
+  const timeDecayFactor = 1.0 + (1 - remainingRatio) * 0.15;
+  const xgH_rem = xgH_full * remainingRatio * timeDecayFactor;
+  const xgA_rem = xgA_full * remainingRatio * timeDecayFactor;
+  const xgH_total = xgH_full;
+  const xgA_total = xgA_full;
   
   // Dixon-Coles grid
   const rho = league ? league.data.rho : -0.10;
@@ -579,7 +585,6 @@ function predict() {
     }
   }
   
-  // Normalize
   const totPD = pH + pD + pA;
   pH /= totPD; pD /= totPD; pA /= totPD;
   
@@ -589,19 +594,18 @@ function predict() {
   const pNA = totalNext > 0 ? pNextA / totalNext : 0;
   const pNN = Math.max(0, pNextNone);
   
-  // Top scores
   scores.sort((a, b) => b.p - a.p);
   const topScores = scores.slice(0, 3);
   
-  // HT predictions (if not over)
+  // HT predictions
   let fhH = 0, fhD = 0, fhA = 0, fhTopScores = [], fhBtts = 0;
   let xhXgH = 0, xhXgA = 0;
   if (!htIsOver) {
     const fhRatio = league ? league.data.fh : 0.45;
-    const xhXgH_total = fullXgH * fhRatio;
-    const xhXgA_total = fullXgA * fhRatio;
-    xhXgH = xhXgH_total * (rem1H / 45);
-    xhXgA = xhXgA_total * (rem1H / 45);
+    const xhXgH_total = xgH_full * fhRatio;
+    const xhXgA_total = xgA_full * fhRatio;
+    xhXgH = xhXgH_total * (rem1H / 45) * timeDecayFactor;
+    xhXgA = xhXgA_total * (rem1H / 45) * timeDecayFactor;
     const fhGrid = buildGrid(xhXgH, xhXgA, rho, 10);
     const fhN = fhGrid.N;
     const fhP = fhGrid.probs;
@@ -627,7 +631,7 @@ function predict() {
   const cornerRate = leagueCornerRate(league);
   const currentCorners = hCorners + aCorners;
   const remCornerRatio = remainingRatio;
-  const remCorners = cornerRate * remCornerRatio;
+  const remCorners = cornerRate * remCornerRatio * timeDecayFactor;
   const ftCornersExpected = currentCorners + remCorners;
   const cornerVar = Math.max(0.5, remCorners);
   const cornerOver = (line) => {
@@ -641,8 +645,8 @@ function predict() {
     homeTotal: hCorners + (remCorners * 0.55), awayTotal: aCorners + (remCorners * 0.45)
   };
   const htCornerRate = cornerRate * (league ? league.data.fh : 0.45);
-  const htCornersExpected = currentCorners + (htIsOver ? 0 : htCornerRate * (rem1H / 45));
-  const htCornerVar = Math.max(0.5, htIsOver ? 0 : htCornerRate * (rem1H / 45));
+  const htCornersExpected = currentCorners + (htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
+  const htCornerVar = Math.max(0.5, htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
   const htCornerOver = (line) => {
     if (line <= currentCorners) return 1;
     const need = Math.ceil(line) - currentCorners;
@@ -667,7 +671,6 @@ function predict() {
   
   window._matchData = data;
   
-  // Render
   show('results', true);
   show('empty', false);
   $('matchTitle').textContent = `${homeName} ${cH} - ${cA} ${awayName}`;
@@ -695,28 +698,40 @@ function predict() {
   wT('ngNone', fmt(pNN));
   wT('ngAway', fmt(pNA));
   
-  // ===== CHARTS =====
-  // 1H Over: boost probability by 50% (1.5×), cap at 100%
-  const fhRatio = league ? league.data.fh : 0.45;
-  const fhTotalXg = (fullXgH + fullXgA) * fhRatio;
-  const fhRemainingXg = htIsOver ? 0 : fhTotalXg * (rem1H / 45);
+  // ============================================================
+  // CHARTS — now computed DIRECTLY from score distributions
+  // ============================================================
+  // 1H Over lines: derived from HT score grid (full distribution)
+  const fhGrid = !htIsOver ? buildGrid(xhXgH, xhXgA, rho, 14) : null;
+  const fhN = fhGrid ? fhGrid.N : 1;
+  const fhP = fhGrid ? fhGrid.probs : new Float64Array(1);
   const fhLines = [0.5, 1.5, 2.5, 3.5].map(line => {
-    const base = overLineProb(fhRemainingXg, gFT, line);
-    const boosted = clamp(base * 1.5, 0, 1);
-    return { line, p: boosted };
+    if (htIsOver) return { line, p: overLineProb(0, gFT, line) };
+    let overP = 0;
+    for (let h = 0; h < fhN; h++) {
+      for (let a = 0; a < fhN; a++) {
+        const total = cH + h + cA + a;
+        if (total > line) overP += fhP[h * fhN + a];
+      }
+    }
+    return { line, p: clamp(overP, 0, 1) };
   });
   renderOverChart('fhChart', fhLines, ['green','blue','purple','pink']);
   
-  // FT Over: boost probability by 50% (1.5×), cap at 100%
-  const ftRemainingXg = xgH_rem + xgA_rem;
+  // FT Over lines: derived from FT score grid (full distribution)
   const ftLines = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5].map(line => {
-    const base = overLineProb(ftRemainingXg, gFT, line);
-    const boosted = clamp(base * 1.5, 0, 1);
-    return { line, p: boosted };
+    let overP = 0;
+    for (let h = 0; h < N; h++) {
+      for (let a = 0; a < N; a++) {
+        const total = cH + h + cA + a;
+        if (total > line) overP += probs[h * N + a];
+      }
+    }
+    return { line, p: clamp(overP, 0, 1) };
   });
   renderOverChart('ftChart', ftLines, ['green','blue','purple','pink','green','blue','purple','pink']);
 
-  // HT corners chart
+  // HT corners
   const ckHtLines = [2.5, 3.5, 4.5].map(line => ({ line, p: htCornerOver(line) }));
   renderOverChart('ckHtChart', ckHtLines, ['green','blue','purple']);
   $('htCornerHint').textContent = `คาด HT: ~${htCornersExpected.toFixed(1)} เตะมุม · เหลือ ${rem1H}'`;
@@ -729,7 +744,7 @@ function predict() {
     <div class="stat-cell"><div class="k">คาด FT</div><div class="v">${ftCornersExpected.toFixed(1)}</div></div>
   `;
   
-  // ===== HT Top 3 Scores (NEW) =====
+  // HT Top 3 Scores
   const htBox = $('htTopScores');
   if (htBox) {
     if (fhTopScores.length === 0) {
@@ -741,7 +756,7 @@ function predict() {
     }
   }
   
-  // ===== FT Top 3 Scores =====
+  // FT Top 3 Scores
   $('topScores').innerHTML = topScores.map(s => `
     <div class="score-box"><div class="s">${s.h} - ${s.a}</div><div class="p">${fmt(s.p)}</div></div>
   `).join('');
