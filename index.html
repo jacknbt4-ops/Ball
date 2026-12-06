@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v17.4 — Safe Version (No Hardcoded Key)</title>
+<title>JackAI Scanner v17.5 — Vision Support</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -61,15 +61,15 @@ input::placeholder{color:#8a7355;font-weight:500}
 .ht-score-box .s{font-size:1.15rem;font-weight:900;color:#78350f}
 .ht-score-box .p{font-size:.66rem;color:#92400e;font-weight:800;margin-top:1px}
 .gm-card{background:linear-gradient(145deg,#eef2ff 0%,#f0fdf4 100%);border:3px solid #4285f4 !important;position:relative}
-.gm-card::before{content:'✨ Gemini AI';position:absolute;top:-10px;right:14px;background:#4285f4;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.gm-card::before{content:'✨ Gemini AI Vision';position:absolute;top:-10px;right:14px;background:#4285f4;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
 .gm-messages{max-height:420px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:160px;border:2px solid #c9b79c}
 .gm-msg{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-size:.8rem;line-height:1.55;max-width:92%;word-wrap:break-word;font-weight:600;white-space:pre-wrap}
 .gm-msg.user{background:#4285f4;color:#fff;margin-left:auto;border-bottom-right-radius:3px}
 .gm-msg.ai{background:#f0fdf4;border:2px solid #4ade80;border-bottom-left-radius:3px;color:#0f172a}
 .gm-msg.system{background:#fde68a;border:2px solid #f59e0b;color:#78350f;text-align:center;font-style:italic;font-size:.74rem;max-width:100%}
 .gm-msg.error{background:#fecaca;border:2px solid #ef4444;color:#7f1d1d;font-size:.75rem;max-width:100%}
-.gm-input-row{display:flex;gap:6px}
-.gm-input-row input{flex:1;font-size:.8rem}
+.gm-input-row{display:flex;gap:6px;flex-wrap:wrap}
+.gm-input-row input[type="text"]{flex:1;font-size:.8rem}
 .gm-input-row button{padding:8px 18px;background:#4285f4;color:#fff;border:none;border-radius:6px;font-weight:900;cursor:pointer;font-size:.82rem;white-space:nowrap;transition:background .15s}
 .gm-input-row button:hover{background:#3367d6}
 .gm-input-row button:disabled{background:#a5b4fc;cursor:not-allowed}
@@ -80,10 +80,13 @@ input::placeholder{color:#8a7355;font-weight:500}
 .gm-badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.62rem;font-weight:900}
 .gm-badge.ok{background:var(--green-bg);color:#064e3b;border:1px solid var(--green)}
 .gm-badge.no{background:var(--red-bg);color:#7f1d1d;border:1px solid var(--red)}
+.gm-upload-btn{background:#f59e0b;color:#fff;padding:8px 12px;border:none;border-radius:6px;font-weight:900;cursor:pointer;font-size:.8rem;white-space:nowrap}
+.gm-upload-btn:hover{background:#d97706}
+.gm-image-preview{max-height:80px;border-radius:6px;margin-top:6px;display:none;border:2px solid #c9b79c;box-shadow:0 2px 4px rgba(0,0,0,.1);object-fit:contain}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.4 · Safe Version</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.5 · Vision Support</span></div></nav>
 <main>
   <div>
     <div class="card">
@@ -122,10 +125,20 @@ input::placeholder{color:#8a7355;font-weight:500}
         <span id="gmKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
       </div>
       <div id="gmMessages" class="gm-messages">
-        <div class="gm-msg system">ใส่ API Key ก่อน (สมัครฟรีที่ aistudio.google.com) → กดประมวลผลคาดการณ์ → ถาม Gemini ได้เลย</div>
+        <div class="gm-msg system">ใส่ API Key ก่อน → กดประมวลผลคาดการณ์ → ถาม Gemini ได้เลย<br>(สามารถแนบรูปภาพกราฟการแข่งขันเพื่อให้ AI วิเคราะห์เพิ่มได้)</div>
       </div>
+      
+      <!-- ส่วนอัปโหลดรูปภาพ -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <input type="file" id="gmImageInput" accept="image/*" onchange="handleImageUpload(event)" style="display:none">
+        <button class="gm-upload-btn" onclick="document.getElementById('gmImageInput').click()">📷 แนบรูปภาพ</button>
+        <span id="gmFileName" style="font-size:.7rem;color:var(--muted)"></span>
+        <button id="gmClearImgBtn" onclick="clearImage()" class="hidden" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:4px 8px;cursor:pointer;font-size:.7rem">ลบรูป</button>
+      </div>
+      <img id="gmImagePreview" class="gm-image-preview">
+
       <div class="gm-input-row">
-        <input id="gmInput" placeholder="ถาม Gemini เช่น วิเคราะห์เกมนี้, ควรเดิมพันอะไร" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGemini()}">
+        <input type="text" id="gmInput" placeholder="ถาม Gemini หรือแนบรูปกราฟให้วิเคราะห์..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGemini()}">
         <button id="gmSendBtn" onclick="sendGemini()">ส่ง ➤</button>
       </div>
       <div class="hint">🔐 Key จะถูกเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น (ไม่หลุดไปที่อื่น)</div>
@@ -173,10 +186,13 @@ function shotsToXg(shots, sot){ return sot * 0.30 + Math.max(0, shots - sot) * 0
 function calcConfidence(minute, tShots, tSot, hasL, isF){ var c = 25; c += Math.min(20, minute * 0.30); c += Math.min(25, tShots * 1.5); if (tShots > 0) c += Math.min(12, (tSot / tShots) * 18); if (hasL) c += 8; if (isF) c -= 15; if (minute > 70) c += 5; return Math.round(clamp(c, 20, 92)); }
 function leagueCornerRate(league){ var g = league ? league.data.goals : 2.70; return clamp(g * 4.2, 9, 15); }
 
-/* ==================== GEMINI AI (USER INPUT KEY) ==================== */
+/* ==================== GEMINI AI ==================== */
 var GM_KEY_STORAGE = 'jackai_gemini_api_key';
-var GM_MODEL = 'gemini-3.5-flash-lite';
+var GM_MODEL = 'gemini-3.5-flash-lite'; // หรือ gemini-1.5-flash สำหรับ vision ที่ชัวร์กว่า
 var GM_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GM_MODEL + ':generateContent';
+
+var currentImageBase64 = null;
+var currentImageMime = null;
 
 function loadGeminiKey(){
   var key = localStorage.getItem(GM_KEY_STORAGE) || '';
@@ -209,70 +225,86 @@ function addGmMessage(text, role){
   return el;
 }
 
+/* ---------- จัดการรูปภาพ ---------- */
+function handleImageUpload(event){
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var dataUrl = e.target.result;
+    currentImageBase64 = dataUrl.split(',')[1]; // เอาเฉพาะส่วน Base64
+    currentImageMime = file.type;
+    
+    $('gmImagePreview').src = dataUrl;
+    $('gmImagePreview').style.display = 'block';
+    $('gmFileName').textContent = file.name;
+    showEl('gmClearImgBtn', true);
+  };
+  reader.readAsDataURL(file);
+}
+function clearImage(){
+  currentImageBase64 = null;
+  currentImageMime = null;
+  $('gmImagePreview').src = '';
+  $('gmImagePreview').style.display = 'none';
+  $('gmFileName').textContent = '';
+  showEl('gmClearImgBtn', false);
+  $('gmImageInput').value = '';
+}
+
+/* ---------- สร้าง Context ให้ AI ---------- */
 function buildMatchContext(){
   var d = window._matchData;
-  if (!d) return null;
+  if (!d) return '';
   function P(v){ return (v * 100).toFixed(1) + '%'; }
   var gFT = d.cH + d.cA;
   var xgRem = d.xgH_rem + d.xgA_rem;
-  var overFT = {};
-  [0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5].forEach(function(l){
-    overFT[l] = (1 - poissonCDF(xgRem, Math.ceil(l) - gFT - 1)) * 100;
-    if (Math.ceil(l) - gFT <= 0) overFT[l] = 100;
-  });
   var topFTScores = d.topScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ');
   var topHTScores = (d.fhTopScores && d.fhTopScores.length) ? d.fhTopScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ') : 'N/A';
-  return [
-    '[ข้อมูลการแข่งขัน]',
-    'ทีมเหย้า: ' + d.homeName,
-    'ทีมเยือน: ' + d.awayName,
-    'ลีก: ' + (d.league ? d.league.data.name : 'ไม่ระบุ'),
-    'นาทีที่: ' + d.minute + "' (เหลือ " + d.remaining + ' นาที)',
-    'สกอร์ปัจจุบัน: ' + d.cH + '-' + d.cA,
-    'ยิง: ' + d.hShots + '-' + d.aShots + ' (เข้ากรอบ ' + d.hSot + '-' + d.aSot + ')',
-    'เตะมุม: ' + d.hCorners + '-' + d.aCorners,
-    'Confidence: ' + d.conf + '%',
-    '',
-    '[xG]',
-    'xG เหย้า: ' + d.xgH.toFixed(2) + ', เยือน: ' + d.xgA.toFixed(2) + ', รวม: ' + (d.xgH + d.xgA).toFixed(2),
-    'xG ที่เหลือ: ' + xgRem.toFixed(2),
-    '',
-    '[ผลคาดการณ์ FT]',
-    'เหย้าชนะ: ' + P(d.pH) + ', เสมอ: ' + P(d.pD) + ', เยือนชนะ: ' + P(d.pA),
-    '',
-    '[HT]',
-    'เหย้านำ: ' + P(d.fhH) + ', เสมอ: ' + P(d.fhD) + ', เยือนนำ: ' + P(d.fhA),
-    'Top 3 สกอร์ HT: ' + topHTScores,
-    '',
-    '[Top 3 สกอร์จบเกม]',
-    topFTScores,
-    '',
-    '[Over FT]',
-    '0.5: ' + overFT[0.5].toFixed(0) + '%, 1.5: ' + overFT[1.5].toFixed(0) + '%, 2.5: ' + overFT[2.5].toFixed(0) + '%, 3.5: ' + overFT[3.5].toFixed(0) + '%, 4.5: ' + overFT[4.5].toFixed(0) + '%, 5.5: ' + overFT[5.5].toFixed(0) + '%, 6.5: ' + overFT[6.5].toFixed(0) + '%, 7.5: ' + overFT[7.5].toFixed(0) + '%',
-    '',
-    '[เตะมุม]',
-    'คาด FT: ' + d.ftCorners.expected.toFixed(1),
-    'Over 8.5: ' + P(d.ftCorners.o85) + ', 9.5: ' + P(d.ftCorners.o95) + ', 10.5: ' + P(d.ftCorners.o105) + ', 11.5: ' + P(d.ftCorners.o115)
-  ].join('\n');
+  
+  var contextStr = "[ข้อมูลสถิติจากระบบ]\n" +
+    "ทีมเหย้า: " + d.homeName + " | ทีมเยือน: " + d.awayName + "\n" +
+    "นาทีที่: " + d.minute + "' | สกอร์: " + d.cH + "-" + d.cA + "\n" +
+    "ยิง: " + d.hShots + "-" + d.aShots + " (เข้ากรอบ " + d.hSot + "-" + d.aSot + ")\n" +
+    "xG รวม: " + (d.xgH + d.xgA).toFixed(2) + "\n" +
+    "ผลคาดการณ์: เหย้าชนะ " + P(d.pH) + ", เสมอ " + P(d.pD) + ", เยือนชนะ " + P(d.pA) + "\n";
+    
+  return contextStr;
 }
 
 async function callGemini(userQuestion){
   var apiKey = getGeminiKey();
   if (!apiKey) throw new Error('NO_KEY');
+  
   var context = buildMatchContext();
-  if (!context) throw new Error('NO_MATCH_DATA');
-  var prompt = 'คุณคือผู้ช่วยวิเคราะห์ฟุตบอลมืออาชีพ พูดภาษาไทย ตอบกระชับ ตรงประเด็น ใช้ข้อมูลที่ให้ไปเท่านั้นในการวิเคราะห์\n' +
+  
+  var promptText = 'คุณคือผู้ช่วยวิเคราะห์ฟุตบอลมืออาชีพ พูดภาษาไทย ตอบกระชับ ตรงประเด็น\n' +
+    'ถ้ามีการแนบรูปภาพกราฟการแข่งขันมา ให้วิเคราะห์รูปภาพนั้นร่วมกับสถิติที่ให้ไปด้วย (เช่น ดูแนวโน้มการบุก ฝั่งไหนกดดันมากกว่ากัน)\n' +
     'ถ้าถูกถามเกี่ยวกับการเดิมพัน ให้แสดงความเห็นเชิงวิเคราะห์ (ไม่ใช่การรับประกันผล) และเตือนเรื่องความเสี่ยงเสมอ\n' +
     'ตอบเป็นข้อๆ อ่านง่าย\n\n' + context + '\n\n[คำถาม]\n' + userQuestion;
+
+  // สร้าง parts สำหรับส่งให้ Gemini
+  var parts = [{ text: promptText }];
+  
+  // ถ้ามีรูปภาพ ให้แนบ Base64 ไปด้วย
+  if (currentImageBase64 && currentImageMime) {
+    parts.push({
+      inlineData: {
+        mimeType: currentImageMime,
+        data: currentImageBase64
+      }
+    });
+  }
 
   var res = await fetch(GM_API_URL + '?key=' + encodeURIComponent(apiKey), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
+      contents: [{ parts: parts }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
     })
   });
+  
   if (!res.ok){
     var errText = '';
     try { var j = await res.json(); errText = j.error && j.error.message ? j.error.message : JSON.stringify(j); }
@@ -289,21 +321,34 @@ async function sendGemini(){
   var input = $('gmInput');
   var btn = $('gmSendBtn');
   var q = (input && input.value ? input.value : '').trim();
-  if (!q) return;
-  if (!getGeminiKey()){ addGmMessage('⚠️ กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); return; }
-  if (!window._matchData){ addGmMessage('⚠️ กรุณากด "ประมวลผลคาดการณ์" ก่อน', 'error'); return; }
-  addGmMessage(q, 'user');
+  
+  // ถ้าไม่มีคำถามและไม่มีรูป ให้เด้งเตือน
+  if (!q && !currentImageBase64) { 
+    addGmMessage('⚠️ กรุณาพิมพ์คำถามหรือแนบรูปภาพก่อนครับ', 'error'); 
+    return; 
+  }
+  if (!getGeminiKey()){ 
+    addGmMessage('⚠️ กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); 
+    return; 
+  }
+  
+  // แสดงข้อความผู้ใช้
+  var userMsg = q || '(แนบรูปภาพ)';
+  if (currentImageBase64) userMsg += ' [แนบรูปภาพ]';
+  addGmMessage(userMsg, 'user');
+  
   input.value = '';
   btn.disabled = true;
-  var typing = addGmMessage('⏳ Gemini กำลังคิด...', 'system');
+  var typing = addGmMessage('⏳ Gemini กำลังวิเคราะห์...', 'system');
+  
   try {
-    var answer = await callGemini(q);
+    var answer = await callGemini(q || 'วิเคราะห์รูปภาพการแข่งขันนี้ให้หน่อย');
     typing.remove();
     addGmMessage(answer, 'ai');
+    clearImage(); // ล้างรูปหลังส่งเสร็จ
   } catch (e){
     typing.remove();
     if (e.message === 'NO_KEY') addGmMessage('⚠️ ไม่พบ API Key', 'error');
-    else if (e.message === 'NO_MATCH_DATA') addGmMessage('⚠️ กรุณาประมวลผลคาดการณ์ก่อน', 'error');
     else if (e.message.indexOf('API_ERROR') === 0) addGmMessage('❌ Gemini API Error: ' + e.message.replace('API_ERROR: ', '') + '\n\nตรวจสอบ API Key หรือโควตารายวัน', 'error');
     else addGmMessage('❌ เกิดข้อผิดพลาด: ' + e.message, 'error');
   } finally {
@@ -616,12 +661,13 @@ function resetInputs(){
   ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot'].forEach(function(id){ if ($(id)) $(id).value = ''; });
   ['match_minute','current_home_score','current_away_score','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ if ($(id)) $(id).value = '0'; });
   showEl('results', false); showEl('empty', true); window._matchData = null;
+  clearImage(); // ล้างรูปภาพเมื่อ Reset
 }
 
 try {
   populateLeagues();
   loadGeminiKey();
-  console.log('JackAI v17.4 initialized · Safe Version · Model: ' + GM_MODEL);
+  console.log('JackAI v17.5 initialized · Vision Support enabled · Model: ' + GM_MODEL);
 } catch (e){
   console.error('init error:', e);
 }
