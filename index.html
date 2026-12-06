@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v14.2 — O/U 1H 0.5-3.5 · FT 0.5-7.5 · HT Scores · Corners · High Accuracy</title>
+<title>JackAI Scanner v17.0 — Gemini AI (Embedded Key)</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -60,30 +60,44 @@ input::placeholder{color:#8a7355;font-weight:500}
 .ht-score-box{background:var(--yellow-bg);border:2px solid #f59e0b;border-radius:8px;padding:8px 4px;text-align:center;margin:2px}
 .ht-score-box .s{font-size:1.15rem;font-weight:900;color:#78350f}
 .ht-score-box .p{font-size:.66rem;color:#92400e;font-weight:800;margin-top:1px}
+.gm-card{background:linear-gradient(145deg,#eef2ff 0%,#f0fdf4 100%);border:3px solid #4285f4 !important;position:relative}
+.gm-card::before{content:'✨ Gemini AI (Free)';position:absolute;top:-10px;right:14px;background:#4285f4;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.gm-messages{max-height:420px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:160px;border:2px solid #c9b79c}
+.gm-msg{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-size:.8rem;line-height:1.55;max-width:92%;word-wrap:break-word;font-weight:600;white-space:pre-wrap}
+.gm-msg.user{background:#4285f4;color:#fff;margin-left:auto;border-bottom-right-radius:3px}
+.gm-msg.ai{background:#f0fdf4;border:2px solid #4ade80;border-bottom-left-radius:3px;color:#0f172a}
+.gm-msg.system{background:#fde68a;border:2px solid #f59e0b;color:#78350f;text-align:center;font-style:italic;font-size:.74rem;max-width:100%}
+.gm-msg.error{background:#fecaca;border:2px solid #ef4444;color:#7f1d1d;font-size:.75rem;max-width:100%}
+.gm-input-row{display:flex;gap:6px}
+.gm-input-row input{flex:1;font-size:.8rem}
+.gm-input-row button{padding:8px 18px;background:#4285f4;color:#fff;border:none;border-radius:6px;font-weight:900;cursor:pointer;font-size:.82rem;white-space:nowrap;transition:background .15s}
+.gm-input-row button:hover{background:#3367d6}
+.gm-input-row button:disabled{background:#a5b4fc;cursor:not-allowed}
+.gm-badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.62rem;font-weight:900}
+.gm-badge.ok{background:var(--green-bg);color:#064e3b;border:1px solid var(--green)}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v14.2 · O/U 1H 0.5-3.5 · FT 0.5-7.5 · HT Scores · Corners · High Accuracy</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.0 · Gemini AI (Embedded Key)</span></div></nav>
 <main>
   <div>
     <div class="card">
       <h5>📋 ข้อมูลการแข่งขัน</h5>
       <div class="row r2">
-        <div><label>🏠 ทีมเหย้า</label><div style="display:flex;gap:4px"><input id="home_name" placeholder="Home"><button onclick="autoFillTeam('home')" title="AI ประเมินจากชื่อทีม" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
-        <div><label>✈️ ทีมเยือน</label><div style="display:flex;gap:4px"><input id="away_name" placeholder="Away"><button onclick="autoFillTeam('away')" title="AI ประเมินจากชื่อทีม" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
+        <div><label>🏠 ทีมเหย้า</label><div style="display:flex;gap:4px"><input id="home_name" placeholder="Home"><button onclick="autoFillTeam('home')" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
+        <div><label>✈️ ทีมเยือน</label><div style="display:flex;gap:4px"><input id="away_name" placeholder="Away"><button onclick="autoFillTeam('away')" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
       </div>
-      <div class="row"><div><label>🔍 ลีก (พิมพ์ค้นหา 200+ ลีก)</label><input id="leagueSearch" list="leagueList" placeholder="เช่น thai, wsl, u19, slovenia..."><datalist id="leagueList"></datalist></div></div>
-      <div class="row"><div><label>Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ - ทีมสูสี)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
+      <div class="row"><div><label>🔍 ลีก</label><input id="leagueSearch" list="leagueList" placeholder="เช่น thai, wsl, u19..."><datalist id="leagueList"></datalist></div></div>
+      <div class="row"><div><label>Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
       <div class="row"><div><label>⏱️ นาที</label><input id="match_minute" type="number" value="0" min="0" max="120"></div></div>
       <div class="row r2"><div><label>🏠 สกอร์เหย้า</label><input id="current_home_score" type="number" value="0" min="0"></div><div><label>✈️ สกอร์เยือน</label><input id="current_away_score" type="number" value="0" min="0"></div></div>
-      <div class="row r2"><div><label>🏠 ยิง (Shots)</label><input id="h_shots" type="number" min="0"></div><div><label>✈️ ยิง (Shots)</label><input id="a_shots" type="number" min="0"></div></div>
-      <div class="row r2"><div><label>🏠 เข้ากรอบ (ว่าง=auto)</label><input id="h_sot" type="number" min="0"></div><div><label>✈️ เข้ากรอบ (ว่าง=auto)</label><input id="a_sot" type="number" min="0"></div></div>
+      <div class="row r2"><div><label>🏠 ยิง</label><input id="h_shots" type="number" min="0"></div><div><label>✈️ ยิง</label><input id="a_shots" type="number" min="0"></div></div>
+      <div class="row r2"><div><label>🏠 เข้ากรอบ</label><input id="h_sot" type="number" min="0"></div><div><label>✈️ เข้ากรอบ</label><input id="a_sot" type="number" min="0"></div></div>
       <div class="row r2"><div><label>🚩 เตะมุม เหย้า</label><input id="h_corners" type="number" value="0" min="0"></div><div><label>🚩 เตะมุม เยือน</label><input id="a_corners" type="number" value="0" min="0"></div></div>
-      <div class="row r2"><div><label>⏱️ ทดเวลา HT (นาที)</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div><div><label>⏱️ ทดเวลา FT (นาที)</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div></div>
+      <div class="row r2"><div><label>⏱️ ทดเวลา HT</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div><div><label>⏱️ ทดเวลา FT</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div></div>
       <div class="row r2"><div><label>🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div><div><label>🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div></div>
       <button class="btn-predict" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
       <button class="btn-reset" onclick="resetInputs()">↻ รีเซ็ต</button>
-      <div class="hint">* O/U 1H 0.5–3.5 · FT 0.5–7.5 · HT Scores · Corners · High Accuracy</div>
     </div>
   </div>
   <div id="results" class="hidden">
@@ -94,6 +108,19 @@ input::placeholder{color:#8a7355;font-weight:500}
       <div style="margin-top:10px"><span class="conf" id="confBadge">Confidence: -</span></div>
       <div class="stat-grid" id="xgStats"></div>
     </div>
+
+    <div class="card gm-card">
+      <h6>✨ ถาม Gemini AI (ฟรี) — พร้อมใช้งาน ไม่ต้องกรอก Key</h6>
+      <div id="gmMessages" class="gm-messages">
+        <div class="gm-msg system">กด "ประมวลผลคาดการณ์" ก่อน → ถาม Gemini ได้เลย</div>
+      </div>
+      <div class="gm-input-row">
+        <input id="gmInput" placeholder="ถาม Gemini เช่น วิเคราะห์เกมนี้, ควรเดิมพันอะไร" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGemini()}">
+        <button id="gmSendBtn" onclick="sendGemini()">ส่ง ➤</button>
+      </div>
+      <div class="hint">ℹ️ ระบบใช้ API Key ที่ฝังในโค้ด — ใช้ส่วนตัวเท่านั้น</div>
+    </div>
+
     <div class="row r2" style="gap:10px">
       <div class="card"><h6>⏱️ ครึ่งแรก</h6><div class="row r3" style="margin-bottom:0"><div class="tile home"><div class="lbl">เหย้า</div><div class="val" id="fhHome">-</div></div><div class="tile draw"><div class="lbl">เสมอ</div><div class="val" id="fhDraw">-</div></div><div class="tile away"><div class="lbl">เยือน</div><div class="val" id="fhAway">-</div></div></div></div>
       <div class="card"><h6>⚽ ประตูถัดไป</h6><div class="row r3" style="margin-bottom:0"><div class="tile home"><div class="lbl">เหย้า</div><div class="val" id="ngHome">-</div></div><div class="tile draw"><div class="lbl">ไม่มี</div><div class="val" id="ngNone">-</div></div><div class="tile away"><div class="lbl">เยือน</div><div class="val" id="ngAway">-</div></div></div></div>
@@ -114,366 +141,525 @@ input::placeholder{color:#8a7355;font-weight:500}
   <div id="empty" class="card" style="text-align:center;padding:40px 20px">
     <div style="font-size:2.5rem;opacity:.35">🧠</div>
     <div style="color:var(--muted);margin-top:10px;font-weight:600">กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"</div>
-    <div style="color:var(--muted);font-size:.75rem;margin-top:4px">O/U 1H 0.5–3.5 · FT 0.5–7.5 · HT Scores · Corners · High Accuracy</div>
   </div>
 </main>
 <script>
 /* ==================== HELPERS ==================== */
-const $ = id => document.getElementById(id);
-const readInt = (id, def=0) => { const v = parseInt($(id)?.value, 10); return isFinite(v) ? Math.max(0, v) : def; };
-const readStr = (id, def='') => { const v = $(id)?.value?.trim(); return v || def; };
-const wT = (id, v) => { const el = $(id); if (el) el.textContent = v; };
-const show = (id, s) => { const el = $(id); if (el) el.classList.toggle('hidden', !s); };
-const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-const fmt = v => { if (!isFinite(v)) return '-'; if (v < 0.001) return '0%'; if (v < 0.005) return '<0.5%'; if (v > 0.995) return '>99.5%'; return (v * 100).toFixed(0) + '%'; };
-const FACT = [1]; for (let i = 1; i <= 40; i++) FACT[i] = FACT[i-1] * i;
-function pois(l, k) { if (l <= 0) return k === 0 ? 1 : 0; return Math.exp(-l) * Math.pow(l, k) / FACT[k]; }
-function poissonCDF(l, k) { if (k < 0) return 0; let sum = 0, term = Math.exp(-l); for (let i = 0; i <= k; i++) { sum += term; term *= l / (i + 1); } return sum; }
-function overLineProb(lambda, current, line) { const need = Math.ceil(line) - current; if (need <= 0) return 1; return 1 - poissonCDF(lambda, need - 1); }
-function dixonColes(h, a, lH, lA, rho) { rho = clamp(rho, -0.3, 0.3); let t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(0.01, t); }
-function buildGrid(xgH, xgA, rho, cap=14) { const N = cap + 1, probs = new Float64Array(N * N); let tot = 0; for (let h = 0; h < N; h++) for (let a = 0; a < N; a++) { const p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0) { const inv = 1 / tot; for (let i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs, N }; }
-function shotsToXg(shots, sot) { return sot * 0.30 + Math.max(0, shots - sot) * 0.04; }
-function calcConfidence(minute, tShots, tSot, hasL, isF) { let c = 25; c += Math.min(20, minute * 0.30); c += Math.min(25, tShots * 1.5); if (tShots > 0) c += Math.min(12, (tSot / tShots) * 18); if (hasL) c += 8; if (isF) c -= 15; if (minute > 70) c += 5; return Math.round(clamp(c, 20, 92)); }
-function leagueCornerRate(league) { const g = league ? league.data.goals : 2.70; return clamp(g * 4.2, 9, 15); }
+var $ = function(id){ return document.getElementById(id); };
+function readInt(id, def){ def = def || 0; var el = $(id); if (!el) return def; var v = parseInt(el.value, 10); return isFinite(v) ? Math.max(0, v) : def; }
+function readStr(id, def){ def = def || ''; var el = $(id); if (!el) return def; var v = (el.value || '').trim(); return v || def; }
+function wT(id, v){ var el = $(id); if (el) el.textContent = v; }
+function showEl(id, s){ var el = $(id); if (el) el.classList.toggle('hidden', !s); }
+function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function fmt(v){ if (!isFinite(v)) return '-'; if (v < 0.001) return '0%'; if (v < 0.005) return '<0.5%'; if (v > 0.995) return '>99.5%'; return (v * 100).toFixed(0) + '%'; }
 
-/* ==================== LEAGUES (compact) ==================== */
-const _L = `premier league|3.24|-.10|.46|.55|พรีเมียร์ลีก,อังกฤษ,epl
-championship|2.68|||.53|แชมเปี้ยนชิพ,อีเอฟแอล
-la liga|2.58|-.12|.44|.55|ลาลีกา,สเปน
-bundesliga|3.42|-.08|.47|.56|บุนเดสลีกา,เยอรมัน
-serie a|2.62|-.13|.44|.53|เซเรียอา,อิตาลี
-ligue 1|2.70|-.11|.44|.54|ลีกเอิง,ฝรั่งเศส
-eredivisie|3.15|-.08|.46|.55|เอเรดิวิซี,ฮอลแลนด์,holland
-primeira liga|2.65|||.55|พรีเมรา,โปรตุเกส
-super lig|2.95|-.08|.46|.55|ซูเปอร์ลีก,ตุรกี
-belgian pro league|2.85|||.54|เบลเจี้ยน,เบลเยียม
-scottish premiership|2.65|||.54|สก็อตติช,สก็อต
-austrian bundesliga|3.05|-.08|.46|.54|ออสเตรีย,austria
-swiss super league|3.10|-.08|.46|.54|สวิส
-swiss challenge league|2.80|||.54|สวิส ชาลเลนจ์,swiss challenge
-danish superliga|2.85|||.54|เดนิช,เดนมาร์ก
-danish division 1|2.75|||.54|เดนมาร์ก ดิวิชั่น 1,denmark division 1
-norwegian eliteserien|3.10|-.08|.46|.55|นอร์เวย์,norway
-swedish allsvenskan|2.95|||.54|สวีดิช,สวีเดน
-finnish veikkausliiga|2.80|||.54|ฟินแลนด์
-icelandic besta deild|2.95|||.55|ไอซ์แลนด์
-polish ekstraklasa|2.65|||.53|โปแลนด์,poland
-polish liga 1|2.60|||.53|โปแลนด์ 1
-polish liga 2|2.55|||.53|โปแลนด์ 2
-czech first league|2.65|||.54|เช็ก
-slovak super liga|2.65|||.54|สโลวาเกีย
-hungarian nb i|2.70|||.54|ฮังการี,hungary
-slovenian prvaliga|2.70|||.54|สโลวีเนีย
-croatian hnl|2.60|-.11||.55|โครเอเชีย
-serbian super liga|2.65|||.54|เซอร์เบีย
-bosnian premier league|2.55|||.54|บอสเนีย
-macedonian first league|2.45|-.11|.44|.54|มาซิโดเนีย
-montenegrin first league|2.50|-.11|.44|.54|มอนเตเนโกร
-albanian superliga|2.40|-.11|.44|.54|แอลเบเนีย
-kosovo superliga|2.45|-.11|.44|.54|โคโซโว
-bulgarian first league|2.55|||.54|บัลแกเรีย,bulgaria
-romanian liga i|2.55|||.53|โรมาเนีย
-moldovan super liga|2.40|-.11|.44|.54|มอลโดวา
-greek super league|2.45|-.11|.44|.53|กรีก,กรีซ,greece
-cyprus first division|2.55|||.54|ไซปรัส
-maltese premier league|2.65|||.55|มอลตา
-israeli premier league|2.55|||.54|อิสราเอล
-russian premier league|2.65|||.54|รัสเซีย
-ukraine premier league|2.55|-.11|.44|.52|ยูเครน
-belarusian premier league|2.65|||.54|เบลารุส
-kazakhstan premier league|2.55|||.53|คาซัคสถาน
-georgian erovnuli liga|2.55|||.54|จอร์เจีย
-armenian premier league|2.45|-.11|.44|.54|อาร์เมเนีย
-azerbaijan premier league|2.55|||.54|อาเซอร์ไบจาน
-estonian meistriliiga|2.85|||.54|เอสโตเนีย
-latvian virsliga|2.75|||.54|ลัตเวีย
-lithuanian a lyga|2.70|||.54|ลิทัวเนีย
-uzbekistan super league|2.75|||.54|อุซเบกิสถาน
-thai league|2.95|||.55|ไทยลีก,ไทย
-thai league 2|2.75|||.55|ไทยลีก 2
-j1 league|2.65|-.11|.44|.52|เจลีก,ญี่ปุ่น
-j2 league|2.55|||.53|เจลีก 2
-j3 league|2.90|-.08|.46|.53|เจลีก 3
-k league 1|2.55|||.53|เคลีก,เกาหลี
-k league 2|2.60|||.53|เคลีก 2
-chinese super league|2.90|-.08|.46|.54|ไชนีส,จีน
-chinese league one|2.60|||.55|จีน ลีก 1
-a-league|3.05|-.08|.46|.54|เอ-ลีก,ออสเตรเลีย
-hong kong premier league|2.75|||.53|ฮ่องกง
-singapore premier league|2.70|||.54|สิงคโปร์
-malaysia super league|2.80|||.55|มาเลเซีย
-indonesian liga 1|2.75|||.55|อินโดนีเซีย
-v-league 1|2.55|||.53|วีลีก,เวียดนาม
-myanmar national league|2.70|||.55|เมียนมาร์,พม่า
-afc champions league elite|2.75|||.52|เอเอฟซี
-afc cup|2.60|||.53|เอเอฟซี คัพ
-india delhi premier league|2.80|||.54|เดลี
-indonesia league cup|2.85|||.54|ลีก คัพ
-saudi pro league|3.10|-.08|.46|.55|ซาอุดี
-saudi division 1|2.75|||.54|ซาอุดี ดิวิชั่น 1,saudi division 1
-qatar stars league|2.95|-.08|.46|.54|กาตาร์
-uae pro league|3.10|-.07|.46|.54|ยูเออี
-kuwaiti premier league|2.95|-.08|.46|.54|คูเวต
-bahraini premier league|2.90|-.08|.46|.54|บาห์เรน
-omani professional league|2.80|||.55|โอมาน
-jordan pro league|2.75|||.54|จอร์แดน
-iraqi premier league|2.60|||.54|อิรัก
-iranian pro league|2.20|-.13|.44|.55|อิหร่าน
-lebanese premier league|2.55|||.54|เลบานอน
-mls|3.12|-.08|.46|.56|usa,สหรัฐ
-usl championship|2.85|||.55|usl
-canadian premier league|2.75|||.54|แคนาดา
-liga mx|2.85|||.55|เม็กซิโก
-costa rica primera|2.70|||.55|คอสตาริกา
-colombian primera a|2.45|-.11|.44|.55|โคลอมเบีย
-peruvian primera|2.55|-.11|.44|.55|เปรู
-ecuadorian serie a|2.65|||.55|เอกวาดอร์
-chilean primera|2.55|-.11|.44|.54|ชิลี
-uruguayan primera|2.35|-.12|.44|.55|อุรุกวัย
-paraguayan primera|2.40|-.11|.44|.55|ปารากวัย
-bolivian primera|2.65|||.54|โบลิเวีย
-venezuelan primera|2.45|-.11|.44|.55|เวเนซุเอลา
-brasileirao serie a|2.45|||.56|บราซิเลเรียว,บราซิล
-brazilian serie b|2.30|-.11|.44|.56|บราซิล บี
-argentina primera|2.30|-.13|.43|.54|อาร์เจนตินา
-copa libertadores|2.40|-.12|.43|.55|ลิเบอร์ตาดอเรส
-copa sudamericana|2.35|-.12|.43|.54|ซูดาเมริกานา
-concacaf champions league|2.60|-.11||.54|คอนคาคาฟ
-concacaf gold cup|2.60|-.11||.53|โกลด์ คัพ
-egyptian premier league|2.10|-.13|.44|.55|อียิปต์
-moroccan botola|2.10|-.14|.43|.54|โมร็อกโก
-tunisia ligue 1|2.20|-.12|.44|.55|ตูนิเซีย,tunisia professional ligue 1
-algeria ligue 1|2.20|-.12|.44|.55|แอลจีเรีย
-south african psl|2.20|-.12|.44|.54|แอฟริกาใต้,south africa premier
-nigerian premier league|2.20|-.13|.43|.56|ไนจีเรีย
-kenyan premier league|2.15|-.13|.43|.55|เคนยา
-caf champions league|2.30|-.13|.43|.55|ซีเอเอฟ
-afcon|2.15|-.13|.43|.52|แอฟริกา คัพ
-champions league|2.90|-.08|.46|.52|ucl,ยูฟ่า
-europa league|2.75|||.53|uel,ยูโรปา
-conference league|2.70|||.53|คอนเฟอเรนซ์
-uefa nations league|2.55|-.11|.44|.53|เนชั่นส์ ลีก
-uefa euro|2.50|-.12|.44|.52|ยูโร
-copa america|2.35|-.12|.43|.52|โคปา อเมริกา
-world cup|2.65|-.11|.44|.52|บอลโลก
-world cup qualifier|2.85|||.54|wcq
-afc asian cup|2.55|-.11|.44|.52|เอเชียน คัพ
-wsl|3.05|||.53|วีเมนส์,หญิงอังกฤษ
-nwsl|2.85|||.54|หญิงอเมริกา
-frauen bundesliga|3.30|-.08|.47|.55|หญิงเยอรมัน
-division 1 feminine|2.95|||.55|หญิงฝรั่งเศส
-serie a women|2.80|||.53|หญิงอิตาลี
-liga f|2.75|-.11|.44|.54|หญิงสเปน
-damallsvenskan|3.10|||.54|หญิงสวีเดน
-toppserien|3.15|||.54|หญิงนอร์เวย์
-a-league women|3.20|-.08|.47|.54|หญิงออสเตรเลีย
-we league|2.85|||.53|หญิงญี่ปุ่น
-uwcl|3.10|-.08|.46|.52|หญิงยูซีแอล
-thai womens league|3.20|-.08|.46|.55|ไทยหญิง
-wk league|2.75|||.54|หญิงเกาหลี
-nadeshiko league|2.80|||.53|นาเดชิโกะ
-liga mx femenil|3.00|||.55|หญิงเม็กซิโก
-brasileirao women|2.85|||.55|หญิงบราซิล
-copa libertadores women|2.70|||.54|หญิงลิเบอร์ตาดอเรส
-womens fa cup|3.30|-.08|.47|.54|หญิง เอฟเอ
-womens euro|2.75|||.52|หญิงยูโร
-womens world cup|2.90|||.52|หญิงบอลโลก
-uefa youth league|3.30|-.08|.47|.53|ยูธ ลีก
-premier league 2|3.40|-.08|.47|.54|pl2
-fa youth cup|3.40|-.08|.47|.54|ยูธ เอฟเอ
-u19 bundesliga|3.55|-.07|.48|.54|u19 เยอรมัน
-u17 bundesliga|3.60|-.07|.48|.54|u17 เยอรมัน
-primavera|3.20|-.08|.47|.53|พรีมาเวรา
-copa del rey juvenil|3.25|-.08|.47|.53|ยูธ สเปน
-coupe gambardella|3.35|-.08|.47|.54|ยูธ ฝรั่งเศส
-u21 euro|2.80|||.52|ยูโร u21
-u19 euro|3.05|-.09|.46|.52|ยูโร u19
-u17 euro|3.15|-.08|.47|.52|ยูโร u17
-u20 world cup|3.00|-.09|.46|.52|บอลโลก u20
-u17 world cup|3.20|-.08|.47|.52|บอลโลก u17
-u23 asian cup|2.75|||.52|เอเชียน u23
-u19 asian cup|2.90|-.09|.46|.52|เอเชียน u19
-toulon tournament|3.10|-.09|.46|.52|ตูโลน์
-j league youth|3.20|-.08|.47|.53|เจลีก ยูธ
-k league youth|3.05|-.09|.46|.53|เคลีก ยูธ
-thai youth league|3.30|-.08|.47|.54|ไทย ยูธ
-fa cup|3.10|-.08|.47|.54|เอฟเอ คัพ
-efl cup|3.05|-.09|.46|.54|ลีก คัพ
-coppa italia|2.90|||.53|โคปปา
-coupe de france|3.05|-.09|.46|.54|กุป ฝรั่งเศส
-taca de portugal|2.95|-.09|.46|.54|ทาซา
-turkish cup|3.05|-.09|.46|.54|เตอร์กิช
-copa argentina|2.85|||.53|โคปา อาร์เจน
-copa do brasil|2.70|||.54|โคปา บราซิล
-scottish cup|3.00|-.09|.46|.54|สก็อต คัพ
-germany cup|3.25|-.08|.47|.55|เดเอฟเบ
-spain cup|2.90|||.54|โกปา เดล เรย์
-holland cup|3.20|-.08|.47|.54|knvb
-swiss cup|3.10|-.08|.46|.54|สวิส คัพ
-poland cup|2.85|||.53|โปแลนด์ คัพ
-czech republic cup|2.95|-.09|.46|.53|เช็ก คัพ
-croatia cup|2.85|||.53|โครเอเชีย คัพ
-denmark cup|3.00|-.08|.46|.54|เดนมาร์ก คัพ
-club friendly|3.20|-.08|.46|.52|เฟรนด์ลี่,กระชับมิตร,อุ่นเครื่อง
-international friendly|2.85|||.53|กระชับมิตร นานาชาติ
-womens friendly|3.00|-.09|.46|.52|กระชับมิตร หญิง
-youth friendly|3.30|-.08|.47|.52|กระชับมิตร เยาวชน
-turkish liga 2|2.70|||.54|ตุรกี ลีก 2
-turkish super lig|2.95|-.08|.46|.55|ตุรกี ซุปเปอร์
-spanish tercera federacion|2.45|-.12|.44|.54|สเปน เตร์เซรา
-liga portugal 2|2.50|-.11|.44|.54|โปรตุเกส 2
-india super league|2.85|||.55|isl
-croatian prva liga|2.60|-.11||.55|โครเอเชีย 1
-german bundesliga 2|2.95|||.55|เยอรมัน 2
-german liga 3|2.85|||.54|เยอรมัน 3
-turkish liga 1|2.75|||.54|ตุรกี 1
-italian serie c|2.55|-.11|.44|.53|อิตาลี ซี
-italian serie b|2.55|||.54|อิตาลี บี
-austrian liga 2|2.85|||.54|ออสเตรีย 2
-english league one|2.75|||.54|ลีก วัน
-english league two|2.65|||.54|ลีก ทู
-belgian first division b|2.80|||.54|เบลเยียม บี`;
+var FACT = [1]; for (var i = 1; i <= 40; i++) FACT[i] = FACT[i-1] * i;
+function pois(l, k){ if (l <= 0) return k === 0 ? 1 : 0; return Math.exp(-l) * Math.pow(l, k) / FACT[k]; }
+function poissonCDF(l, k){ if (k < 0) return 0; var sum = 0, term = Math.exp(-l); for (var i = 0; i <= k; i++){ sum += term; term *= l / (i + 1); } return sum; }
+function overLineProb(lambda, current, line){ var need = Math.ceil(line) - current; if (need <= 0) return 1; return 1 - poissonCDF(lambda, need - 1); }
+function dixonColes(h, a, lH, lA, rho){ rho = clamp(rho, -0.3, 0.3); var t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(0.01, t); }
+function buildGrid(xgH, xgA, rho, cap){ cap = cap || 14; var N = cap + 1, probs = new Float64Array(N * N); var tot = 0; for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){ var p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0){ var inv = 1 / tot; for (var i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs: probs, N: N }; }
+function shotsToXg(shots, sot){ return sot * 0.30 + Math.max(0, shots - sot) * 0.04; }
+function calcConfidence(minute, tShots, tSot, hasL, isF){ var c = 25; c += Math.min(20, minute * 0.30); c += Math.min(25, tShots * 1.5); if (tShots > 0) c += Math.min(12, (tSot / tShots) * 18); if (hasL) c += 8; if (isF) c -= 15; if (minute > 70) c += 5; return Math.round(clamp(c, 20, 92)); }
+function leagueCornerRate(league){ var g = league ? league.data.goals : 2.70; return clamp(g * 4.2, 9, 15); }
 
-const LEAGUES = (() => {
-  const out = {}, dR = -0.10, dF = 0.45, dH = 0.54;
-  for (const line of _L.split('\n')) {
-    const p = line.split('|');
-    if (p.length < 5) continue;
-    const [k, g, r, f, h, al] = p;
-    out[k] = { goals:+g, rho:r||dR, fh:f||dF, homeAdv:h||dH, name:k, aliases:al?al.split(','):[] };
+/* ==================== EMBEDDED GEMINI KEY ==================== */
+var EMBEDDED_GEMINI_KEY = 'AQ.Ab8RN6KLhFp-e8ekzXWGnyA2szCKWwB00qJD5qZCDVusnzhJlA';
+var GM_MODEL = 'gemini-2.0-flash-lite';
+var GM_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GM_MODEL + ':generateContent';
+
+function getGeminiKey(){ return EMBEDDED_GEMINI_KEY; }
+
+function addGmMessage(text, role){
+  var box = $('gmMessages');
+  if (!box) return;
+  var el = document.createElement('div');
+  el.className = 'gm-msg ' + role;
+  el.textContent = text;
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+  return el;
+}
+
+function buildMatchContext(){
+  var d = window._matchData;
+  if (!d) return null;
+  function P(v){ return (v * 100).toFixed(1) + '%'; }
+  var gFT = d.cH + d.cA;
+  var xgRem = d.xgH_rem + d.xgA_rem;
+  var overFT = {};
+  [0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5].forEach(function(l){
+    overFT[l] = (1 - poissonCDF(xgRem, Math.ceil(l) - gFT - 1)) * 100;
+    if (Math.ceil(l) - gFT <= 0) overFT[l] = 100;
+  });
+  var topFTScores = d.topScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ');
+  var topHTScores = (d.fhTopScores && d.fhTopScores.length) ? d.fhTopScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ') : 'N/A';
+  return [
+    '[ข้อมูลการแข่งขัน]',
+    'ทีมเหย้า: ' + d.homeName,
+    'ทีมเยือน: ' + d.awayName,
+    'ลีก: ' + (d.league ? d.league.data.name : 'ไม่ระบุ'),
+    'นาทีที่: ' + d.minute + "' (เหลือ " + d.remaining + ' นาที)',
+    'สกอร์ปัจจุบัน: ' + d.cH + '-' + d.cA,
+    'ยิง: ' + d.hShots + '-' + d.aShots + ' (เข้ากรอบ ' + d.hSot + '-' + d.aSot + ')',
+    'เตะมุม: ' + d.hCorners + '-' + d.aCorners,
+    'Confidence: ' + d.conf + '%',
+    '',
+    '[xG]',
+    'xG เหย้า: ' + d.xgH.toFixed(2) + ', เยือน: ' + d.xgA.toFixed(2) + ', รวม: ' + (d.xgH + d.xgA).toFixed(2),
+    'xG ที่เหลือ: ' + xgRem.toFixed(2),
+    '',
+    '[ผลคาดการณ์ FT]',
+    'เหย้าชนะ: ' + P(d.pH) + ', เสมอ: ' + P(d.pD) + ', เยือนชนะ: ' + P(d.pA),
+    '',
+    '[HT]',
+    'เหย้านำ: ' + P(d.fhH) + ', เสมอ: ' + P(d.fhD) + ', เยือนนำ: ' + P(d.fhA),
+    'Top 3 สกอร์ HT: ' + topHTScores,
+    '',
+    '[Top 3 สกอร์จบเกม]',
+    topFTScores,
+    '',
+    '[Over FT]',
+    '0.5: ' + overFT[0.5].toFixed(0) + '%, 1.5: ' + overFT[1.5].toFixed(0) + '%, 2.5: ' + overFT[2.5].toFixed(0) + '%, 3.5: ' + overFT[3.5].toFixed(0) + '%, 4.5: ' + overFT[4.5].toFixed(0) + '%, 5.5: ' + overFT[5.5].toFixed(0) + '%, 6.5: ' + overFT[6.5].toFixed(0) + '%, 7.5: ' + overFT[7.5].toFixed(0) + '%',
+    '',
+    '[เตะมุม]',
+    'คาด FT: ' + d.ftCorners.expected.toFixed(1),
+    'Over 8.5: ' + P(d.ftCorners.o85) + ', 9.5: ' + P(d.ftCorners.o95) + ', 10.5: ' + P(d.ftCorners.o105) + ', 11.5: ' + P(d.ftCorners.o115)
+  ].join('\n');
+}
+
+async function callGemini(userQuestion){
+  var apiKey = getGeminiKey();
+  if (!apiKey) throw new Error('NO_KEY');
+  var context = buildMatchContext();
+  if (!context) throw new Error('NO_MATCH_DATA');
+  var prompt = 'คุณคือผู้ช่วยวิเคราะห์ฟุตบอลมืออาชีพ พูดภาษาไทย ตอบกระชับ ตรงประเด็น ใช้ข้อมูลที่ให้ไปเท่านั้นในการวิเคราะห์\n' +
+    'ถ้าถูกถามเกี่ยวกับการเดิมพัน ให้แสดงความเห็นเชิงวิเคราะห์ (ไม่ใช่การรับประกันผล) และเตือนเรื่องความเสี่ยงเสมอ\n' +
+    'ตอบเป็นข้อๆ อ่านง่าย\n\n' + context + '\n\n[คำถาม]\n' + userQuestion;
+
+  var res = await fetch(GM_API_URL + '?key=' + encodeURIComponent(apiKey), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
+    })
+  });
+  if (!res.ok){
+    var errText = '';
+    try { var j = await res.json(); errText = j.error && j.error.message ? j.error.message : JSON.stringify(j); }
+    catch (e) { errText = 'HTTP ' + res.status; }
+    throw new Error('API_ERROR: ' + errText);
   }
-  return out;
+  var data = await res.json();
+  var content = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+  if (!content) throw new Error('EMPTY_RESPONSE');
+  return content.trim();
+}
+
+async function sendGemini(){
+  var input = $('gmInput');
+  var btn = $('gmSendBtn');
+  var q = (input && input.value ? input.value : '').trim();
+  if (!q) return;
+  if (!getGeminiKey()){ addGmMessage('⚠️ ไม่พบ API Key ในโค้ด', 'error'); return; }
+  if (!window._matchData){ addGmMessage('⚠️ กรุณากด "ประมวลผลคาดการณ์" ก่อน', 'error'); return; }
+  addGmMessage(q, 'user');
+  input.value = '';
+  btn.disabled = true;
+  var typing = addGmMessage('⏳ Gemini กำลังคิด...', 'system');
+  try {
+    var answer = await callGemini(q);
+    typing.remove();
+    addGmMessage(answer, 'ai');
+  } catch (e){
+    typing.remove();
+    if (e.message === 'NO_KEY') addGmMessage('⚠️ ไม่พบ API Key', 'error');
+    else if (e.message === 'NO_MATCH_DATA') addGmMessage('⚠️ กรุณาประมวลผลคาดการณ์ก่อน', 'error');
+    else if (e.message.indexOf('API_ERROR') === 0) addGmMessage('❌ Gemini API Error: ' + e.message.replace('API_ERROR: ', '') + '\n\nตรวจสอบ API Key หรือโควตารายวัน', 'error');
+    else addGmMessage('❌ เกิดข้อผิดพลาด: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ==================== LEAGUE DATA ==================== */
+var LEAGUE_ROWS = [
+  ['premier league',3.24,'-0.10',0.46,0.55,'พรีเมียร์ลีก,อังกฤษ,epl'],
+  ['championship',2.68,'',0.45,0.53,'แชมเปี้ยนชิพ'],
+  ['la liga',2.58,'-0.12',0.44,0.55,'ลาลีกา,สเปน'],
+  ['bundesliga',3.42,'-0.08',0.47,0.56,'บุนเดสลีกา,เยอรมัน'],
+  ['serie a',2.62,'-0.13',0.44,0.53,'เซเรียอา,อิตาลี'],
+  ['ligue 1',2.70,'-0.11',0.44,0.54,'ลีกเอิง,ฝรั่งเศส'],
+  ['eredivisie',3.15,'-0.08',0.46,0.55,'ฮอลแลนด์,holland'],
+  ['primeira liga',2.65,'',0.45,0.55,'โปรตุเกส'],
+  ['super lig',2.95,'-0.08',0.46,0.55,'ตุรกี'],
+  ['belgian pro league',2.85,'',0.45,0.54,'เบลเยียม'],
+  ['scottish premiership',2.65,'',0.45,0.54,'สก็อต'],
+  ['austrian bundesliga',3.05,'-0.08',0.46,0.54,'ออสเตรีย'],
+  ['swiss super league',3.10,'-0.08',0.46,0.54,'สวิส'],
+  ['swiss challenge league',2.80,'',0.45,0.54,'สวิส ชาลเลนจ์'],
+  ['danish superliga',2.85,'',0.45,0.54,'เดนมาร์ก'],
+  ['danish division 1',2.75,'',0.45,0.54,'เดนมาร์ก ดิวิชั่น 1'],
+  ['norwegian eliteserien',3.10,'-0.08',0.46,0.55,'นอร์เวย์,norway'],
+  ['swedish allsvenskan',2.95,'',0.45,0.54,'สวีเดน'],
+  ['finnish veikkausliiga',2.80,'',0.45,0.54,'ฟินแลนด์'],
+  ['icelandic besta deild',2.95,'',0.45,0.55,'ไอซ์แลนด์'],
+  ['polish ekstraklasa',2.65,'',0.45,0.53,'โปแลนด์,poland'],
+  ['polish liga 1',2.60,'',0.45,0.53,'โปแลนด์ 1'],
+  ['polish liga 2',2.55,'',0.45,0.53,'โปแลนด์ 2'],
+  ['czech first league',2.65,'',0.45,0.54,'เช็ก'],
+  ['slovak super liga',2.65,'',0.45,0.54,'สโลวาเกีย'],
+  ['hungarian nb i',2.70,'',0.45,0.54,'ฮังการี,hungary'],
+  ['slovenian prvaliga',2.70,'',0.45,0.54,'สโลวีเนีย'],
+  ['croatian hnl',2.60,'-0.11',0.45,0.55,'โครเอเชีย'],
+  ['serbian super liga',2.65,'',0.45,0.54,'เซอร์เบีย'],
+  ['bosnian premier league',2.55,'',0.45,0.54,'บอสเนีย'],
+  ['macedonian first league',2.45,'-0.11',0.44,0.54,'มาซิโดเนีย'],
+  ['montenegrin first league',2.50,'-0.11',0.44,0.54,'มอนเตเนโกร'],
+  ['albanian superliga',2.40,'-0.11',0.44,0.54,'แอลเบเนีย'],
+  ['kosovo superliga',2.45,'-0.11',0.44,0.54,'โคโซโว'],
+  ['bulgarian first league',2.55,'',0.45,0.54,'บัลแกเรีย,bulgaria'],
+  ['romanian liga i',2.55,'',0.45,0.53,'โรมาเนีย'],
+  ['moldovan super liga',2.40,'-0.11',0.44,0.54,'มอลโดวา'],
+  ['greek super league',2.45,'-0.11',0.44,0.53,'กรีซ,greece'],
+  ['cyprus first division',2.55,'',0.45,0.54,'ไซปรัส'],
+  ['maltese premier league',2.65,'',0.45,0.55,'มอลตา'],
+  ['israeli premier league',2.55,'',0.45,0.54,'อิสราเอล'],
+  ['russian premier league',2.65,'',0.45,0.54,'รัสเซีย'],
+  ['ukraine premier league',2.55,'-0.11',0.44,0.52,'ยูเครน'],
+  ['belarusian premier league',2.65,'',0.45,0.54,'เบลารุส'],
+  ['kazakhstan premier league',2.55,'',0.45,0.53,'คาซัคสถาน'],
+  ['georgian erovnuli liga',2.55,'',0.45,0.54,'จอร์เจีย'],
+  ['armenian premier league',2.45,'-0.11',0.44,0.54,'อาร์เมเนีย'],
+  ['azerbaijan premier league',2.55,'',0.45,0.54,'อาเซอร์ไบจาน'],
+  ['estonian meistriliiga',2.85,'',0.45,0.54,'เอสโตเนีย'],
+  ['latvian virsliga',2.75,'',0.45,0.54,'ลัตเวีย'],
+  ['lithuanian a lyga',2.70,'',0.45,0.54,'ลิทัวเนีย'],
+  ['uzbekistan super league',2.75,'',0.45,0.54,'อุซเบกิสถาน'],
+  ['thai league',2.95,'',0.45,0.55,'ไทยลีก,ไทย'],
+  ['thai league 2',2.75,'',0.45,0.55,'ไทยลีก 2'],
+  ['j1 league',2.65,'-0.11',0.44,0.52,'เจลีก,ญี่ปุ่น'],
+  ['j2 league',2.55,'',0.45,0.53,'เจลีก 2'],
+  ['j3 league',2.90,'-0.08',0.46,0.53,'เจลีก 3'],
+  ['k league 1',2.55,'',0.45,0.53,'เคลีก,เกาหลี'],
+  ['k league 2',2.60,'',0.45,0.53,'เคลีก 2'],
+  ['chinese super league',2.90,'-0.08',0.46,0.54,'จีน'],
+  ['chinese league one',2.60,'',0.45,0.55,'จีน ลีก 1'],
+  ['a-league',3.05,'-0.08',0.46,0.54,'ออสเตรเลีย'],
+  ['hong kong premier league',2.75,'',0.45,0.53,'ฮ่องกง'],
+  ['singapore premier league',2.70,'',0.45,0.54,'สิงคโปร์'],
+  ['malaysia super league',2.80,'',0.45,0.55,'มาเลเซีย'],
+  ['indonesian liga 1',2.75,'',0.45,0.55,'อินโดนีเซีย'],
+  ['v-league 1',2.55,'',0.45,0.53,'เวียดนาม'],
+  ['myanmar national league',2.70,'',0.45,0.55,'เมียนมาร์'],
+  ['afc champions league elite',2.75,'',0.45,0.52,'เอเอฟซี'],
+  ['afc cup',2.60,'',0.45,0.53,'เอเอฟซี คัพ'],
+  ['india delhi premier league',2.80,'',0.45,0.54,'เดลี'],
+  ['indonesia league cup',2.85,'',0.45,0.54,'ลีก คัพ'],
+  ['saudi pro league',3.10,'-0.08',0.46,0.55,'ซาอุดี'],
+  ['saudi division 1',2.75,'',0.45,0.54,'ซาอุดี ดิวิชั่น 1'],
+  ['qatar stars league',2.95,'-0.08',0.46,0.54,'กาตาร์'],
+  ['uae pro league',3.10,'-0.07',0.46,0.54,'ยูเออี'],
+  ['kuwaiti premier league',2.95,'-0.08',0.46,0.54,'คูเวต'],
+  ['bahraini premier league',2.90,'-0.08',0.46,0.54,'บาห์เรน'],
+  ['omani professional league',2.80,'',0.45,0.55,'โอมาน'],
+  ['jordan pro league',2.75,'',0.45,0.54,'จอร์แดน'],
+  ['iraqi premier league',2.60,'',0.45,0.54,'อิรัก'],
+  ['iranian pro league',2.20,'-0.13',0.44,0.55,'อิหร่าน'],
+  ['lebanese premier league',2.55,'',0.45,0.54,'เลบานอน'],
+  ['mls',3.12,'-0.08',0.46,0.56,'usa,สหรัฐ'],
+  ['usl championship',2.85,'',0.45,0.55,'usl'],
+  ['canadian premier league',2.75,'',0.45,0.54,'แคนาดา'],
+  ['liga mx',2.85,'',0.45,0.55,'เม็กซิโก'],
+  ['costa rica primera',2.70,'',0.45,0.55,'คอสตาริกา'],
+  ['colombian primera a',2.45,'-0.11',0.44,0.55,'โคลอมเบีย'],
+  ['peruvian primera',2.55,'-0.11',0.44,0.55,'เปรู'],
+  ['ecuadorian serie a',2.65,'',0.45,0.55,'เอกวาดอร์'],
+  ['chilean primera',2.55,'-0.11',0.44,0.54,'ชิลี'],
+  ['uruguayan primera',2.35,'-0.12',0.44,0.55,'อุรุกวัย'],
+  ['paraguayan primera',2.40,'-0.11',0.44,0.55,'ปารากวัย'],
+  ['bolivian primera',2.65,'',0.45,0.54,'โบลิเวีย'],
+  ['venezuelan primera',2.45,'-0.11',0.44,0.55,'เวเนซุเอลา'],
+  ['brasileirao serie a',2.45,'',0.45,0.56,'บราซิล'],
+  ['brazilian serie b',2.30,'-0.11',0.44,0.56,'บราซิล บี'],
+  ['argentina primera',2.30,'-0.13',0.43,0.54,'อาร์เจนตินา'],
+  ['copa libertadores',2.40,'-0.12',0.43,0.55,'ลิเบอร์ตาดอเรส'],
+  ['copa sudamericana',2.35,'-0.12',0.43,0.54,'ซูดาเมริกานา'],
+  ['concacaf champions league',2.60,'-0.11',0.45,0.54,'คอนคาคาฟ'],
+  ['concacaf gold cup',2.60,'-0.11',0.45,0.53,'โกลด์ คัพ'],
+  ['egyptian premier league',2.10,'-0.13',0.44,0.55,'อียิปต์'],
+  ['moroccan botola',2.10,'-0.14',0.43,0.54,'โมร็อกโก'],
+  ['tunisia ligue 1',2.20,'-0.12',0.44,0.55,'ตูนิเซีย'],
+  ['algeria ligue 1',2.20,'-0.12',0.44,0.55,'แอลจีเรีย'],
+  ['south african psl',2.20,'-0.12',0.44,0.54,'แอฟริกาใต้'],
+  ['nigerian premier league',2.20,'-0.13',0.43,0.56,'ไนจีเรีย'],
+  ['kenyan premier league',2.15,'-0.13',0.43,0.55,'เคนยา'],
+  ['caf champions league',2.30,'-0.13',0.43,0.55,'ซีเอเอฟ'],
+  ['afcon',2.15,'-0.13',0.43,0.52,'แอฟริกา คัพ'],
+  ['champions league',2.90,'-0.08',0.46,0.52,'ucl,ยูฟ่า'],
+  ['europa league',2.75,'',0.45,0.53,'ยูโรปา'],
+  ['conference league',2.70,'',0.45,0.53,'คอนเฟอเรนซ์'],
+  ['uefa nations league',2.55,'-0.11',0.44,0.53,'เนชั่นส์ ลีก'],
+  ['uefa euro',2.50,'-0.12',0.44,0.52,'ยูโร'],
+  ['copa america',2.35,'-0.12',0.43,0.52,'โคปา อเมริกา'],
+  ['world cup',2.65,'-0.11',0.44,0.52,'บอลโลก'],
+  ['world cup qualifier',2.85,'',0.45,0.54,'wcq'],
+  ['afc asian cup',2.55,'-0.11',0.44,0.52,'เอเชียน คัพ'],
+  ['wsl',3.05,'',0.45,0.53,'หญิงอังกฤษ'],
+  ['nwsl',2.85,'',0.45,0.54,'หญิงอเมริกา'],
+  ['frauen bundesliga',3.30,'-0.08',0.47,0.55,'หญิงเยอรมัน'],
+  ['division 1 feminine',2.95,'',0.45,0.55,'หญิงฝรั่งเศส'],
+  ['serie a women',2.80,'',0.45,0.53,'หญิงอิตาลี'],
+  ['liga f',2.75,'-0.11',0.44,0.54,'หญิงสเปน'],
+  ['damallsvenskan',3.10,'',0.45,0.54,'หญิงสวีเดน'],
+  ['toppserien',3.15,'',0.45,0.54,'หญิงนอร์เวย์'],
+  ['a-league women',3.20,'-0.08',0.47,0.54,'หญิงออสเตรเลีย'],
+  ['we league',2.85,'',0.45,0.53,'หญิงญี่ปุ่น'],
+  ['uwcl',3.10,'-0.08',0.46,0.52,'หญิงยูซีแอล'],
+  ['thai womens league',3.20,'-0.08',0.46,0.55,'ไทยหญิง'],
+  ['wk league',2.75,'',0.45,0.54,'หญิงเกาหลี'],
+  ['nadeshiko league',2.80,'',0.45,0.53,'นาเดชิโกะ'],
+  ['liga mx femenil',3.00,'',0.45,0.55,'หญิงเม็กซิโก'],
+  ['brasileirao women',2.85,'',0.45,0.55,'หญิงบราซิล'],
+  ['copa libertadores women',2.70,'',0.45,0.54,'หญิงลิเบอร์ตาดอเรส'],
+  ['womens fa cup',3.30,'-0.08',0.47,0.54,'หญิง เอฟเอ'],
+  ['womens euro',2.75,'',0.45,0.52,'หญิงยูโร'],
+  ['womens world cup',2.90,'',0.45,0.52,'หญิงบอลโลก'],
+  ['uefa youth league',3.30,'-0.08',0.47,0.53,'ยูธ ลีก'],
+  ['premier league 2',3.40,'-0.08',0.47,0.54,'pl2'],
+  ['fa youth cup',3.40,'-0.08',0.47,0.54,'ยูธ เอฟเอ'],
+  ['u19 bundesliga',3.55,'-0.07',0.48,0.54,'u19 เยอรมัน'],
+  ['u17 bundesliga',3.60,'-0.07',0.48,0.54,'u17 เยอรมัน'],
+  ['primavera',3.20,'-0.08',0.47,0.53,'พรีมาเวรา'],
+  ['copa del rey juvenil',3.25,'-0.08',0.47,0.53,'ยูธ สเปน'],
+  ['coupe gambardella',3.35,'-0.08',0.47,0.54,'ยูธ ฝรั่งเศส'],
+  ['u21 euro',2.80,'',0.45,0.52,'ยูโร u21'],
+  ['u19 euro',3.05,'-0.09',0.46,0.52,'ยูโร u19'],
+  ['u17 euro',3.15,'-0.08',0.47,0.52,'ยูโร u17'],
+  ['u20 world cup',3.00,'-0.09',0.46,0.52,'บอลโลก u20'],
+  ['u17 world cup',3.20,'-0.08',0.47,0.52,'บอลโลก u17'],
+  ['u23 asian cup',2.75,'',0.45,0.52,'เอเชียน u23'],
+  ['u19 asian cup',2.90,'-0.09',0.46,0.52,'เอเชียน u19'],
+  ['toulon tournament',3.10,'-0.09',0.46,0.52,'ตูโลน์'],
+  ['j league youth',3.20,'-0.08',0.47,0.53,'เจลีก ยูธ'],
+  ['k league youth',3.05,'-0.09',0.46,0.53,'เคลีก ยูธ'],
+  ['thai youth league',3.30,'-0.08',0.47,0.54,'ไทย ยูธ'],
+  ['fa cup',3.10,'-0.08',0.47,0.54,'เอฟเอ คัพ'],
+  ['efl cup',3.05,'-0.09',0.46,0.54,'ลีก คัพ'],
+  ['coppa italia',2.90,'',0.45,0.53,'โคปปา'],
+  ['coupe de france',3.05,'-0.09',0.46,0.54,'กุป ฝรั่งเศส'],
+  ['taca de portugal',2.95,'-0.09',0.46,0.54,'ทาซา'],
+  ['turkish cup',3.05,'-0.09',0.46,0.54,'เตอร์กิช'],
+  ['copa argentina',2.85,'',0.45,0.53,'โคปา อาร์เจน'],
+  ['copa do brasil',2.70,'',0.45,0.54,'โคปา บราซิล'],
+  ['scottish cup',3.00,'-0.09',0.46,0.54,'สก็อต คัพ'],
+  ['germany cup',3.25,'-0.08',0.47,0.55,'เดเอฟเบ'],
+  ['spain cup',2.90,'',0.45,0.54,'โกปา เดล เรย์'],
+  ['holland cup',3.20,'-0.08',0.47,0.54,'knvb'],
+  ['swiss cup',3.10,'-0.08',0.46,0.54,'สวิส คัพ'],
+  ['poland cup',2.85,'',0.45,0.53,'โปแลนด์ คัพ'],
+  ['czech republic cup',2.95,'-0.09',0.46,0.53,'เช็ก คัพ'],
+  ['croatia cup',2.85,'',0.45,0.53,'โครเอเชีย คัพ'],
+  ['denmark cup',3.00,'-0.08',0.46,0.54,'เดนมาร์ก คัพ'],
+  ['club friendly',3.20,'-0.08',0.46,0.52,'เฟรนด์ลี่'],
+  ['international friendly',2.85,'',0.45,0.53,'กระชับมิตร'],
+  ['womens friendly',3.00,'-0.09',0.46,0.52,'กระชับมิตร หญิง'],
+  ['youth friendly',3.30,'-0.08',0.47,0.52,'กระชับมิตร เยาวชน'],
+  ['turkish liga 2',2.70,'',0.45,0.54,'ตุรกี ลีก 2'],
+  ['turkish super lig',2.95,'-0.08',0.46,0.55,'ตุรกี ซุปเปอร์'],
+  ['spanish tercera federacion',2.45,'-0.12',0.44,0.54,'สเปน เตร์เซรา'],
+  ['liga portugal 2',2.50,'-0.11',0.44,0.54,'โปรตุเกส 2'],
+  ['india super league',2.85,'',0.45,0.55,'isl'],
+  ['croatian prva liga',2.60,'-0.11',0.45,0.55,'โครเอเชีย 1'],
+  ['german bundesliga 2',2.95,'',0.45,0.55,'เยอรมัน 2'],
+  ['german liga 3',2.85,'',0.45,0.54,'เยอรมัน 3'],
+  ['turkish liga 1',2.75,'',0.45,0.54,'ตุรกี 1'],
+  ['italian serie c',2.55,'-0.11',0.44,0.53,'อิตาลี ซี'],
+  ['italian serie b',2.55,'',0.45,0.54,'อิตาลี บี'],
+  ['austrian liga 2',2.85,'',0.45,0.54,'ออสเตรีย 2'],
+  ['english league one',2.75,'',0.45,0.54,'ลีก วัน'],
+  ['english league two',2.65,'',0.45,0.54,'ลีก ทู'],
+  ['belgian first division b',2.80,'',0.45,0.54,'เบลเยียม บี']
+];
+
+var LEAGUES = {};
+(function(){
+  for (var i = 0; i < LEAGUE_ROWS.length; i++){
+    var r = LEAGUE_ROWS[i];
+    LEAGUES[r[0]] = {
+      goals: +r[1],
+      rho: r[2] ? parseFloat(r[2]) : -0.10,
+      fh: r[3] ? parseFloat(r[3]) : 0.45,
+      homeAdv: r[4] ? parseFloat(r[4]) : 0.54,
+      name: r[0],
+      aliases: r[5] ? r[5].split(',') : []
+    };
+  }
 })();
 
-/* ==================== TEAMS (compact) ==================== */
-const _T = `man city|92|2.35|0.95|6.8|premier league|แมนเชสเตอร์ ซิตี้,แมนซิตี้
-arsenal|88|2.10|1.05|6.5|premier league|อาร์เซนอล,ปืนใหญ่
-liverpool|88|2.15|1.10|6.9|premier league|ลิเวอร์พูล,หงส์แดง
-man utd|80|1.65|1.35|5.9|premier league|แมนเชสเตอร์ ยูไนเต็ด,แมนยู
-chelsea|82|1.80|1.25|6.2|premier league|เชลซี,สิงห์บลู
-tottenham|80|1.75|1.40|6.0|premier league|ท็อตแนม,สเปอร์
-newcastle|79|1.70|1.30|6.1|premier league|นิวคาสเซิล,สาลิกา
-aston villa|78|1.65|1.35|5.8|premier league|แอสตัน วิลลา,วิลลา
-real madrid|92|2.30|0.95|6.6|la liga|เรอัล มาดริด,ราชันชุดขาว
-barcelona|88|2.20|1.05|6.8|la liga|บาร์เซโลนา,บาร์ซ่า
-atletico madrid|84|1.75|1.00|5.5|la liga|แอตเลติโก มาดริด,แอตมาดริด
-bayern|93|2.60|0.90|7.1|bundesliga|บาเยิร์น มิวนิค,บาเยิร์น
-dortmund|84|2.00|1.20|6.3|bundesliga|ดอร์ทมุนด์,bvb
-leverkusen|85|2.10|1.05|6.4|bundesliga|เลเวอร์คูเซน,ไบเออร์
-inter|87|2.00|0.95|6.2|serie a|อินเตอร์ มิลาน,งูใหญ่
-ac milan|83|1.75|1.15|6.0|serie a|เอซี มิลาน,มิลาน
-juventus|82|1.60|1.00|5.7|serie a|ยูเวนตุส,ม้าลาย
-napoli|82|1.70|1.10|5.9|serie a|นาโปลี
-psg|91|2.40|0.90|6.9|ligue 1|ปารีส แซงต์ แชร์กแมง,ปารีส
-marseille|78|1.60|1.30|5.8|ligue 1|มาร์กเซย,มาร์เซย์
-lyon|76|1.55|1.35|5.7|ligue 1|ลียง
-buriram|80|2.05|0.95|6.5|thai league|บุรีรัมย์ ยูไนเต็ด,บุรีรัมย์
-bangkok united|76|1.70|1.15|6.0|thai league|แบงค็อก ยูไนเต็ด,แบงค็อก
-muangthong|72|1.55|1.35|5.8|thai league|เมืองทอง ยูไนเต็ด,เมืองทอง
-chonburi|68|1.35|1.45|5.5|thai league|ชลบุรี,ฉลามชล
-port fc|70|1.50|1.40|5.6|thai league|การท่าเรือ,สิงห์เจ้าท่า
-bg pathum|71|1.55|1.35|5.7|thai league|บีจี ปทุม,บีจี
-al hilal|86|2.20|1.00|6.4|saudi pro league|อัล ฮิลาล,ฮิลาล
-al nassr|84|2.10|1.10|6.2|saudi pro league|อัล นาสเซอร์,นาสเซอร์
-al ittihad|83|2.00|1.10|6.1|saudi pro league|อัล อิตติฮัด,อิตติฮัด
-al ahli|80|1.85|1.20|6.0|saudi pro league|อัล อาห์ลี,อาห์ลี
-yokohama fm|76|1.70|1.25|6.0|j1 league|โยโกฮามา,มารินอส
-kawasaki|75|1.65|1.25|6.1|j1 league|คาวาซากิ,ฟรอนตาเล
-ulsan|76|1.65|1.15|5.9|k league 1|อุลซาน,ฮุนได
-jeonbuk|75|1.60|1.20|5.8|k league 1|ชอนบุก,จอนบุก
-arsenal w|82|2.00|1.05|6.2|wsl|อาร์เซนอล หญิง,อาร์เซนอล women
-chelsea w|85|2.20|0.95|6.4|wsl|เชลซี หญิง,เชลซี women
-man city w|81|1.95|1.10|6.1|wsl|แมนซิตี้ หญิง,แมนซิตี้ women`;
+var TEAM_ROWS = [
+  ['man city','Manchester City',92,2.35,0.95,6.8,'premier league','แมนเชสเตอร์ ซิตี้,แมนซิตี้'],
+  ['arsenal','Arsenal',88,2.10,1.05,6.5,'premier league','อาร์เซนอล,ปืนใหญ่'],
+  ['liverpool','Liverpool',88,2.15,1.10,6.9,'premier league','ลิเวอร์พูล,หงส์แดง'],
+  ['man utd','Manchester United',80,1.65,1.35,5.9,'premier league','แมนเชสเตอร์ ยูไนเต็ด,แมนยู'],
+  ['chelsea','Chelsea',82,1.80,1.25,6.2,'premier league','เชลซี'],
+  ['tottenham','Tottenham',80,1.75,1.40,6.0,'premier league','ท็อตแนม'],
+  ['newcastle','Newcastle',79,1.70,1.30,6.1,'premier league','นิวคาสเซิล'],
+  ['aston villa','Aston Villa',78,1.65,1.35,5.8,'premier league','แอสตัน วิลลา'],
+  ['real madrid','Real Madrid',92,2.30,0.95,6.6,'la liga','เรอัล มาดริด'],
+  ['barcelona','Barcelona',88,2.20,1.05,6.8,'la liga','บาร์เซโลนา'],
+  ['atletico madrid','Atletico Madrid',84,1.75,1.00,5.5,'la liga','แอตเลติโก มาดริด'],
+  ['bayern','Bayern Munich',93,2.60,0.90,7.1,'bundesliga','บาเยิร์น'],
+  ['dortmund','Borussia Dortmund',84,2.00,1.20,6.3,'bundesliga','ดอร์ทมุนด์'],
+  ['leverkusen','Bayer Leverkusen',85,2.10,1.05,6.4,'bundesliga','เลเวอร์คูเซน'],
+  ['inter','Inter Milan',87,2.00,0.95,6.2,'serie a','อินเตอร์'],
+  ['ac milan','AC Milan',83,1.75,1.15,6.0,'serie a','มิลาน'],
+  ['juventus','Juventus',82,1.60,1.00,5.7,'serie a','ยูเวนตุส'],
+  ['napoli','Napoli',82,1.70,1.10,5.9,'serie a','นาโปลี'],
+  ['psg','Paris Saint-Germain',91,2.40,0.90,6.9,'ligue 1','ปารีส'],
+  ['marseille','Marseille',78,1.60,1.30,5.8,'ligue 1','มาร์กเซย'],
+  ['lyon','Lyon',76,1.55,1.35,5.7,'ligue 1','ลียง'],
+  ['buriram','Buriram United',80,2.05,0.95,6.5,'thai league','บุรีรัมย์'],
+  ['bangkok united','Bangkok United',76,1.70,1.15,6.0,'thai league','แบงค็อก'],
+  ['muangthong','Muangthong United',72,1.55,1.35,5.8,'thai league','เมืองทอง'],
+  ['chonburi','Chonburi',68,1.35,1.45,5.5,'thai league','ชลบุรี'],
+  ['port fc','Port FC',70,1.50,1.40,5.6,'thai league','การท่าเรือ'],
+  ['bg pathum','BG Pathum United',71,1.55,1.35,5.7,'thai league','บีจี'],
+  ['al hilal','Al Hilal',86,2.20,1.00,6.4,'saudi pro league','อัล ฮิลาล'],
+  ['al nassr','Al Nassr',84,2.10,1.10,6.2,'saudi pro league','อัล นาสเซอร์'],
+  ['al ittihad','Al Ittihad',83,2.00,1.10,6.1,'saudi pro league','อัล อิตติฮัด'],
+  ['al ahli','Al Ahli',80,1.85,1.20,6.0,'saudi pro league','อัล อาห์ลี'],
+  ['yokohama fm','Yokohama F. Marinos',76,1.70,1.25,6.0,'j1 league','โยโกฮามา'],
+  ['kawasaki','Kawasaki Frontale',75,1.65,1.25,6.1,'j1 league','คาวาซากิ'],
+  ['ulsan','Ulsan Hyundai',76,1.65,1.15,5.9,'k league 1','อุลซาน'],
+  ['jeonbuk','Jeonbuk Hyundai',75,1.60,1.20,5.8,'k league 1','ชอนบุก']
+];
 
-const TEAMS = (() => {
-  const out = {};
-  for (const line of _T.split('\n')) {
-    const p = line.split('|');
-    if (p.length < 6) continue;
-    const [k, s, f, a, c, lg, al] = p;
-    out[k] = { name:k, str:+s, xgFor:+f, xgAg:+a, corners:+c, league:lg, aliases:al?al.split(','):[] };
+var TEAMS = {};
+(function(){
+  for (var i = 0; i < TEAM_ROWS.length; i++){
+    var r = TEAM_ROWS[i];
+    TEAMS[r[0]] = {
+      name: r[1],
+      str: +r[2],
+      xgFor: +r[3],
+      xgAg: +r[4],
+      corners: +r[5],
+      league: r[6],
+      aliases: r[7] ? r[7].split(',') : []
+    };
   }
-  return out;
 })();
 
-const TEAM_DISPLAY = {
-  'man city':'Manchester City','man utd':'Manchester United','psg':'Paris Saint-Germain',
-  'ac milan':'AC Milan','inter':'Inter Milan','bayern':'Bayern Munich',
-  'dortmund':'Borussia Dortmund','leverkusen':'Bayer Leverkusen',
-  'atletico madrid':'Atletico Madrid','real madrid':'Real Madrid',
-  'port fc':'Port FC','bg pathum':'BG Pathum United','yokohama fm':'Yokohama F. Marinos',
-  'kawasaki':'Kawasaki Frontale','ulsan':'Ulsan Hyundai','jeonbuk':'Jeonbuk Hyundai',
-  'arsenal w':'Arsenal WFC','chelsea w':'Chelsea WFC','man city w':'Man City WFC',
-  'al hilal':'Al Hilal','al nassr':'Al Nassr','al ittihad':'Al Ittihad','al ahli':'Al Ahli',
-  'bangkok united':'Bangkok United','muangthong':'Muangthong United','buriram':'Buriram United'
+var LEAGUE_DISPLAY = {
+  'premier league':'พรีเมียร์ลีก','championship':'แชมเปี้ยนชิพ','la liga':'ลาลีกา','bundesliga':'บุนเดสลีกา',
+  'serie a':'เซเรียอา','ligue 1':'ลีกเอิง','eredivisie':'ฮอลแลนด์','primeira liga':'โปรตุเกส',
+  'super lig':'ตุรกี','belgian pro league':'เบลเยียม','scottish premiership':'สก็อต','austrian bundesliga':'ออสเตรีย',
+  'swiss super league':'สวิส','swiss challenge league':'สวิส ชาลเลนจ์','danish superliga':'เดนมาร์ก',
+  'danish division 1':'เดนมาร์ก ดิวิชั่น 1','norwegian eliteserien':'นอร์เวย์','swedish allsvenskan':'สวีเดน',
+  'polish ekstraklasa':'โปแลนด์','polish liga 1':'โปแลนด์ 1','polish liga 2':'โปแลนด์ 2','czech first league':'เช็ก',
+  'slovak super liga':'สโลวาเกีย','hungarian nb i':'ฮังการี','slovenian prvaliga':'สโลวีเนีย','croatian hnl':'โครเอเชีย',
+  'serbian super liga':'เซอร์เบีย','bosnian premier league':'บอสเนีย','macedonian first league':'มาซิโดเนีย',
+  'montenegrin first league':'มอนเตเนโกร','albanian superliga':'แอลเบเนีย','kosovo superliga':'โคโซโว',
+  'bulgarian first league':'บัลแกเรีย','romanian liga i':'โรมาเนีย','moldovan super liga':'มอลโดวา',
+  'greek super league':'กรีซ','cyprus first division':'ไซปรัส','maltese premier league':'มอลตา',
+  'israeli premier league':'อิสราเอล','russian premier league':'รัสเซีย','ukraine premier league':'ยูเครน',
+  'belarusian premier league':'เบลารุส','kazakhstan premier league':'คาซัคสถาน','georgian erovnuli liga':'จอร์เจีย',
+  'armenian premier league':'อาร์เมเนีย','azerbaijan premier league':'อาเซอร์ไบจาน','estonian meistriliiga':'เอสโตเนีย',
+  'latvian virsliga':'ลัตเวีย','lithuanian a lyga':'ลิทัวเนีย','uzbekistan super league':'อุซเบกิสถาน',
+  'thai league':'ไทยลีก','thai league 2':'ไทยลีก 2','j1 league':'เจลีก','j2 league':'เจลีก 2','j3 league':'เจลีก 3',
+  'k league 1':'เคลีก','k league 2':'เคลีก 2','chinese super league':'จีน','chinese league one':'จีน ลีก 1',
+  'a-league':'ออสเตรเลีย','hong kong premier league':'ฮ่องกง','singapore premier league':'สิงคโปร์',
+  'malaysia super league':'มาเลเซีย','indonesian liga 1':'อินโดนีเซีย','v-league 1':'เวียดนาม',
+  'myanmar national league':'เมียนมาร์','afc champions league elite':'เอเอฟซี','afc cup':'เอเอฟซี คัพ',
+  'india delhi premier league':'เดลี','indonesia league cup':'ลีก คัพ','saudi pro league':'ซาอุดี',
+  'saudi division 1':'ซาอุดี ดิวิชั่น 1','qatar stars league':'กาตาร์','uae pro league':'ยูเออี',
+  'kuwaiti premier league':'คูเวต','bahraini premier league':'บาห์เรน','omani professional league':'โอมาน',
+  'jordan pro league':'จอร์แดน','iraqi premier league':'อิรัก','iranian pro league':'อิหร่าน',
+  'lebanese premier league':'เลบานอน','mls':'เมเจอร์ลีก','usl championship':'usl','canadian premier league':'แคนาดา',
+  'liga mx':'เม็กซิโก','costa rica primera':'คอสตาริกา','colombian primera a':'โคลอมเบีย','peruvian primera':'เปรู',
+  'ecuadorian serie a':'เอกวาดอร์','chilean primera':'ชิลี','uruguayan primera':'อุรุกวัย','paraguayan primera':'ปารากวัย',
+  'bolivian primera':'โบลิเวีย','venezuelan primera':'เวเนซุเอลา','brasileirao serie a':'บราซิล','brazilian serie b':'บราซิล บี',
+  'argentina primera':'อาร์เจนตินา','copa libertadores':'ลิเบอร์ตาดอเรส','copa sudamericana':'ซูดาเมริกานา',
+  'concacaf champions league':'คอนคาคาฟ','concacaf gold cup':'โกลด์ คัพ','egyptian premier league':'อียิปต์',
+  'moroccan botola':'โมร็อกโก','tunisia ligue 1':'ตูนิเซีย','algeria ligue 1':'แอลจีเรีย','south african psl':'แอฟริกาใต้',
+  'nigerian premier league':'ไนจีเรีย','kenyan premier league':'เคนยา','caf champions league':'ซีเอเอฟ','afcon':'แอฟริกา คัพ',
+  'champions league':'แชมเปี้ยนส์ลีก','europa league':'ยูโรปาลีก','conference league':'คอนเฟอเรนซ์','uefa nations league':'เนชั่นส์ ลีก',
+  'uefa euro':'ยูโร','copa america':'โคปา อเมริกา','world cup':'บอลโลก','world cup qualifier':'wcq','afc asian cup':'เอเชียน คัพ',
+  'wsl':'หญิงอังกฤษ','nwsl':'หญิงอเมริกา','frauen bundesliga':'หญิงเยอรมัน','division 1 feminine':'หญิงฝรั่งเศส',
+  'serie a women':'หญิงอิตาลี','liga f':'หญิงสเปน','damallsvenskan':'หญิงสวีเดน','toppserien':'หญิงนอร์เวย์',
+  'a-league women':'หญิงออสเตรเลีย','we league':'หญิงญี่ปุ่น','uwcl':'หญิงยูซีแอล','thai womens league':'ไทยหญิง',
+  'wk league':'หญิงเกาหลี','nadeshiko league':'นาเดชิโกะ','liga mx femenil':'หญิงเม็กซิโก','brasileirao women':'หญิงบราซิล',
+  'copa libertadores women':'หญิงลิเบอร์ตาดอเรส','womens fa cup':'หญิง เอฟเอ','womens euro':'หญิงยูโร','womens world cup':'หญิงบอลโลก',
+  'uefa youth league':'ยูธ ลีก','premier league 2':'pl2','fa youth cup':'ยูธ เอฟเอ','u19 bundesliga':'u19 เยอรมัน',
+  'u17 bundesliga':'u17 เยอรมัน','primavera':'พรีมาเวรา','copa del rey juvenil':'ยูธ สเปน','coupe gambardella':'ยูธ ฝรั่งเศส',
+  'u21 euro':'ยูโร u21','u19 euro':'ยูโร u19','u17 euro':'ยูโร u17','u20 world cup':'บอลโลก u20','u17 world cup':'บอลโลก u17',
+  'u23 asian cup':'เอเชียน u23','u19 asian cup':'เอเชียน u19','toulon tournament':'ตูโลน์','j league youth':'เจลีก ยูธ',
+  'k league youth':'เคลีก ยูธ','thai youth league':'ไทย ยูธ','fa cup':'เอฟเอ คัพ','efl cup':'ลีก คัพ','coppa italia':'โคปปา',
+  'coupe de france':'กุป ฝรั่งเศส','taca de portugal':'ทาซา','turkish cup':'เตอร์กิช','copa argentina':'โคปา อาร์เจน',
+  'copa do brasil':'โคปา บราซิล','scottish cup':'สก็อต คัพ','germany cup':'เดเอฟเบ','spain cup':'โกปา เดล เรย์',
+  'holland cup':'knvb','swiss cup':'สวิส คัพ','poland cup':'โปแลนด์ คัพ','czech republic cup':'เช็ก คัพ',
+  'croatia cup':'โครเอเชีย คัพ','denmark cup':'เดนมาร์ก คัพ','club friendly':'เฟรนด์ลี่','international friendly':'กระชับมิตร',
+  'womens friendly':'กระชับมิตร หญิง','youth friendly':'กระชับมิตร เยาวชน','turkish liga 2':'ตุรกี ลีก 2',
+  'turkish super lig':'ตุรกี ซุปเปอร์','spanish tercera federacion':'สเปน เตร์เซรา','liga portugal 2':'โปรตุเกส 2',
+  'india super league':'isl','croatian prva liga':'โครเอเชีย 1','german bundesliga 2':'เยอรมัน 2','german liga 3':'เยอรมัน 3',
+  'turkish liga 1':'ตุรกี 1','italian serie c':'อิตาลี ซี','italian serie b':'อิตาลี บี','austrian liga 2':'ออสเตรีย 2',
+  'english league one':'ลีก วัน','english league two':'ลีก ทู','belgian first division b':'เบลเยียม บี'
 };
 
-const LEAGUE_DISPLAY = {
-  'premier league':'พรีเมียร์ลีก อังกฤษ','championship':'แชมเปี้ยนชิพ',
-  'la liga':'ลาลีกา สเปน','bundesliga':'บุนเดสลีกา','serie a':'เซเรียอา อิตาลี',
-  'ligue 1':'ลีกเอิง ฝรั่งเศส','eredivisie':'เอเรดิวิซี (ฮอลแลนด์)','primeira liga':'พรีเมรา ลีกา โปรตุเกส',
-  'super lig':'ซูเปอร์ลีก ตุรกี','belgian pro league':'เบลเจี้ยน โปรลีก',
-  'thai league':'ไทยลีก','thai league 2':'ไทยลีก 2','j1 league':'เจลีก J1',
-  'k league 1':'เคลีก 1','wsl':'วีเมนส์ ซูเปอร์ลีก','saudi pro league':'ซาอุดี โปรลีก',
-  'mls':'เมเจอร์ลีกซอกเกอร์','champions league':'แชมเปี้ยนส์ลีก',
-  'europa league':'ยูโรปาลีก','world cup':'ฟุตบอลโลก',
-  'norwegian eliteserien':'นอร์เวย์ เอลิทเซเรียน','polish ekstraklasa':'โปแลนด์ เอคสตราคลาสซา',
-  'south african psl':'แอฟริกาใต้ พรีเมียร์ชิพ','austrian bundesliga':'ออสเตรีย บุนเดสลีกา',
-  'bulgarian first league':'บัลแกเรีย เฟิร์สลีก','hungarian nb i':'ฮังการี ลีกา เอ็นบี 1',
-  'tunisia ligue 1':'ตูนิเซีย โปรเฟสชั่นแนล ลีก 1','swiss challenge league':'สวิส ชาลเลนจ์ลีก',
-  'greek super league':'กรีซ ซูเปอร์ลีก','danish division 1':'เดนมาร์ก ดิวิชั่น 1',
-  'saudi division 1':'ซาอุดีอาระเบีย ดิวิชั่น 1'
-};
-
-/* ==================== FINDERS ==================== */
-function findLeague(q) {
+function findLeague(q){
   q = (q || '').toLowerCase().trim();
   if (!q) return null;
-  const hit = (k, d) => ({ key:k, data:{...d, name: LEAGUE_DISPLAY[k] || d.name} });
-  for (const [k, d] of Object.entries(LEAGUES)) {
-    if (k === q || d.aliases.some(a => a === q)) return hit(k, d);
-  }
-  for (const [k, d] of Object.entries(LEAGUES)) {
-    if (q.includes(k) || k.includes(q) ||
-        d.aliases.some(a => q.includes(a) || a.includes(q))) return hit(k, d);
+  function hit(k, d){ return { key: k, data: { goals: d.goals, rho: d.rho, fh: d.fh, homeAdv: d.homeAdv, name: LEAGUE_DISPLAY[k] || d.name, aliases: d.aliases } }; }
+  for (var k in LEAGUES){ if (k === q || LEAGUES[k].aliases.indexOf(q) !== -1) return hit(k, LEAGUES[k]); }
+  for (var k2 in LEAGUES){
+    var d = LEAGUES[k2];
+    if (q.indexOf(k2) !== -1 || k2.indexOf(q) !== -1) return hit(k2, d);
+    for (var a = 0; a < d.aliases.length; a++){
+      if (q.indexOf(d.aliases[a]) !== -1 || d.aliases[a].indexOf(q) !== -1) return hit(k2, d);
+    }
   }
   return null;
 }
 
-function findTeam(q) {
+function findTeam(q){
   q = (q || '').toLowerCase().trim();
   if (!q) return null;
-  const hit = (k, t) => ({ key:k, data:{...t, name: TEAM_DISPLAY[k] || t.name} });
-  for (const [k, t] of Object.entries(TEAMS)) {
-    if (k === q || t.name.toLowerCase() === q || t.aliases.some(a => a.toLowerCase() === q)) return hit(k, t);
+  function hit(k, t){ return { key: k, data: { name: t.name, str: t.str, xgFor: t.xgFor, xgAg: t.xgAg, corners: t.corners, league: t.league, aliases: t.aliases } }; }
+  for (var k in TEAMS){
+    var t = TEAMS[k];
+    if (k === q || t.name.toLowerCase() === q) return hit(k, t);
+    for (var a = 0; a < t.aliases.length; a++){ if (t.aliases[a].toLowerCase() === q) return hit(k, t); }
   }
-  for (const [k, t] of Object.entries(TEAMS)) {
-    if (k.includes(q) || q.includes(k) ||
-        t.name.toLowerCase().includes(q) || q.includes(t.name.toLowerCase()) ||
-        t.aliases.some(a => a.toLowerCase().includes(q) || q.includes(a.toLowerCase()))) return hit(k, t);
+  for (var k2 in TEAMS){
+    var t2 = TEAMS[k2];
+    if (k2.indexOf(q) !== -1 || q.indexOf(k2) !== -1) return hit(k2, t2);
+    if (t2.name.toLowerCase().indexOf(q) !== -1 || q.indexOf(t2.name.toLowerCase()) !== -1) return hit(k2, t2);
+    for (var b = 0; b < t2.aliases.length; b++){
+      var al = t2.aliases[b].toLowerCase();
+      if (al.indexOf(q) !== -1 || q.indexOf(al) !== -1) return hit(k2, t2);
+    }
   }
   return null;
 }
 
-function autoFillTeam(side) {
-  const nameInput = $(side + '_name');
-  const nameVal = nameInput?.value?.trim();
-  if (!nameVal) { alert('กรอกชื่อทีมก่อนครับ'); return; }
-  const t = findTeam(nameVal);
-  if (!t) {
-    alert(`❌ ไม่พบ "${nameVal}" ในฐานข้อมูลทีม\n\n💡 เพิ่มทีมได้ที่ _T ในโค้ด\nหรือกรอกค่าด้วยมือ (Shots/SOT/Corners) แล้วกดประมวลผล`);
-    return;
-  }
-  const d = t.data;
+function autoFillTeam(side){
+  var nameInput = $(side + '_name');
+  var nameVal = nameInput && nameInput.value ? nameInput.value.trim() : '';
+  if (!nameVal){ alert('กรอกชื่อทีมก่อนครับ'); return; }
+  var t = findTeam(nameVal);
+  if (!t){ alert('❌ ไม่พบ "' + nameVal + '" ในฐานข้อมูลทีม'); return; }
+  var d = t.data;
   nameInput.value = d.name;
-  const leagueInput = $('leagueSearch');
-  if (leagueInput && !leagueInput.value.trim() && d.league) {
-    const lg = LEAGUES[d.league];
+  var leagueInput = $('leagueSearch');
+  if (leagueInput && !leagueInput.value.trim() && d.league){
+    var lg = LEAGUES[d.league];
     if (lg) leagueInput.value = (LEAGUE_DISPLAY[d.league] || lg.name) + ' (' + d.league + ')';
   }
-  const estShots = Math.round(d.xgFor / 0.1208);
-  const estSot = Math.round(estShots * 0.35);
-  if (side === 'home') {
+  var estShots = Math.round(d.xgFor / 0.1208);
+  var estSot = Math.round(estShots * 0.35);
+  if (side === 'home'){
     if (!$('h_shots').value) $('h_shots').value = estShots;
     if (!$('h_sot').value) $('h_sot').value = estSot;
     if (!$('h_corners').value || $('h_corners').value === '0') $('h_corners').value = Math.round(d.corners / 2);
@@ -482,304 +668,253 @@ function autoFillTeam(side) {
     if (!$('a_sot').value) $('a_sot').value = estSot;
     if (!$('a_corners').value || $('a_corners').value === '0') $('a_corners').value = Math.round(d.corners / 2);
   }
-  let fb = $(side + '_team_fb');
-  if (!fb) {
+  var fb = $(side + '_team_fb');
+  if (!fb){
     fb = document.createElement('div');
     fb.id = side + '_team_fb';
     fb.style.cssText = 'font-size:.62rem;color:#047857;font-weight:700;margin-top:3px';
     nameInput.parentNode.appendChild(fb);
   }
-  fb.textContent = `✅ ${d.name} · str ${d.str} · xG ${d.xgFor.toFixed(2)}`;
+  fb.textContent = '✅ ' + d.name + ' · str ' + d.str + ' · xG ' + d.xgFor.toFixed(2);
 }
 
-function populateLeagues() {
-  const dl = $('leagueList');
+function populateLeagues(){
+  var dl = $('leagueList');
   if (!dl) return;
-  for (const [k, d] of Object.entries(LEAGUES)) {
-    const opt = document.createElement('option');
-    opt.value = (LEAGUE_DISPLAY[k] || d.name) + ' (' + k + ')';
+  for (var k in LEAGUES){
+    var opt = document.createElement('option');
+    opt.value = (LEAGUE_DISPLAY[k] || LEAGUES[k].name) + ' (' + k + ')';
     dl.appendChild(opt);
   }
 }
 
 /* ==================== PREDICT ==================== */
-function predict() {
-  const homeName = readStr('home_name', 'ทีมเหย้า');
-  const awayName = readStr('away_name', 'ทีมเยือน');
-  const minute = clamp(readInt('match_minute', 0), 0, 120);
-  const cH = readInt('current_home_score', 0);
-  const cA = readInt('current_away_score', 0);
-  const hShots = readInt('h_shots', 0);
-  const aShots = readInt('a_shots', 0);
-  const hSotIn = $('h_sot').value;
-  const aSotIn = $('a_sot').value;
-  const hSot = hSotIn ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
-  const aSot = aSotIn ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
-  const hCorners = readInt('h_corners', 0);
-  const aCorners = readInt('a_corners', 0);
-  const htStoppage = clamp(readInt('ht_stoppage', 0), 0, 15);
-  const ftStoppage = clamp(readInt('ft_stoppage', 0), 0, 20);
-  const redHome = readInt('red_home', 0);
-  const redAway = readInt('red_away', 0);
-  const leagueQ = readStr('leagueSearch', '');
-  const league = findLeague(leagueQ);
-  
-  const htEnd = 45 + htStoppage;
-  const ftEnd = 90 + ftStoppage;
-  const htIsOver = minute >= htEnd;
-  const isFT = minute >= ftEnd;
-  const remaining = Math.max(0, ftEnd - minute);
-  const rem1H = htIsOver ? 0 : Math.max(0, htEnd - minute);
-  const totalShots = hShots + aShots;
-  const totalSot = hSot + aSot;
-  const conf = calcConfidence(minute, totalShots, totalSot, !!league, isFT);
-  
-  let xgH_full = shotsToXg(hShots, hSot);
-  let xgA_full = shotsToXg(aShots, aSot);
-  
-  if (league) {
-    const lg = league.data;
-    const leagueXg = lg.goals / 2;
-    const homeBoost = lg.homeAdv;
-    if (hShots === 0 && aShots === 0) {
-      xgH_full = leagueXg * homeBoost * 1.1;
-      xgA_full = leagueXg * (1 - homeBoost) * 0.9 + 0.15;
-    } else {
-      const priorH = leagueXg * homeBoost;
-      const priorA = leagueXg * (1 - homeBoost) + 0.15;
-      const blendWeight = clamp(minute / 90, 0.2, 0.85);
-      xgH_full = xgH_full * blendWeight + priorH * (1 - blendWeight) * 1.2;
-      xgA_full = xgA_full * blendWeight + priorA * (1 - blendWeight) * 1.2;
-    }
-  }
-  
-  if (redHome > 0) { xgH_full *= Math.pow(0.70, redHome); xgA_full *= Math.pow(1.20, redHome); }
-  if (redAway > 0) { xgA_full *= Math.pow(0.70, redAway); xgH_full *= Math.pow(1.20, redAway); }
-  
-  xgH_full = Math.max(0.15, xgH_full);
-  xgA_full = Math.max(0.15, xgA_full);
-  
-  const remainingRatio = remaining / Math.max(1, ftEnd);
-  const timeDecayFactor = 1.0 + (1 - remainingRatio) * 0.15;
-  const xgH_rem = xgH_full * remainingRatio * timeDecayFactor;
-  const xgA_rem = xgA_full * remainingRatio * timeDecayFactor;
-  const xgH_total = xgH_full;
-  const xgA_total = xgA_full;
-  
-  const rho = league ? league.data.rho : -0.10;
-  const grid = buildGrid(xgH_rem, xgA_rem, rho, 14);
-  const N = grid.N;
-  const probs = grid.probs;
-  
-  let pH = 0, pD = 0, pA = 0;
-  let pNextH = 0, pNextA = 0;
-  const scores = [];
-  const fhScores = [];
-  
-  for (let h = 0; h < N; h++) {
-    for (let a = 0; a < N; a++) {
-      const p = probs[h * N + a];
-      const finalH = cH + h;
-      const finalA = cA + a;
-      if (finalH > finalA) pH += p;
-      else if (finalH === finalA) pD += p;
-      else pA += p;
-      scores.push({ h: finalH, a: finalA, p });
-      if (h > 0 || a > 0) {
-        if (h > a) pNextH += p;
-        else if (a > h) pNextA += p;
-      }
-    }
-  }
-  
-  const totPD = pH + pD + pA;
-  pH /= totPD; pD /= totPD; pA /= totPD;
-  
-  const totalNext = pNextH + pNextA;
-  const pNextNone = 1 - totalNext;
-  const pNH = totalNext > 0 ? pNextH / totalNext : 0;
-  const pNA = totalNext > 0 ? pNextA / totalNext : 0;
-  const pNN = Math.max(0, pNextNone);
-  
-  scores.sort((a, b) => b.p - a.p);
-  const topScores = scores.slice(0, 3);
-  
-  let fhH = 0, fhD = 0, fhA = 0, fhTopScores = [], fhBtts = 0;
-  let xhXgH = 0, xhXgA = 0;
-  if (!htIsOver) {
-    const fhRatio = league ? league.data.fh : 0.45;
-    const xhXgH_total = xgH_full * fhRatio;
-    const xhXgA_total = xgA_full * fhRatio;
-    xhXgH = xhXgH_total * (rem1H / 45) * timeDecayFactor;
-    xhXgA = xhXgA_total * (rem1H / 45) * timeDecayFactor;
-    const fhGrid = buildGrid(xhXgH, xhXgA, rho, 10);
-    const fhN = fhGrid.N;
-    const fhP = fhGrid.probs;
-    for (let h = 0; h < fhN; h++) {
-      for (let a = 0; a < fhN; a++) {
-        const p = fhP[h * fhN + a];
-        const finalH = cH + h;
-        const finalA = cA + a;
-        if (finalH > finalA) fhH += p;
-        else if (finalH === finalA) fhD += p;
-        else fhA += p;
-        fhScores.push({ h: finalH, a: finalA, p });
-        if (h > 0 && a > 0) fhBtts += p;
-      }
-    }
-    const t = fhH + fhD + fhA;
-    fhH /= t; fhD /= t; fhA /= t;
-    fhScores.sort((a, b) => b.p - a.p);
-    fhTopScores = fhScores.slice(0, 3);
-  }
-  
-  const cornerRate = leagueCornerRate(league);
-  const currentCorners = hCorners + aCorners;
-  const remCornerRatio = remainingRatio;
-  const remCorners = cornerRate * remCornerRatio * timeDecayFactor;
-  const ftCornersExpected = currentCorners + remCorners;
-  const cornerVar = Math.max(0.5, remCorners);
-  const cornerOver = (line) => {
-    if (line <= currentCorners) return 1;
-    const need = Math.ceil(line) - currentCorners;
-    return 1 - poissonCDF(cornerVar, need - 1);
-  };
-  const ftCorners = {
-    expected: ftCornersExpected, remExpected: remCorners,
-    o85: cornerOver(8.5), o95: cornerOver(9.5), o105: cornerOver(10.5), o115: cornerOver(11.5),
-    homeTotal: hCorners + (remCorners * 0.55), awayTotal: aCorners + (remCorners * 0.45)
-  };
-  const htCornerRate = cornerRate * (league ? league.data.fh : 0.45);
-  const htCornersExpected = currentCorners + (htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
-  const htCornerVar = Math.max(0.5, htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
-  const htCornerOver = (line) => {
-    if (line <= currentCorners) return 1;
-    const need = Math.ceil(line) - currentCorners;
-    return 1 - poissonCDF(htCornerVar, need - 1);
-  };
-  const htCorners = {
-    totalExpected: htCornersExpected,
-    o25: htCornerOver(2.5), o35: htCornerOver(3.5), o45: htCornerOver(4.5)
-  };
-  
-  const gFT = cH + cA;
-  const data = {
-    homeName, awayName, minute, cH, cA, hShots, aShots, hSot, aSot, hCorners, aCorners,
-    htStoppage, ftStoppage, remaining, rem1H, htIsOver, isFT, conf, league,
-    xgH: xgH_total, xgA: xgA_total, xgH_rem, xgA_rem,
-    pH, pD, pA, pNextH: pNH, pNextA: pNA, pNextNone: pNN,
-    fhH, fhD, fhA, fhTopScores, fhBtts, xhXgH, xhXgA,
-    topScores, ftCorners, htCorners, cornerPerGame: cornerRate,
-    strH: (hShots > 0 ? Math.min(100, hShots * 1.5 + hSot * 2) : 50),
-    strA: (aShots > 0 ? Math.min(100, aShots * 1.5 + aSot * 2) : 50)
-  };
-  
-  window._matchData = data;
-  
-  show('results', true);
-  show('empty', false);
-  $('matchTitle').textContent = `${homeName} ${cH} - ${cA} ${awayName}`;
-  $('minuteInfo').textContent = `นาทีที่ ${minute} · เหลือ ${remaining} นาที`;
-  
-  if (htStoppage > 0 || ftStoppage > 0) {
-    show('stoppageInfo', true);
-    $('stoppageInfo').textContent = `⏱️ ทดเวลา: HT +${htStoppage}' · FT +${ftStoppage}' · จบเกมที่ ${ftEnd}'`;
-  } else {
-    show('stoppageInfo', false);
-  }
-  
-  $('confBadge').textContent = `Confidence: ${conf}%`;
-  
-  $('xgStats').innerHTML = `
-    <div class="stat-cell"><div class="k">xG ${homeName}</div><div class="v">${xgH_total.toFixed(2)}</div></div>
-    <div class="stat-cell"><div class="k">xG ${awayName}</div><div class="v">${xgA_total.toFixed(2)}</div></div>
-    <div class="stat-cell"><div class="k">xG Remaining</div><div class="v">${(xgH_rem + xgA_rem).toFixed(2)}</div></div>
-  `;
-  
-  wT('fhHome', fmt(fhH));
-  wT('fhDraw', fmt(fhD));
-  wT('fhAway', fmt(fhA));
-  wT('ngHome', fmt(pNH));
-  wT('ngNone', fmt(pNN));
-  wT('ngAway', fmt(pNA));
-  
-  // CHARTS — derived directly from score distributions
-  const fhGrid = !htIsOver ? buildGrid(xhXgH, xhXgA, rho, 14) : null;
-  const fhN = fhGrid ? fhGrid.N : 1;
-  const fhP = fhGrid ? fhGrid.probs : new Float64Array(1);
-  const fhLines = [0.5, 1.5, 2.5, 3.5].map(line => {
-    if (htIsOver) return { line, p: overLineProb(0, gFT, line) };
-    let overP = 0;
-    for (let h = 0; h < fhN; h++) {
-      for (let a = 0; a < fhN; a++) {
-        const total = cH + h + cA + a;
-        if (total > line) overP += fhP[h * fhN + a];
-      }
-    }
-    return { line, p: clamp(overP, 0, 1) };
-  });
-  renderOverChart('fhChart', fhLines, ['green','blue','purple','pink']);
-  
-  const ftLines = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5].map(line => {
-    let overP = 0;
-    for (let h = 0; h < N; h++) {
-      for (let a = 0; a < N; a++) {
-        const total = cH + h + cA + a;
-        if (total > line) overP += probs[h * N + a];
-      }
-    }
-    return { line, p: clamp(overP, 0, 1) };
-  });
-  renderOverChart('ftChart', ftLines, ['green','blue','purple','pink','green','blue','purple','pink']);
+function predict(){
+  try {
+    var homeName = readStr('home_name', 'ทีมเหย้า');
+    var awayName = readStr('away_name', 'ทีมเยือน');
+    var minute = clamp(readInt('match_minute', 0), 0, 120);
+    var cH = readInt('current_home_score', 0);
+    var cA = readInt('current_away_score', 0);
+    var hShots = readInt('h_shots', 0);
+    var aShots = readInt('a_shots', 0);
+    var hSotIn = $('h_sot').value;
+    var aSotIn = $('a_sot').value;
+    var hSot = hSotIn ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
+    var aSot = aSotIn ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
+    var hCorners = readInt('h_corners', 0);
+    var aCorners = readInt('a_corners', 0);
+    var htStoppage = clamp(readInt('ht_stoppage', 0), 0, 15);
+    var ftStoppage = clamp(readInt('ft_stoppage', 0), 0, 20);
+    var redHome = readInt('red_home', 0);
+    var redAway = readInt('red_away', 0);
+    var leagueQ = readStr('leagueSearch', '');
+    var league = findLeague(leagueQ);
 
-  const ckHtLines = [2.5, 3.5, 4.5].map(line => ({ line, p: htCornerOver(line) }));
-  renderOverChart('ckHtChart', ckHtLines, ['green','blue','purple']);
-  $('htCornerHint').textContent = `คาด HT: ~${htCornersExpected.toFixed(1)} เตะมุม · เหลือ ${rem1H}'`;
-  
-  const ckLines = [7.5, 8.5, 9.5, 10.5, 11.5].map(line => ({ line, p: cornerOver(line) }));
-  renderOverChart('ckChart', ckLines, ['green','blue','purple','pink','green']);
-  $('cornerStats').innerHTML = `
-    <div class="stat-cell"><div class="k">ปัจจุบัน</div><div class="v">${currentCorners}</div></div>
-    <div class="stat-cell"><div class="k">คาดเพิ่ม</div><div class="v">${remCorners.toFixed(1)}</div></div>
-    <div class="stat-cell"><div class="k">คาด FT</div><div class="v">${ftCornersExpected.toFixed(1)}</div></div>
-  `;
-  
-  const htBox = $('htTopScores');
-  if (htBox) {
-    if (fhTopScores.length === 0) {
-      htBox.innerHTML = `<div class="ht-score-box" style="grid-column:1/-1"><div class="s">-</div><div class="p">ไม่มีข้อมูล HT</div></div>`;
-    } else {
-      htBox.innerHTML = fhTopScores.map(s => `
-        <div class="ht-score-box"><div class="s">${s.h} - ${s.a}</div><div class="p">${fmt(s.p)}</div></div>
-      `).join('');
+    var htEnd = 45 + htStoppage;
+    var ftEnd = 90 + ftStoppage;
+    var htIsOver = minute >= htEnd;
+    var isFT = minute >= ftEnd;
+    var remaining = Math.max(0, ftEnd - minute);
+    var rem1H = htIsOver ? 0 : Math.max(0, htEnd - minute);
+    var totalShots = hShots + aShots;
+    var totalSot = hSot + aSot;
+    var conf = calcConfidence(minute, totalShots, totalSot, !!league, isFT);
+
+    var xgH_full = shotsToXg(hShots, hSot);
+    var xgA_full = shotsToXg(aShots, aSot);
+    if (league){
+      var lg = league.data;
+      var leagueXg = lg.goals / 2;
+      var homeBoost = lg.homeAdv;
+      if (hShots === 0 && aShots === 0){
+        xgH_full = leagueXg * homeBoost * 1.1;
+        xgA_full = leagueXg * (1 - homeBoost) * 0.9 + 0.15;
+      } else {
+        var priorH = leagueXg * homeBoost;
+        var priorA = leagueXg * (1 - homeBoost) + 0.15;
+        var blendWeight = clamp(minute / 90, 0.2, 0.85);
+        xgH_full = xgH_full * blendWeight + priorH * (1 - blendWeight) * 1.2;
+        xgA_full = xgA_full * blendWeight + priorA * (1 - blendWeight) * 1.2;
+      }
     }
+    if (redHome > 0){ xgH_full *= Math.pow(0.70, redHome); xgA_full *= Math.pow(1.20, redHome); }
+    if (redAway > 0){ xgA_full *= Math.pow(0.70, redAway); xgH_full *= Math.pow(1.20, redAway); }
+    xgH_full = Math.max(0.15, xgH_full);
+    xgA_full = Math.max(0.15, xgA_full);
+
+    var remainingRatio = remaining / Math.max(1, ftEnd);
+    var timeDecayFactor = 1.0 + (1 - remainingRatio) * 0.15;
+    var xgH_rem = xgH_full * remainingRatio * timeDecayFactor;
+    var xgA_rem = xgA_full * remainingRatio * timeDecayFactor;
+    var xgH_total = xgH_full;
+    var xgA_total = xgA_full;
+
+    var rho = league ? league.data.rho : -0.10;
+    var grid = buildGrid(xgH_rem, xgA_rem, rho, 14);
+    var N = grid.N;
+    var probs = grid.probs;
+
+    var pH = 0, pD = 0, pA = 0, pNextH = 0, pNextA = 0;
+    var scores = [], fhScores = [];
+    for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){
+      var p = probs[h * N + a];
+      var finalH = cH + h, finalA = cA + a;
+      if (finalH > finalA) pH += p; else if (finalH === finalA) pD += p; else pA += p;
+      scores.push({ h: finalH, a: finalA, p: p });
+      if (h > 0 || a > 0){ if (h > a) pNextH += p; else if (a > h) pNextA += p; }
+    }
+    var totPD = pH + pD + pA;
+    pH /= totPD; pD /= totPD; pA /= totPD;
+    var totalNext = pNextH + pNextA;
+    var pNH = totalNext > 0 ? pNextH / totalNext : 0;
+    var pNA = totalNext > 0 ? pNextA / totalNext : 0;
+    var pNN = Math.max(0, 1 - totalNext);
+    scores.sort(function(x, y){ return y.p - x.p; });
+    var topScores = scores.slice(0, 3);
+
+    var fhH = 0, fhD = 0, fhA = 0, fhTopScores = [], fhBtts = 0, xhXgH = 0, xhXgA = 0;
+    if (!htIsOver){
+      var fhRatio = league ? league.data.fh : 0.45;
+      xhXgH = xgH_full * fhRatio * (rem1H / 45) * timeDecayFactor;
+      xhXgA = xgA_full * fhRatio * (rem1H / 45) * timeDecayFactor;
+      var fhGrid = buildGrid(xhXgH, xhXgA, rho, 10);
+      var fhN = fhGrid.N, fhP = fhGrid.probs;
+      for (var h2 = 0; h2 < fhN; h2++) for (var a2 = 0; a2 < fhN; a2++){
+        var p2 = fhP[h2 * fhN + a2];
+        var fH = cH + h2, fA = cA + a2;
+        if (fH > fA) fhH += p2; else if (fH === fA) fhD += p2; else fhA += p2;
+        fhScores.push({ h: fH, a: fA, p: p2 });
+        if (h2 > 0 && a2 > 0) fhBtts += p2;
+      }
+      var t = fhH + fhD + fhA;
+      fhH /= t; fhD /= t; fhA /= t;
+      fhScores.sort(function(x, y){ return y.p - x.p; });
+      fhTopScores = fhScores.slice(0, 3);
+    }
+
+    var cornerRate = leagueCornerRate(league);
+    var currentCorners = hCorners + aCorners;
+    var remCorners = cornerRate * remainingRatio * timeDecayFactor;
+    var ftCornersExpected = currentCorners + remCorners;
+    var cornerVar = Math.max(0.5, remCorners);
+    function cornerOver(line){ if (line <= currentCorners) return 1; return 1 - poissonCDF(cornerVar, Math.ceil(line) - currentCorners - 1); }
+    var ftCorners = { expected: ftCornersExpected, remExpected: remCorners, o85: cornerOver(8.5), o95: cornerOver(9.5), o105: cornerOver(10.5), o115: cornerOver(11.5) };
+    var htCornerRate = cornerRate * (league ? league.data.fh : 0.45);
+    var htCornersExpected = currentCorners + (htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
+    var htCornerVar = Math.max(0.5, htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
+    function htCornerOver(line){ if (line <= currentCorners) return 1; return 1 - poissonCDF(htCornerVar, Math.ceil(line) - currentCorners - 1); }
+
+    var gFT = cH + cA;
+    var data = {
+      homeName: homeName, awayName: awayName, minute: minute, cH: cH, cA: cA,
+      hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
+      htStoppage: htStoppage, ftStoppage: ftStoppage, remaining: remaining, rem1H: rem1H,
+      htIsOver: htIsOver, isFT: isFT, conf: conf, league: league,
+      xgH: xgH_total, xgA: xgA_total, xgH_rem: xgH_rem, xgA_rem: xgA_rem,
+      pH: pH, pD: pD, pA: pA, pNextH: pNH, pNextA: pNA, pNextNone: pNN,
+      fhH: fhH, fhD: fhD, fhA: fhA, fhTopScores: fhTopScores, fhBtts: fhBtts, xhXgH: xhXgH, xhXgA: xhXgA,
+      topScores: topScores, ftCorners: ftCorners, htCorners: { totalExpected: htCornersExpected, o25: htCornerOver(2.5), o35: htCornerOver(3.5), o45: htCornerOver(4.5) },
+      cornerPerGame: cornerRate, redHome: redHome, redAway: redAway,
+      strH: (hShots > 0 ? Math.min(100, hShots * 1.5 + hSot * 2) : 50),
+      strA: (aShots > 0 ? Math.min(100, aShots * 1.5 + aSot * 2) : 50)
+    };
+    window._matchData = data;
+
+    showEl('results', true); showEl('empty', false);
+    $('matchTitle').textContent = homeName + ' ' + cH + ' - ' + cA + ' ' + awayName;
+    $('minuteInfo').textContent = 'นาทีที่ ' + minute + ' · เหลือ ' + remaining + ' นาที';
+    if (htStoppage > 0 || ftStoppage > 0){
+      showEl('stoppageInfo', true);
+      $('stoppageInfo').textContent = '⏱️ ทดเวลา: HT +' + htStoppage + "' · FT +" + ftStoppage + "' · จบเกมที่ " + ftEnd + "'";
+    } else showEl('stoppageInfo', false);
+    $('confBadge').textContent = 'Confidence: ' + conf + '%';
+    $('xgStats').innerHTML =
+      '<div class="stat-cell"><div class="k">xG ' + homeName + '</div><div class="v">' + xgH_total.toFixed(2) + '</div></div>' +
+      '<div class="stat-cell"><div class="k">xG ' + awayName + '</div><div class="v">' + xgA_total.toFixed(2) + '</div></div>' +
+      '<div class="stat-cell"><div class="k">xG Remaining</div><div class="v">' + (xgH_rem + xgA_rem).toFixed(2) + '</div></div>';
+
+    wT('fhHome', fmt(fhH)); wT('fhDraw', fmt(fhD)); wT('fhAway', fmt(fhA));
+    wT('ngHome', fmt(pNH)); wT('ngNone', fmt(pNN)); wT('ngAway', fmt(pNA));
+
+    var fhGrid2 = !htIsOver ? buildGrid(xhXgH, xhXgA, rho, 14) : null;
+    var fhN2 = fhGrid2 ? fhGrid2.N : 1;
+    var fhP2 = fhGrid2 ? fhGrid2.probs : new Float64Array(1);
+    var fhLines = [0.5, 1.5, 2.5, 3.5].map(function(line){
+      if (htIsOver) return { line: line, p: overLineProb(0, gFT, line) };
+      var overP = 0;
+      for (var hh = 0; hh < fhN2; hh++) for (var aa = 0; aa < fhN2; aa++){
+        if (cH + hh + cA + aa > line) overP += fhP2[hh * fhN2 + aa];
+      }
+      return { line: line, p: clamp(overP, 0, 1) };
+    });
+    renderOverChart('fhChart', fhLines, ['green','blue','purple','pink']);
+
+    var ftLines = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5].map(function(line){
+      var overP = 0;
+      for (var hh = 0; hh < N; hh++) for (var aa = 0; aa < N; aa++){
+        if (cH + hh + cA + aa > line) overP += probs[hh * N + aa];
+      }
+      return { line: line, p: clamp(overP, 0, 1) };
+    });
+    renderOverChart('ftChart', ftLines, ['green','blue','purple','pink','green','blue','purple','pink']);
+
+    var ckHtLines = [2.5, 3.5, 4.5].map(function(line){ return { line: line, p: htCornerOver(line) }; });
+    renderOverChart('ckHtChart', ckHtLines, ['green','blue','purple']);
+    $('htCornerHint').textContent = 'คาด HT: ~' + htCornersExpected.toFixed(1) + " เตะมุม · เหลือ " + rem1H + "'";
+
+    var ckLines = [7.5, 8.5, 9.5, 10.5, 11.5].map(function(line){ return { line: line, p: cornerOver(line) }; });
+    renderOverChart('ckChart', ckLines, ['green','blue','purple','pink','green']);
+    $('cornerStats').innerHTML =
+      '<div class="stat-cell"><div class="k">ปัจจุบัน</div><div class="v">' + currentCorners + '</div></div>' +
+      '<div class="stat-cell"><div class="k">คาดเพิ่ม</div><div class="v">' + remCorners.toFixed(1) + '</div></div>' +
+      '<div class="stat-cell"><div class="k">คาด FT</div><div class="v">' + ftCornersExpected.toFixed(1) + '</div></div>';
+
+    var htBox = $('htTopScores');
+    if (htBox){
+      if (fhTopScores.length === 0){
+        htBox.innerHTML = '<div class="ht-score-box" style="grid-column:1/-1"><div class="s">-</div><div class="p">ไม่มีข้อมูล HT</div></div>';
+      } else {
+        htBox.innerHTML = fhTopScores.map(function(s){
+          return '<div class="ht-score-box"><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
+        }).join('');
+      }
+    }
+
+    $('topScores').innerHTML = topScores.map(function(s){
+      return '<div class="score-box"><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
+    }).join('');
+
+  } catch (err){
+    console.error('predict error:', err);
+    alert('❌ เกิดข้อผิดพลาดในการคำนวณ:\n' + (err && err.message ? err.message : err));
   }
-  
-  $('topScores').innerHTML = topScores.map(s => `
-    <div class="score-box"><div class="s">${s.h} - ${s.a}</div><div class="p">${fmt(s.p)}</div></div>
-  `).join('');
 }
 
-function renderOverChart(elId, lines, colors) {
-  const el = $(elId);
+function renderOverChart(elId, lines, colors){
+  var el = $(elId);
   if (!el) return;
-  const maxP = Math.max(...lines.map(l => l.p), 0.01);
-  el.innerHTML = lines.map((l, i) => {
-    const h = Math.max(4, (l.p / Math.max(maxP, 0.5)) * 100);
-    return `<div class="bar-wrap"><div class="bar ${colors[i] || ''}" style="height:${h}%"><span class="pct">${fmt(l.p)}</span></div><div class="lbl">Over ${l.line}</div></div>`;
+  var maxP = Math.max.apply(null, lines.map(function(l){ return l.p; }).concat([0.01]));
+  el.innerHTML = lines.map(function(l, i){
+    var h = Math.max(4, (l.p / Math.max(maxP, 0.5)) * 100);
+    return '<div class="bar-wrap"><div class="bar ' + (colors[i] || '') + '" style="height:' + h + '%"><span class="pct">' + fmt(l.p) + '</span></div><div class="lbl">Over ' + l.line + '</div></div>';
   }).join('');
 }
 
-function resetInputs() {
-  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot'].forEach(id => { if ($(id)) $(id).value = ''; });
-  ['match_minute','current_home_score','current_away_score','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(id => { if ($(id)) $(id).value = '0'; });
-  show('results', false);
-  show('empty', true);
-  window._matchData = null;
+function resetInputs(){
+  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot'].forEach(function(id){ if ($(id)) $(id).value = ''; });
+  ['match_minute','current_home_score','current_away_score','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ if ($(id)) $(id).value = '0'; });
+  showEl('results', false); showEl('empty', true); window._matchData = null;
 }
 
 /* ==================== INIT ==================== */
-populateLeagues();
+try {
+  populateLeagues();
+  console.log('JackAI v17.0 initialized OK · Leagues: ' + Object.keys(LEAGUES).length + ' · Teams: ' + Object.keys(TEAMS).length + ' · Gemini Key embedded');
+} catch (e){
+  console.error('init error:', e);
+  alert('❌ โหลดข้อมูลเริ่มต้นผิดพลาด: ' + e.message);
+}
 </script>
 </body>
 </html>
