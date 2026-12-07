@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v17.5 — Vision Support</title>
+<title>JackAI Scanner v17.7 — Vision + Precision</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -22,6 +22,7 @@ label{font-size:.68rem;color:var(--muted);display:block;margin-bottom:3px;font-w
 input,select{width:100%;padding:8px 10px;background:#fff;border:2px solid var(--line);border-radius:6px;color:var(--text);font-size:.82rem;font-weight:700;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(4,120,87,.2);background:#fff}
 input::placeholder{color:#8a7355;font-weight:500}
+input.invalid{border-color:var(--red)!important;background:#fef2f2}
 .row{display:grid;gap:8px;margin-bottom:10px}
 .r2{grid-template-columns:1fr 1fr}
 .r3{grid-template-columns:1fr 1fr 1fr}
@@ -57,9 +58,12 @@ input::placeholder{color:#8a7355;font-weight:500}
 .chart .bar.pink{background:linear-gradient(180deg,#f472b6,#db2777)}
 .chart .bar .pct{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.64rem;font-weight:900;color:var(--text);white-space:nowrap}
 .chart .lbl{font-size:.64rem;font-weight:900;color:var(--muted);margin-top:5px;text-align:center}
-.ht-score-box{background:var(--yellow-bg);border:2px solid #f59e0b;border-radius:8px;padding:8px 4px;text-align:center;margin:2px}
+.ht-score-box{background:var(--yellow-bg);border:2px solid #f59e0b;border-radius:8px;padding:8px 4px;text-align:center;margin:2px;position:relative}
 .ht-score-box .s{font-size:1.15rem;font-weight:900;color:#78350f}
 .ht-score-box .p{font-size:.66rem;color:#92400e;font-weight:800;margin-top:1px}
+.ht-score-box .badge-total{position:absolute;top:-8px;right:6px;background:#f59e0b;color:#fff;font-size:.55rem;padding:1px 6px;border-radius:8px;font-weight:900}
+.score-box.normalized{background:#ecfdf5;border-color:#10b981}
+.score-box.normalized .badge-total{position:absolute;top:-8px;right:6px;background:#10b981;color:#fff;font-size:.55rem;padding:1px 6px;border-radius:8px;font-weight:900}
 .gm-card{background:linear-gradient(145deg,#eef2ff 0%,#f0fdf4 100%);border:3px solid #4285f4 !important;position:relative}
 .gm-card::before{content:'✨ Gemini AI Vision';position:absolute;top:-10px;right:14px;background:#4285f4;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
 .gm-messages{max-height:420px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:160px;border:2px solid #c9b79c}
@@ -73,20 +77,26 @@ input::placeholder{color:#8a7355;font-weight:500}
 .gm-input-row button{padding:8px 18px;background:#4285f4;color:#fff;border:none;border-radius:6px;font-weight:900;cursor:pointer;font-size:.82rem;white-space:nowrap;transition:background .15s}
 .gm-input-row button:hover{background:#3367d6}
 .gm-input-row button:disabled{background:#a5b4fc;cursor:not-allowed}
-.gm-key-row{display:flex;gap:6px;margin-bottom:8px;align-items:center}
-.gm-key-row input{flex:1;font-size:.75rem;padding:6px 8px}
+.gm-key-row{display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap}
+.gm-key-row input{flex:1;font-size:.75rem;padding:6px 8px;min-width:180px}
 .gm-key-row button{padding:6px 12px;background:#047857;color:#fff;border:none;border-radius:6px;font-weight:800;cursor:pointer;font-size:.72rem;white-space:nowrap}
 .gm-key-row button:hover{background:#065f46}
+.gm-key-row button.danger{background:#dc2626}
+.gm-key-row button.danger:hover{background:#b91c1c}
 .gm-badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.62rem;font-weight:900}
 .gm-badge.ok{background:var(--green-bg);color:#064e3b;border:1px solid var(--green)}
 .gm-badge.no{background:var(--red-bg);color:#7f1d1d;border:1px solid var(--red)}
 .gm-upload-btn{background:#f59e0b;color:#fff;padding:8px 12px;border:none;border-radius:6px;font-weight:900;cursor:pointer;font-size:.8rem;white-space:nowrap}
 .gm-upload-btn:hover{background:#d97706}
 .gm-image-preview{max-height:80px;border-radius:6px;margin-top:6px;display:none;border:2px solid #c9b79c;box-shadow:0 2px 4px rgba(0,0,0,.1);object-fit:contain}
+.toast{position:fixed;bottom:20px;right:20px;background:#1e293b;color:#fff;padding:12px 18px;border-radius:10px;font-size:.8rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9999;transform:translateY(120%);transition:transform .3s;max-width:340px}
+.toast.show{transform:translateY(0)}
+.toast.error{background:#b91c1c}
+.toast.success{background:#047857}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.5 · Vision Support</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.7 · Robust Key</span></div></nav>
 <main>
   <div>
     <div class="card">
@@ -122,13 +132,13 @@ input::placeholder{color:#8a7355;font-weight:500}
       <div class="gm-key-row">
         <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza... หรือ AQ.Ab8...)">
         <button onclick="saveGeminiKey()">บันทึก Key</button>
+        <button onclick="clearChat()" class="danger" title="ล้างประวัติแชท">🗑️ Clear Chat</button>
         <span id="gmKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
       </div>
       <div id="gmMessages" class="gm-messages">
         <div class="gm-msg system">ใส่ API Key ก่อน → กดประมวลผลคาดการณ์ → ถาม Gemini ได้เลย<br>(สามารถแนบรูปภาพกราฟการแข่งขันเพื่อให้ AI วิเคราะห์เพิ่มได้)</div>
       </div>
       
-      <!-- ส่วนอัปโหลดรูปภาพ -->
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <input type="file" id="gmImageInput" accept="image/*" onchange="handleImageUpload(event)" style="display:none">
         <button class="gm-upload-btn" onclick="document.getElementById('gmImageInput').click()">📷 แนบรูปภาพ</button>
@@ -141,7 +151,7 @@ input::placeholder{color:#8a7355;font-weight:500}
         <input type="text" id="gmInput" placeholder="ถาม Gemini หรือแนบรูปกราฟให้วิเคราะห์..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGemini()}">
         <button id="gmSendBtn" onclick="sendGemini()">ส่ง ➤</button>
       </div>
-      <div class="hint">🔐 Key จะถูกเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น (ไม่หลุดไปที่อื่น)</div>
+      <div class="hint">🔐 Key จะถูกเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น (ไม่หลุดไปที่อื่น) · ⏱️ Timeout 30 วิ</div>
     </div>
 
     <div class="row r2" style="gap:10px">
@@ -157,8 +167,8 @@ input::placeholder{color:#8a7355;font-weight:500}
       <div class="card"><h6>🚩 Over เตะมุม FT (7.5–11.5)</h6><div class="chart" id="ckChart"></div><div class="stat-grid" id="cornerStats" style="margin-top:8px"></div></div>
     </div>
     <div class="row r2" style="gap:10px">
-      <div class="card"><h6>🎯 Top 3 สกอร์ HT</h6><div class="row r3" id="htTopScores"></div></div>
-      <div class="card"><h6>🎯 Top 3 สกอร์จบเกม</h6><div class="row r3" id="topScores"></div></div>
+      <div class="card"><h6>🎯 Top 3 สกอร์ HT <span style="font-size:.65rem;color:var(--green);font-weight:800">(รวม 100%)</span></h6><div class="row r3" id="htTopScores"></div></div>
+      <div class="card"><h6>🎯 Top 3 สกอร์จบเกม <span style="font-size:.65rem;color:var(--green);font-weight:800">(รวม 100%)</span></h6><div class="row r3" id="topScores"></div></div>
     </div>
   </div>
   <div id="empty" class="card" style="text-align:center;padding:40px 20px">
@@ -166,6 +176,8 @@ input::placeholder{color:#8a7355;font-weight:500}
     <div style="color:var(--muted);margin-top:10px;font-weight:600">กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"</div>
   </div>
 </main>
+<div id="toast" class="toast"></div>
+
 <script>
 /* ==================== HELPERS ==================== */
 var $ = function(id){ return document.getElementById(id); };
@@ -174,45 +186,119 @@ function readStr(id, def){ def = def || ''; var el = $(id); if (!el) return def;
 function wT(id, v){ var el = $(id); if (el) el.textContent = v; }
 function showEl(id, s){ var el = $(id); if (el) el.classList.toggle('hidden', !s); }
 function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
-function fmt(v){ if (!isFinite(v)) return '-'; if (v < 0.001) return '0%'; if (v < 0.005) return '<0.5%'; if (v > 0.995) return '>99.5%'; return (v * 100).toFixed(0) + '%'; }
+
+function fmt(v){
+  if (!isFinite(v)) return '-';
+  if (v < 0.0005) return '0.0%';
+  if (v > 0.9995) return '100.0%';
+  return (v * 100).toFixed(1) + '%';
+}
+
+function toast(msg, type){
+  var el = $('toast');
+  if (!el) return;
+  el.className = 'toast show ' + (type || '');
+  el.textContent = msg;
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(function(){ el.className = 'toast ' + (type || ''); }, 3200);
+}
 
 var FACT = [1]; for (var i = 1; i <= 40; i++) FACT[i] = FACT[i-1] * i;
 function pois(l, k){ if (l <= 0) return k === 0 ? 1 : 0; return Math.exp(-l) * Math.pow(l, k) / FACT[k]; }
 function poissonCDF(l, k){ if (k < 0) return 0; var sum = 0, term = Math.exp(-l); for (var i = 0; i <= k; i++){ sum += term; term *= l / (i + 1); } return sum; }
 function overLineProb(lambda, current, line){ var need = Math.ceil(line) - current; if (need <= 0) return 1; return 1 - poissonCDF(lambda, need - 1); }
-function dixonColes(h, a, lH, lA, rho){ rho = clamp(rho, -0.3, 0.3); var t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(0.01, t); }
+function dixonColes(h, a, lH, lA, rho){ rho = clamp(rho, -0.3, 0.3); var t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(1e-6, t); }
 function buildGrid(xgH, xgA, rho, cap){ cap = cap || 14; var N = cap + 1, probs = new Float64Array(N * N); var tot = 0; for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){ var p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0){ var inv = 1 / tot; for (var i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs: probs, N: N }; }
-function shotsToXg(shots, sot){ return sot * 0.30 + Math.max(0, shots - sot) * 0.04; }
+function shotsToXg(shots, sot){ sot = Math.min(sot, shots); return sot * 0.30 + Math.max(0, shots - sot) * 0.04; }
 function calcConfidence(minute, tShots, tSot, hasL, isF){ var c = 25; c += Math.min(20, minute * 0.30); c += Math.min(25, tShots * 1.5); if (tShots > 0) c += Math.min(12, (tSot / tShots) * 18); if (hasL) c += 8; if (isF) c -= 15; if (minute > 70) c += 5; return Math.round(clamp(c, 20, 92)); }
 function leagueCornerRate(league){ var g = league ? league.data.goals : 2.70; return clamp(g * 4.2, 9, 15); }
 
+function normalizeTop3(scores){
+  if (!scores || scores.length === 0) return [];
+  var top = scores.slice(0, 3);
+  var sum = top.reduce(function(s, x){ return s + x.p; }, 0);
+  if (sum <= 0) return top.map(function(x){ return { h: x.h, a: x.a, p: 1/3, rawP: x.p }; });
+  return top.map(function(x){ return { h: x.h, a: x.a, p: x.p / sum, rawP: x.p }; });
+}
+
 /* ==================== GEMINI AI ==================== */
 var GM_KEY_STORAGE = 'jackai_gemini_api_key';
-var GM_MODEL = 'gemini-3.5-flash-lite'; // หรือ gemini-1.5-flash สำหรับ vision ที่ชัวร์กว่า
+var GM_MODEL = 'gemini-3.5-flash-lite'; // ✅ ค่าเดิมตามที่ขอ
 var GM_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GM_MODEL + ':generateContent';
+var GM_TIMEOUT_MS = 30000;
+var _memoryKey = '';
 
-var currentImageBase64 = null;
-var currentImageMime = null;
+function isLocalStorageAvailable(){
+  try {
+    var t = '__jackai_test__';
+    localStorage.setItem(t, '1');
+    localStorage.removeItem(t);
+    return true;
+  } catch (e){ return false; }
+}
+
+function saveGeminiKey(){
+  var el = $('gmApiKey');
+  var key = (el && el.value ? el.value.trim() : '');
+  if (!key){ toast('⚠️ กรุณาใส่ API Key ก่อนครับ', 'error'); console.warn('[JackAI] key ว่าง'); return; }
+
+  if (!/^(AIza|AQ\.)/.test(key)){
+    console.warn('[JackAI] รูปแบบ key ไม่ตรง (อาจยังใช้ได้):', key.slice(0, 8) + '...');
+  }
+
+  var saved = false;
+  if (isLocalStorageAvailable()){
+    try {
+      localStorage.setItem(GM_KEY_STORAGE, key);
+      var verify = localStorage.getItem(GM_KEY_STORAGE);
+      if (verify === key){ saved = true; console.log('[JackAI] ✅ บันทึก Key สำเร็จ (' + key.length + ' ตัวอักษร)'); }
+      else console.error('[JackAI] ❌ อ่านกลับไม่ตรง:', verify);
+    } catch (e){ console.error('[JackAI] ❌ setItem error:', e); }
+  } else {
+    console.warn('[JackAI] ⚠️ localStorage ใช้ไม่ได้ — เก็บใน memory');
+  }
+
+  if (!saved){
+    _memoryKey = key;
+    toast('⚠️ localStorage ถูกบล็อก — เก็บ Key ชั่วคราว (หายเมื่อ refresh)', 'error');
+  } else {
+    var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***';
+    toast('✅ บันทึก Key สำเร็จ (' + masked + ')', 'success');
+  }
+  updateGmKeyStatus();
+}
+
+function updateGmKeyStatus(){
+  var badge = $('gmKeyStatus');
+  if (!badge){ console.warn('[JackAI] ไม่พบ #gmKeyStatus'); return; }
+  var key = getGeminiKey();
+  if (key){
+    badge.className = 'gm-badge ok';
+    badge.textContent = '✅ พร้อมใช้';
+    badge.title = 'Key: ' + (key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***') + ' (' + key.length + ' ตัว)';
+  } else {
+    badge.className = 'gm-badge no';
+    badge.textContent = 'ยังไม่มี Key';
+    badge.title = 'ยังไม่ได้บันทึก API Key';
+  }
+}
+
+function getGeminiKey(){
+  try {
+    if (isLocalStorageAvailable()){
+      var k = (localStorage.getItem(GM_KEY_STORAGE) || '').trim();
+      if (k) return k;
+    }
+  } catch (e){ /* ignore */ }
+  return (_memoryKey || '').trim();
+}
 
 function loadGeminiKey(){
-  var key = localStorage.getItem(GM_KEY_STORAGE) || '';
+  var key = getGeminiKey();
   if ($('gmApiKey')) $('gmApiKey').value = key;
   updateGmKeyStatus();
+  if (!isLocalStorageAvailable()) console.warn('[JackAI] ⚠️ localStorage ถูกบล็อก');
 }
-function saveGeminiKey(){
-  var key = ($('gmApiKey') && $('gmApiKey').value ? $('gmApiKey').value.trim() : '');
-  if (!key){ alert('กรุณาใส่ API Key ก่อนครับ'); return; }
-  localStorage.setItem(GM_KEY_STORAGE, key);
-  updateGmKeyStatus();
-}
-function updateGmKeyStatus(){
-  var key = (localStorage.getItem(GM_KEY_STORAGE) || '').trim();
-  var badge = $('gmKeyStatus');
-  if (!badge) return;
-  if (key){ badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; }
-  else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; }
-}
-function getGeminiKey(){ return (localStorage.getItem(GM_KEY_STORAGE) || '').trim(); }
 
 function addGmMessage(text, role){
   var box = $('gmMessages');
@@ -225,19 +311,26 @@ function addGmMessage(text, role){
   return el;
 }
 
-/* ---------- จัดการรูปภาพ ---------- */
+function clearChat(){
+  var box = $('gmMessages');
+  if (!box) return;
+  if (!confirm('ล้างประวัติแชททั้งหมด?')) return;
+  box.innerHTML = '<div class="gm-msg system">ประวัติถูกล้างแล้ว · พร้อมถามใหม่</div>';
+  toast('ล้างประวัติแชทแล้ว', 'success');
+}
+
 function handleImageUpload(event){
   var file = event.target.files[0];
   if (!file) return;
+  if (file.size > 4 * 1024 * 1024){ toast('รูปใหญ่เกินไป (สูงสุด 4MB)', 'error'); return; }
   var reader = new FileReader();
   reader.onload = function(e){
     var dataUrl = e.target.result;
-    currentImageBase64 = dataUrl.split(',')[1]; // เอาเฉพาะส่วน Base64
+    currentImageBase64 = dataUrl.split(',')[1];
     currentImageMime = file.type;
-    
     $('gmImagePreview').src = dataUrl;
     $('gmImagePreview').style.display = 'block';
-    $('gmFileName').textContent = file.name;
+    $('gmFileName').textContent = file.name + ' (' + (file.size/1024).toFixed(0) + ' KB)';
     showEl('gmClearImgBtn', true);
   };
   reader.readAsDataURL(file);
@@ -252,104 +345,96 @@ function clearImage(){
   $('gmImageInput').value = '';
 }
 
-/* ---------- สร้าง Context ให้ AI ---------- */
+var currentImageBase64 = null;
+var currentImageMime = null;
+
 function buildMatchContext(){
   var d = window._matchData;
-  if (!d) return '';
+  if (!d) return '[ยังไม่ได้ประมวลผลคาดการณ์]\n';
   function P(v){ return (v * 100).toFixed(1) + '%'; }
-  var gFT = d.cH + d.cA;
-  var xgRem = d.xgH_rem + d.xgA_rem;
   var topFTScores = d.topScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ');
   var topHTScores = (d.fhTopScores && d.fhTopScores.length) ? d.fhTopScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ') : 'N/A';
-  
-  var contextStr = "[ข้อมูลสถิติจากระบบ]\n" +
-    "ทีมเหย้า: " + d.homeName + " | ทีมเยือน: " + d.awayName + "\n" +
-    "นาทีที่: " + d.minute + "' | สกอร์: " + d.cH + "-" + d.cA + "\n" +
-    "ยิง: " + d.hShots + "-" + d.aShots + " (เข้ากรอบ " + d.hSot + "-" + d.aSot + ")\n" +
-    "xG รวม: " + (d.xgH + d.xgA).toFixed(2) + "\n" +
-    "ผลคาดการณ์: เหย้าชนะ " + P(d.pH) + ", เสมอ " + P(d.pD) + ", เยือนชนะ " + P(d.pA) + "\n";
-    
-  return contextStr;
+  return '[ข้อมูลสถิติจากระบบ]\n' +
+    'ทีมเหย้า: ' + d.homeName + ' | ทีมเยือน: ' + d.awayName + '\n' +
+    'นาทีที่: ' + d.minute + "' | สกอร์: " + d.cH + '-' + d.cA + '\n' +
+    'ยิง: ' + d.hShots + '-' + d.aShots + ' (เข้ากรอบ ' + d.hSot + '-' + d.aSot + ')\n' +
+    'เตะมุม: ' + d.hCorners + '-' + d.aCorners + '\n' +
+    'xG รวม: ' + (d.xgH + d.xgA).toFixed(2) + '\n' +
+    'xG คงเหลือ (Remaining): ' + (d.xgH_rem + d.xgA_rem).toFixed(2) + ' (เหย้า ' + d.xgH_rem.toFixed(2) + ', เยือน ' + d.xgA_rem.toFixed(2) + ')\n' +
+    'ผลคาดการณ์: เหย้าชนะ ' + P(d.pH) + ', เสมอ ' + P(d.pD) + ', เยือนชนะ ' + P(d.pA) + '\n' +
+    'Top สกอร์จบเกม: ' + topFTScores + '\n' +
+    'Top สกอร์ HT: ' + topHTScores + '\n';
 }
 
 async function callGemini(userQuestion){
   var apiKey = getGeminiKey();
   if (!apiKey) throw new Error('NO_KEY');
-  
   var context = buildMatchContext();
-  
   var promptText = 'คุณคือผู้ช่วยวิเคราะห์ฟุตบอลมืออาชีพ พูดภาษาไทย ตอบกระชับ ตรงประเด็น\n' +
-    'ถ้ามีการแนบรูปภาพกราฟการแข่งขันมา ให้วิเคราะห์รูปภาพนั้นร่วมกับสถิติที่ให้ไปด้วย (เช่น ดูแนวโน้มการบุก ฝั่งไหนกดดันมากกว่ากัน)\n' +
+    'ถ้ามีการแนบรูปภาพกราฟการแข่งขันมา ให้วิเคราะห์รูปภาพนั้นร่วมกับสถิติที่ให้ไปด้วย\n' +
     'ถ้าถูกถามเกี่ยวกับการเดิมพัน ให้แสดงความเห็นเชิงวิเคราะห์ (ไม่ใช่การรับประกันผล) และเตือนเรื่องความเสี่ยงเสมอ\n' +
     'ตอบเป็นข้อๆ อ่านง่าย\n\n' + context + '\n\n[คำถาม]\n' + userQuestion;
 
-  // สร้าง parts สำหรับส่งให้ Gemini
   var parts = [{ text: promptText }];
-  
-  // ถ้ามีรูปภาพ ให้แนบ Base64 ไปด้วย
-  if (currentImageBase64 && currentImageMime) {
-    parts.push({
-      inlineData: {
-        mimeType: currentImageMime,
-        data: currentImageBase64
-      }
-    });
+  if (currentImageBase64 && currentImageMime){
+    parts.push({ inlineData: { mimeType: currentImageMime, data: currentImageBase64 } });
   }
 
-  var res = await fetch(GM_API_URL + '?key=' + encodeURIComponent(apiKey), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: parts }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
-    })
-  });
-  
-  if (!res.ok){
-    var errText = '';
-    try { var j = await res.json(); errText = j.error && j.error.message ? j.error.message : JSON.stringify(j); }
-    catch (e) { errText = 'HTTP ' + res.status; }
-    throw new Error('API_ERROR: ' + errText);
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function(){ controller.abort(); }, GM_TIMEOUT_MS);
+
+  try {
+    var res = await fetch(GM_API_URL + '?key=' + encodeURIComponent(apiKey), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: parts }],
+        generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+    if (!res.ok){
+      var errText = '';
+      try { var j = await res.json(); errText = j.error && j.error.message ? j.error.message : JSON.stringify(j); }
+      catch (e) { errText = 'HTTP ' + res.status; }
+      throw new Error('API_ERROR: ' + errText);
+    }
+    var data = await res.json();
+    var content = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+    if (!content) throw new Error('EMPTY_RESPONSE');
+    return content.trim();
+  } catch (e){
+    clearTimeout(timeoutId);
+    if (e.name === 'AbortError') throw new Error('TIMEOUT: หมดเวลา 30 วินาที');
+    throw e;
   }
-  var data = await res.json();
-  var content = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-  if (!content) throw new Error('EMPTY_RESPONSE');
-  return content.trim();
 }
 
 async function sendGemini(){
   var input = $('gmInput');
   var btn = $('gmSendBtn');
   var q = (input && input.value ? input.value : '').trim();
-  
-  // ถ้าไม่มีคำถามและไม่มีรูป ให้เด้งเตือน
-  if (!q && !currentImageBase64) { 
-    addGmMessage('⚠️ กรุณาพิมพ์คำถามหรือแนบรูปภาพก่อนครับ', 'error'); 
-    return; 
-  }
-  if (!getGeminiKey()){ 
-    addGmMessage('⚠️ กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); 
-    return; 
-  }
-  
-  // แสดงข้อความผู้ใช้
+  if (!q && !currentImageBase64){ toast('กรุณาพิมพ์คำถามหรือแนบรูปภาพก่อนครับ', 'error'); return; }
+  if (!getGeminiKey()){ toast('กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); return; }
+
   var userMsg = q || '(แนบรูปภาพ)';
   if (currentImageBase64) userMsg += ' [แนบรูปภาพ]';
   addGmMessage(userMsg, 'user');
-  
+
   input.value = '';
   btn.disabled = true;
   var typing = addGmMessage('⏳ Gemini กำลังวิเคราะห์...', 'system');
-  
+
   try {
     var answer = await callGemini(q || 'วิเคราะห์รูปภาพการแข่งขันนี้ให้หน่อย');
     typing.remove();
     addGmMessage(answer, 'ai');
-    clearImage(); // ล้างรูปหลังส่งเสร็จ
   } catch (e){
     typing.remove();
     if (e.message === 'NO_KEY') addGmMessage('⚠️ ไม่พบ API Key', 'error');
     else if (e.message.indexOf('API_ERROR') === 0) addGmMessage('❌ Gemini API Error: ' + e.message.replace('API_ERROR: ', '') + '\n\nตรวจสอบ API Key หรือโควตารายวัน', 'error');
+    else if (e.message.indexOf('TIMEOUT') === 0) addGmMessage('⏱️ หมดเวลา 30 วินาที — ลองถามใหม่หรือแนบรูปเล็กลง', 'error');
     else addGmMessage('❌ เกิดข้อผิดพลาด: ' + e.message, 'error');
   } finally {
     btn.disabled = false;
@@ -418,8 +503,8 @@ function findTeam(q){
 }
 function autoFillTeam(side){
   var nameInput = $(side + '_name'); var nameVal = nameInput && nameInput.value ? nameInput.value.trim() : '';
-  if (!nameVal){ alert('กรอกชื่อทีมก่อนครับ'); return; }
-  var t = findTeam(nameVal); if (!t){ alert('❌ ไม่พบ "' + nameVal + '"'); return; }
+  if (!nameVal){ toast('กรอกชื่อทีมก่อนครับ', 'error'); return; }
+  var t = findTeam(nameVal); if (!t){ toast('ไม่พบ "' + nameVal + '"', 'error'); return; }
   var d = t.data; nameInput.value = d.name;
   var leagueInput = $('leagueSearch');
   if (leagueInput && !leagueInput.value.trim() && d.league){ var lg = LEAGUES[d.league]; if (lg) leagueInput.value = (LEAGUE_DISPLAY[d.league] || lg.name) + ' (' + d.league + ')'; }
@@ -428,12 +513,41 @@ function autoFillTeam(side){
   else { if (!$('a_shots').value) $('a_shots').value = estShots; if (!$('a_sot').value) $('a_sot').value = estSot; if (!$('a_corners').value || $('a_corners').value === '0') $('a_corners').value = Math.round(d.corners / 2); }
   var fb = $(side + '_team_fb'); if (!fb){ fb = document.createElement('div'); fb.id = side + '_team_fb'; fb.style.cssText = 'font-size:.62rem;color:#047857;font-weight:700;margin-top:3px'; nameInput.parentNode.appendChild(fb); }
   fb.textContent = '✅ ' + d.name + ' · str ' + d.str + ' · xG ' + d.xgFor.toFixed(2);
+  toast('เติมข้อมูล ' + d.name + ' แล้ว', 'success');
 }
 function populateLeagues(){ var dl = $('leagueList'); if (!dl) return; dl.innerHTML = ''; for (var k in LEAGUES){ var opt = document.createElement('option'); opt.value = (LEAGUE_DISPLAY[k] || LEAGUES[k].name) + ' (' + k + ')'; dl.appendChild(opt); } }
 
-/* ==================== PREDICT ==================== */
+function validateInputs(){
+  var errors = [];
+  var minute = readInt('match_minute', 0);
+  if (minute > 120){ errors.push('นาทีต้องไม่เกิน 120'); $('match_minute').classList.add('invalid'); } else $('match_minute').classList.remove('invalid');
+
+  var hShots = readInt('h_shots', 0), aShots = readInt('a_shots', 0);
+  var hSotEl = $('h_sot'), aSotEl = $('a_sot');
+  var hSot = hSotEl.value ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
+  var aSot = aSotEl.value ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
+
+  if (hSot > hShots){ errors.push('เหย้า: เข้ากรอบ (' + hSot + ') ต้อง ≤ ยิง (' + hShots + ')'); hSotEl.classList.add('invalid'); } else hSotEl.classList.remove('invalid');
+  if (aSot > aShots){ errors.push('เยือน: เข้ากรอบ (' + aSot + ') ต้อง ≤ ยิง (' + aShots + ')'); aSotEl.classList.add('invalid'); } else aSotEl.classList.remove('invalid');
+
+  var htStoppage = readInt('ht_stoppage', 0);
+  if (htStoppage > 15){ errors.push('ทดเวลา HT ต้อง ≤ 15'); $('ht_stoppage').classList.add('invalid'); } else $('ht_stoppage').classList.remove('invalid');
+
+  var ftStoppage = readInt('ft_stoppage', 0);
+  if (ftStoppage > 20){ errors.push('ทดเวลา FT ต้อง ≤ 20'); $('ft_stoppage').classList.add('invalid'); } else $('ft_stoppage').classList.remove('invalid');
+
+  var rH = readInt('red_home', 0), rA = readInt('red_away', 0);
+  if (rH > 5){ errors.push('ใบแดงเหย้า ≤ 5'); $('red_home').classList.add('invalid'); } else $('red_home').classList.remove('invalid');
+  if (rA > 5){ errors.push('ใบแดงเยือน ≤ 5'); $('red_away').classList.add('invalid'); } else $('red_away').classList.remove('invalid');
+
+  if (errors.length > 0){ toast('⚠️ ' + errors.join(' · '), 'error'); return false; }
+  return true;
+}
+
 function predict(){
   try {
+    if (!validateInputs()) return;
+
     var homeName = readStr('home_name', 'ทีมเหย้า');
     var awayName = readStr('away_name', 'ทีมเยือน');
     var minute = clamp(readInt('match_minute', 0), 0, 120);
@@ -445,6 +559,8 @@ function predict(){
     var aSotIn = $('a_sot').value;
     var hSot = hSotIn ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
     var aSot = aSotIn ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
+    hSot = Math.min(hSot, hShots);
+    aSot = Math.min(aSot, aShots);
     var hCorners = readInt('h_corners', 0);
     var aCorners = readInt('a_corners', 0);
     var htStoppage = clamp(readInt('ht_stoppage', 0), 0, 15);
@@ -499,7 +615,7 @@ function predict(){
     var probs = grid.probs;
 
     var pH = 0, pD = 0, pA = 0, pNextH = 0, pNextA = 0;
-    var scores = [], fhScores = [];
+    var scores = [];
     for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){
       var p = probs[h * N + a];
       var finalH = cH + h, finalA = cA + a;
@@ -514,7 +630,7 @@ function predict(){
     var pNA = totalNext > 0 ? pNextA / totalNext : 0;
     var pNN = Math.max(0, 1 - totalNext);
     scores.sort(function(x, y){ return y.p - x.p; });
-    var topScores = scores.slice(0, 3);
+    var topScores = normalizeTop3(scores.slice(0, 3));
 
     var fhH = 0, fhD = 0, fhA = 0, fhTopScores = [], fhBtts = 0, xhXgH = 0, xhXgA = 0;
     if (!htIsOver){
@@ -523,6 +639,7 @@ function predict(){
       xhXgA = xgA_full * fhRatio * (rem1H / 45) * timeDecayFactor;
       var fhGrid = buildGrid(xhXgH, xhXgA, rho, 10);
       var fhN = fhGrid.N, fhP = fhGrid.probs;
+      var fhScores = [];
       for (var h2 = 0; h2 < fhN; h2++) for (var a2 = 0; a2 < fhN; a2++){
         var p2 = fhP[h2 * fhN + a2];
         var fH = cH + h2, fA = cA + a2;
@@ -533,7 +650,7 @@ function predict(){
       var t = fhH + fhD + fhA;
       fhH /= t; fhD /= t; fhA /= t;
       fhScores.sort(function(x, y){ return y.p - x.p; });
-      fhTopScores = fhScores.slice(0, 3);
+      fhTopScores = normalizeTop3(fhScores.slice(0, 3));
     }
 
     var cornerRate = leagueCornerRate(league);
@@ -543,12 +660,18 @@ function predict(){
     var cornerVar = Math.max(0.5, remCorners);
     function cornerOver(line){ if (line <= currentCorners) return 1; return 1 - poissonCDF(cornerVar, Math.ceil(line) - currentCorners - 1); }
     var ftCorners = { expected: ftCornersExpected, remExpected: remCorners, o85: cornerOver(8.5), o95: cornerOver(9.5), o105: cornerOver(10.5), o115: cornerOver(11.5) };
-    var htCornerRate = cornerRate * (league ? league.data.fh : 0.45);
-    var htCornersExpected = currentCorners + (htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
-    var htCornerVar = Math.max(0.5, htIsOver ? 0 : htCornerRate * (rem1H / 45) * timeDecayFactor);
-    function htCornerOver(line){ if (line <= currentCorners) return 1; return 1 - poissonCDF(htCornerVar, Math.ceil(line) - currentCorners - 1); }
 
-    var gFT = cH + cA;
+    var htCurrentCorners = currentCorners;
+    var htCornerRate = cornerRate * (league ? league.data.fh : 0.45);
+    var htCornerRemRatio = htIsOver ? 0 : (rem1H / Math.max(1, htEnd));
+    var htCornersExpected = htCurrentCorners + (htIsOver ? 0 : htCornerRate * htCornerRemRatio);
+    var htCornerVar = Math.max(0.5, htIsOver ? 0 : htCornerRate * htCornerRemRatio);
+    function htCornerOver(line){
+      if (htIsOver) return currentCorners > line ? 1 : 0;
+      if (line <= htCurrentCorners) return 1;
+      return 1 - poissonCDF(htCornerVar, Math.ceil(line) - htCurrentCorners - 1);
+    }
+
     var data = {
       homeName: homeName, awayName: awayName, minute: minute, cH: cH, cA: cA,
       hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
@@ -580,36 +703,25 @@ function predict(){
     wT('fhHome', fmt(fhH)); wT('fhDraw', fmt(fhD)); wT('fhAway', fmt(fhA));
     wT('ngHome', fmt(pNH)); wT('ngNone', fmt(pNN)); wT('ngAway', fmt(pNA));
 
+    var gFT = cH + cA;
     var fhGrid2 = !htIsOver ? buildGrid(xhXgH, xhXgA, rho, 14) : null;
     var fhN2 = fhGrid2 ? fhGrid2.N : 1;
     var fhP2 = fhGrid2 ? fhGrid2.probs : new Float64Array(1);
-    
     var fhLines = [0.5, 1.5, 2.5, 3.5].map(function(line){
-      if (htIsOver) return { line: line, p: overLineProb(0, gFT, line) };
-      
+      if (htIsOver) return { line: line, p: gFT > line ? 1 : 0 };
       var overP = 0;
-      for (var hh = 0; hh < fhN2; hh++) {
-        for (var aa = 0; aa < fhN2; aa++) {
-          var total = cH + hh + cA + aa;
-          if (total > line) overP += fhP2[hh * fhN2 + aa];
-        }
+      for (var hh = 0; hh < fhN2; hh++) for (var aa = 0; aa < fhN2; aa++){
+        var total = cH + hh + cA + aa;
+        if (total > line) overP += fhP2[hh * fhN2 + aa];
       }
-      
-      var totalXg = xhXgH + xhXgA;
-      if (line === 0.5 && totalXg > 0.7 && overP < 0.5) {
-        overP = 0.51 + (totalXg - 0.7) * 0.2;
-      }
-      
       return { line: line, p: clamp(overP, 0, 1) };
     });
     renderOverChart('fhChart', fhLines, ['green','blue','purple','pink']);
 
     var ftLines = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5].map(function(line){
       var overP = 0;
-      for (var hh = 0; hh < N; hh++) {
-        for (var aa = 0; aa < N; aa++) {
-          if (cH + hh + cA + aa > line) overP += probs[hh * N + aa];
-        }
+      for (var hh2 = 0; hh2 < N; hh2++) for (var aa2 = 0; aa2 < N; aa2++){
+        if (cH + hh2 + cA + aa2 > line) overP += probs[hh2 * N + aa2];
       }
       return { line: line, p: clamp(overP, 0, 1) };
     });
@@ -632,18 +744,18 @@ function predict(){
         htBox.innerHTML = '<div class="ht-score-box" style="grid-column:1/-1"><div class="s">-</div><div class="p">ไม่มีข้อมูล HT</div></div>';
       } else {
         htBox.innerHTML = fhTopScores.map(function(s){
-          return '<div class="ht-score-box"><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
+          return '<div class="ht-score-box"><span class="badge-total">' + fmt(s.p) + '</span><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
         }).join('');
       }
     }
 
     $('topScores').innerHTML = topScores.map(function(s){
-      return '<div class="score-box"><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
+      return '<div class="score-box normalized" style="position:relative"><span class="badge-total">' + fmt(s.p) + '</span><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
     }).join('');
 
   } catch (err){
     console.error('predict error:', err);
-    alert('❌ เกิดข้อผิดพลาดในการคำนวณ:\n' + (err && err.message ? err.message : err));
+    toast('❌ เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : err), 'error');
   }
 }
 
@@ -652,22 +764,24 @@ function renderOverChart(elId, lines, colors){
   if (!el) return;
   var maxP = Math.max.apply(null, lines.map(function(l){ return l.p; }).concat([0.01]));
   el.innerHTML = lines.map(function(l, i){
-    var h = Math.max(4, (l.p / Math.max(maxP, 0.5)) * 100);
+    var h = Math.max(4, (l.p / maxP) * 100);
     return '<div class="bar-wrap"><div class="bar ' + (colors[i] || '') + '" style="height:' + h + '%"><span class="pct">' + fmt(l.p) + '</span></div><div class="lbl">Over ' + l.line + '</div></div>';
   }).join('');
 }
 
 function resetInputs(){
-  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot'].forEach(function(id){ if ($(id)) $(id).value = ''; });
+  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot'].forEach(function(id){ if ($(id)){ $(id).value = ''; $(id).classList.remove('invalid'); } });
   ['match_minute','current_home_score','current_away_score','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ if ($(id)) $(id).value = '0'; });
   showEl('results', false); showEl('empty', true); window._matchData = null;
-  clearImage(); // ล้างรูปภาพเมื่อ Reset
+  clearImage();
+  toast('รีเซ็ตข้อมูลแล้ว', 'success');
 }
 
 try {
   populateLeagues();
   loadGeminiKey();
-  console.log('JackAI v17.5 initialized · Vision Support enabled · Model: ' + GM_MODEL);
+  console.log('JackAI v17.7 initialized · Model: ' + GM_MODEL + ' · Timeout: ' + (GM_TIMEOUT_MS/1000) + 's');
+  console.log('localStorage available:', isLocalStorageAvailable());
 } catch (e){
   console.error('init error:', e);
 }
