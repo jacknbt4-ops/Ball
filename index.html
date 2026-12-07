@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v17.8 — Vision + Americas</title>
+<title>JackAI Scanner v18.1 — Vision + Americas + Groq</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -65,7 +65,7 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
 .score-box.normalized{background:#ecfdf5;border-color:#10b981}
 .score-box.normalized .badge-total{position:absolute;top:-8px;right:6px;background:#10b981;color:#fff;font-size:.55rem;padding:1px 6px;border-radius:8px;font-weight:900}
 .gm-card{background:linear-gradient(145deg,#eef2ff 0%,#f0fdf4 100%);border:3px solid #4285f4 !important;position:relative}
-.gm-card::before{content:'✨ Gemini AI Vision';position:absolute;top:-10px;right:14px;background:#4285f4;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.gm-card::before{content:'✨ AI Assistant';position:absolute;top:-10px;right:14px;background:#4285f4;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
 .gm-messages{max-height:420px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:160px;border:2px solid #c9b79c}
 .gm-msg{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-size:.8rem;line-height:1.55;max-width:92%;word-wrap:break-word;font-weight:600;white-space:pre-wrap}
 .gm-msg.user{background:#4285f4;color:#fff;margin-left:auto;border-bottom-right-radius:3px}
@@ -93,10 +93,16 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
 .toast.show{transform:translateY(0)}
 .toast.error{background:#b91c1c}
 .toast.success{background:#047857}
+.provider-tabs{display:flex;gap:6px;margin-bottom:8px}
+.provider-tab{flex:1;padding:7px;text-align:center;border:2px solid var(--line);border-radius:8px;cursor:pointer;font-size:.76rem;font-weight:900;background:#fff;transition:all .15s;user-select:none}
+.provider-tab.active[data-provider="gemini"]{background:#4285f4;color:#fff;border-color:#4285f4}
+.provider-tab.active[data-provider="groq"]{background:#f55036;color:#fff;border-color:#f55036}
+.provider-panel{display:none}
+.provider-panel.active{display:block}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.8 · Americas</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v18.1 · Americas · Groq</span></div></nav>
 <main>
   <div>
     <div class="card">
@@ -128,30 +134,52 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
     </div>
 
     <div class="card gm-card">
-      <h6>✨ ถาม Gemini AI (กรอก Key ด้วยตัวเอง)</h6>
-      <div class="gm-key-row">
-        <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza... หรือ AQ.Ab8...)">
-        <button onclick="saveGeminiKey()">บันทึก Key</button>
-        <button onclick="clearChat()" class="danger" title="ล้างประวัติแชท">🗑️ Clear Chat</button>
-        <span id="gmKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
+      <h6>✨ ถาม AI (เลือกค่าย + กรอก Key เอง)</h6>
+
+      <div class="provider-tabs">
+        <div class="provider-tab active" data-provider="gemini" onclick="switchProvider('gemini')">✨ Gemini (Google)</div>
+        <div class="provider-tab" data-provider="groq" onclick="switchProvider('groq')">⚡ Groq (Llama-3)</div>
       </div>
+
+      <div class="provider-panel active" id="panel-gemini">
+        <div class="gm-key-row">
+          <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza... หรือ AQ.Ab8...)">
+          <button onclick="saveGeminiKey()">บันทึก Key</button>
+          <span id="gmKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
+        </div>
+        <div class="hint">🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · รองรับ Gemini vision (แนบรูปได้)</div>
+      </div>
+
+      <div class="provider-panel" id="panel-groq">
+        <div class="gm-key-row">
+          <input id="grApiKey" type="password" placeholder="ใส่ Groq API Key (gsk_...)">
+          <button onclick="saveGroqKey()">บันทึก Key</button>
+          <span id="grKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
+        </div>
+        <div class="hint">🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · Groq ไม่รองรับการแนบรูปภาพ</div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:6px">
+        <button onclick="clearChat()" class="danger" style="padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:800;cursor:pointer;font-size:.72rem" title="ล้างประวัติแชท">🗑️ Clear Chat</button>
+      </div>
+
       <div id="gmMessages" class="gm-messages">
-        <div class="gm-msg system">ใส่ API Key ก่อน → กดประมวลผลคาดการณ์ → ถาม Gemini ได้เลย<br>(สามารถแนบรูปภาพกราฟการแข่งขันเพื่อให้ AI วิเคราะห์เพิ่มได้)</div>
+        <div class="gm-msg system">เลือกค่าย AI ด้านบน · ใส่ API Key · กดประมวลผลคาดการณ์ · แล้วถามได้เลย<br>(Gemini สามารถแนบรูปภาพกราฟการแข่งขันเพื่อให้ AI วิเคราะห์เพิ่มได้)</div>
       </div>
-      
+
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <input type="file" id="gmImageInput" accept="image/*" onchange="handleImageUpload(event)" style="display:none">
-        <button class="gm-upload-btn" onclick="document.getElementById('gmImageInput').click()">📷 แนบรูปภาพ</button>
+        <button class="gm-upload-btn" id="uploadBtn" onclick="document.getElementById('gmImageInput').click()">📷 แนบรูปภาพ</button>
         <span id="gmFileName" style="font-size:.7rem;color:var(--muted)"></span>
         <button id="gmClearImgBtn" onclick="clearImage()" class="hidden" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:4px 8px;cursor:pointer;font-size:.7rem">ลบรูป</button>
       </div>
       <img id="gmImagePreview" class="gm-image-preview">
 
       <div class="gm-input-row">
-        <input type="text" id="gmInput" placeholder="ถาม Gemini หรือแนบรูปกราฟให้วิเคราะห์..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGemini()}">
-        <button id="gmSendBtn" onclick="sendGemini()">ส่ง ➤</button>
+        <input type="text" id="gmInput" placeholder="ถาม AI หรือแนบรูปกราฟให้วิเคราะห์..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI()}">
+        <button id="gmSendBtn" onclick="sendAI()">ส่ง ➤</button>
       </div>
-      <div class="hint">🔐 Key จะถูกเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น (ไม่หลุดไปที่อื่น) · ⏱️ Timeout 30 วิ</div>
+      <div class="hint" id="aiHint">🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น (ไม่หลุดไปที่อื่น) · ⏱️ Timeout 30 วิ</div>
     </div>
 
     <div class="row r2" style="gap:10px">
@@ -221,49 +249,113 @@ function normalizeTop3(scores){
   return top.map(function(x){ return { h: x.h, a: x.a, p: x.p / sum, rawP: x.p }; });
 }
 
-/* ==================== GEMINI AI ==================== */
+/* ==================== AI PROVIDERS ==================== */
 var GM_KEY_STORAGE = 'jackai_gemini_api_key';
-var GM_MODEL = 'gemini-3.5-flash-lite';
+var GR_KEY_STORAGE = 'jackai_groq_api_key';
+var PROVIDER_STORAGE = 'jackai_ai_provider';
+
+// ใช้โมเดลใหม่ที่ Groq รองรับ (llama-3.3 ถูกยกเลิกไปแล้ว)
+var GM_MODEL = 'gemini-2.0-flash'; 
 var GM_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GM_MODEL + ':generateContent';
+var GR_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+var GR_MODEL = 'openai/gpt-oss-120b'; 
+
 var GM_TIMEOUT_MS = 30000;
-var _memoryKey = '';
+var GR_TIMEOUT_MS = 30000;
+var _memoryKey = { gemini: '', groq: '' };
+var currentProvider = 'gemini'; // ประกาศตัวแปรให้เรียบร้อย
 
 function isLocalStorageAvailable(){
   try { var t = '__jackai_test__'; localStorage.setItem(t, '1'); localStorage.removeItem(t); return true; }
   catch (e){ return false; }
 }
 
+/* ---- Provider switch ---- */
+function switchProvider(p){
+  currentProvider = p;
+  document.querySelectorAll('.provider-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.provider === p); });
+  document.querySelectorAll('.provider-panel').forEach(function(panel){ panel.classList.toggle('active', panel.id === 'panel-' + p); });
+  if (isLocalStorageAvailable()){ try { localStorage.setItem(PROVIDER_STORAGE, p); } catch (e){} }
+  var upBtn = $('uploadBtn');
+  if (upBtn) upBtn.style.display = (p === 'groq') ? 'none' : '';
+  if (p === 'groq'){ clearImage(); }
+  updateAiHint();
+  updateGmKeyStatus();
+  updateGrKeyStatus();
+}
+
+function updateAiHint(){
+  var hint = $('aiHint');
+  if (!hint) return;
+  hint.textContent = (currentProvider === 'gemini')
+    ? '🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · Gemini vision (แนบรูปได้) · ⏱️ Timeout 30 วิ'
+    : '🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · Groq ไม่รองรับรูปภาพ · ⏱️ Timeout 30 วิ';
+}
+
+/* ---- Gemini key ---- */
 function saveGeminiKey(){
   var el = $('gmApiKey');
   var key = (el && el.value ? el.value.trim() : '');
-  if (!key){ toast('⚠️ กรุณาใส่ API Key ก่อนครับ', 'error'); console.warn('[JackAI] key ว่าง'); return; }
-  if (!/^(AIza|AQ\.)/.test(key)) console.warn('[JackAI] รูปแบบ key ไม่ตรง (อาจยังใช้ได้):', key.slice(0, 8) + '...');
+  if (!key){ toast('⚠️ กรุณาใส่ Gemini API Key ก่อนครับ', 'error'); return; }
+  if (!/^(AIza|AQ\.)/.test(key)) console.warn('[JackAI] รูปแบบ Gemini key ไม่ตรง (อาจยังใช้ได้):', key.slice(0, 8) + '...');
   var saved = false;
   if (isLocalStorageAvailable()){
-    try {
-      localStorage.setItem(GM_KEY_STORAGE, key);
-      var verify = localStorage.getItem(GM_KEY_STORAGE);
-      if (verify === key){ saved = true; console.log('[JackAI] ✅ บันทึก Key สำเร็จ (' + key.length + ' ตัวอักษร)'); }
-      else console.error('[JackAI] ❌ อ่านกลับไม่ตรง:', verify);
-    } catch (e){ console.error('[JackAI] ❌ setItem error:', e); }
-  } else console.warn('[JackAI] ⚠️ localStorage ใช้ไม่ได้ — เก็บใน memory');
-  if (!saved){ _memoryKey = key; toast('⚠️ localStorage ถูกบล็อก — เก็บ Key ชั่วคราว (หายเมื่อ refresh)', 'error'); }
-  else { var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***'; toast('✅ บันทึก Key สำเร็จ (' + masked + ')', 'success'); }
+    try { localStorage.setItem(GM_KEY_STORAGE, key); if (localStorage.getItem(GM_KEY_STORAGE) === key) saved = true; } catch (e){}
+  }
+  if (!saved){ _memoryKey.gemini = key; toast('⚠️ localStorage ถูกบล็อก — เก็บ Gemini Key ชั่วคราว', 'error'); }
+  else { var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***'; toast('✅ บันทึก Gemini Key สำเร็จ (' + masked + ')', 'success'); }
   updateGmKeyStatus();
 }
 function updateGmKeyStatus(){
   var badge = $('gmKeyStatus');
   if (!badge) return;
   var key = getGeminiKey();
-  if (key){ badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; badge.title = 'Key: ' + (key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***') + ' (' + key.length + ' ตัว)'; }
-  else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; badge.title = 'ยังไม่ได้บันทึก API Key'; }
+  if (key){ badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; badge.title = 'Gemini Key: ' + (key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***') + ' (' + key.length + ' ตัว)'; }
+  else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; badge.title = 'ยังไม่ได้บันทึก Gemini API Key'; }
 }
 function getGeminiKey(){
   try { if (isLocalStorageAvailable()){ var k = (localStorage.getItem(GM_KEY_STORAGE) || '').trim(); if (k) return k; } } catch (e){}
-  return (_memoryKey || '').trim();
+  return (_memoryKey.gemini || '').trim();
 }
-function loadGeminiKey(){ var key = getGeminiKey(); if ($('gmApiKey')) $('gmApiKey').value = key; updateGmKeyStatus(); if (!isLocalStorageAvailable()) console.warn('[JackAI] ⚠️ localStorage ถูกบล็อก'); }
 
+/* ---- Groq key ---- */
+function saveGroqKey(){
+  var el = $('grApiKey');
+  var key = (el && el.value ? el.value.trim() : '');
+  if (!key){ toast('⚠️ กรุณาใส่ Groq API Key ก่อนครับ', 'error'); return; }
+  if (!/^gsk_/.test(key)) console.warn('[JackAI] รูปแบบ Groq key อาจไม่ถูกต้อง:', key.slice(0, 8) + '...');
+  var saved = false;
+  if (isLocalStorageAvailable()){
+    try { localStorage.setItem(GR_KEY_STORAGE, key); if (localStorage.getItem(GR_KEY_STORAGE) === key) saved = true; } catch (e){}
+  }
+  if (!saved){ _memoryKey.groq = key; toast('⚠️ localStorage ถูกบล็อก — เก็บ Groq Key ชั่วคราว', 'error'); }
+  else { var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***'; toast('✅ บันทึก Groq Key สำเร็จ (' + masked + ')', 'success'); }
+  updateGrKeyStatus();
+}
+function updateGrKeyStatus(){
+  var badge = $('grKeyStatus');
+  if (!badge) return;
+  var key = getGroqKey();
+  if (key){ badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; badge.title = 'Groq Key: ' + (key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***') + ' (' + key.length + ' ตัว)'; }
+  else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; badge.title = 'ยังไม่ได้บันทึก Groq API Key'; }
+}
+function getGroqKey(){
+  try { if (isLocalStorageAvailable()){ var k = (localStorage.getItem(GR_KEY_STORAGE) || '').trim(); if (k) return k; } } catch (e){}
+  return (_memoryKey.groq || '').trim();
+}
+
+function loadProviderAndKeys(){
+  try {
+    if (isLocalStorageAvailable()){ var p = localStorage.getItem(PROVIDER_STORAGE); if (p === 'gemini' || p === 'groq') currentProvider = p; }
+  } catch (e){}
+  var gk = getGeminiKey(); if ($('gmApiKey')) $('gmApiKey').value = gk;
+  var dk = getGroqKey(); if ($('grApiKey')) $('grApiKey').value = dk;
+  switchProvider(currentProvider);
+  updateGmKeyStatus();
+  updateGrKeyStatus();
+}
+
+/* ---- Chat UI ---- */
 function addGmMessage(text, role){
   var box = $('gmMessages'); if (!box) return;
   var el = document.createElement('div'); el.className = 'gm-msg ' + role; el.textContent = text;
@@ -280,6 +372,7 @@ var currentImageBase64 = null;
 var currentImageMime = null;
 
 function handleImageUpload(event){
+  if (currentProvider !== 'gemini'){ toast('⚠️ Groq ไม่รองรับการแนบรูปภาพ', 'error'); event.target.value = ''; return; }
   var file = event.target.files[0]; if (!file) return;
   if (file.size > 4 * 1024 * 1024){ toast('รูปใหญ่เกินไป (สูงสุด 4MB)', 'error'); return; }
   var reader = new FileReader();
@@ -318,6 +411,7 @@ function buildMatchContext(){
     'Top สกอร์ HT: ' + topHTScores + '\n';
 }
 
+/* ---- Gemini API ---- */
 async function callGemini(userQuestion){
   var apiKey = getGeminiKey();
   if (!apiKey) throw new Error('NO_KEY');
@@ -354,23 +448,70 @@ async function callGemini(userQuestion){
   }
 }
 
-async function sendGemini(){
+/* ---- Groq API ---- */
+async function callGroq(userQuestion){
+  var apiKey = getGroqKey();
+  if (!apiKey) throw new Error('NO_KEY');
+  var context = buildMatchContext();
+  var systemPrompt = 'คุณคือผู้ช่วยวิเคราะห์ฟุตบอลมืออาชีพ พูดภาษาไทย ตอบกระชับ ตรงประเด็น\n' +
+    'ถ้าถูกถามเกี่ยวกับการเดิมพัน ให้แสดงความเห็นเชิงวิเคราะห์ (ไม่ใช่การรับประกันผล) และเตือนเรื่องความเสี่ยงเสมอ\n' +
+    'ตอบเป็นข้อๆ อ่านง่าย';
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function(){ controller.abort(); }, GR_TIMEOUT_MS);
+  try {
+    var res = await fetch(GR_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({
+        model: GR_MODEL,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: context + '\n\n[คำถาม]\n' + userQuestion }
+        ],
+        temperature: 0.7,
+        max_tokens: 1200,
+        stream: false
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+    if (!res.ok){
+      var errText = '';
+      try { var j = await res.json(); errText = j.error && j.error.message ? j.error.message : JSON.stringify(j); }
+      catch (e) { errText = 'HTTP ' + res.status; }
+      throw new Error('API_ERROR: ' + errText);
+    }
+    var data = await res.json();
+    var content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!content) throw new Error('EMPTY_RESPONSE');
+    return content.trim();
+  } catch (e){
+    clearTimeout(timeoutId);
+    if (e.name === 'AbortError') throw new Error('TIMEOUT: หมดเวลา 30 วินาที');
+    throw e;
+  }
+}
+
+async function sendAI(){
   var input = $('gmInput'); var btn = $('gmSendBtn');
   var q = (input && input.value ? input.value : '').trim();
   if (!q && !currentImageBase64){ toast('กรุณาพิมพ์คำถามหรือแนบรูปภาพก่อนครับ', 'error'); return; }
-  if (!getGeminiKey()){ toast('กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); return; }
+  if (currentProvider === 'gemini' && !getGeminiKey()){ toast('กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); return; }
+  if (currentProvider === 'groq' && !getGroqKey()){ toast('กรุณาใส่และบันทึก Groq API Key ก่อนครับ', 'error'); return; }
   var userMsg = q || '(แนบรูปภาพ)';
-  if (currentImageBase64) userMsg += ' [แนบรูปภาพ]';
+  if (currentImageBase64 && currentProvider === 'gemini') userMsg += ' [แนบรูปภาพ]';
   addGmMessage(userMsg, 'user');
   input.value = ''; btn.disabled = true;
-  var typing = addGmMessage('⏳ Gemini กำลังวิเคราะห์...', 'system');
+  var typing = addGmMessage((currentProvider === 'gemini' ? '⏳ Gemini' : '⚡ Groq') + ' กำลังวิเคราะห์...', 'system');
   try {
-    var answer = await callGemini(q || 'วิเคราะห์รูปภาพการแข่งขันนี้ให้หน่อย');
+    var answer = (currentProvider === 'gemini')
+      ? await callGemini(q || 'วิเคราะห์รูปภาพการแข่งขันนี้ให้หน่อย')
+      : await callGroq(q || 'วิเคราะห์การแข่งขันนี้ให้หน่อย');
     typing.remove(); addGmMessage(answer, 'ai');
   } catch (e){
     typing.remove();
     if (e.message === 'NO_KEY') addGmMessage('⚠️ ไม่พบ API Key', 'error');
-    else if (e.message.indexOf('API_ERROR') === 0) addGmMessage('❌ Gemini API Error: ' + e.message.replace('API_ERROR: ', '') + '\n\nตรวจสอบ API Key หรือโควตารายวัน', 'error');
+    else if (e.message.indexOf('API_ERROR') === 0) addGmMessage('❌ API Error: ' + e.message.replace('API_ERROR: ', '') + '\n\nตรวจสอบ API Key หรือโควตา', 'error');
     else if (e.message.indexOf('TIMEOUT') === 0) addGmMessage('⏱️ หมดเวลา 30 วินาที — ลองถามใหม่หรือแนบรูปเล็กลง', 'error');
     else addGmMessage('❌ เกิดข้อผิดพลาด: ' + e.message, 'error');
   } finally { btn.disabled = false; }
@@ -765,8 +906,8 @@ function resetInputs(){
 
 try {
   populateLeagues();
-  loadGeminiKey();
-  console.log('JackAI v17.8 initialized · Model: ' + GM_MODEL + ' · Leagues: ' + Object.keys(LEAGUES).length + ' · Teams: ' + Object.keys(TEAMS).length);
+  loadProviderAndKeys();
+  console.log('JackAI v18.1 initialized · Providers: Gemini + Groq · Leagues: ' + Object.keys(LEAGUES).length + ' · Teams: ' + Object.keys(TEAMS).length);
 } catch (e){ console.error('init error:', e); }
 </script>
 </body>
