@@ -526,6 +526,14 @@ var LEAGUE_ROWS = [
   ['premier league',3.24,'-0.10',0.46,0.55,'พรีเมียร์ลีก,พรีเมียร์,อังกฤษ,english premier,england,epl,premier'],
   ['championship',2.68,'',0.45,0.53,'แชมเปี้ยนชิพ,เดอะแชมเปี้ยนชิพ'],
   ['la liga',2.58,'-0.12',0.44,0.55,'ลาลีกา,สเปน,สเปนลีกา,ลาลีก้าสเปน'],
+  ['la liga 2',2.42,'',0.45,0.53,'ลาลีกาทู,ลาลีกา 2,สเปนเซกุนดา,segunda division,สเปนลีกรอง,ลาลีก้าสอง'],
+  ['la liga femenina',3.10,'-0.08',0.46,0.55,'ลาลีกาหญิง,สเปนหญิง,liga f,พรีเมราดิวิซิออนเฟเมนินา'],
+  ['copa del rey',2.75,'-0.10',0.44,0.53,'โคปาเดลเรย์,ถ้วยสเปน,สเปนคัพ,copa del rey'],
+  ['copa de la reina',2.85,'',0.45,0.54,'โคปาเดอลาเรย์นา,ถ้วยสเปนหญิง,สเปนหญิงคัพ'],
+  ['supercopa de espana',2.80,'',0.45,0.54,'ซูเปอร์โคปาสเปน,สเปนซูเปอร์คัพ,supercopa'],
+  ['primera federacion',2.35,'',0.45,0.52,'ปริเมราฟедераซิออน,สเปนลีกระดับสาม,primera federacion'],
+  ['segunda federacion',2.30,'',0.45,0.52,'เซกุนดาฟедераซิออน,สเปนลีกระดับสี่'],
+  ['tercera federacion',2.25,'',0.45,0.52,'เตร์เซราฟедераซิออน,สเปนลีกระดับห้า'],
   ['bundesliga',3.42,'-0.08',0.47,0.56,'บุนเดสลีกา,เยอรมัน,เยอรมนี'],
   ['serie a',2.62,'-0.13',0.44,0.53,'เซเรียอา,อิตาลี'],
   ['ligue 1',2.70,'-0.11',0.44,0.54,'ลีกเอิง,ฝรั่งเศส,ลีกเอิงฝรั่งเศส'],
@@ -738,7 +746,6 @@ var LEAGUE_ROWS = [
 (function ensure200Leagues() {
   var target = 200;
   if (LEAGUE_ROWS.length >= target) return;
-  // ถ้าขาด ให้เพิ่มลีกจำลองแบบไม่ซ้ำ
   var idx = 1;
   while (LEAGUE_ROWS.length < target) {
     var name = 'additional league ' + idx;
@@ -786,6 +793,10 @@ var LEAGUE_DISPLAY = {
   'premier league':'พรีเมียร์ลีก อังกฤษ (EPL)','thai league':'ไทยลีก','la liga':'ลาลีกา','bundesliga':'บุนเดสลีกา',
   'serie a':'เซเรียอา','ligue 1':'ลีกเอิง','eredivisie':'ฮอลแลนด์','j1 league':'เจลีก','k league 1':'เคลีก',
   'champions league':'แชมเปี้ยนส์ลีก','saudi pro league':'ซาอุดี โปร ลีก',
+  'la liga 2':'ลาลีกา 2 (สเปน เซกุนดา)','la liga femenina':'ลาลีกา เฟเมนินา (สเปนหญิง)',
+  'copa del rey':'โคปา เดล เรย์ (ถ้วยสเปน)','copa de la reina':'โคปา เด ลา เรย์นา (ถ้วยสเปนหญิง)',
+  'supercopa de espana':'ซูเปอร์โคปา เด เอสปาญา','primera federacion':'ปริเมรา เฟเดอราซิออน (สเปน)',
+  'segunda federacion':'เซกุนดา เฟเดอราซิออน (สเปน)','tercera federacion':'เตร์เซรา เฟเดอราซิออน (สเปน)',
   /* 🌎 อเมริกาเหนือ */
   'mls':'เมเจอร์ลีก ซอคเกอร์ (MLS)','liga mx':'ลีกา MX (เม็กซิโก)','usl championship':'USL แชมเปี้ยนชิพ (สหรัฐ)',
   'canadian premier league':'แคนาดา พรีเมียร์ลีก','leagues cup':'ลีกส์ คัพ','concacaf champions cup':'คอนคาคาฟ แชมเปี้ยนส์คัพ',
