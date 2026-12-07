@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v17.7 — Vision + Precision</title>
+<title>JackAI Scanner v17.8 — Vision + Americas</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -96,7 +96,7 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.7 · Robust Key</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v17.8 · Americas</span></div></nav>
 <main>
   <div>
     <div class="card">
@@ -105,7 +105,7 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
         <div><label>🏠 ทีมเหย้า</label><div style="display:flex;gap:4px"><input id="home_name" placeholder="Home"><button onclick="autoFillTeam('home')" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
         <div><label>✈️ ทีมเยือน</label><div style="display:flex;gap:4px"><input id="away_name" placeholder="Away"><button onclick="autoFillTeam('away')" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
       </div>
-      <div class="row"><div><label>🔍 ลีก</label><input id="leagueSearch" list="leagueList" placeholder="เช่น premier league, thai..."><datalist id="leagueList"></datalist></div></div>
+      <div class="row"><div><label>🔍 ลีก</label><input id="leagueSearch" list="leagueList" placeholder="เช่น premier league, mls, brasileirao..."><datalist id="leagueList"></datalist></div></div>
       <div class="row"><div><label>Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
       <div class="row"><div><label>⏱️ นาที</label><input id="match_minute" type="number" value="0" min="0" max="120"></div></div>
       <div class="row r2"><div><label>🏠 สกอร์เหย้า</label><input id="current_home_score" type="number" value="0" min="0"></div><div><label>✈️ สกอร์เยือน</label><input id="current_away_score" type="number" value="0" min="0"></div></div>
@@ -223,29 +223,21 @@ function normalizeTop3(scores){
 
 /* ==================== GEMINI AI ==================== */
 var GM_KEY_STORAGE = 'jackai_gemini_api_key';
-var GM_MODEL = 'gemini-3.5-flash-lite'; // ✅ ค่าเดิมตามที่ขอ
+var GM_MODEL = 'gemini-3.5-flash-lite';
 var GM_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GM_MODEL + ':generateContent';
 var GM_TIMEOUT_MS = 30000;
 var _memoryKey = '';
 
 function isLocalStorageAvailable(){
-  try {
-    var t = '__jackai_test__';
-    localStorage.setItem(t, '1');
-    localStorage.removeItem(t);
-    return true;
-  } catch (e){ return false; }
+  try { var t = '__jackai_test__'; localStorage.setItem(t, '1'); localStorage.removeItem(t); return true; }
+  catch (e){ return false; }
 }
 
 function saveGeminiKey(){
   var el = $('gmApiKey');
   var key = (el && el.value ? el.value.trim() : '');
   if (!key){ toast('⚠️ กรุณาใส่ API Key ก่อนครับ', 'error'); console.warn('[JackAI] key ว่าง'); return; }
-
-  if (!/^(AIza|AQ\.)/.test(key)){
-    console.warn('[JackAI] รูปแบบ key ไม่ตรง (อาจยังใช้ได้):', key.slice(0, 8) + '...');
-  }
-
+  if (!/^(AIza|AQ\.)/.test(key)) console.warn('[JackAI] รูปแบบ key ไม่ตรง (อาจยังใช้ได้):', key.slice(0, 8) + '...');
   var saved = false;
   if (isLocalStorageAvailable()){
     try {
@@ -254,74 +246,41 @@ function saveGeminiKey(){
       if (verify === key){ saved = true; console.log('[JackAI] ✅ บันทึก Key สำเร็จ (' + key.length + ' ตัวอักษร)'); }
       else console.error('[JackAI] ❌ อ่านกลับไม่ตรง:', verify);
     } catch (e){ console.error('[JackAI] ❌ setItem error:', e); }
-  } else {
-    console.warn('[JackAI] ⚠️ localStorage ใช้ไม่ได้ — เก็บใน memory');
-  }
-
-  if (!saved){
-    _memoryKey = key;
-    toast('⚠️ localStorage ถูกบล็อก — เก็บ Key ชั่วคราว (หายเมื่อ refresh)', 'error');
-  } else {
-    var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***';
-    toast('✅ บันทึก Key สำเร็จ (' + masked + ')', 'success');
-  }
+  } else console.warn('[JackAI] ⚠️ localStorage ใช้ไม่ได้ — เก็บใน memory');
+  if (!saved){ _memoryKey = key; toast('⚠️ localStorage ถูกบล็อก — เก็บ Key ชั่วคราว (หายเมื่อ refresh)', 'error'); }
+  else { var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***'; toast('✅ บันทึก Key สำเร็จ (' + masked + ')', 'success'); }
   updateGmKeyStatus();
 }
-
 function updateGmKeyStatus(){
   var badge = $('gmKeyStatus');
-  if (!badge){ console.warn('[JackAI] ไม่พบ #gmKeyStatus'); return; }
+  if (!badge) return;
   var key = getGeminiKey();
-  if (key){
-    badge.className = 'gm-badge ok';
-    badge.textContent = '✅ พร้อมใช้';
-    badge.title = 'Key: ' + (key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***') + ' (' + key.length + ' ตัว)';
-  } else {
-    badge.className = 'gm-badge no';
-    badge.textContent = 'ยังไม่มี Key';
-    badge.title = 'ยังไม่ได้บันทึก API Key';
-  }
+  if (key){ badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; badge.title = 'Key: ' + (key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***') + ' (' + key.length + ' ตัว)'; }
+  else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; badge.title = 'ยังไม่ได้บันทึก API Key'; }
 }
-
 function getGeminiKey(){
-  try {
-    if (isLocalStorageAvailable()){
-      var k = (localStorage.getItem(GM_KEY_STORAGE) || '').trim();
-      if (k) return k;
-    }
-  } catch (e){ /* ignore */ }
+  try { if (isLocalStorageAvailable()){ var k = (localStorage.getItem(GM_KEY_STORAGE) || '').trim(); if (k) return k; } } catch (e){}
   return (_memoryKey || '').trim();
 }
-
-function loadGeminiKey(){
-  var key = getGeminiKey();
-  if ($('gmApiKey')) $('gmApiKey').value = key;
-  updateGmKeyStatus();
-  if (!isLocalStorageAvailable()) console.warn('[JackAI] ⚠️ localStorage ถูกบล็อก');
-}
+function loadGeminiKey(){ var key = getGeminiKey(); if ($('gmApiKey')) $('gmApiKey').value = key; updateGmKeyStatus(); if (!isLocalStorageAvailable()) console.warn('[JackAI] ⚠️ localStorage ถูกบล็อก'); }
 
 function addGmMessage(text, role){
-  var box = $('gmMessages');
-  if (!box) return;
-  var el = document.createElement('div');
-  el.className = 'gm-msg ' + role;
-  el.textContent = text;
-  box.appendChild(el);
-  box.scrollTop = box.scrollHeight;
-  return el;
+  var box = $('gmMessages'); if (!box) return;
+  var el = document.createElement('div'); el.className = 'gm-msg ' + role; el.textContent = text;
+  box.appendChild(el); box.scrollTop = box.scrollHeight; return el;
 }
-
 function clearChat(){
-  var box = $('gmMessages');
-  if (!box) return;
+  var box = $('gmMessages'); if (!box) return;
   if (!confirm('ล้างประวัติแชททั้งหมด?')) return;
   box.innerHTML = '<div class="gm-msg system">ประวัติถูกล้างแล้ว · พร้อมถามใหม่</div>';
   toast('ล้างประวัติแชทแล้ว', 'success');
 }
 
+var currentImageBase64 = null;
+var currentImageMime = null;
+
 function handleImageUpload(event){
-  var file = event.target.files[0];
-  if (!file) return;
+  var file = event.target.files[0]; if (!file) return;
   if (file.size > 4 * 1024 * 1024){ toast('รูปใหญ่เกินไป (สูงสุด 4MB)', 'error'); return; }
   var reader = new FileReader();
   reader.onload = function(e){
@@ -336,17 +295,10 @@ function handleImageUpload(event){
   reader.readAsDataURL(file);
 }
 function clearImage(){
-  currentImageBase64 = null;
-  currentImageMime = null;
-  $('gmImagePreview').src = '';
-  $('gmImagePreview').style.display = 'none';
-  $('gmFileName').textContent = '';
-  showEl('gmClearImgBtn', false);
-  $('gmImageInput').value = '';
+  currentImageBase64 = null; currentImageMime = null;
+  $('gmImagePreview').src = ''; $('gmImagePreview').style.display = 'none';
+  $('gmFileName').textContent = ''; showEl('gmClearImgBtn', false); $('gmImageInput').value = '';
 }
-
-var currentImageBase64 = null;
-var currentImageMime = null;
 
 function buildMatchContext(){
   var d = window._matchData;
@@ -374,23 +326,14 @@ async function callGemini(userQuestion){
     'ถ้ามีการแนบรูปภาพกราฟการแข่งขันมา ให้วิเคราะห์รูปภาพนั้นร่วมกับสถิติที่ให้ไปด้วย\n' +
     'ถ้าถูกถามเกี่ยวกับการเดิมพัน ให้แสดงความเห็นเชิงวิเคราะห์ (ไม่ใช่การรับประกันผล) และเตือนเรื่องความเสี่ยงเสมอ\n' +
     'ตอบเป็นข้อๆ อ่านง่าย\n\n' + context + '\n\n[คำถาม]\n' + userQuestion;
-
   var parts = [{ text: promptText }];
-  if (currentImageBase64 && currentImageMime){
-    parts.push({ inlineData: { mimeType: currentImageMime, data: currentImageBase64 } });
-  }
-
+  if (currentImageBase64 && currentImageMime) parts.push({ inlineData: { mimeType: currentImageMime, data: currentImageBase64 } });
   var controller = new AbortController();
   var timeoutId = setTimeout(function(){ controller.abort(); }, GM_TIMEOUT_MS);
-
   try {
     var res = await fetch(GM_API_URL + '?key=' + encodeURIComponent(apiKey), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: parts }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
-      }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.7, maxOutputTokens: 1200 } }),
       signal: controller.signal
     });
     clearTimeout(timeoutId);
@@ -412,36 +355,28 @@ async function callGemini(userQuestion){
 }
 
 async function sendGemini(){
-  var input = $('gmInput');
-  var btn = $('gmSendBtn');
+  var input = $('gmInput'); var btn = $('gmSendBtn');
   var q = (input && input.value ? input.value : '').trim();
   if (!q && !currentImageBase64){ toast('กรุณาพิมพ์คำถามหรือแนบรูปภาพก่อนครับ', 'error'); return; }
   if (!getGeminiKey()){ toast('กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); return; }
-
   var userMsg = q || '(แนบรูปภาพ)';
   if (currentImageBase64) userMsg += ' [แนบรูปภาพ]';
   addGmMessage(userMsg, 'user');
-
-  input.value = '';
-  btn.disabled = true;
+  input.value = ''; btn.disabled = true;
   var typing = addGmMessage('⏳ Gemini กำลังวิเคราะห์...', 'system');
-
   try {
     var answer = await callGemini(q || 'วิเคราะห์รูปภาพการแข่งขันนี้ให้หน่อย');
-    typing.remove();
-    addGmMessage(answer, 'ai');
+    typing.remove(); addGmMessage(answer, 'ai');
   } catch (e){
     typing.remove();
     if (e.message === 'NO_KEY') addGmMessage('⚠️ ไม่พบ API Key', 'error');
     else if (e.message.indexOf('API_ERROR') === 0) addGmMessage('❌ Gemini API Error: ' + e.message.replace('API_ERROR: ', '') + '\n\nตรวจสอบ API Key หรือโควตารายวัน', 'error');
     else if (e.message.indexOf('TIMEOUT') === 0) addGmMessage('⏱️ หมดเวลา 30 วินาที — ลองถามใหม่หรือแนบรูปเล็กลง', 'error');
     else addGmMessage('❌ เกิดข้อผิดพลาด: ' + e.message, 'error');
-  } finally {
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 }
 
-/* ==================== LEAGUE & TEAM DATA ==================== */
+/* ==================== LEAGUE DATA (รวมอเมริกา) ==================== */
 var LEAGUE_ROWS = [
   ['premier league',3.24,'-0.10',0.46,0.55,'พรีเมียร์ลีก,พรีเมียร์,อังกฤษ,english premier,england,epl,premier'],
   ['championship',2.68,'',0.45,0.53,'แชมเปี้ยนชิพ'],['la liga',2.58,'-0.12',0.44,0.55,'ลาลีกา,สเปน'],
@@ -460,16 +395,44 @@ var LEAGUE_ROWS = [
   ['greek super league',2.45,'-0.11',0.44,0.53,'กรีซ,greece'],['thai league',2.95,'',0.45,0.55,'ไทยลีก,ไทย,thai'],
   ['j1 league',2.65,'-0.11',0.44,0.52,'เจลีก,ญี่ปุ่น'],['k league 1',2.55,'',0.45,0.53,'เคลีก,เกาหลี'],
   ['chinese super league',2.90,'-0.08',0.46,0.54,'จีน'],['a-league',3.05,'-0.08',0.46,0.54,'ออสเตรเลีย'],
-  ['saudi pro league',3.10,'-0.08',0.46,0.55,'ซาอุดี'],['mls',3.12,'-0.08',0.46,0.56,'usa,สหรัฐ'],
-  ['liga mx',2.85,'',0.45,0.55,'เม็กซิโก'],['brasileirao serie a',2.45,'',0.45,0.56,'บราซิล'],
-  ['argentina primera',2.30,'-0.13',0.43,0.54,'อาร์เจนตินา'],['champions league',2.90,'-0.08',0.46,0.52,'ucl,ยูฟ่า'],
-  ['europa league',2.75,'',0.45,0.53,'ยูโรปา'],['world cup',2.65,'-0.11',0.44,0.52,'บอลโลก'],
-  ['wsl',3.05,'',0.45,0.53,'หญิงอังกฤษ'],['uwcl',3.10,'-0.08',0.46,0.52,'หญิงยูซีแอล'],
-  ['club friendly',3.20,'-0.08',0.46,0.52,'เฟรนด์ลี่']
+  ['saudi pro league',3.10,'-0.08',0.46,0.55,'ซาอุดี'],['mls',3.12,'-0.08',0.46,0.56,'usa,สหรัฐ,เมเจอร์ลีก,เมเจอร์ลีกซอคเกอร์,major league soccer,อเมริกา'],
+  ['liga mx',2.85,'',0.45,0.55,'เม็กซิโก,mexico,ลีกาเม็กซิโก,liga bbva mx'],
+  ['brasileirao serie a',2.45,'',0.45,0.56,'บราซิล,brazil,บราซิลเซเรียอา,serie a brasil'],
+  ['argentina primera',2.30,'-0.13',0.43,0.54,'อาร์เจนตินา,argentina,พรีเมราอาร์เจนตินา,liga profesional'],
+  ['champions league',2.90,'-0.08',0.46,0.52,'ucl,ยูฟ่า'],['europa league',2.75,'',0.45,0.53,'ยูโรปา'],
+  ['world cup',2.65,'-0.11',0.44,0.52,'บอลโลก'],['wsl',3.05,'',0.45,0.53,'หญิงอังกฤษ'],
+  ['uwcl',3.10,'-0.08',0.46,0.52,'หญิงยูซีแอล'],['club friendly',3.20,'-0.08',0.46,0.52,'เฟรนด์ลี่'],
+
+  /* ===== 🌎 อเมริกาเหนือ ===== */
+  ['usl championship',2.75,'',0.45,0.54,'usl,ยูเอสแอล,ยูเอสแอลแชมเปี้ยนชิพ,american second division,ยูเอสแอลแชมเปี้ยนชิพ'],
+  ['canadian premier league',2.70,'',0.45,0.54,'แคนาดาพรีเมียร์ลีก,canada,แคนาดา,cpl'],
+  ['leagues cup',2.95,'-0.08',0.46,0.54,'ลีกส์คัพ,ลีกคัพ,leagues'],
+  ['concacaf champions cup',2.80,'',0.45,0.53,'คอนคาคาฟ,คอนคาคาฟแชมเปี้ยนส์คัพ,concacaf,ccc,คอนคาเคฟ'],
+
+  /* ===== 🌎 อเมริกากลาง ===== */
+  ['liga nacional guatemala',2.50,'',0.45,0.54,'กัวเตมาลา,guatemala,ลีกานาซิอองนาลกัวเตมาลา,liga nacional'],
+  ['liga prom costa rica',2.60,'',0.45,0.54,'คอสตาริกา,costa rica,ลีกาโปรคอสตาริกา,liga prom'],
+  ['liga panamena',2.45,'',0.45,0.54,'ปานามา,panama,ลีกาปานาเมญญา,liga panameña,lpf'],
+  ['primera division honduras',2.55,'',0.45,0.54,'ฮอนดูรัส,honduras,ลีกานาซิอองนาลฮอนดูรัส,liga nacional honduras'],
+  ['primera division el salvador',2.50,'',0.45,0.54,'เอลซัลวาดอร์,el salvador,พรีเมราดิวิชั่นเอลซัลวาดอร์,la primera'],
+
+  /* ===== 🌎 อเมริกาใต้ ===== */
+  ['brasileirao serie b',2.35,'',0.45,0.55,'บราซิลเซเรียบี,brazil serie b,บราซิลบี,serie b brasil'],
+  ['argentina torneo betano',2.35,'-0.12',0.44,0.54,'อาร์เจนตินาตอร์เนโอ,ทอร์เนโอเบตาโน,torneo betano,ลีกาอาร์เจนตินา'],
+  ['chile primera division',2.55,'',0.45,0.54,'ชิลี,chile,พรีเมราดิวิชั่นชิลี,liga chile'],
+  ['colombia primera a',2.40,'',0.45,0.54,'โคลอมเบีย,colombia,ปริเมราเอ,liga betplay,คาเตกอเรียนปริเมราเอ'],
+  ['peru liga 1',2.45,'',0.45,0.54,'เปรู,peru,ลีกา 1 เปรู,liga 1 peru'],
+  ['uruguay primera division',2.50,'',0.45,0.54,'อุรุกวัย,uruguay,พรีเมราดิวิชั่นอุรุกวัย,liga auf'],
+  ['paraguay primera division',2.55,'',0.45,0.54,'ปารากวัย,paraguay,พรีเมราดิวิชั่นปารากวัย,liga paraguaya'],
+  ['ecuador liga pro',2.50,'',0.45,0.54,'เอกวาดอร์,ecuador,ลีกาโปรเอกวาดอร์,liga pro ecuador'],
+  ['venezuela primera division',2.45,'',0.45,0.54,'เวเนซุเอลา,venezuela,พรีเมราดิวิชั่นเวเนซุเอลา,liga venezolana'],
+  ['copa libertadores',2.55,'-0.10',0.44,0.53,'โคปาลิเบอร์ตาดอเรส,ลิเบอร์ตาดอเรส,libertadores,copa libertadores'],
+  ['copa sudamericana',2.60,'-0.10',0.44,0.53,'โคปาซูโดอเมริกานา,ซูโดอเมริกานา,sudamericana,copa sudamericana']
 ];
 var LEAGUES = {};
 LEAGUE_ROWS.forEach(function(r){ LEAGUES[r[0]] = { goals:+r[1], rho:r[2]?parseFloat(r[2]):-0.10, fh:r[3]?parseFloat(r[3]):0.45, homeAdv:r[4]?parseFloat(r[4]):0.54, name:r[0], aliases:r[5]?r[5].split(','):[] }; });
 
+/* ==================== TEAM DATA (รวมทีมอเมริกา) ==================== */
 var TEAM_ROWS = [
   ['man city','Manchester City',92,2.35,0.95,6.8,'premier league','แมนเชสเตอร์ ซิตี้,แมนซิตี้'],
   ['arsenal','Arsenal',88,2.10,1.05,6.5,'premier league','อาร์เซนอล,ปืนใหญ่'],
@@ -480,12 +443,47 @@ var TEAM_ROWS = [
   ['bayern','Bayern Munich',93,2.60,0.90,7.1,'bundesliga','บาเยิร์น'],['dortmund','Borussia Dortmund',84,2.00,1.20,6.3,'bundesliga','ดอร์ทมุนด์'],
   ['inter','Inter Milan',87,2.00,0.95,6.2,'serie a','อินเตอร์'],['ac milan','AC Milan',83,1.75,1.15,6.0,'serie a','มิลาน'],
   ['psg','Paris Saint-Germain',91,2.40,0.90,6.9,'ligue 1','ปารีส'],['buriram','Buriram United',80,2.05,0.95,6.5,'thai league','บุรีรัมย์'],
-  ['bangkok united','Bangkok United',76,1.70,1.15,6.0,'thai league','แบงค็อก'],['muangthong','Muangthong United',72,1.55,1.35,5.8,'thai league','เมืองทอง']
+  ['bangkok united','Bangkok United',76,1.70,1.15,6.0,'thai league','แบงค็อก'],['muangthong','Muangthong United',72,1.55,1.35,5.8,'thai league','เมืองทอง'],
+
+  /* ===== 🌎 ทีมเด่นอเมริกา ===== */
+  ['flamengo','Flamengo',86,1.95,0.95,6.4,'brasileirao serie a','ฟลาเมงโก,ฟลาเม็งกู'],
+  ['palmeiras','Palmeiras',85,1.85,1.00,6.3,'brasileirao serie a','ปัลเมรัส,ปาล์มไมรัส'],
+  ['corinthians','Corinthians',80,1.65,1.15,6.0,'brasileirao serie a','โครินเธียนส์'],
+  ['sao paulo','Sao Paulo',82,1.75,1.05,6.1,'brasileirao serie a','เซาเปาโล'],
+  ['river plate','River Plate',84,1.90,1.05,6.2,'argentina primera','ริเวอร์เพลต,ริเวอร์'],
+  ['boca juniors','Boca Juniors',82,1.75,1.10,6.1,'argentina primera','โบคาจูเนียร์ส,โบก้า'],
+  ['colo colo','Colo-Colo',76,1.60,1.20,5.9,'chile primera division','โกโลโกโล,โคโล'],
+  ['atletico nacional','Atletico Nacional',76,1.60,1.15,5.9,'colombia primera a','แอตเลติโกนาซิอองนาล,นาซิอองนาล'],
+  ['la galaxy','LA Galaxy',78,1.70,1.25,6.0,'mls','แอลเอ กาแล็กซี่,แอลเอ'],
+  ['inter miami','Inter Miami',80,1.85,1.20,6.1,'mls','อินเตอร์ไมอามี่,ไมอามี่,อินเตอร์ ไมอามี'],
+  ['club america','Club America',83,1.85,1.05,6.2,'liga mx','คลับอเมริกา,อเมริกา'],
+  ['monterrey','Monterrey',80,1.75,1.15,6.0,'liga mx','มอนเตร์เรย์'],
+  ['saprissa','Deportivo Saprissa',74,1.55,1.20,5.7,'liga prom costa rica','ซาปริสซ่า,ซาปริสซา'],
+  ['olimpia','Olimpia',73,1.50,1.25,5.6,'primera division honduras','โอลิมเปีย']
 ];
 var TEAMS = {};
 TEAM_ROWS.forEach(function(r){ TEAMS[r[0]] = { name:r[1], str:+r[2], xgFor:+r[3], xgAg:+r[4], corners:+r[5], league:r[6], aliases:r[7]?r[7].split(','):[] }; });
 
-var LEAGUE_DISPLAY = { 'premier league':'พรีเมียร์ลีก อังกฤษ (EPL)','thai league':'ไทยลีก','la liga':'ลาลีกา','bundesliga':'บุนเดสลีกา','serie a':'เซเรียอา','ligue 1':'ลีกเอิง','eredivisie':'ฮอลแลนด์','j1 league':'เจลีก','k league 1':'เคลีก','champions league':'แชมเปี้ยนส์ลีก' };
+var LEAGUE_DISPLAY = {
+  'premier league':'พรีเมียร์ลีก อังกฤษ (EPL)','thai league':'ไทยลีก','la liga':'ลาลีกา','bundesliga':'บุนเดสลีกา',
+  'serie a':'เซเรียอา','ligue 1':'ลีกเอิง','eredivisie':'ฮอลแลนด์','j1 league':'เจลีก','k league 1':'เคลีก',
+  'champions league':'แชมเปี้ยนส์ลีก',
+  /* 🌎 อเมริกาเหนือ */
+  'mls':'เมเจอร์ลีก ซอคเกอร์ (MLS)','liga mx':'ลีกา MX (เม็กซิโก)','usl championship':'USL แชมเปี้ยนชิพ (สหรัฐ)',
+  'canadian premier league':'แคนาดา พรีเมียร์ลีก','leagues cup':'ลีกส์ คัพ','concacaf champions cup':'คอนคาคาฟ แชมเปี้ยนส์คัพ',
+  /* 🌎 อเมริกากลาง */
+  'liga nacional guatemala':'กัวเตมาลา ลีกา นาซิอองนาล','liga prom costa rica':'คอสตาริกา ลีกา โปร',
+  'liga panamena':'ปานามา ลีกา ปานาเมญญา','primera division honduras':'ฮอนดูรัส ปริเมรา ดิวิชั่น',
+  'primera division el salvador':'เอลซัลวาดอร์ ปริเมรา ดิวิชั่น',
+  /* 🌎 อเมริกาใต้ */
+  'brasileirao serie a':'บราซิล เซเรีย อา','brasileirao serie b':'บราซิล เซเรีย บี',
+  'argentina primera':'อาร์เจนตินา ปริเมรา ดิวิชั่น','argentina torneo betano':'อาร์เจนตินา ตอร์เนโอ เบตาโน',
+  'chile primera division':'ชิลี ปริเมรา ดิวิชั่น','colombia primera a':'โคลอมเบีย ปริเมรา เอ',
+  'peru liga 1':'เปรู ลีกา 1','uruguay primera division':'อุรุกวัย ปริเมรา ดิวิชั่น',
+  'paraguay primera division':'ปารากวัย ปริเมรา ดิวิชั่น','ecuador liga pro':'เอกวาดอร์ ลีกา โปร',
+  'venezuela primera division':'เวเนซุเอลา ปริเมรา ดิวิชั่น',
+  'copa libertadores':'โคปา ลิเบอร์ตาดอเรส','copa sudamericana':'โคปา ซูโดอเมริกานา'
+};
 
 function findLeague(q){
   q = (q || '').toLowerCase().trim(); if (!q) return null;
@@ -521,25 +519,19 @@ function validateInputs(){
   var errors = [];
   var minute = readInt('match_minute', 0);
   if (minute > 120){ errors.push('นาทีต้องไม่เกิน 120'); $('match_minute').classList.add('invalid'); } else $('match_minute').classList.remove('invalid');
-
   var hShots = readInt('h_shots', 0), aShots = readInt('a_shots', 0);
   var hSotEl = $('h_sot'), aSotEl = $('a_sot');
   var hSot = hSotEl.value ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
   var aSot = aSotEl.value ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
-
   if (hSot > hShots){ errors.push('เหย้า: เข้ากรอบ (' + hSot + ') ต้อง ≤ ยิง (' + hShots + ')'); hSotEl.classList.add('invalid'); } else hSotEl.classList.remove('invalid');
   if (aSot > aShots){ errors.push('เยือน: เข้ากรอบ (' + aSot + ') ต้อง ≤ ยิง (' + aShots + ')'); aSotEl.classList.add('invalid'); } else aSotEl.classList.remove('invalid');
-
   var htStoppage = readInt('ht_stoppage', 0);
   if (htStoppage > 15){ errors.push('ทดเวลา HT ต้อง ≤ 15'); $('ht_stoppage').classList.add('invalid'); } else $('ht_stoppage').classList.remove('invalid');
-
   var ftStoppage = readInt('ft_stoppage', 0);
   if (ftStoppage > 20){ errors.push('ทดเวลา FT ต้อง ≤ 20'); $('ft_stoppage').classList.add('invalid'); } else $('ft_stoppage').classList.remove('invalid');
-
   var rH = readInt('red_home', 0), rA = readInt('red_away', 0);
   if (rH > 5){ errors.push('ใบแดงเหย้า ≤ 5'); $('red_home').classList.add('invalid'); } else $('red_home').classList.remove('invalid');
   if (rA > 5){ errors.push('ใบแดงเยือน ≤ 5'); $('red_away').classList.add('invalid'); } else $('red_away').classList.remove('invalid');
-
   if (errors.length > 0){ toast('⚠️ ' + errors.join(' · '), 'error'); return false; }
   return true;
 }
@@ -547,7 +539,6 @@ function validateInputs(){
 function predict(){
   try {
     if (!validateInputs()) return;
-
     var homeName = readStr('home_name', 'ทีมเหย้า');
     var awayName = readStr('away_name', 'ทีมเยือน');
     var minute = clamp(readInt('match_minute', 0), 0, 120);
@@ -559,8 +550,7 @@ function predict(){
     var aSotIn = $('a_sot').value;
     var hSot = hSotIn ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
     var aSot = aSotIn ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
-    hSot = Math.min(hSot, hShots);
-    aSot = Math.min(aSot, aShots);
+    hSot = Math.min(hSot, hShots); aSot = Math.min(aSot, aShots);
     var hCorners = readInt('h_corners', 0);
     var aCorners = readInt('a_corners', 0);
     var htStoppage = clamp(readInt('ht_stoppage', 0), 0, 15);
@@ -740,13 +730,10 @@ function predict(){
 
     var htBox = $('htTopScores');
     if (htBox){
-      if (fhTopScores.length === 0){
-        htBox.innerHTML = '<div class="ht-score-box" style="grid-column:1/-1"><div class="s">-</div><div class="p">ไม่มีข้อมูล HT</div></div>';
-      } else {
-        htBox.innerHTML = fhTopScores.map(function(s){
-          return '<div class="ht-score-box"><span class="badge-total">' + fmt(s.p) + '</span><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
-        }).join('');
-      }
+      if (fhTopScores.length === 0) htBox.innerHTML = '<div class="ht-score-box" style="grid-column:1/-1"><div class="s">-</div><div class="p">ไม่มีข้อมูล HT</div></div>';
+      else htBox.innerHTML = fhTopScores.map(function(s){
+        return '<div class="ht-score-box"><span class="badge-total">' + fmt(s.p) + '</span><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
+      }).join('');
     }
 
     $('topScores').innerHTML = topScores.map(function(s){
@@ -760,8 +747,7 @@ function predict(){
 }
 
 function renderOverChart(elId, lines, colors){
-  var el = $(elId);
-  if (!el) return;
+  var el = $(elId); if (!el) return;
   var maxP = Math.max.apply(null, lines.map(function(l){ return l.p; }).concat([0.01]));
   el.innerHTML = lines.map(function(l, i){
     var h = Math.max(4, (l.p / maxP) * 100);
@@ -780,11 +766,8 @@ function resetInputs(){
 try {
   populateLeagues();
   loadGeminiKey();
-  console.log('JackAI v17.7 initialized · Model: ' + GM_MODEL + ' · Timeout: ' + (GM_TIMEOUT_MS/1000) + 's');
-  console.log('localStorage available:', isLocalStorageAvailable());
-} catch (e){
-  console.error('init error:', e);
-}
+  console.log('JackAI v17.8 initialized · Model: ' + GM_MODEL + ' · Leagues: ' + Object.keys(LEAGUES).length + ' · Teams: ' + Object.keys(TEAMS).length);
+} catch (e){ console.error('init error:', e); }
 </script>
 </body>
 </html>
