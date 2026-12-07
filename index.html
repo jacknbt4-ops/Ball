@@ -134,7 +134,7 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
     </div>
 
     <div class="card gm-card">
-      <h6>✨ ถาม AI (เลือกค่าย + กรอก Key เอง)</h6>
+      <h6>Gemini 3.6 Flash</h6>
 
       <div class="provider-tabs">
         <div class="provider-tab active" data-provider="gemini" onclick="switchProvider('gemini')">✨ Gemini (Google)</div>
@@ -254,7 +254,7 @@ var GM_KEY_STORAGE = 'jackai_gemini_api_key';
 var GR_KEY_STORAGE = 'jackai_groq_api_key';
 var PROVIDER_STORAGE = 'jackai_ai_provider';
 
-var GM_MODEL = 'gemini-2.0-flash'; 
+var GM_MODEL = 'gemini-3.6-flash'; 
 var GM_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GM_MODEL + ':generateContent';
 var GR_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 var GR_MODEL = 'openai/gpt-oss-120b'; 
@@ -602,7 +602,7 @@ var LEAGUE_ROWS = [
   ['copa libertadores',2.55,'-0.10',0.44,0.53,'โคปาลิเบอร์ตาดอเรส,ลิเบอร์ตาดอเรส,libertadores,copa libertadores'],
   ['copa sudamericana',2.60,'-0.10',0.44,0.53,'โคปาซูโดอเมริกานา,ซูโดอเมริกานา,sudamericana,copa sudamericana'],
 
-  // ===== ลีกยุโรปอื่นๆ ที่ขาด =====
+  // ===== ลีกยุโรปอื่นๆ =====
   ['league one',2.55,'',0.45,0.53,'ลีกวัน,อังกฤษลีกวัน,ลีกวันอังกฤษ'],
   ['league two',2.40,'',0.45,0.53,'ลีกทู,อังกฤษลีกทู'],
   ['scottish championship',2.55,'',0.45,0.53,'สก็อตแชมเปี้ยนชิพ'],
@@ -1079,196 +1079,258 @@ function predict(){
       var homeBoost = lg.homeAdv;
       if (hShots === 0 && aShots === 0){
         xgH_full = leagueXg * homeBoost * 1.1;
-        xgA_full = leagueXg * (1 - homeBoost) * 0.9 + 0.15;
-      } else {
-        var priorH = leagueXg * homeBoost;
-        var priorA = leagueXg * (1 - homeBoost) + 0.15;
-        var blendWeight = clamp(minute / 90, 0.2, 0.85);
-        xgH_full = xgH_full * blendWeight + priorH * (1 - blendWeight) * 1.2;
-        xgA_full = xgA_full * blendWeight + priorA * (1 - blendWeight) * 1.2;
+        xgA_full = leagueXg * (2 - homeBoost) * 1.1;
       }
     }
-    if (redHome > 0){ xgH_full *= Math.pow(0.70, redHome); xgA_full *= Math.pow(1.20, redHome); }
-    if (redAway > 0){ xgA_full *= Math.pow(0.70, redAway); xgH_full *= Math.pow(1.20, redAway); }
-    xgH_full = Math.max(0.15, xgH_full);
-    xgA_full = Math.max(0.15, xgA_full);
 
-    var remainingRatio = remaining / Math.max(1, ftEnd);
-    var timeDecayFactor = 1.0 + (1 - remainingRatio) * 0.15;
-    var xgH_rem = xgH_full * remainingRatio * timeDecayFactor;
-    var xgA_rem = xgA_full * remainingRatio * timeDecayFactor;
-    var xgH_total = xgH_full;
-    var xgA_total = xgA_full;
+    var redFactorH = 1 - redHome * 0.18 + redAway * 0.10;
+    var redFactorA = 1 - redAway * 0.18 + redHome * 0.10;
+    xgH_full = Math.max(0, xgH_full * redFactorH);
+    xgA_full = Math.max(0, xgA_full * redFactorA);
+
+    var timeFactor = remaining / 90;
+    var xgH_rem = xgH_full * timeFactor;
+    var xgA_rem = xgA_full * timeFactor;
+    var xgH_1H = htIsOver ? 0 : xgH_full * (rem1H / 90);
+    var xgA_1H = htIsOver ? 0 : xgA_full * (rem1H / 90);
 
     var rho = league ? league.data.rho : -0.10;
-    var grid = buildGrid(xgH_rem, xgA_rem, rho, 14);
-    var N = grid.N;
-    var probs = grid.probs;
 
-    var pH = 0, pD = 0, pA = 0, pNextH = 0, pNextA = 0;
-    var scores = [];
-    for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){
-      var p = probs[h * N + a];
-      var finalH = cH + h, finalA = cA + a;
-      if (finalH > finalA) pH += p; else if (finalH === finalA) pD += p; else pA += p;
-      scores.push({ h: finalH, a: finalA, p: p });
-      if (h > 0 || a > 0){ if (h > a) pNextH += p; else if (a > h) pNextA += p; }
-    }
-    var totPD = pH + pD + pA;
-    pH /= totPD; pD /= totPD; pA /= totPD;
-    var totalNext = pNextH + pNextA;
-    var pNH = totalNext > 0 ? pNextH / totalNext : 0;
-    var pNA = totalNext > 0 ? pNextA / totalNext : 0;
-    var pNN = Math.max(0, 1 - totalNext);
-    scores.sort(function(x, y){ return y.p - x.p; });
-    var topScores = normalizeTop3(scores.slice(0, 3));
-
-    var fhH = 0, fhD = 0, fhA = 0, fhTopScores = [], fhBtts = 0, xhXgH = 0, xhXgA = 0;
-    if (!htIsOver){
-      var fhRatio = league ? league.data.fh : 0.45;
-      xhXgH = xgH_full * fhRatio * (rem1H / 45) * timeDecayFactor;
-      xhXgA = xgA_full * fhRatio * (rem1H / 45) * timeDecayFactor;
-      var fhGrid = buildGrid(xhXgH, xhXgA, rho, 10);
-      var fhN = fhGrid.N, fhP = fhGrid.probs;
-      var fhScores = [];
-      for (var h2 = 0; h2 < fhN; h2++) for (var a2 = 0; a2 < fhN; a2++){
-        var p2 = fhP[h2 * fhN + a2];
-        var fH = cH + h2, fA = cA + a2;
-        if (fH > fA) fhH += p2; else if (fH === fA) fhD += p2; else fhA += p2;
-        fhScores.push({ h: fH, a: fA, p: p2 });
-        if (h2 > 0 && a2 > 0) fhBtts += p2;
+    var gridFT = buildGrid(xgH_rem, xgA_rem, rho, 14);
+    var pH = 0, pD = 0, pA = 0;
+    var scoreMap = {};
+    for (var h = 0; h < gridFT.N; h++){
+      for (var a = 0; a < gridFT.N; a++){
+        var p = gridFT.probs[h * gridFT.N + a];
+        if (p < 1e-9) continue;
+        var fh = cH + h, fa = cA + a;
+        scoreMap[fh + '-' + fa] = (scoreMap[fh + '-' + fa] || 0) + p;
+        if (fh > fa) pH += p;
+        else if (fh === fa) pD += p;
+        else pA += p;
       }
-      var t = fhH + fhD + fhA;
-      fhH /= t; fhD /= t; fhA /= t;
-      fhScores.sort(function(x, y){ return y.p - x.p; });
-      fhTopScores = normalizeTop3(fhScores.slice(0, 3));
     }
+    var sum3 = pH + pD + pA;
+    if (sum3 > 0){ pH /= sum3; pD /= sum3; pA /= sum3; }
+
+    var scoreArr = [];
+    for (var k in scoreMap){ var parts = k.split('-'); scoreArr.push({ h: +parts[0], a: +parts[1], p: scoreMap[k] }); }
+    scoreArr.sort(function(x, y){ return y.p - x.p; });
+    var topScores = normalizeTop3(scoreArr);
+
+    var fhTopScores = [], fhH = 0, fhD = 0, fhA = 0;
+    if (!htIsOver){
+      var gridHT = buildGrid(xgH_1H, xgA_1H, rho, 14);
+      var htMap = {};
+      for (var hh = 0; hh < gridHT.N; hh++){
+        for (var aa = 0; aa < gridHT.N; aa++){
+          var pp = gridHT.probs[hh * gridHT.N + aa];
+          if (pp < 1e-9) continue;
+          var fhh = cH + hh, faa = cA + aa;
+          htMap[fhh + '-' + faa] = (htMap[fhh + '-' + faa] || 0) + pp;
+          if (fhh > faa) fhH += pp;
+          else if (fhh === faa) fhD += pp;
+          else fhA += pp;
+        }
+      }
+      var sumHT = fhH + fhD + fhA;
+      if (sumHT > 0){ fhH /= sumHT; fhD /= sumHT; fhA /= sumHT; }
+      var htArr = [];
+      for (var kk in htMap){ var p2 = kk.split('-'); htArr.push({ h: +p2[0], a: +p2[1], p: htMap[kk] }); }
+      htArr.sort(function(x, y){ return y.p - x.p; });
+      fhTopScores = normalizeTop3(htArr);
+    }
+
+    var totalRemXg = xgH_rem + xgA_rem;
+    var pNextGoal = 1 - Math.exp(-totalRemXg);
+    var pNextHome = totalRemXg > 0 ? (xgH_rem / totalRemXg) * pNextGoal : 0;
+    var pNextAway = totalRemXg > 0 ? (xgA_rem / totalRemXg) * pNextGoal : 0;
+    var pNoGoal = 1 - pNextGoal;
+
+    var ftLines = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5];
+    var ftOver = ftLines.map(function(line){
+      var need = Math.ceil(line) - (cH + cA);
+      if (need <= 0) return { line: line, p: 1 };
+      var p = 1 - poissonCDF(totalRemXg, need - 1);
+      return { line: line, p: p };
+    });
+
+    var fhLines = [0.5, 1.5, 2.5, 3.5];
+    var fhOver = fhLines.map(function(line){
+      if (htIsOver) return { line: line, p: (cH + cA) > line ? 1 : 0 };
+      var need = Math.ceil(line) - (cH + cA);
+      if (need <= 0) return { line: line, p: 1 };
+      var total1H = xgH_1H + xgA_1H;
+      var p = 1 - poissonCDF(total1H, need - 1);
+      return { line: line, p: p };
+    });
 
     var cornerRate = leagueCornerRate(league);
+    var hCornerRate = cornerRate * 0.55;
+    var aCornerRate = cornerRate * 0.45;
+    var totalCornerRate = hCornerRate + aCornerRate;
     var currentCorners = hCorners + aCorners;
-    var remCorners = cornerRate * remainingRatio * timeDecayFactor;
-    var ftCornersExpected = currentCorners + remCorners;
-    var cornerVar = Math.max(0.5, remCorners);
-    function cornerOver(line){ if (line <= currentCorners) return 1; return 1 - poissonCDF(cornerVar, Math.ceil(line) - currentCorners - 1); }
-    var ftCorners = { expected: ftCornersExpected, remExpected: remCorners, o85: cornerOver(8.5), o95: cornerOver(9.5), o105: cornerOver(10.5), o115: cornerOver(11.5) };
+    var remCornerRate = totalCornerRate * (remaining / 90);
+    var remHtCornerRate = htIsOver ? 0 : totalCornerRate * (rem1H / 90);
 
-    var htCurrentCorners = currentCorners;
-    var htCornerRate = cornerRate * (league ? league.data.fh : 0.45);
-    var htCornerRemRatio = htIsOver ? 0 : (rem1H / Math.max(1, htEnd));
-    var htCornersExpected = htCurrentCorners + (htIsOver ? 0 : htCornerRate * htCornerRemRatio);
-    var htCornerVar = Math.max(0.5, htIsOver ? 0 : htCornerRate * htCornerRemRatio);
-    function htCornerOver(line){
-      if (htIsOver) return currentCorners > line ? 1 : 0;
-      if (line <= htCurrentCorners) return 1;
-      return 1 - poissonCDF(htCornerVar, Math.ceil(line) - htCurrentCorners - 1);
-    }
+    var ckLines = [7.5, 8.5, 9.5, 10.5, 11.5];
+    var ckOver = ckLines.map(function(line){
+      var need = Math.ceil(line) - currentCorners;
+      if (need <= 0) return { line: line, p: 1 };
+      var p = 1 - poissonCDF(remCornerRate, need - 1);
+      return { line: line, p: p };
+    });
 
-    var data = {
-      homeName: homeName, awayName: awayName, minute: minute, cH: cH, cA: cA,
-      hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
-      htStoppage: htStoppage, ftStoppage: ftStoppage, remaining: remaining, rem1H: rem1H,
-      htIsOver: htIsOver, isFT: isFT, conf: conf, league: league,
-      xgH: xgH_total, xgA: xgA_total, xgH_rem: xgH_rem, xgA_rem: xgA_rem,
-      pH: pH, pD: pD, pA: pA, pNextH: pNH, pNextA: pNA, pNextNone: pNN,
-      fhH: fhH, fhD: fhD, fhA: fhA, fhTopScores: fhTopScores, fhBtts: fhBtts, xhXgH: xhXgH, xhXgA: xhXgA,
-      topScores: topScores, ftCorners: ftCorners, htCorners: { totalExpected: htCornersExpected, o25: htCornerOver(2.5), o35: htCornerOver(3.5), o45: htCornerOver(4.5) },
-      cornerPerGame: cornerRate, redHome: redHome, redAway: redAway,
-      strH: (hShots > 0 ? Math.min(100, hShots * 1.5 + hSot * 2) : 50),
-      strA: (aShots > 0 ? Math.min(100, aShots * 1.5 + aSot * 2) : 50)
+    var ckHtLines = [2.5, 3.5, 4.5];
+    var ckHtOver = ckHtLines.map(function(line){
+      if (htIsOver) return { line: line, p: (currentCorners > line) ? 1 : 0 };
+      var need = Math.ceil(line) - currentCorners;
+      if (need <= 0) return { line: line, p: 1 };
+      var p = 1 - poissonCDF(remHtCornerRate, need - 1);
+      return { line: line, p: p };
+    });
+
+    window._matchData = {
+      homeName: homeName, awayName: awayName, minute: minute,
+      cH: cH, cA: cA, hShots: hShots, aShots: aShots,
+      hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
+      xgH: xgH_full, xgA: xgA_full,
+      xgH_rem: xgH_rem, xgA_rem: xgA_rem,
+      pH: pH, pD: pD, pA: pA,
+      topScores: topScores, fhTopScores: fhTopScores
     };
-    window._matchData = data;
 
-    showEl('results', true); showEl('empty', false);
-    $('matchTitle').textContent = homeName + ' ' + cH + ' - ' + cA + ' ' + awayName;
-    $('minuteInfo').textContent = 'นาทีที่ ' + minute + ' · เหลือ ' + remaining + ' นาที';
+    showEl('results', true);
+    showEl('empty', false);
+    wT('matchTitle', homeName + ' ' + cH + '-' + cA + ' ' + awayName);
+    wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + remaining + ' นาที');
+    
     if (htStoppage > 0 || ftStoppage > 0){
       showEl('stoppageInfo', true);
-      $('stoppageInfo').textContent = '⏱️ ทดเวลา: HT +' + htStoppage + "' · FT +" + ftStoppage + "' · จบเกมที่ " + ftEnd + "'";
+      wT('stoppageInfo', '⏱️ ทดเวลา HT +' + htStoppage + " · FT +" + ftStoppage);
     } else showEl('stoppageInfo', false);
-    $('confBadge').textContent = 'Confidence: ' + conf + '%';
-    $('xgStats').innerHTML =
-      '<div class="stat-cell"><div class="k">xG ' + homeName + '</div><div class="v">' + xgH_total.toFixed(2) + '</div></div>' +
-      '<div class="stat-cell"><div class="k">xG ' + awayName + '</div><div class="v">' + xgA_total.toFixed(2) + '</div></div>' +
-      '<div class="stat-cell"><div class="k">xG Remaining</div><div class="v">' + (xgH_rem + xgA_rem).toFixed(2) + '</div></div>';
+    
+    wT('confBadge', 'Confidence: ' + conf + '%');
 
-    wT('fhHome', fmt(fhH)); wT('fhDraw', fmt(fhD)); wT('fhAway', fmt(fhA));
-    wT('ngHome', fmt(pNH)); wT('ngNone', fmt(pNN)); wT('ngAway', fmt(pNA));
-
-    var gFT = cH + cA;
-    var fhGrid2 = !htIsOver ? buildGrid(xhXgH, xhXgA, rho, 14) : null;
-    var fhN2 = fhGrid2 ? fhGrid2.N : 1;
-    var fhP2 = fhGrid2 ? fhGrid2.probs : new Float64Array(1);
-    var fhLines = [0.5, 1.5, 2.5, 3.5].map(function(line){
-      if (htIsOver) return { line: line, p: gFT > line ? 1 : 0 };
-      var overP = 0;
-      for (var hh = 0; hh < fhN2; hh++) for (var aa = 0; aa < fhN2; aa++){
-        var total = cH + hh + cA + aa;
-        if (total > line) overP += fhP2[hh * fhN2 + aa];
-      }
-      return { line: line, p: clamp(overP, 0, 1) };
-    });
-    renderOverChart('fhChart', fhLines, ['green','blue','purple','pink']);
-
-    var ftLines = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5].map(function(line){
-      var overP = 0;
-      for (var hh2 = 0; hh2 < N; hh2++) for (var aa2 = 0; aa2 < N; aa2++){
-        if (cH + hh2 + cA + aa2 > line) overP += probs[hh2 * N + aa2];
-      }
-      return { line: line, p: clamp(overP, 0, 1) };
-    });
-    renderOverChart('ftChart', ftLines, ['green','blue','purple','pink','green','blue','purple','pink']);
-
-    var ckHtLines = [2.5, 3.5, 4.5].map(function(line){ return { line: line, p: htCornerOver(line) }; });
-    renderOverChart('ckHtChart', ckHtLines, ['green','blue','purple']);
-    $('htCornerHint').textContent = 'คาด HT: ~' + htCornersExpected.toFixed(1) + " เตะมุม · เหลือ " + rem1H + "'";
-
-    var ckLines = [7.5, 8.5, 9.5, 10.5, 11.5].map(function(line){ return { line: line, p: cornerOver(line) }; });
-    renderOverChart('ckChart', ckLines, ['green','blue','purple','pink','green']);
-    $('cornerStats').innerHTML =
-      '<div class="stat-cell"><div class="k">ปัจจุบัน</div><div class="v">' + currentCorners + '</div></div>' +
-      '<div class="stat-cell"><div class="k">คาดเพิ่ม</div><div class="v">' + remCorners.toFixed(1) + '</div></div>' +
-      '<div class="stat-cell"><div class="k">คาด FT</div><div class="v">' + ftCornersExpected.toFixed(1) + '</div></div>';
-
-    var htBox = $('htTopScores');
-    if (htBox){
-      if (fhTopScores.length === 0) htBox.innerHTML = '<div class="ht-score-box" style="grid-column:1/-1"><div class="s">-</div><div class="p">ไม่มีข้อมูล HT</div></div>';
-      else htBox.innerHTML = fhTopScores.map(function(s){
-        return '<div class="ht-score-box"><span class="badge-total">' + fmt(s.p) + '</span><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
-      }).join('');
+    var xgStatsEl = $('xgStats');
+    if (xgStatsEl){
+      xgStatsEl.innerHTML = ''
+        + '<div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">' + xgH_full.toFixed(2) + '</div></div>'
+        + '<div class="stat-cell"><div class="k">xG เยือน</div><div class="v">' + xgA_full.toFixed(2) + '</div></div>'
+        + '<div class="stat-cell"><div class="k">xG รวม</div><div class="v">' + (xgH_full + xgA_full).toFixed(2) + '</div></div>';
     }
 
-    $('topScores').innerHTML = topScores.map(function(s){
-      return '<div class="score-box normalized" style="position:relative"><span class="badge-total">' + fmt(s.p) + '</span><div class="s">' + s.h + ' - ' + s.a + '</div><div class="p">' + fmt(s.p) + '</div></div>';
-    }).join('');
+    wT('fhHome', fmt(pH));
+    wT('fhDraw', fmt(pD));
+    wT('fhAway', fmt(pA));
+    wT('ngHome', fmt(pNextHome));
+    wT('ngNone', fmt(pNoGoal));
+    wT('ngAway', fmt(pNextAway));
+
+    var ftChartEl = $('ftChart');
+    if (ftChartEl){
+      ftChartEl.innerHTML = '';
+      ftOver.forEach(function(o, i){
+        var pct = Math.round(o.p * 100);
+        var cls = ['', 'blue', 'green', 'purple', 'pink'][i % 5];
+        ftChartEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
+      });
+    }
+
+    var fhChartEl = $('fhChart');
+    if (fhChartEl){
+      fhChartEl.innerHTML = '';
+      fhOver.forEach(function(o, i){
+        var pct = Math.round(o.p * 100);
+        var cls = ['', 'blue', 'green', 'purple'][i % 4];
+        fhChartEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
+      });
+    }
+
+    var ckEl = $('ckChart');
+    if (ckEl){
+      ckEl.innerHTML = '';
+      ckOver.forEach(function(o, i){
+        var pct = Math.round(o.p * 100);
+        var cls = ['', 'blue', 'green', 'purple', 'pink'][i % 5];
+        ckEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
+      });
+    }
+    
+    var ckHtEl = $('ckHtChart');
+    if (ckHtEl){
+      ckHtEl.innerHTML = '';
+      ckHtOver.forEach(function(o, i){
+        var pct = Math.round(o.p * 100);
+        var cls = ['', 'blue', 'green'][i % 3];
+        ckHtEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
+      });
+    }
+
+    var csEl = $('cornerStats');
+    if (csEl){
+      csEl.innerHTML = ''
+        + '<div class="stat-cell"><div class="k">รวมปัจจุบัน</div><div class="v">' + currentCorners + '</div></div>'
+        + '<div class="stat-cell"><div class="k">คาดการณ์รวม</div><div class="v">' + (currentCorners + remCornerRate).toFixed(1) + '</div></div>'
+        + '<div class="stat-cell"><div class="k">เหลือ</div><div class="v">' + remCornerRate.toFixed(1) + '</div></div>';
+    }
+    
+    var htHint = $('htCornerHint');
+    if (htHint) htHint.textContent = htIsOver ? 'จบครึ่งแรกแล้ว' : 'คาดการณ์เตะมุมที่เหลือครึ่งแรก ' + remHtCornerRate.toFixed(1);
+
+    var htEl = $('htTopScores');
+    if (htEl){
+      htEl.innerHTML = '';
+      if (fhTopScores.length === 0){ htEl.innerHTML = '<div class="hint">ไม่มีข้อมูล (จบครึ่งแรกแล้ว)</div>'; }
+      else {
+        fhTopScores.forEach(function(s){
+          htEl.innerHTML += '<div class="ht-score-box"><div class="s">' + s.h + '-' + s.a + '</div><div class="p">' + (s.p * 100).toFixed(1) + '%</div></div>';
+        });
+      }
+    }
+
+    var ftEl = $('topScores');
+    if (ftEl){
+      ftEl.innerHTML = '';
+      topScores.forEach(function(s){
+        ftEl.innerHTML += '<div class="score-box normalized"><div class="s">' + s.h + '-' + s.a + '</div><div class="p">' + (s.p * 100).toFixed(1) + '%</div></div>';
+      });
+    }
+
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   } catch (err){
-    console.error('predict error:', err);
-    toast('❌ เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : err), 'error');
+    console.error(err);
+    toast('❌ เกิดข้อผิดพลาด: ' + err.message, 'error');
   }
 }
 
-function renderOverChart(elId, lines, colors){
-  var el = $(elId); if (!el) return;
-  var maxP = Math.max.apply(null, lines.map(function(l){ return l.p; }).concat([0.01]));
-  el.innerHTML = lines.map(function(l, i){
-    var h = Math.max(4, (l.p / maxP) * 100);
-    return '<div class="bar-wrap"><div class="bar ' + (colors[i] || '') + '" style="height:' + h + '%"><span class="pct">' + fmt(l.p) + '</span></div><div class="lbl">Over ' + l.line + '</div></div>';
-  }).join('');
-}
-
 function resetInputs(){
-  ['home_name','away_name','leagueSearch','h_shots','a_shots','h_sot','a_sot'].forEach(function(id){ if ($(id)){ $(id).value = ''; $(id).classList.remove('invalid'); } });
-  ['match_minute','current_home_score','current_away_score','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ if ($(id)) $(id).value = '0'; });
-  showEl('results', false); showEl('empty', true); window._matchData = null;
-  clearImage();
+  ['home_name','away_name','leagueSearch','match_minute','current_home_score','current_away_score',
+   'h_shots','a_shots','h_sot','a_sot','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away']
+  .forEach(function(id){ var el = $(id); if (el) el.value = ''; });
+  $('match_minute').value = 0;
+  $('current_home_score').value = 0;
+  $('current_away_score').value = 0;
+  $('h_corners').value = 0;
+  $('a_corners').value = 0;
+  $('ht_stoppage').value = 0;
+  $('ft_stoppage').value = 0;
+  $('red_home').value = 0;
+  $('red_away').value = 0;
+  showEl('results', false);
+  showEl('empty', true);
+  window._matchData = null;
   toast('รีเซ็ตข้อมูลแล้ว', 'success');
 }
 
-try {
+document.addEventListener('DOMContentLoaded', function(){
   populateLeagues();
   loadProviderAndKeys();
-  console.log('JackAI v18.2 initialized · Providers: Gemini + Groq · Leagues: ' + Object.keys(LEAGUES).length + ' · Teams: ' + Object.keys(TEAMS).length);
-} catch (e){ console.error('init error:', e); }
+  updateGmKeyStatus();
+  updateGrKeyStatus();
+  updateAiHint();
+});
 </script>
 </body>
 </html>
