@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v22.0 — Goals & Corners + AI</title>
+<title>JackAI Scanner v22.1 — Goals & Corners + AI</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -85,69 +85,28 @@ input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0
 .corner-total{text-align:center;margin-top:10px;font-size:.75rem;color:var(--muted);font-weight:700}
 .corner-total b{color:var(--orange);font-size:.95rem}
 
+/* League searchable dropdown */
+.league-wrap{position:relative}
+.league-list{position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border:2px solid var(--green);border-radius:0 0 8px 8px;max-height:260px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none;margin-top:-2px}
+.league-list.show{display:block}
+.league-list .li{padding:8px 12px;font-size:.8rem;font-weight:700;cursor:pointer;border-bottom:1px solid #f0e6d8;color:var(--text)}
+.league-list .li:last-child{border-bottom:none}
+.league-list .li:hover,.league-list .li.active{background:var(--green-bg);color:#064e3b}
+.league-list .li .sub{font-size:.68rem;color:var(--muted);font-weight:600;display:block}
+.league-list .empty-item{padding:10px 12px;font-size:.76rem;color:var(--muted);text-align:center;font-style:italic}
+
 /* Chart Styles */
-.chart-container {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-  height: 160px;
-  padding-top: 20px;
-  border-bottom: 2px solid var(--line);
-  margin-top: 10px;
-  background: #fff;
-  border-radius: 8px;
-  padding-bottom: 10px;
-}
-.bar-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-.bar {
-  width: 60%;
-  max-width: 40px;
-  background: linear-gradient(to top, #34d399, #047857);
-  border-radius: 4px 4px 0 0;
-  transition: height 0.5s ease;
-  position: relative;
-}
-.bar.highlight {
-  background: linear-gradient(to top, #f59e0b, #ea580c);
-}
-.bar-label {
-  margin-top: 6px;
-  font-size: 0.75rem;
-  font-weight: 900;
-  color: var(--text);
-}
-.bar-pct {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.65rem;
-  font-weight: 900;
-  color: var(--muted);
-}
-.over-badge {
-  display: inline-block;
-  background: var(--yellow-bg);
-  border: 1px solid #f59e0b;
-  color: #78350f;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  font-weight: 900;
-  margin-top: 5px;
-}
+.chart-container{display:flex;align-items:flex-end;justify-content:space-around;height:160px;padding-top:20px;border-bottom:2px solid var(--line);margin-top:10px;background:#fff;border-radius:8px;padding-bottom:10px}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;height:100%;position:relative}
+.bar{width:60%;max-width:40px;background:linear-gradient(to top,#34d399,#047857);border-radius:4px 4px 0 0;transition:height .5s ease;position:relative}
+.bar.highlight{background:linear-gradient(to top,#f59e0b,#ea580c)}
+.bar-label{margin-top:6px;font-size:.75rem;font-weight:900;color:var(--text)}
+.bar-pct{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.65rem;font-weight:900;color:var(--muted)}
+.over-badge{display:inline-block;background:var(--yellow-bg);border:1px solid #f59e0b;color:#78350f;padding:2px 8px;border-radius:6px;font-size:.7rem;font-weight:900;margin-top:5px}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v22.0 · Goals & Corners</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v22.1 · Goals & Corners</span></div></nav>
 <main>
   <div>
     <div class="card">
@@ -157,9 +116,11 @@ input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0
         <div><label>✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
       </div>
       <div class="row">
-        <div>
-          <label>🔍 ลีก (เลือกจากฐานข้อมูล)</label>
-          <select id="leagueSelect"></select>
+        <div class="league-wrap">
+          <label>🔍 ลีก (พิมพ์เพื่อค้นหา)</label>
+          <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก เช่น premier, ไทย, indonesia..." autocomplete="off">
+          <div id="leagueList" class="league-list"></div>
+          <input id="leagueSelect" type="hidden" value="premier league">
         </div>
       </div>
       <div class="row"><div><label>Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
@@ -222,7 +183,6 @@ input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0
       <div class="card"><h6>⚽ ประตูถัดไป</h6><div class="row r3" style="margin-bottom:0"><div class="tile home"><div class="lbl">เหย้า</div><div class="val" id="ngHome">-</div></div><div class="tile draw"><div class="lbl">ไม่มี</div><div class="val" id="ngNone">-</div></div><div class="tile away"><div class="lbl">เยือน</div><div class="val" id="ngAway">-</div></div></div></div>
     </div>
 
-    <!-- Goals Prediction Chart -->
     <div class="card">
       <h6>⚽ คาดการณ์จำนวนประตู (Goals)</h6>
       <div class="row r2" style="gap:15px">
@@ -458,20 +418,96 @@ var LEAGUES = {
   'copa america': makeLeague('โคปา อเมริกา', 2.50, 9.7),
   'africa cup of nations': makeLeague('แอฟริกา คัพ ออฟ เนชันส์', 2.40, 9.5),
   'asian cup': makeLeague('เอเชียน คัพ', 2.50, 9.6),
-  'euro championship': makeLeague('ยูโรเปียน แชมเปียนชิพ', 2.60, 9.8)
+  'euro championship': makeLeague('ยูโรเปียน แชมเปียนชิพ', 2.60, 9.8),
+
+  // === ลีกใหม่ที่เพิ่มเข้ามา ===
+  'indonesia super league': makeLeague('อินโดนีเซีย ซูเปอร์ ลีก', 2.65, 9.4),
+  'indonesia championship': makeLeague('อินโดนีเซีย แชมเปี้ยนชิพ', 2.40, 9.0),
+  'bangladesh federation cup': makeLeague('บังคลาเทศ เฟเดเรชั่น คัพ', 2.20, 8.6),
+  'india football league': makeLeague('อินเดีย ฟุตบอล ลีก', 2.50, 9.1),
+  'tercera federacion spain': makeLeague('สเปน เตร์เซรา เฟเดอเรชั่น', 2.20, 8.5),
+  'uefa youth league': makeLeague('ยูฟ่า เยาวชน ลีก', 2.80, 9.6),
+  'portugal liga next gen u23': makeLeague('โปรตุเกส ลีกา เน็กซ์ เจน ยู23', 2.50, 9.2),
+  'spain primera federacion women': makeLeague('สเปน พรีเมียร่า เฟเดอราซิออน หญิง', 2.50, 9.0),
+  'italy serie b': makeLeague('อิตาลี ซีรีย์ บี', 2.40, 9.4),
+  'austria women bundesliga': makeLeague('ออสเตรีย หญิง บุนเดสลีก้า', 2.80, 9.5),
+  'austria liga 2': makeLeague('ออสเตรีย ลีกา 2', 2.40, 9.2),
+  'liga portugal 2': makeLeague('ลีกา โปรตุเกส 2', 2.30, 9.1),
+  'italy serie c cup': makeLeague('อิตาลี เซเรีย ซี คัพ', 2.30, 9.0),
+  'romania liga 2': makeLeague('โรมาเนีย ลีกา 2', 2.30, 9.0),
+  'afc champions league elite': makeLeague('เอเอฟซี แชมเปี้ยนส์ ลีก อีลิท', 2.70, 9.8),
+  'afc champions league 2': makeLeague('เอเอฟซี แชมเปี้ยนส์ ลีก 2', 2.50, 9.5),
+  'spain segunda federacion': makeLeague('สเปน เซกุนด้า เฟเดอร์เรชั่น', 2.20, 8.8),
+  'cyprus division 1': makeLeague('ไซปรัส ดิวิชั่น 1', 2.40, 9.2),
+  'south africa premier soccer league': makeLeague('แอฟริกาใต้ พรีเมียร์ชิพ', 2.30, 9.1),
+  'uefa champions league': makeLeague('ยูฟ่า แชมเปี้ยนส์ ลีก', 3.00, 10.4),
+  'netherlands eerste divisie': makeLeague('ฮอลแลนด์ เอร์สเตอ ดีวีซี', 2.70, 9.7)
 };
 
-// ==================== INIT DROPDOWN ====================
-function initLeagues() {
-  var select = $('leagueSelect');
-  if (!select) return;
-  select.innerHTML = ''; 
-  for (var key in LEAGUES) {
-    var opt = document.createElement('option');
-    opt.value = key;
-    opt.textContent = LEAGUES[key].name;
-    select.appendChild(opt);
+// ==================== SEARCHABLE LEAGUE DROPDOWN ====================
+function initLeagueSearch() {
+  var searchInput = $('leagueSearch');
+  var listBox = $('leagueList');
+  var hiddenInput = $('leagueSelect');
+  if (!searchInput || !listBox || !hiddenInput) return;
+
+  var currentKey = hiddenInput.value || 'premier league';
+  searchInput.value = LEAGUES[currentKey] ? LEAGUES[currentKey].name : '';
+
+  function renderList(filter) {
+    var f = (filter || '').toLowerCase().trim();
+    var keys = Object.keys(LEAGUES);
+    var html = '';
+    var count = 0;
+    keys.forEach(function(key) {
+      var lg = LEAGUES[key];
+      var name = lg.name;
+      var display = name + ' · ' + key;
+      if (!f || display.toLowerCase().indexOf(f) !== -1 || key.toLowerCase().indexOf(f) !== -1) {
+        html += '<div class="li' + (key === hiddenInput.value ? ' active' : '') + '" data-key="' + key + '">' + name + '<span class="sub">' + key + '</span></div>';
+        count++;
+      }
+    });
+    if (count === 0) html = '<div class="empty-item">ไม่พบลีกที่ค้นหา</div>';
+    listBox.innerHTML = html;
+    listBox.classList.add('show');
   }
+
+  function selectLeague(key) {
+    if (!LEAGUES[key]) return;
+    hiddenInput.value = key;
+    searchInput.value = LEAGUES[key].name;
+    listBox.classList.remove('show');
+  }
+
+  searchInput.addEventListener('input', function() {
+    renderList(this.value);
+  });
+
+  searchInput.addEventListener('focus', function() {
+    renderList(this.value);
+  });
+
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { listBox.classList.remove('show'); searchInput.blur(); }
+  });
+
+  listBox.addEventListener('mousedown', function(e) {
+    var li = e.target.closest('.li');
+    if (li && li.dataset.key) {
+      selectLeague(li.dataset.key);
+      e.preventDefault();
+    }
+  });
+
+  // Close on outside click
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.league-wrap')) listBox.classList.remove('show');
+  });
+
+  // Ensure initial selected is set
+  if (!LEAGUES[hiddenInput.value]) hiddenInput.value = 'premier league';
+  selectLeague(hiddenInput.value);
 }
 
 // ==================== GOALS PREDICTION ====================
@@ -487,18 +523,16 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
     probs.push({ g: i, p: p });
     sum += p;
   }
-  // Normalize
   if (sum > 0) for (var i = 0; i < probs.length; i++) probs[i].p /= sum;
 
   var maxP = Math.max.apply(null, probs.map(function(o){ return o.p; }));
   var html = '';
   
-  // สร้างแท่งกราฟ (0 ถึง 6 ลูก)
   for (var i = 0; i < probs.length; i++) {
     var item = probs[i];
     var pct = item.p * 100;
     var h = (item.p / maxP) * 100; 
-    var isHighlight = (currentScore + item.g) >= threshold; // Highlight ถ้าถึงเงื่อนไข Over
+    var isHighlight = (currentScore + item.g) >= threshold;
 
     html += '<div class="bar-wrap">' +
       '<div class="bar ' + (isHighlight ? 'highlight' : '') + '" style="height:' + Math.max(5, h) + '%;">' +
@@ -509,12 +543,10 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
   }
   container.innerHTML = html;
 
-  // คำนวณความน่าจะเป็นแบบ Over (ใช้ Poisson CDF กลับด้าน)
-  // Over X = 1 - P(0) - P(1) - ... - P(X)
   var pUnderThreshold = 0;
   var needed = threshold - currentScore;
   if (needed <= 0) {
-    pUnderThreshold = 0; // ถึงเป้าแล้ว
+    pUnderThreshold = 0;
   } else {
     for (var i = 0; i < needed; i++) {
       pUnderThreshold += pois(lambda, i);
@@ -612,17 +644,14 @@ function predict(){
   var aCorners = readInt('a_corners', 0);
   var totalCorners = hCorners + aCorners;
 
-  // คำนวณ xG คร่าวๆ สำหรับครึ่งแรกและครึ่งหลัง
   var xgTotal_rem = Math.max(0.1, (90 - minute) / 90 * lg.goals);
   
-  // ประมาณ xG ครึ่งแรก (นับจากนาทีที่ 0-45)
   var htMinRemaining = Math.max(0, 45 - minute);
   var xgHT_rem = (htMinRemaining / 90) * lg.goals;
 
-  // ประมาณ xG ครึ่งหลัง (นับจากนาทีที่ 45-90)
   var ftMinRemaining = 0;
-  if (minute < 45) ftMinRemaining = 45; // ยังไม่เริ่มครึ่งหลัง
-  else ftMinRemaining = Math.max(0, 90 - minute); // เหลือครึ่งหลังเท่าไหร่
+  if (minute < 45) ftMinRemaining = 45;
+  else ftMinRemaining = Math.max(0, 90 - minute);
   var xgFT_rem = (ftMinRemaining / 90) * lg.goals;
 
   var xgH_rem = Math.max(0.05, (90 - minute) / 90 * (lg.goals / 2 + lg.homeAdv - 0.5));
@@ -660,21 +689,16 @@ function predict(){
   
   wT('ngHome', fmt(pNextH)); wT('ngNone', fmt(pNoGoal)); wT('ngAway', fmt(pNextA));
 
-  // ==================== RENDER GOALS CHART ====================
   var currentTotalScore = cH + cA;
   
-  // HT: เป้าหมาย Over 3 (Over 3 HT)
-  // ถ้านาที > 45 แสดงว่า HT จบแล้ว
   if (minute >= 45) {
-    renderGoalsChart('htGoalsChart', 'htOver3Label', 0.01, 3, currentTotalScore); // จบแล้ว lambda น้อย
+    renderGoalsChart('htGoalsChart', 'htOver3Label', 0.01, 3, currentTotalScore);
   } else {
     renderGoalsChart('htGoalsChart', 'htOver3Label', xgHT_rem, 3, currentTotalScore);
   }
 
-  // FT: เป้าหมาย Over 7 (Over 7 FT)
   renderGoalsChart('ftGoalsChart', 'ftOver7Label', xgFT_rem, 7, currentTotalScore);
 
-  // ==================== RENDER CORNERS ====================
   var htCorner = predictCornersTotal(lg, minute, totalCorners, false);
   var ftCorner = predictCornersTotal(lg, minute, totalCorners, true);
 
@@ -791,7 +815,7 @@ async function sendAI(){
 }
 
 // Init
-initLeagues();
+initLeagueSearch();
 updateBadge('gemini');
 updateBadge('groq');
 </script>
