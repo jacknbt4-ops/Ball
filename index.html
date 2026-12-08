@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v18.2 — Vision + Americas + Groq</title>
+<title>JackAI Scanner v21.0 — Mega League Database + AI + Corners</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--bg:#f5ede1;--panel:#fffaf3;--panel-alt:#f0e6d8;--line:#c9b79c;--text:#1a1208;--muted:#5c4a32;--green:#047857;--blue:#1d4ed8;--orange:#c2410c;--red:#b91c1c;--green-bg:#bbf7d0;--blue-bg:#bfdbfe;--yellow-bg:#fde68a;--red-bg:#fecaca;--purple:#6d28d9;--purple-bg:#ddd6fe}
@@ -21,14 +21,11 @@ h6{margin:0 0 8px;font-size:.8rem;color:var(--text);font-weight:900;letter-spaci
 label{font-size:.68rem;color:var(--muted);display:block;margin-bottom:3px;font-weight:800}
 input,select{width:100%;padding:8px 10px;background:#fff;border:2px solid var(--line);border-radius:6px;color:var(--text);font-size:.82rem;font-weight:700;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(4,120,87,.2);background:#fff}
-input::placeholder{color:#8a7355;font-weight:500}
-input.invalid{border-color:var(--red)!important;background:#fef2f2}
 .row{display:grid;gap:8px;margin-bottom:10px}
 .r2{grid-template-columns:1fr 1fr}
 .r3{grid-template-columns:1fr 1fr 1fr}
 .btn-predict{width:100%;padding:13px;background:linear-gradient(100deg,#047857,#0369a1);color:#fff;border:none;border-radius:10px;font-size:1.02rem;font-weight:900;cursor:pointer;margin-top:4px;box-shadow:0 4px 14px rgba(4,120,87,.35);transition:transform .1s,box-shadow .15s}
 .btn-predict:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(4,120,87,.45)}
-.btn-predict:active{transform:translateY(0)}
 .btn-reset{width:100%;padding:8px;background:#fff;color:var(--red);border:2px solid var(--red);border-radius:6px;font-size:.75rem;font-weight:800;cursor:pointer;margin-top:8px;transition:background .15s}
 .btn-reset:hover{background:var(--red-bg)}
 .tile{background:var(--panel-alt);border:2px solid var(--line);border-radius:8px;padding:10px;text-align:center}
@@ -37,33 +34,14 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
 .tile.home{background:var(--green-bg);border-color:#34d399}.tile.home .val{color:#064e3b}
 .tile.draw{background:var(--yellow-bg);border-color:#f59e0b}.tile.draw .val{color:#78350f}
 .tile.away{background:var(--blue-bg);border-color:#60a5fa}.tile.away .val{color:#1e3a8a}
+.tile.purple{background:var(--purple-bg);border-color:#a78bfa}.tile.purple .val{color:#4c1d95}
 .hint{font-size:.67rem;color:var(--muted);margin-top:6px;font-style:italic;font-weight:600}
 .conf{display:inline-block;background:var(--green-bg);border:2px solid var(--green);color:#064e3b;padding:4px 12px;border-radius:10px;font-size:.7rem;font-weight:900}
 .hidden{display:none!important}
-.score-box{padding:8px 4px;text-align:center;background:var(--panel-alt);border:2px solid var(--line);border-radius:8px;margin:2px}
-.score-box .s{font-size:1.15rem;font-weight:900;color:var(--text)}
-.score-box .p{font-size:.66rem;color:var(--muted);font-weight:800;margin-top:1px}
-.minute-info{color:var(--orange)!important;font-weight:900;font-size:.8rem}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
 .stat-cell{background:#fff;border-radius:6px;padding:6px 8px;text-align:center;border:2px solid #e2d6c3}
 .stat-cell .k{font-size:.6rem;color:var(--muted);font-weight:800;text-transform:uppercase}
 .stat-cell .v{font-size:.92rem;font-weight:900;color:var(--text);margin-top:2px}
-.extra-time-info{font-size:.7rem;color:var(--purple);font-weight:800;background:var(--purple-bg);padding:3px 8px;border-radius:8px;display:inline-block;margin-top:6px}
-.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding:8px 4px 0;border-bottom:3px solid var(--line);margin-top:6px}
-.chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
-.chart .bar{width:100%;max-width:42px;background:linear-gradient(180deg,#f59e0b,#ea580c);border-radius:6px 6px 0 0;transition:height .45s ease;min-height:2px;position:relative}
-.chart .bar.blue{background:linear-gradient(180deg,#60a5fa,#2563eb)}
-.chart .bar.green{background:linear-gradient(180deg,#34d399,#059669)}
-.chart .bar.purple{background:linear-gradient(180deg,#a78bfa,#7c3aed)}
-.chart .bar.pink{background:linear-gradient(180deg,#f472b6,#db2777)}
-.chart .bar .pct{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.64rem;font-weight:900;color:var(--text);white-space:nowrap}
-.chart .lbl{font-size:.64rem;font-weight:900;color:var(--muted);margin-top:5px;text-align:center}
-.ht-score-box{background:var(--yellow-bg);border:2px solid #f59e0b;border-radius:8px;padding:8px 4px;text-align:center;margin:2px;position:relative}
-.ht-score-box .s{font-size:1.15rem;font-weight:900;color:#78350f}
-.ht-score-box .p{font-size:.66rem;color:#92400e;font-weight:800;margin-top:1px}
-.ht-score-box .badge-total{position:absolute;top:-8px;right:6px;background:#f59e0b;color:#fff;font-size:.55rem;padding:1px 6px;border-radius:8px;font-weight:900}
-.score-box.normalized{background:#ecfdf5;border-color:#10b981}
-.score-box.normalized .badge-total{position:absolute;top:-8px;right:6px;background:#10b981;color:#fff;font-size:.55rem;padding:1px 6px;border-radius:8px;font-weight:900}
 .gm-card{background:linear-gradient(145deg,#eef2ff 0%,#f0fdf4 100%);border:3px solid #4285f4 !important;position:relative}
 .gm-card::before{content:'✨ AI Assistant';position:absolute;top:-10px;right:14px;background:#4285f4;color:#fff;font-size:.58rem;font-weight:900;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
 .gm-messages{max-height:420px;overflow-y:auto;padding:8px;background:#fff;border-radius:8px;margin-bottom:8px;min-height:160px;border:2px solid #c9b79c}
@@ -81,14 +59,9 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
 .gm-key-row input{flex:1;font-size:.75rem;padding:6px 8px;min-width:180px}
 .gm-key-row button{padding:6px 12px;background:#047857;color:#fff;border:none;border-radius:6px;font-weight:800;cursor:pointer;font-size:.72rem;white-space:nowrap}
 .gm-key-row button:hover{background:#065f46}
-.gm-key-row button.danger{background:#dc2626}
-.gm-key-row button.danger:hover{background:#b91c1c}
 .gm-badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.62rem;font-weight:900}
 .gm-badge.ok{background:var(--green-bg);color:#064e3b;border:1px solid var(--green)}
 .gm-badge.no{background:var(--red-bg);color:#7f1d1d;border:1px solid var(--red)}
-.gm-upload-btn{background:#f59e0b;color:#fff;padding:8px 12px;border:none;border-radius:6px;font-weight:900;cursor:pointer;font-size:.8rem;white-space:nowrap}
-.gm-upload-btn:hover{background:#d97706}
-.gm-image-preview{max-height:80px;border-radius:6px;margin-top:6px;display:none;border:2px solid #c9b79c;box-shadow:0 2px 4px rgba(0,0,0,.1);object-fit:contain}
 .toast{position:fixed;bottom:20px;right:20px;background:#1e293b;color:#fff;padding:12px 18px;border-radius:10px;font-size:.8rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9999;transform:translateY(120%);transition:transform .3s;max-width:340px}
 .toast.show{transform:translateY(0)}
 .toast.error{background:#b91c1c}
@@ -99,19 +72,36 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
 .provider-tab.active[data-provider="groq"]{background:#f55036;color:#fff;border-color:#f55036}
 .provider-panel{display:none}
 .provider-panel.active{display:block}
+.corner-rank{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.corner-rank-item{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e2d6c3;border-radius:8px;padding:8px 12px}
+.corner-rank-item .rank{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.78rem;color:#fff;flex-shrink:0}
+.corner-rank-item .rank.gold{background:#d97706}
+.corner-rank-item .rank.silver{background:#6b7280}
+.corner-rank-item .rank.bronze{background:#92400e}
+.corner-rank-item .cr-val{font-size:1rem;font-weight:900;color:var(--text);min-width:60px}
+.corner-rank-item .cr-prob{font-size:.78rem;font-weight:900;color:var(--green);margin-left:auto}
+.corner-rank-item .cr-bar{flex:1;height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;min-width:60px}
+.corner-rank-item .cr-bar > div{height:100%;background:linear-gradient(90deg,#34d399,#047857);border-radius:4px;transition:width .45s ease}
+.corner-total{text-align:center;margin-top:10px;font-size:.75rem;color:var(--muted);font-weight:700}
+.corner-total b{color:var(--orange);font-size:.95rem}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v18.2 · Americas · Groq</span></div></nav>
+<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v21.0 · Mega League Database</span></div></nav>
 <main>
   <div>
     <div class="card">
       <h5>📋 ข้อมูลการแข่งขัน</h5>
       <div class="row r2">
-        <div><label>🏠 ทีมเหย้า</label><div style="display:flex;gap:4px"><input id="home_name" placeholder="Home"><button onclick="autoFillTeam('home')" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
-        <div><label>✈️ ทีมเยือน</label><div style="display:flex;gap:4px"><input id="away_name" placeholder="Away"><button onclick="autoFillTeam('away')" style="padding:0 8px;background:#0369a1;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap">🤖</button></div></div>
+        <div><label>🏠 ทีมเหย้า</label><input id="home_name" placeholder="Home"></div>
+        <div><label>✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
       </div>
-      <div class="row"><div><label>🔍 ลีก</label><input id="leagueSearch" list="leagueList" placeholder="เช่น พรีเมียร์ลีก, เมเจอร์ลีก, บราซิลเซเรียอา..."><datalist id="leagueList"></datalist></div></div>
+      <div class="row">
+        <div>
+          <label>🔍 ลีก (เลือกจากฐานข้อมูล)</label>
+          <select id="leagueSelect"></select>
+        </div>
+      </div>
       <div class="row"><div><label>Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
       <div class="row"><div><label>⏱️ นาที</label><input id="match_minute" type="number" value="0" min="0" max="120"></div></div>
       <div class="row r2"><div><label>🏠 สกอร์เหย้า</label><input id="current_home_score" type="number" value="0" min="0"></div><div><label>✈️ สกอร์เยือน</label><input id="current_away_score" type="number" value="0" min="0"></div></div>
@@ -121,1368 +111,532 @@ input.invalid{border-color:var(--red)!important;background:#fef2f2}
       <div class="row r2"><div><label>⏱️ ทดเวลา HT</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div><div><label>⏱️ ทดเวลา FT</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div></div>
       <div class="row r2"><div><label>🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div><div><label>🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div></div>
       <button class="btn-predict" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
-      <button class="btn-reset" onclick="resetInputs()">↻ รีเซ็ต</button>
+      <button class="btn-reset" onclick="location.reload()">↻ รีเซ็ต</button>
     </div>
   </div>
+  
   <div id="results" class="hidden">
     <div class="card" style="text-align:center">
       <h5 id="matchTitle">ทีมเหย้า 0-0 ทีมเยือน</h5>
-      <div id="minuteInfo" class="minute-info">นาทีที่ 0 · เหลือ 90 นาที</div>
-      <div id="stoppageInfo" class="extra-time-info hidden"></div>
+      <div id="minuteInfo" class="minute-info" style="color:var(--orange);font-weight:900;">นาทีที่ 0 · เหลือ 90 นาที</div>
       <div style="margin-top:10px"><span class="conf" id="confBadge">Confidence: -</span></div>
       <div class="stat-grid" id="xgStats"></div>
     </div>
 
     <div class="card gm-card">
-      <h6>gemini 3.8 Flash</h6>
+      <h6>AI Assistant (Gemini / Groq)</h6>
 
       <div class="provider-tabs">
-        <div class="provider-tab active" data-provider="gemini" onclick="switchProvider('gemini')">✨ Gemini (Google)</div>
-        <div class="provider-tab" data-provider="groq" onclick="switchProvider('groq')">⚡ Groq (Llama-3)</div>
+        <div class="provider-tab active" data-provider="gemini" onclick="switchProvider('gemini')">✨ Gemini</div>
+        <div class="provider-tab" data-provider="groq" onclick="switchProvider('groq')">⚡ Groq</div>
       </div>
 
       <div class="provider-panel active" id="panel-gemini">
         <div class="gm-key-row">
-          <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza... หรือ AQ.Ab8...)">
-          <button onclick="saveGeminiKey()">บันทึก Key</button>
+          <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza...)">
+          <button onclick="saveKey('gemini')">บันทึก Key</button>
           <span id="gmKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
         </div>
-        <div class="hint">🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · รองรับ Gemini vision (แนบรูปได้)</div>
       </div>
 
       <div class="provider-panel" id="panel-groq">
         <div class="gm-key-row">
           <input id="grApiKey" type="password" placeholder="ใส่ Groq API Key (gsk_...)">
-          <button onclick="saveGroqKey()">บันทึก Key</button>
+          <button onclick="saveKey('groq')">บันทึก Key</button>
           <span id="grKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
         </div>
-        <div class="hint">🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · Groq ไม่รองรับการแนบรูปภาพโดยตรง (จะประมวลผลแบบข้อความ)</div>
-      </div>
-
-      <div style="display:flex;justify-content:flex-end;margin-top:6px">
-        <button onclick="clearChat()" class="danger" style="padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:800;cursor:pointer;font-size:.72rem" title="ล้างประวัติแชท">🗑️ Clear Chat</button>
       </div>
 
       <div id="gmMessages" class="gm-messages">
-        <div class="gm-msg system">เลือกค่าย AI ด้านบน · ใส่ API Key · กดประมวลผลคาดการณ์ · แล้วถามได้เลย<br>(Gemini สามารถแนบรูปภาพกราฟการแข่งขันเพื่อให้ AI วิเคราะห์เพิ่มได้)</div>
+        <div class="gm-msg system">เลือก AI · ใส่ API Key · กดประมวลผลคาดการณ์ · แล้วถามได้เลย</div>
       </div>
-
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-        <input type="file" id="gmImageInput" accept="image/*" onchange="handleImageUpload(event)" style="display:none">
-        <button class="gm-upload-btn" id="uploadBtn" onclick="document.getElementById('gmImageInput').click()">📷 แนบรูปภาพ</button>
-        <span id="gmFileName" style="font-size:.7rem;color:var(--muted)"></span>
-        <button id="gmClearImgBtn" onclick="clearImage()" class="hidden" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:4px 8px;cursor:pointer;font-size:.7rem">ลบรูป</button>
-      </div>
-      <img id="gmImagePreview" class="gm-image-preview">
 
       <div class="gm-input-row">
-        <input type="text" id="gmInput" placeholder="ถาม AI หรือแนบรูปกราฟให้วิเคราะห์..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI()}">
+        <input type="text" id="gmInput" placeholder="ถาม AI เกี่ยวกับแมตช์นี้..." onkeydown="if(event.key==='Enter'){sendAI()}">
         <button id="gmSendBtn" onclick="sendAI()">ส่ง ➤</button>
       </div>
-      <div class="hint" id="aiHint">🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น (ไม่หลุดไปที่อื่น) · ⏱️ Timeout 30 วิ</div>
     </div>
 
     <div class="row r2" style="gap:10px">
-      <div class="card"><h6>⏱️ ครึ่งแรก</h6><div class="row r3" style="margin-bottom:0"><div class="tile home"><div class="lbl">เหย้า</div><div class="val" id="fhHome">-</div></div><div class="tile draw"><div class="lbl">เสมอ</div><div class="val" id="fhDraw">-</div></div><div class="tile away"><div class="lbl">เยือน</div><div class="val" id="fhAway">-</div></div></div></div>
+      <div class="card"><h6>⏱️ ครึ่งแรก (1H)</h6><div class="row r3" style="margin-bottom:0"><div class="tile home"><div class="lbl">เหย้า</div><div class="val" id="fhHome">-</div></div><div class="tile draw"><div class="lbl">เสมอ</div><div class="val" id="fhDraw">-</div></div><div class="tile away"><div class="lbl">เยือน</div><div class="val" id="fhAway">-</div></div></div></div>
       <div class="card"><h6>⚽ ประตูถัดไป</h6><div class="row r3" style="margin-bottom:0"><div class="tile home"><div class="lbl">เหย้า</div><div class="val" id="ngHome">-</div></div><div class="tile draw"><div class="lbl">ไม่มี</div><div class="val" id="ngNone">-</div></div><div class="tile away"><div class="lbl">เยือน</div><div class="val" id="ngAway">-</div></div></div></div>
     </div>
-    <div class="row r2" style="gap:10px">
-      <div class="card"><h6>📈 Over 1H (0.5–3.5)</h6><div class="chart" id="fhChart"></div></div>
-      <div class="card"><h6>📈 Over FT (0.5–7.5)</h6><div class="chart" id="ftChart"></div></div>
+
+    <div class="card">
+      <h6>🚩 วิเคราะห์ลูกเตะมุม — ทายผล 3 อันดับ (ยอดรวม)</h6>
+      <div class="row r2" style="margin-bottom:0;gap:10px">
+        <div>
+          <div style="font-size:.76rem;font-weight:900;color:var(--orange);margin-bottom:4px;text-align:center">⏱️ ครึ่งแรก (HT) · คาดการณ์ ณ นาที 45</div>
+          <div id="htCornerRank" class="corner-rank"></div>
+          <div class="corner-total" id="htCornerTotal"></div>
+        </div>
+        <div>
+          <div style="font-size:.76rem;font-weight:900;color:var(--orange);margin-bottom:4px;text-align:center">⏱️ ครึ่งหลัง (FT) · คาดการณ์ ณ นาที 90</div>
+          <div id="ftCornerRank" class="corner-rank"></div>
+          <div class="corner-total" id="ftCornerTotal"></div>
+        </div>
+      </div>
+      <div class="hint" style="text-align:center">คำนวณยอดรวม ณ สิ้นสุดแต่ละครึ่ง (ลูกที่เตะไปแล้ว + ลูกที่คาดว่าจะเกิดในเวลาที่เหลือ)</div>
     </div>
-    <div class="row r2" style="gap:10px">
-      <div class="card"><h6>🚩 Over เตะมุม HT (2.5–4.5)</h6><div class="chart" id="ckHtChart"></div><div class="hint" id="htCornerHint"></div></div>
-      <div class="card"><h6>🚩 Over เตะมุม FT (7.5–11.5)</h6><div class="chart" id="ckChart"></div><div class="stat-grid" id="cornerStats" style="margin-top:8px"></div></div>
-    </div>
-    <div class="row r2" style="gap:10px">
-      <div class="card"><h6>🎯 Top 3 สกอร์ HT <span style="font-size:.65rem;color:var(--green);font-weight:800">(รวม 100%)</span></h6><div class="row r3" id="htTopScores"></div></div>
-      <div class="card"><h6>🎯 Top 3 สกอร์จบเกม <span style="font-size:.65rem;color:var(--green);font-weight:800">(รวม 100%)</span></h6><div class="row r3" id="topScores"></div></div>
-    </div>
-  </div>
-  <div id="empty" class="card" style="text-align:center;padding:40px 20px">
-    <div style="font-size:2.5rem;opacity:.35">🧠</div>
-    <div style="color:var(--muted);margin-top:10px;font-weight:600">กรอกข้อมูลแล้วกด "ประมวลผลคาดการณ์"</div>
   </div>
 </main>
 <div id="toast" class="toast"></div>
 
 <script>
-/* ==================== HELPERS ==================== */
+// ==================== HELPERS ====================
 var $ = function(id){ return document.getElementById(id); };
 function readInt(id, def){ def = def || 0; var el = $(id); if (!el) return def; var v = parseInt(el.value, 10); return isFinite(v) ? Math.max(0, v) : def; }
 function readStr(id, def){ def = def || ''; var el = $(id); if (!el) return def; var v = (el.value || '').trim(); return v || def; }
 function wT(id, v){ var el = $(id); if (el) el.textContent = v; }
 function showEl(id, s){ var el = $(id); if (el) el.classList.toggle('hidden', !s); }
 function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
-
-function fmt(v){
-  if (!isFinite(v)) return '-';
-  if (v < 0.0005) return '0.0%';
-  if (v > 0.9995) return '100.0%';
-  return (v * 100).toFixed(1) + '%';
-}
-
-function toast(msg, type){
-  var el = $('toast');
-  if (!el) return;
-  el.className = 'toast show ' + (type || '');
-  el.textContent = msg;
-  clearTimeout(window._toastT);
-  window._toastT = setTimeout(function(){ el.className = 'toast ' + (type || ''); }, 3200);
-}
+function fmt(v){ if (!isFinite(v)) return '-'; if (v < 0.0005) return '0.0%'; if (v > 0.9995) return '100.0%'; return (v * 100).toFixed(1) + '%'; }
+function toast(msg, type){ var el = $('toast'); if (!el) return; el.className = 'toast show ' + (type || ''); el.textContent = msg; clearTimeout(window._toastT); window._toastT = setTimeout(function(){ el.className = 'toast ' + (type || ''); }, 3200); }
 
 var FACT = [1]; for (var i = 1; i <= 40; i++) FACT[i] = FACT[i-1] * i;
 function pois(l, k){ if (l <= 0) return k === 0 ? 1 : 0; return Math.exp(-l) * Math.pow(l, k) / FACT[k]; }
 function poissonCDF(l, k){ if (k < 0) return 0; var sum = 0, term = Math.exp(-l); for (var i = 0; i <= k; i++){ sum += term; term *= l / (i + 1); } return sum; }
-function overLineProb(lambda, current, line){ var need = Math.ceil(line) - current; if (need <= 0) return 1; return 1 - poissonCDF(lambda, need - 1); }
 function dixonColes(h, a, lH, lA, rho){ rho = clamp(rho, -0.3, 0.3); var t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(1e-6, t); }
-function buildGrid(xgH, xgA, rho, cap){ cap = cap || 14; var N = cap + 1, probs = new Float64Array(N * N); var tot = 0; for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){ var p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0){ var inv = 1 / tot; for (var i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs: probs, N: N }; }
-function shotsToXg(shots, sot){ sot = Math.min(sot, shots); return sot * 0.30 + Math.max(0, shots - sot) * 0.04; }
-function calcConfidence(minute, tShots, tSot, hasL, isF){ var c = 25; c += Math.min(20, minute * 0.30); c += Math.min(25, tShots * 1.5); if (tShots > 0) c += Math.min(12, (tSot / tShots) * 18); if (hasL) c += 8; if (isF) c -= 15; if (minute > 70) c += 5; return Math.round(clamp(c, 20, 92)); }
-function leagueCornerRate(league){ var g = league ? league.data.goals : 2.70; return clamp(g * 4.2, 9, 15); }
+function buildGrid(xgH, xgA, rho, cap){ cap = cap || 10; var N = cap + 1, probs = new Float64Array(N * N); var tot = 0; for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){ var p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0){ var inv = 1 / tot; for (var i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs: probs, N: N }; }
 
-function normalizeTop3(scores){
-  if (!scores || scores.length === 0) return [];
-  var top = scores.slice(0, 3);
-  var sum = top.reduce(function(s, x){ return s + x.p; }, 0);
-  if (sum <= 0) return top.map(function(x){ return { h: x.h, a: x.a, p: 1/3, rawP: x.p }; });
-  return top.map(function(x){ return { h: x.h, a: x.a, p: x.p / sum, rawP: x.p }; });
+// ==================== LEAGUE DATA (MEGA DATABASE) ====================
+// ค่าเริ่มต้น: goals=2.6, rho=-0.1, fh=0.45, homeAdv=0.55, corners=10
+// คุณสามารถแก้ตัวเลขเฉพาะลีกที่ต้องการได้ในอนาคต
+function makeLeague(name, goals, corners) {
+  return { name: name, goals: goals || 2.60, rho: -0.10, fh: 0.45, homeAdv: 0.55, cornersPerGame: corners || 10.0 };
 }
 
-/* ==================== AI PROVIDERS ==================== */
-var GM_KEY_STORAGE = 'jackai_gemini_api_key';
-var GR_KEY_STORAGE = 'jackai_groq_api_key';
-var PROVIDER_STORAGE = 'jackai_ai_provider';
+var LEAGUES = {
+  'premier league': makeLeague('พรีเมียร์ลีก อังกฤษ (EPL)', 3.24, 10.5),
+  'la liga': makeLeague('ลาลีกา สเปน', 2.58, 9.8),
+  'bundesliga': makeLeague('บุนเดสลีกา เยอรมัน', 3.42, 10.8),
+  'serie a': makeLeague('เซเรียอา อิตาลี', 2.62, 10.2),
+  'ligue 1': makeLeague('ลีกเอิง ฝรั่งเศส', 2.70, 9.6),
+  'thai league': makeLeague('🇹🇭 ไทยลีก', 2.85, 9.2),
+  'eredivisie': makeLeague('ฮอลแลนด์', 3.10, 10.6),
+  'j1 league': makeLeague('เจลีก', 2.70, 9.9),
+  'k league 1': makeLeague('เคลีก', 2.50, 9.5),
+  'champions league': makeLeague('แชมเปี้ยนส์ลีก', 3.00, 10.4),
+  'saudi pro league': makeLeague('ซาอุดี โปร ลีก', 2.90, 9.8),
+  'la liga 2': makeLeague('ลาลีกา 2 (สเปน เซกุนดา)', 2.40, 9.2),
+  'la liga femenina': makeLeague('ลาลีกา เฟเมนินา (สเปนหญิง)', 2.90, 9.5),
+  'copa del rey': makeLeague('โคปา เดล เรย์ (ถ้วยสเปน)', 2.80, 10.1),
+  'copa de la reina': makeLeague('โคปา เด ลา เรย์นา (ถ้วยสเปนหญิง)', 2.80, 9.4),
+  'supercopa de espana': makeLeague('ซูเปอร์โคปา เด เอสปาญา', 2.90, 10.2),
+  'primera federacion': makeLeague('ปริเมรา เฟเดอราซิออน (สเปน)', 2.30, 9.0),
+  'segunda federacion': makeLeague('เซกุนดา เฟเดอราซิออน (สเปน)', 2.20, 8.8),
+  'tercera federacion': makeLeague('เตร์เซรา เฟเดอราซิออน (สเปน)', 2.20, 8.5),
+  'mls': makeLeague('เมเจอร์ลีก ซอคเกอร์ (MLS)', 3.00, 10.2),
+  'liga mx': makeLeague('ลีกา MX (เม็กซิโก)', 2.70, 9.9),
+  'usl championship': makeLeague('USL แชมเปี้ยนชิพ (สหรัฐ)', 2.60, 9.5),
+  'canadian premier league': makeLeague('แคนาดา พรีเมียร์ลีก', 2.50, 9.3),
+  'leagues cup': makeLeague('ลีกส์ คัพ', 2.80, 9.8),
+  'concacaf champions cup': makeLeague('คอนคาคาฟ แชมเปี้ยนส์คัพ', 2.70, 9.7),
+  'liga nacional guatemala': makeLeague('กัวเตมาลา ลีกา นาซิอองนาล', 2.50, 9.2),
+  'liga prom costa rica': makeLeague('คอสตาริกา ลีกา โปร', 2.60, 9.4),
+  'liga panamena': makeLeague('ปานามา ลีกา ปานาเมญญา', 2.40, 9.1),
+  'primera division honduras': makeLeague('ฮอนดูรัส ปริเมรา ดิวิชั่น', 2.50, 9.3),
+  'primera division el salvador': makeLeague('เอลซัลวาดอร์ ปริเมรา ดิวิชั่น', 2.40, 9.0),
+  'brasileirao serie a': makeLeague('บราซิล เซเรีย อา', 2.60, 9.8),
+  'brasileirao serie b': makeLeague('บราซิล เซเรีย บี', 2.40, 9.4),
+  'argentina primera': makeLeague('อาร์เจนตินา ปริเมรา ดิวิชั่น', 2.30, 9.3),
+  'argentina torneo betano': makeLeague('อาร์เจนตินา ตอร์เนโอ เบตาโน', 2.30, 9.3),
+  'chile primera division': makeLeague('ชิลี ปริเมรา ดิวิชั่น', 2.50, 9.5),
+  'colombia primera a': makeLeague('โคลอมเบีย ปริเมรา เอ', 2.40, 9.4),
+  'peru liga 1': makeLeague('เปรู ลีกา 1', 2.50, 9.2),
+  'uruguay primera division': makeLeague('อุรุกวัย ปริเมรา ดิวิชั่น', 2.40, 9.1),
+  'paraguay primera division': makeLeague('ปารากวัย ปริเมรา ดิวิชั่น', 2.50, 9.0),
+  'ecuador liga pro': makeLeague('เอกวาดอร์ ลีกา โปร', 2.40, 9.2),
+  'venezuela primera division': makeLeague('เวเนซุเอลา ปริเมรา ดิวิชั่น', 2.30, 9.0),
+  'copa libertadores': makeLeague('โคปา ลิเบอร์ตาดอเรส', 2.50, 9.9),
+  'copa sudamericana': makeLeague('โคปา ซูโดอเมริกานา', 2.50, 9.7),
+  'club friendly': makeLeague('กระชับมิตร สโมสร', 3.00, 10.0),
+  'international friendly': makeLeague('กระชับมิตร ทีมชาติ', 2.80, 9.8),
+  'women international friendly': makeLeague('กระชับมิตร หญิง', 2.80, 9.5),
+  'youth friendly': makeLeague('กระชับมิตร เยาวชน', 3.00, 9.5),
+  'primeira liga': makeLeague('โปรตุเกส พรีเมียร่าลีกา', 2.70, 9.9),
+  'super lig': makeLeague('ตุรกี ซูเปอร์ลีก', 2.80, 10.0),
+  'belgian pro league': makeLeague('เบลเยียม โปรลีก', 2.90, 10.1),
+  'scottish premiership': makeLeague('สก็อตติช พรีเมียร์ชิพ', 2.60, 9.8),
+  'austrian bundesliga': makeLeague('ออสเตรีย บุนเดสลีกา', 2.90, 10.0),
+  'swiss super league': makeLeague('สวิส ซูเปอร์ลีก', 2.80, 9.9),
+  'swiss challenge league': makeLeague('สวิส ชาลเลนจ์ลีก', 2.70, 9.7),
+  'danish superliga': makeLeague('เดนนิช ซูเปอร์ลีกา', 2.70, 9.8),
+  'danish division 1': makeLeague('เดนนิช ดิวิชั่น 1', 2.60, 9.5),
+  'norwegian eliteserien': makeLeague('นอร์เวย์ เอลิเทอเซเรี่ยน', 2.90, 10.2),
+  'swedish allsvenskan': makeLeague('สวีเดน อัลสเวนสกัน', 2.80, 10.0),
+  'finnish veikkausliiga': makeLeague('ฟินแลนด์ เวย์กาอุสลีกา', 2.60, 9.6),
+  'icelandic besta deild': makeLeague('ไอซ์แลนด์ เบสต้าเดลด์', 2.70, 9.7),
+  'polish ekstraklasa': makeLeague('โปแลนด์ เอ็กสตราคลาซา', 2.60, 9.8),
+  'czech first league': makeLeague('เช็ก เฟิร์สต์ลีก', 2.60, 9.7),
+  'slovak super liga': makeLeague('สโลวัก ซูเปอร์ลีกา', 2.50, 9.5),
+  'hungarian nb i': makeLeague('ฮังการี เอ็นบีวัน', 2.60, 9.6),
+  'slovenian prvaliga': makeLeague('สโลวีเนีย พีอาร์วาลีกา', 2.50, 9.4),
+  'championship': makeLeague('อังกฤษ แชมเปี้ยนชิพ', 2.60, 9.9),
+  'league one': makeLeague('อังกฤษ ลีกวัน', 2.50, 9.6),
+  'league two': makeLeague('อังกฤษ ลีกทู', 2.40, 9.4),
+  'scottish championship': makeLeague('สก็อตติช แชมเปี้ยนชิพ', 2.50, 9.5),
+  'scottish league one': makeLeague('สก็อตติช ลีกวัน', 2.40, 9.3),
+  'scottish league two': makeLeague('สก็อตติช ลีกทู', 2.30, 9.1),
+  'welsh premier league': makeLeague('เวลส์ พรีเมียร์ลีก', 2.40, 9.2),
+  'irish premier division': makeLeague('ไอริช พรีเมียร์ดิวิชั่น', 2.50, 9.4),
+  'northern irish premiership': makeLeague('นอร์เทิร์นไอริช พรีเมียร์ชิพ', 2.40, 9.3),
+  'luxembourg national division': makeLeague('ลักเซมเบิร์ก เนชันนัลดิวิชั่น', 2.50, 9.2),
+  'estonian meitstriiga': makeLeague('เอสโตเนีย เมสตริลีกา', 2.40, 9.1),
+  'latvian higher league': makeLeague('ลัตเวีย ไฮเออร์ลีก', 2.40, 9.0),
+  'lithuanian a lyga': makeLeague('ลิทัวเนีย เอลีกา', 2.30, 8.9),
+  'belarusian premier league': makeLeague('เบลารุส พรีเมียร์ลีก', 2.40, 9.1),
+  'russian premier league': makeLeague('รัสเซีย พรีเมียร์ลีก', 2.70, 9.8),
+  'ukrainian premier league': makeLeague('ยูเครน พรีเมียร์ลีก', 2.50, 9.5),
+  'romanian liga i': makeLeague('โรมาเนีย ลีกา วัน', 2.50, 9.6),
+  'bulgarian first league': makeLeague('บัลแกเรีย เฟิร์สต์ลีก', 2.40, 9.4),
+  'albanian superliga': makeLeague('แอลเบเนีย ซูเปอร์ลีกา', 2.30, 9.1),
+  'moldovan national division': makeLeague('มอลโดวา เนชันนัลดิวิชั่น', 2.30, 9.0),
+  'georgian erovnuli liga': makeLeague('จอร์เจีย เอรอฟนูลีลีกา', 2.40, 9.2),
+  'armenian premier league': makeLeague('อาร์เมเนีย พรีเมียร์ลีก', 2.40, 9.0),
+  'azerbaijan premier league': makeLeague('อาเซอร์ไบจาน พรีเมียร์ลีก', 2.30, 8.9),
+  'kazakhstan premier league': makeLeague('คาซัคสถาน พรีเมียร์ลีก', 2.50, 9.3),
+  'israeli premier league': makeLeague('อิสราเอล พรีเมียร์ลีก', 2.60, 9.5),
+  'bosnian premier league': makeLeague('บอสเนีย พรีเมียร์ลีก', 2.40, 9.1),
+  'montenegrin first league': makeLeague('มอนเตเนโกร เฟิร์สต์ลีก', 2.30, 9.0),
+  'macedonian first league': makeLeague('มาซิโดเนีย เฟิร์สต์ลีก', 2.30, 8.9),
+  'kosovo superliga': makeLeague('โคโซโว ซูเปอร์ลีกา', 2.40, 9.0),
+  'j2 league': makeLeague('ญี่ปุ่น เจทู ลีก', 2.50, 9.5),
+  'k league 2': makeLeague('เกาหลี เคลีก 2', 2.40, 9.2),
+  'chinese league one': makeLeague('จีน ไชนีสลีกวัน', 2.50, 9.3),
+  'a-league women': makeLeague('ออสเตรเลีย เอลีกหญิง', 2.80, 9.6),
+  'indian super league': makeLeague('อินเดีย ซูเปอร์ลีก', 2.60, 9.4),
+  'i-league': makeLeague('อินเดีย ไอ-ลีก', 2.50, 9.2),
+  'malaysia super league': makeLeague('มาเลเซีย ซูเปอร์ลีก', 2.60, 9.3),
+  'singapore premier league': makeLeague('สิงคโปร์ พรีเมียร์ลีก', 2.70, 9.4),
+  'indonesian liga 1': makeLeague('อินโดนีเซีย ลีกา 1', 2.60, 9.3),
+  'vietnamese v.league 1': makeLeague('เวียดนาม วีลีก 1', 2.50, 9.2),
+  'myanmar national league': makeLeague('เมียนมา เนชันนัลลีก', 2.40, 9.1),
+  'cambodian premier league': makeLeague('กัมพูชา พรีเมียร์ลีก', 2.50, 9.2),
+  'timor-leste liga': makeLeague('ติมอร์-เลสเต ลีกา', 2.30, 9.0),
+  'hong kong premier league': makeLeague('ฮ่องกง พรีเมียร์ลีก', 2.50, 9.3),
+  'chinese taipei premier league': makeLeague('จีนไทเป พรีเมียร์ลีก', 2.40, 9.1),
+  'tajikistan higher league': makeLeague('ทาจิกิสถาน ไฮเออร์ลีก', 2.30, 9.0),
+  'turkmenistan yokary liga': makeLeague('เติร์กเมนิสถาน โยคารีลีกา', 2.30, 8.9),
+  'kyrgyzstan premier league': makeLeague('คีร์กีซสถาน พรีเมียร์ลีก', 2.40, 9.0),
+  'uzbekistan super league': makeLeague('อุซเบกิสถาน ซูเปอร์ลีก', 2.50, 9.2),
+  'afghan premier league': makeLeague('อัฟกานิสถาน พรีเมียร์ลีก', 2.20, 8.8),
+  'pakistan premier league': makeLeague('ปากีสถาน พรีเมียร์ลีก', 2.20, 8.7),
+  'egyptian premier league': makeLeague('อียิปต์ พรีเมียร์ลีก', 2.40, 9.2),
+  'moroccan botola': makeLeague('โมร็อกโก โบโตลา', 2.30, 9.1),
+  'algerian ligue 1': makeLeague('แอลจีเรีย ลีกเอิง', 2.30, 9.0),
+  'tunisian ligue 1': makeLeague('ตูนิเซีย ลีกเอิง', 2.20, 8.9),
+  'libyan premier league': makeLeague('ลิเบีย พรีเมียร์ลีก', 2.20, 8.8),
+  'south african premier division': makeLeague('แอฟริกาใต้ พรีเมียร์ดิวิชั่น', 2.40, 9.3),
+  'nigerian premier league': makeLeague('ไนจีเรีย พรีเมียร์ลีก', 2.30, 9.1),
+  'ghanaian premier league': makeLeague('กานา พรีเมียร์ลีก', 2.30, 9.0),
+  'kenyan premier league': makeLeague('เคนยา พรีเมียร์ลีก', 2.30, 9.0),
+  'ugandan premier league': makeLeague('ยูกันดา พรีเมียร์ลีก', 2.20, 8.9),
+  'tanzanian premier league': makeLeague('แทนซาเนีย พรีเมียร์ลีก', 2.20, 8.8),
+  'zambian super league': makeLeague('แซมเบีย ซูเปอร์ลีก', 2.30, 8.9),
+  'zimbabwe premier soccer league': makeLeague('ซิมบับเว พรีเมียร์ซอคเกอร์ลีก', 2.20, 8.8),
+  'ethiopian premier league': makeLeague('เอธิโอเปีย พรีเมียร์ลีก', 2.20, 8.7),
+  'sudanese premier league': makeLeague('ซูดาน พรีเมียร์ลีก', 2.20, 8.7),
+  'ivory coast ligue 1': makeLeague('ไอวอรีโคสต์ ลีกเอิง', 2.30, 9.0),
+  'cameroon elite one': makeLeague('แคเมอรูน อีลีตวัน', 2.30, 8.9),
+  'senegal ligue 1': makeLeague('เซเนกัล ลีกเอิง', 2.30, 8.9),
+  'mali premiere division': makeLeague('มาลี พรีเมียร์ดิวิชั่น', 2.20, 8.8),
+  'burkina faso premier league': makeLeague('บูร์กินาฟาโซ พรีเมียร์ลีก', 2.20, 8.7),
+  'angola girabola': makeLeague('แองโกลา จีราบอลา', 2.30, 8.8),
+  'mozambique mocambola': makeLeague('โมซัมบิก โมแคมโบลา', 2.20, 8.7),
+  'dr congo linafoot': makeLeague('ดร.คองโก ลินาฟุต', 2.30, 8.9),
+  'rwanda premier league': makeLeague('รวันดา พรีเมียร์ลีก', 2.20, 8.7),
+  'burundi premier league': makeLeague('บุรุนดี พรีเมียร์ลีก', 2.20, 8.6),
+  'madagascar pure championship': makeLeague('มาดากัสการ์ เพียวแชมเปียนชิพ', 2.20, 8.6),
+  'botswana premier league': makeLeague('บอตสวานา พรีเมียร์ลีก', 2.20, 8.6),
+  'namibia premier league': makeLeague('นามิเบีย พรีเมียร์ลีก', 2.20, 8.6),
+  'benin premier league': makeLeague('เบนิน พรีเมียร์ลีก', 2.20, 8.5),
+  'togo championnat': makeLeague('โตโก แชมเปียนนาต', 2.20, 8.5),
+  'usl league one': makeLeague('ยูเอสแอล ลีกวัน', 2.50, 9.4),
+  'national women soccer league': makeLeague('เอ็นดับเบิลยูเอสแอล (NWSL)', 2.70, 9.6),
+  'liga mx femenil': makeLeague('ลีกา MX เฟเมนิน', 2.70, 9.5),
+  'brasileirao women': makeLeague('บราซิล วีเมนส์', 2.60, 9.4),
+  'chile primera b': makeLeague('ชิลี ปริเมรา บี', 2.40, 9.2),
+  'colombia primera b': makeLeague('โคลอมเบีย ปริเมรา บี', 2.30, 9.0),
+  'peru segunda division': makeLeague('เปรู เซกุนดาดิวิชั่น', 2.40, 9.0),
+  'ecuador serie b': makeLeague('เอกวาดอร์ เซเรีย บี', 2.30, 8.9),
+  'paraguay division intermedia': makeLeague('ปารากวัย ดิวิชั่น อินเตอร์มีเดีย', 2.30, 8.8),
+  'uruguay segunda division': makeLeague('อุรุกวัย เซกุนดาดิวิชั่น', 2.30, 8.8),
+  'venezuela segunda division': makeLeague('เวเนซุเอลา เซกุนดาดิวิชั่น', 2.20, 8.7),
+  'bolivia primera division': makeLeague('โบลิเวีย ปริเมราดิวิชั่น', 2.50, 9.2),
+  'guyana elite league': makeLeague('กายอานา อีลีตลีก', 2.30, 8.8),
+  'suriname major league': makeLeague('ซูรินาเม เมเจอร์ลีก', 2.30, 8.7),
+  'trinidad and tobago pro league': makeLeague('ตรินิแดดและโตเบโก โปรลีก', 2.40, 8.9),
+  'jamaica premier league': makeLeague('จาเมกา พรีเมียร์ลีก', 2.40, 9.0),
+  'haiti ligue haitienne': makeLeague('เฮติ ลีกเอเทียน', 2.30, 8.8),
+  'cuba campeonato nacional': makeLeague('คิวบา แชมเปียนนาโต นาซิอองนาล', 2.30, 8.7),
+  'puerto rico soccer league': makeLeague('เปอร์โตริโก ซอคเกอร์ลีก', 2.40, 8.9),
+  'dominican republic ldf': makeLeague('โดมินิกัน แอลดีเอฟ', 2.40, 8.9),
+  'belize premier league': makeLeague('เบลีซ พรีเมียร์ลีก', 2.30, 8.8),
+  'nicaragua liga primera': makeLeague('นิการากัว ลีกาปริเมรา', 2.30, 8.8),
+  'afc champions league': makeLeague('เอเอฟซี แชมเปียนส์ลีก', 2.60, 9.7),
+  'afc cup': makeLeague('เอเอฟซี คัพ', 2.60, 9.6),
+  'caf champions league': makeLeague('ซีเอเอฟ แชมเปียนส์ลีก', 2.40, 9.4),
+  'caf confederation cup': makeLeague('ซีเอเอฟ คอนเฟเดอเรชันคัพ', 2.40, 9.3),
+  'concacaf gold cup': makeLeague('คอนคาคาฟ โกลด์คัพ', 2.60, 9.6),
+  'copa america': makeLeague('โคปา อเมริกา', 2.50, 9.7),
+  'africa cup of nations': makeLeague('แอฟริกา คัพ ออฟ เนชันส์', 2.40, 9.5),
+  'asian cup': makeLeague('เอเชียน คัพ', 2.50, 9.6),
+  'euro championship': makeLeague('ยูโรเปียน แชมเปียนชิพ', 2.60, 9.8)
+};
 
-var GM_MODEL = 'gemini-3.8-flash'; 
-var GM_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GM_MODEL + ':generateContent';
-var GR_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-var GR_MODEL = 'openai/gpt-oss-120b'; 
+// ==================== สร้าง Dropdown อัตโนมัติ ====================
+function initLeagues() {
+  var select = $('leagueSelect');
+  if (!select) return;
+  select.innerHTML = ''; 
+  for (var key in LEAGUES) {
+    var opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = LEAGUES[key].name;
+    select.appendChild(opt);
+  }
+}
 
-var GM_TIMEOUT_MS = 30000;
-var GR_TIMEOUT_MS = 30000;
-var _memoryKey = { gemini: '', groq: '' };
+// ==================== CORNER PREDICTION ====================
+function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
+  var avgPerGame = lg.cornersPerGame;
+  var halfAvg = avgPerGame / 2;
+  var expectedRemaining = 0;
+  var baseCorners = 0;
+
+  if (!isSecondHalf) {
+    var timePlayed = clamp(minute, 0, 45);
+    var timeRemaining = 45 - timePlayed;
+    baseCorners = currentCorners; 
+    expectedRemaining = Math.max(0, halfAvg * (timeRemaining / 45));
+  } else {
+    if (minute <= 45) {
+      baseCorners = currentCorners;
+      expectedRemaining = halfAvg;
+    } else {
+      var secondHalfMinPlayed = clamp(minute - 45, 0, 45);
+      var secondHalfMinRemaining = 45 - secondHalfMinPlayed;
+      baseCorners = currentCorners;
+      expectedRemaining = Math.max(0, halfAvg * (secondHalfMinRemaining / 45));
+    }
+  }
+
+  var maxC = 25;
+  var probs = [];
+  var sum = 0;
+  for (var i = 0; i <= maxC; i++) {
+    var p = pois(expectedRemaining, i);
+    var totalC = baseCorners + i;
+    probs.push({ c: totalC, p: p });
+    sum += p;
+  }
+  
+  if (sum > 0) for (var i = 0; i < probs.length; i++) probs[i].p /= sum;
+
+  probs.sort(function(a, b){ return b.p - a.p; });
+  var top3 = probs.slice(0, 3);
+
+  return {
+    top3: top3,
+    expectedTotal: baseCorners + expectedRemaining
+  };
+}
+
+function renderCornerRank(containerId, totalId, top3, expectedTotal) {
+  var box = $(containerId);
+  var totBox = $(totalId);
+  if (!box) return;
+
+  var rankColors = ['gold', 'silver', 'bronze'];
+  var html = '';
+  for (var i = 0; i < top3.length; i++) {
+    var item = top3[i];
+    var pct = item.p * 100;
+    var barW = Math.min(100, pct * 2.2); 
+    html += '<div class="corner-rank-item">' +
+      '<div class="rank ' + rankColors[i] + '">' + (i+1) + '</div>' +
+      '<div class="cr-val">' + item.c + ' ลูก</div>' +
+      '<div class="cr-bar"><div style="width:' + barW + '%"></div></div>' +
+      '<div class="cr-prob">' + pct.toFixed(1) + '%</div>' +
+      '</div>';
+  }
+  box.innerHTML = html;
+  if (totBox) {
+    totBox.innerHTML = 'คาดการณ์รวม <b>' + expectedTotal.toFixed(1) + '</b> ลูก';
+  }
+}
+
+// ==================== PREDICT ====================
+window._matchData = null;
+function predict(){
+  var lKey = $('leagueSelect').value;
+  var lg = LEAGUES[lKey] || LEAGUES['premier league'];
+  var minute = readInt('match_minute', 0);
+  var cH = readInt('current_home_score', 0);
+  var cA = readInt('current_away_score', 0);
+  var hShots = readInt('h_shots', 0);
+  var aShots = readInt('a_shots', 0);
+  var hSot = readInt('h_sot', 0);
+  var aSot = readInt('a_sot', 0);
+  var hCorners = readInt('h_corners', 0);
+  var aCorners = readInt('a_corners', 0);
+  var totalCorners = hCorners + aCorners;
+
+  var xgH_rem = Math.max(0.05, (90 - minute) / 90 * (lg.goals / 2 + lg.homeAdv - 0.5));
+  var xgA_rem = Math.max(0.05, (90 - minute) / 90 * (lg.goals / 2 - lg.homeAdv + 0.5));
+
+  var grid = buildGrid(xgH_rem, xgA_rem, lg.rho, 10);
+  var pH = 0, pD = 0, pA = 0;
+  var N = grid.N;
+  for(var h=0; h<N; h++){
+    for(var a=0; a<N; a++){
+      var p = grid.probs[h*N + a];
+      if(h > a) pH += p;
+      else if(h === a) pD += p;
+      else pA += p;
+    }
+  }
+
+  var homeName = readStr('home_name', 'Home');
+  var awayName = readStr('away_name', 'Away');
+  wT('matchTitle', homeName + ' ' + cH + '-' + cA + ' ' + awayName);
+  wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + (90 - minute) + ' นาที');
+  wT('confBadge', 'Confidence: ' + Math.round(clamp(30 + minute*0.5, 30, 85)) + '%');
+
+  wT('fhHome', fmt(pH)); wT('fhDraw', fmt(pD)); wT('fhAway', fmt(pA));
+  
+  var xgStats = '<div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">' + xgH_rem.toFixed(2) + '</div></div>' +
+                '<div class="stat-cell"><div class="k">xG เยือน</div><div class="v">' + xgA_rem.toFixed(2) + '</div></div>' +
+                '<div class="stat-cell"><div class="k">xG รวม</div><div class="v">' + (xgH_rem+xgA_rem).toFixed(2) + '</div></div>';
+  $('xgStats').innerHTML = xgStats;
+
+  var totalXg = xgH_rem + xgA_rem;
+  var pNoGoal = Math.exp(-totalXg);
+  var pNextH = (1 - pNoGoal) * (xgH_rem / totalXg);
+  var pNextA = (1 - pNoGoal) * (xgA_rem / totalXg);
+  
+  wT('ngHome', fmt(pNextH)); wT('ngNone', fmt(pNoGoal)); wT('ngAway', fmt(pNextA));
+
+  var htCorner = predictCornersTotal(lg, minute, totalCorners, false);
+  var ftCorner = predictCornersTotal(lg, minute, totalCorners, true);
+
+  renderCornerRank('htCornerRank', 'htCornerTotal', htCorner.top3, htCorner.expectedTotal);
+  renderCornerRank('ftCornerRank', 'ftCornerTotal', ftCorner.top3, ftCorner.expectedTotal);
+
+  window._matchData = {
+    homeName: homeName, awayName: awayName, minute: minute,
+    cH: cH, cA: cA, hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot,
+    hCorners: hCorners, aCorners: aCorners, xgH_rem: xgH_rem, xgA_rem: xgA_rem,
+    pH: pH, pD: pD, pA: pA,
+    htCornerTop3: htCorner.top3, ftCornerTop3: ftCorner.top3,
+    htCornerExpected: htCorner.expectedTotal, ftCornerExpected: ftCorner.expectedTotal,
+    league: lKey
+  };
+
+  showEl('results', true);
+  showEl('empty', false);
+}
+
+// ==================== AI LOGIC ====================
 var currentProvider = 'gemini';
-
-function isLocalStorageAvailable(){
-  try { var t = '__jackai_test__'; localStorage.setItem(t, '1'); localStorage.removeItem(t); return true; }
-  catch (e){ return false; }
-}
-
-/* ---- Provider switch ---- */
 function switchProvider(p){
   currentProvider = p;
   document.querySelectorAll('.provider-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.provider === p); });
   document.querySelectorAll('.provider-panel').forEach(function(panel){ panel.classList.toggle('active', panel.id === 'panel-' + p); });
-  if (isLocalStorageAvailable()){ try { localStorage.setItem(PROVIDER_STORAGE, p); } catch (e){} }
-  
-  var upBtn = $('uploadBtn');
-  if (upBtn) upBtn.style.display = '';
-
-  updateAiHint();
-  updateGmKeyStatus();
-  updateGrKeyStatus();
 }
 
-function updateAiHint(){
-  var hint = $('aiHint');
-  if (!hint) return;
-  hint.textContent = (currentProvider === 'gemini')
-    ? '🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · Gemini vision (แนบรูปได้) · ⏱️ Timeout 30 วิ'
-    : '🔐 Key เก็บในเบราว์เซอร์ของคุณเท่านั้น · Groq ประมวลผลรูปเป็นข้อความ · ⏱️ Timeout 30 วิ';
+function saveKey(type){
+  var el = type === 'gemini' ? $('gmApiKey') : $('grApiKey');
+  var key = el ? el.value.trim() : '';
+  if(!key) { toast('กรุณากรอก Key', 'error'); return; }
+  localStorage.setItem('jackai_' + type + '_key', key);
+  updateBadge(type);
+  toast('บันทึก Key สำเร็จ', 'success');
 }
-
-/* ---- Gemini key ---- */
-function saveGeminiKey(){
-  var el = $('gmApiKey');
-  var key = (el && el.value ? el.value.trim() : '');
-  if (!key){ toast('⚠️ กรุณาใส่ Gemini API Key ก่อนครับ', 'error'); return; }
-  var saved = false;
-  if (isLocalStorageAvailable()){
-    try { localStorage.setItem(GM_KEY_STORAGE, key); if (localStorage.getItem(GM_KEY_STORAGE) === key) saved = true; } catch (e){}
-  }
-  if (!saved){ _memoryKey.gemini = key; toast('⚠️ localStorage ถูกบล็อก — เก็บ Gemini Key ชั่วคราว', 'error'); }
-  else { var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***'; toast('✅ บันทึก Gemini Key สำเร็จ (' + masked + ')', 'success'); }
-  updateGmKeyStatus();
-}
-function updateGmKeyStatus(){
-  var badge = $('gmKeyStatus');
-  if (!badge) return;
-  var key = getGeminiKey();
-  if (key){ badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; }
+function updateBadge(type){
+  var key = localStorage.getItem('jackai_' + type + '_key');
+  var badge = type === 'gemini' ? $('gmKeyStatus') : $('grKeyStatus');
+  if(key) { badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; }
   else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; }
 }
-function getGeminiKey(){
-  try { if (isLocalStorageAvailable()){ var k = (localStorage.getItem(GM_KEY_STORAGE) || '').trim(); if (k) return k; } } catch (e){}
-  return (_memoryKey.gemini || '').trim();
-}
+function getKey(type){ return localStorage.getItem('jackai_' + type + '_key'); }
 
-/* ---- Groq key ---- */
-function saveGroqKey(){
-  var el = $('grApiKey');
-  var key = (el && el.value ? el.value.trim() : '');
-  if (!key){ toast('⚠️ กรุณาใส่ Groq API Key ก่อนครับ', 'error'); return; }
-  var saved = false;
-  if (isLocalStorageAvailable()){
-    try { localStorage.setItem(GR_KEY_STORAGE, key); if (localStorage.getItem(GR_KEY_STORAGE) === key) saved = true; } catch (e){}
-  }
-  if (!saved){ _memoryKey.groq = key; toast('⚠️ localStorage ถูกบล็อก — เก็บ Groq Key ชั่วคราว', 'error'); }
-  else { var masked = key.length > 10 ? key.slice(0, 6) + '...' + key.slice(-4) : '***'; toast('✅ บันทึก Groq Key สำเร็จ (' + masked + ')', 'success'); }
-  updateGrKeyStatus();
-}
-function updateGrKeyStatus(){
-  var badge = $('grKeyStatus');
-  if (!badge) return;
-  var key = getGroqKey();
-  if (key){ badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; }
-  else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; }
-}
-function getGroqKey(){
-  try { if (isLocalStorageAvailable()){ var k = (localStorage.getItem(GR_KEY_STORAGE) || '').trim(); if (k) return k; } } catch (e){}
-  return (_memoryKey.groq || '').trim();
-}
-
-function loadProviderAndKeys(){
-  try {
-    if (isLocalStorageAvailable()){ var p = localStorage.getItem(PROVIDER_STORAGE); if (p === 'gemini' || p === 'groq') currentProvider = p; }
-  } catch (e){}
-  var gk = getGeminiKey(); if ($('gmApiKey')) $('gmApiKey').value = gk;
-  var dk = getGroqKey(); if ($('grApiKey')) $('grApiKey').value = dk;
-  switchProvider(currentProvider);
-  updateGmKeyStatus();
-  updateGrKeyStatus();
-}
-
-/* ---- Chat UI ---- */
-function addGmMessage(text, role){
-  var box = $('gmMessages'); if (!box) return;
+function addMsg(text, role){
+  var box = $('gmMessages');
   var el = document.createElement('div'); el.className = 'gm-msg ' + role; el.textContent = text;
-  box.appendChild(el); box.scrollTop = box.scrollHeight; return el;
-}
-function clearChat(){
-  var box = $('gmMessages'); if (!box) return;
-  if (!confirm('ล้างประวัติแชททั้งหมด?')) return;
-  box.innerHTML = '<div class="gm-msg system">ประวัติถูกล้างแล้ว · พร้อมถามใหม่</div>';
-  toast('ล้างประวัติแชทแล้ว', 'success');
-}
-
-var currentImageBase64 = null;
-var currentImageMime = null;
-
-function handleImageUpload(event){
-  var file = event.target.files[0]; if (!file) return;
-  if (file.size > 4 * 1024 * 1024){ toast('รูปใหญ่เกินไป (สูงสุด 4MB)', 'error'); return; }
-  var reader = new FileReader();
-  reader.onload = function(e){
-    var dataUrl = e.target.result;
-    currentImageBase64 = dataUrl.split(',')[1];
-    currentImageMime = file.type;
-    $('gmImagePreview').src = dataUrl;
-    $('gmImagePreview').style.display = 'block';
-    $('gmFileName').textContent = file.name + ' (' + (file.size/1024).toFixed(0) + ' KB)';
-    showEl('gmClearImgBtn', true);
-  };
-  reader.readAsDataURL(file);
-}
-function clearImage(){
-  currentImageBase64 = null; currentImageMime = null;
-  $('gmImagePreview').src = ''; $('gmImagePreview').style.display = 'none';
-  $('gmFileName').textContent = ''; showEl('gmClearImgBtn', false); $('gmImageInput').value = '';
-}
-
-function buildMatchContext(){
-  var d = window._matchData;
-  if (!d) return '[ยังไม่ได้ประมวลผลคาดการณ์]\n';
-  function P(v){ return (v * 100).toFixed(1) + '%'; }
-  var topFTScores = d.topScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ');
-  var topHTScores = (d.fhTopScores && d.fhTopScores.length) ? d.fhTopScores.map(function(s){ return s.h + '-' + s.a + ' (' + P(s.p) + ')'; }).join(', ') : 'N/A';
-  return '[ข้อมูลสถิติจากระบบ]\n' +
-    'ทีมเหย้า: ' + d.homeName + ' | ทีมเยือน: ' + d.awayName + '\n' +
-    'นาทีที่: ' + d.minute + "' | สกอร์: " + d.cH + '-' + d.cA + '\n' +
-    'ยิง: ' + d.hShots + '-' + d.aShots + ' (เข้ากรอบ ' + d.hSot + '-' + d.aSot + ')\n' +
-    'เตะมุม: ' + d.hCorners + '-' + d.aCorners + '\n' +
-    'xG รวม: ' + (d.xgH + d.xgA).toFixed(2) + '\n' +
-    'xG คงเหลือ (Remaining): ' + (d.xgH_rem + d.xgA_rem).toFixed(2) + ' (เหย้า ' + d.xgH_rem.toFixed(2) + ', เยือน ' + d.xgA_rem.toFixed(2) + ')\n' +
-    'ผลคาดการณ์: เหย้าชนะ ' + P(d.pH) + ', เสมอ ' + P(d.pD) + ', เยือนชนะ ' + P(d.pA) + '\n' +
-    'Top สกอร์จบเกม: ' + topFTScores + '\n' +
-    'Top สกอร์ HT: ' + topHTScores + '\n';
-}
-
-/* ---- Gemini API ---- */
-async function callGemini(userQuestion){
-  var apiKey = getGeminiKey();
-  if (!apiKey) throw new Error('NO_KEY');
-  var context = buildMatchContext();
-  var promptText = 'คุณคือผู้ช่วยวิเคราะห์ฟุตบอลมืออาชีพ พูดภาษาไทย ตอบกระชับ ตรงประเด็น\n' +
-    'ถ้ามีการแนบรูปภาพกราฟการแข่งขันมา ให้วิเคราะห์รูปภาพนั้นร่วมกับสถิติที่ให้ไปด้วย\n' +
-    'ถ้าถูกถามเกี่ยวกับการเดิมพัน ให้แสดงความเห็นเชิงวิเคราะห์ (ไม่ใช่การรับประกันผล) และเตือนเรื่องความเสี่ยงเสมอ\n' +
-    'ตอบเป็นข้อๆ อ่านง่าย\n\n' + context + '\n\n[คำถาม]\n' + userQuestion;
-  var parts = [{ text: promptText }];
-  if (currentImageBase64 && currentImageMime) parts.push({ inlineData: { mimeType: currentImageMime, data: currentImageBase64 } });
-  var controller = new AbortController();
-  var timeoutId = setTimeout(function(){ controller.abort(); }, GM_TIMEOUT_MS);
-  try {
-    var res = await fetch(GM_API_URL + '?key=' + encodeURIComponent(apiKey), {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-        contents: [{ parts: parts }], 
-        tools: [{ google_search: {} }], // <--- เพิ่มบรรทัดนี้
-        generationConfig: { temperature: 0.7, maxOutputTokens: 1200 } 
-      }),
-    });
-    clearTimeout(timeoutId);
-    if (!res.ok){
-      var errText = '';
-      try { var j = await res.json(); errText = j.error && j.error.message ? j.error.message : JSON.stringify(j); }
-      catch (e) { errText = 'HTTP ' + res.status; }
-      throw new Error('API_ERROR: ' + errText);
-    }
-    var data = await res.json();
-    var content = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-    if (!content) throw new Error('EMPTY_RESPONSE');
-    return content.trim();
-  } catch (e){
-    clearTimeout(timeoutId);
-    if (e.name === 'AbortError') throw new Error('TIMEOUT: หมดเวลา 30 วินาที');
-    throw e;
-  }
-}
-
-/* ---- Groq API ---- */
-async function callGroq(userQuestion){
-  var apiKey = getGroqKey();
-  if (!apiKey) throw new Error('NO_KEY');
-  var context = buildMatchContext();
-  var systemPrompt = 'คุณคือผู้ช่วยวิเคราะห์ฟุตบอลมืออาชีพ พูดภาษาไทย ตอบกระชับ ตรงประเด็น\n' +
-    'ถ้าถูกถามเกี่ยวกับการเดิมพัน ให้แสดงความเห็นเชิงวิเคราะห์ (ไม่ใช่การรับประกันผล) และเตือนเรื่องความเสี่ยงเสมอ\n' +
-    'ตอบเป็นข้อๆ อ่านง่าย';
-    
-  var userContent = context + '\n\n[คำถาม]\n' + userQuestion;
-  if (currentImageBase64) {
-      userContent += '\n\n(หมายเหตุ: ผู้ใช้แนบรูปภาพมา แต่โมเดลนี้ไม่รองรับการอ่านภาพ โปรดแนะนำให้ผู้ใช้ใช้ Gemini ในการอ่านภาพ หรือพิมพ์ตัวเลขสถิติมาแทน)';
-  }
-
-  var controller = new AbortController();
-  var timeoutId = setTimeout(function(){ controller.abort(); }, GR_TIMEOUT_MS);
-  try {
-    var res = await fetch(GR_API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-            body: JSON.stringify({ 
-        contents: [{ parts: parts }], 
-        generationConfig: { temperature: 0.7, maxOutputTokens: 1200 } 
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
-    if (!res.ok){
-      var errText = '';
-      try { var j = await res.json(); errText = j.error && j.error.message ? j.error.message : JSON.stringify(j); }
-      catch (e) { errText = 'HTTP ' + res.status; }
-      throw new Error('API_ERROR: ' + errText);
-    }
-    var data = await res.json();
-    var content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-    if (!content) throw new Error('EMPTY_RESPONSE');
-    return content.trim();
-  } catch (e){
-    clearTimeout(timeoutId);
-    if (e.name === 'AbortError') throw new Error('TIMEOUT: หมดเวลา 30 วินาที');
-    throw e;
-  }
+  box.appendChild(el); box.scrollTop = box.scrollHeight;
 }
 
 async function sendAI(){
-  var input = $('gmInput'); var btn = $('gmSendBtn');
-  var q = (input && input.value ? input.value : '').trim();
-  if (!q && !currentImageBase64){ toast('กรุณาพิมพ์คำถามหรือแนบรูปภาพก่อนครับ', 'error'); return; }
-  if (currentProvider === 'gemini' && !getGeminiKey()){ toast('กรุณาใส่และบันทึก Gemini API Key ก่อนครับ', 'error'); return; }
-  if (currentProvider === 'groq' && !getGroqKey()){ toast('กรุณาใส่และบันทึก Groq API Key ก่อนครับ', 'error'); return; }
-  var userMsg = q || '(แนบรูปภาพ)';
-  if (currentImageBase64) userMsg += ' [แนบรูปภาพ]';
-  addGmMessage(userMsg, 'user');
-  input.value = ''; btn.disabled = true;
-  var typing = addGmMessage((currentProvider === 'gemini' ? '⏳ Gemini' : '⚡ Groq') + ' กำลังวิเคราะห์...', 'system');
+  var q = $('gmInput').value.trim();
+  if(!q) { toast('พิมพ์คำถามก่อนครับ', 'error'); return; }
+  if(!window._matchData) { toast('กรุณากดประมวลผลคาดการณ์ก่อนครับ', 'error'); return; }
+  
+  var key = getKey(currentProvider);
+  if(!key) { toast('กรุณาใส่ API Key ก่อนครับ', 'error'); return; }
+
+  addMsg(q, 'user');
+  $('gmInput').value = '';
+  $('gmSendBtn').disabled = true;
+  var typing = document.createElement('div'); typing.className='gm-msg system'; typing.textContent='⏳ กำลังวิเคราะห์...'; $('gmMessages').appendChild(typing); $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
+
+  var d = window._matchData;
+  var cornerCtx = '';
+  if (d.htCornerTop3) {
+    cornerCtx += '\n[คาดการณ์ลูกเตะมุม (ยอดรวม ณ สิ้นสุดแต่ละครึ่ง)]\n';
+    cornerCtx += 'ครึ่งแรก (HT) 3 อันดับ: ';
+    d.htCornerTop3.forEach(function(item, i){
+      cornerCtx += (i+1) + '. ' + item.c + ' ลูก (' + (item.p*100).toFixed(1) + '%) ';
+    });
+    cornerCtx += '\nครึ่งหลัง (FT) 3 อันดับ: ';
+    d.ftCornerTop3.forEach(function(item, i){
+      cornerCtx += (i+1) + '. ' + item.c + ' ลูก (' + (item.p*100).toFixed(1) + '%) ';
+    });
+    cornerCtx += '\nคาดการณ์ยอดรวม ณ HT ' + d.htCornerExpected.toFixed(1) + ' ลูก, ณ FT ' + d.ftCornerExpected.toFixed(1) + ' ลูก';
+  }
+
+  var ctx = `[ข้อมูลแมตช์]\nทีม: ${d.homeName} ${d.cH}-${d.cA} ${d.awayName} (นาที ${d.minute})\nยิง: ${d.hShots}-${d.aShots} (เข้ากรอบ ${d.hSot}-${d.aSot})\nเตะมุม: ${d.hCorners}-${d.aCorners}\nxG คงเหลือ: เหย้า ${d.xgH_rem.toFixed(2)}, เยือน ${d.xgA_rem.toFixed(2)}\nโอกาสชนะ: เหย้า ${(d.pH*100).toFixed(1)}%, เสมอ ${(d.pD*100).toFixed(1)}%, เยือน ${(d.pA*100).toFixed(1)}%${cornerCtx}\n\n[คำถาม]\n${q}`;
+
   try {
-    var answer = (currentProvider === 'gemini')
-      ? await callGemini(q || 'วิเคราะห์รูปภาพการแข่งขันนี้ให้หน่อย')
-      : await callGroq(q || 'วิเคราะห์การแข่งขันนี้ให้หน่อย');
-    typing.remove(); addGmMessage(answer, 'ai');
-  } catch (e){
+    var answer = '';
+    if(currentProvider === 'gemini') {
+      var res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${key}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: ctx }] }] })
+      });
+      var data = await res.json();
+      if(!res.ok) throw new Error(data.error?.message || 'Gemini Error');
+      answer = data.candidates[0].content.parts[0].text;
+    } else {
+      var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+        body: JSON.stringify({
+          model: 'openai/gpt-oss-120b',
+          messages: [{ role: 'user', content: ctx }]
+        })
+      });
+      var data = await res.json();
+      if(!res.ok) throw new Error(data.error?.message || 'Groq Error');
+      answer = data.choices[0].message.content;
+    }
+    
     typing.remove();
-    if (e.message === 'NO_KEY') addGmMessage('⚠️ ไม่พบ API Key', 'error');
-    else if (e.message.indexOf('API_ERROR') === 0) addGmMessage('❌ API Error: ' + e.message.replace('API_ERROR: ', '') + '\n\nตรวจสอบ API Key หรือโควตา', 'error');
-    else if (e.message.indexOf('TIMEOUT') === 0) addGmMessage('⏱️ หมดเวลา 30 วินาที — ลองถามใหม่หรือแนบรูปเล็กลง', 'error');
-    else addGmMessage('❌ เกิดข้อผิดพลาด: ' + e.message, 'error');
-  } finally { btn.disabled = false; }
-}
-
-/* ==================== LEAGUE DATA ==================== */
-var LEAGUE_ROWS = [
-  ['premier league',3.24,'-0.10',0.46,0.55,'พรีเมียร์ลีก,พรีเมียร์,อังกฤษ,english premier,england,epl,premier'],
-  ['championship',2.68,'',0.45,0.53,'แชมเปี้ยนชิพ,เดอะแชมเปี้ยนชิพ'],
-  ['la liga',2.58,'-0.12',0.44,0.55,'ลาลีกา,สเปน,สเปนลีกา,ลาลีก้าสเปน'],
-  ['la liga 2',2.42,'',0.45,0.53,'ลาลีกาทู,ลาลีกา 2,สเปนเซกุนดา,segunda division,สเปนลีกรอง,ลาลีก้าสอง'],
-  ['la liga femenina',3.10,'-0.08',0.46,0.55,'ลาลีกาหญิง,สเปนหญิง,liga f,พรีเมราดิวิซิออนเฟเมนินา'],
-  ['copa del rey',2.75,'-0.10',0.44,0.53,'โคปาเดลเรย์,ถ้วยสเปน,สเปนคัพ,copa del rey'],
-  ['copa de la reina',2.85,'',0.45,0.54,'โคปาเดอลาเรย์นา,ถ้วยสเปนหญิง,สเปนหญิงคัพ'],
-  ['supercopa de espana',2.80,'',0.45,0.54,'ซูเปอร์โคปาสเปน,สเปนซูเปอร์คัพ,supercopa'],
-  ['primera federacion',2.35,'',0.45,0.52,'ปริเมราฟедераซิออน,สเปนลีกระดับสาม,primera federacion'],
-  ['segunda federacion',2.30,'',0.45,0.52,'เซกุนดาฟедераซิออน,สเปนลีกระดับสี่'],
-  ['tercera federacion',2.25,'',0.45,0.52,'เตร์เซราฟедераซิออน,สเปนลีกระดับห้า'],
-  ['bundesliga',3.42,'-0.08',0.47,0.56,'บุนเดสลีกา,เยอรมัน,เยอรมนี'],
-  ['serie a',2.62,'-0.13',0.44,0.53,'เซเรียอา,อิตาลี'],
-  ['ligue 1',2.70,'-0.11',0.44,0.54,'ลีกเอิง,ฝรั่งเศส,ลีกเอิงฝรั่งเศส'],
-  ['eredivisie',3.15,'-0.08',0.46,0.55,'ฮอลแลนด์,holland,เนเธอร์แลนด์,ดัตช์'],
-  ['primeira liga',2.65,'',0.45,0.55,'โปรตุเกส,โปรตุเกสลีกา'],
-  ['super lig',2.95,'-0.08',0.46,0.55,'ตุรกี,ซูเปอร์ลีกตุรกี'],
-  ['belgian pro league',2.85,'',0.45,0.54,'เบลเยียม,เบลเจี้ยนโปรลีก'],
-  ['scottish premiership',2.65,'',0.45,0.54,'สก็อต,สก็อตแลนด์,สก็อตติชพรีเมียร์'],
-  ['austrian bundesliga',3.05,'-0.08',0.46,0.54,'ออสเตรีย,ออสเตรียนบุนเดสลีกา'],
-  ['swiss super league',3.10,'-0.08',0.46,0.54,'สวิส,สวิตเซอร์แลนด์,สวิสซูเปอร์ลีก'],
-  ['swiss challenge league',2.80,'',0.45,0.54,'สวิส ชาลเลนจ์,สวิสชาเลนจ์'],
-  ['danish superliga',2.85,'',0.45,0.54,'เดนมาร์ก,เดนนิชซูเปอร์ลีกา'],
-  ['danish division 1',2.75,'',0.45,0.54,'เดนมาร์ก ดิวิชั่น 1'],
-  ['norwegian eliteserien',3.10,'-0.08',0.46,0.55,'นอร์เวย์,norway,เอลิเทอเซเรี่ยน'],
-  ['swedish allsvenskan',2.95,'',0.45,0.54,'สวีเดน,อัลสเวนสกัน'],
-  ['finnish veikkausliiga',2.80,'',0.45,0.54,'ฟินแลนด์,เวย์กาอุสลีกา'],
-  ['icelandic besta deild',2.95,'',0.45,0.55,'ไอซ์แลนด์,เบสต้าเดลด์'],
-  ['polish ekstraklasa',2.65,'',0.45,0.53,'โปแลนด์,poland,เอ็กสตราคลาซา'],
-  ['czech first league',2.65,'',0.45,0.54,'เช็ก,เช็กเฟิร์สลีก'],
-  ['slovak super liga',2.65,'',0.45,0.54,'สโลวาเกีย,สโลวักซูเปอร์ลีกา'],
-  ['hungarian nb i',2.70,'',0.45,0.54,'ฮังการี,hungary,เอ็นบีวัน'],
-  ['slovenian prvaliga',2.70,'',0.45,0.54,'สโลวีเนีย,พีอาร์วาลีกา'],
-  ['croatian hnl',2.60,'-0.11',0.45,0.55,'โครเอเชีย,เอชเอ็นแอล'],
-  ['serbian super liga',2.65,'',0.45,0.54,'เซอร์เบีย,เซอร์เบียนซูเปอร์ลีกา'],
-  ['greek super league',2.45,'-0.11',0.44,0.53,'กรีซ,greece,กรีกซูเปอร์ลีก'],
-  ['thai league',2.95,'',0.45,0.55,'ไทยลีก,ไทย,thai,ไทยแลนด์ลีก'],
-  ['j1 league',2.65,'-0.11',0.44,0.52,'เจลีก,ญี่ปุ่น,เจวันลีก'],
-  ['k league 1',2.55,'',0.45,0.53,'เคลีก,เกาหลี,เควันลีก'],
-  ['chinese super league',2.90,'-0.08',0.46,0.54,'จีน,ไชนีสซูเปอร์ลีก'],
-  ['a-league',3.05,'-0.08',0.46,0.54,'ออสเตรเลีย,เอลีก'],
-  ['saudi pro league',3.10,'-0.08',0.46,0.55,'ซาอุดี,ซาอุดีอาระเบีย,saudi,saudi pro league,ซาอุดีโปรลีก,โปรลีกซาอุดี'],
-  ['mls',3.12,'-0.08',0.46,0.56,'usa,สหรัฐ,เมเจอร์ลีก,เมเจอร์ลีกซอคเกอร์,major league soccer,อเมริกา'],
-  ['liga mx',2.85,'',0.45,0.55,'เม็กซิโก,mexico,ลีกาเม็กซิโก,liga bbva mx'],
-  ['brasileirao serie a',2.45,'',0.45,0.56,'บราซิล,brazil,บราซิลเซเรียอา,serie a brasil'],
-  ['argentina primera',2.30,'-0.13',0.43,0.54,'อาร์เจนตินา,argentina,พรีเมราอาร์เจนตินา,liga profesional'],
-  ['champions league',2.90,'-0.08',0.46,0.52,'ucl,ยูฟ่า,ยูฟ่าแชมเปียนส์ลีก'],
-  ['europa league',2.75,'',0.45,0.53,'ยูโรปา,ยูโรปาลีก'],
-  ['world cup',2.65,'-0.11',0.44,0.52,'บอลโลก,ฟุตบอลโลก'],
-  ['wsl',3.05,'',0.45,0.53,'หญิงอังกฤษ,วีเมนส์ซูเปอร์ลีก'],
-  ['uwcl',3.10,'-0.08',0.46,0.52,'หญิงยูซีแอล,ยูฟ่าวีเมนส์แชมเปียนส์ลีก'],
-  ['club friendly',3.20,'-0.08',0.46,0.52,'เฟรนด์ลี่,กระชับมิตร'],
-
-  // ===== 🌎 อเมริกาเหนือ =====
-  ['usl championship',2.75,'',0.45,0.54,'usl,ยูเอสแอล,ยูเอสแอลแชมเปี้ยนชิพ,american second division'],
-  ['canadian premier league',2.70,'',0.45,0.54,'แคนาดาพรีเมียร์ลีก,canada,แคนาดา,cpl'],
-  ['leagues cup',2.95,'-0.08',0.46,0.54,'ลีกส์คัพ,ลีกคัพ,leagues'],
-  ['concacaf champions cup',2.80,'',0.45,0.53,'คอนคาคาฟ,คอนคาคาฟแชมเปี้ยนส์คัพ,concacaf,ccc,คอนคาเคฟ'],
-
-  // ===== 🌎 อเมริกากลาง =====
-  ['liga nacional guatemala',2.50,'',0.45,0.54,'กัวเตมาลา,guatemala,ลีกานาซิอองนาลกัวเตมาลา,liga nacional'],
-  ['liga prom costa rica',2.60,'',0.45,0.54,'คอสตาริกา,costa rica,ลีกาโปรคอสตาริกา,liga prom'],
-  ['liga panamena',2.45,'',0.45,0.54,'ปานามา,panama,ลีกาปานาเมญญา,liga panameña,lpf'],
-  ['primera division honduras',2.55,'',0.45,0.54,'ฮอนดูรัส,honduras,ลีกานาซิอองนาลฮอนดูรัส,liga nacional honduras'],
-  ['primera division el salvador',2.50,'',0.45,0.54,'เอลซัลวาดอร์,el salvador,พรีเมราดิวิชั่นเอลซัลวาดอร์,la primera'],
-
-  // ===== 🌎 อเมริกาใต้ =====
-  ['brasileirao serie b',2.35,'',0.45,0.55,'บราซิลเซเรียบี,brazil serie b,บราซิลบี,serie b brasil'],
-  ['argentina torneo betano',2.35,'-0.12',0.44,0.54,'อาร์เจนตินาตอร์เนโอ,ทอร์เนโอเบตาโน,torneo betano,ลีกาอาร์เจนตินา'],
-  ['chile primera division',2.55,'',0.45,0.54,'ชิลี,chile,พรีเมราดิวิชั่นชิลี,liga chile'],
-  ['colombia primera a',2.40,'',0.45,0.54,'โคลอมเบีย,colombia,ปริเมราเอ,liga betplay,คาเตกอเรียนปริเมราเอ'],
-  ['peru liga 1',2.45,'',0.45,0.54,'เปรู,peru,ลีกา 1 เปรู,liga 1 peru'],
-  ['uruguay primera division',2.50,'',0.45,0.54,'อุรุกวัย,uruguay,พรีเมราดิวิชั่นอุรุกวัย,liga auf'],
-  ['paraguay primera division',2.55,'',0.45,0.54,'ปารากวัย,paraguay,พรีเมราดิวิชั่นปารากวัย,liga paraguaya'],
-  ['ecuador liga pro',2.50,'',0.45,0.54,'เอกวาดอร์,ecuador,ลีกาโปรเอกวาดอร์,liga pro ecuador'],
-  ['venezuela primera division',2.45,'',0.45,0.54,'เวเนซุเอลา,venezuela,พรีเมราดิวิชั่นเวเนซุเอลา,liga venezolana'],
-  ['copa libertadores',2.55,'-0.10',0.44,0.53,'โคปาลิเบอร์ตาดอเรส,ลิเบอร์ตาดอเรส,libertadores,copa libertadores'],
-  ['copa sudamericana',2.60,'-0.10',0.44,0.53,'โคปาซูโดอเมริกานา,ซูโดอเมริกานา,sudamericana,copa sudamericana'],
-
-  // ===== ลีกยุโรปอื่นๆ =====
-  ['league one',2.55,'',0.45,0.53,'ลีกวัน,อังกฤษลีกวัน,ลีกวันอังกฤษ'],
-  ['league two',2.40,'',0.45,0.53,'ลีกทู,อังกฤษลีกทู'],
-  ['scottish championship',2.55,'',0.45,0.53,'สก็อตแชมเปี้ยนชิพ'],
-  ['scottish league one',2.45,'',0.45,0.52,'สก็อตลีกวัน'],
-  ['scottish league two',2.35,'',0.45,0.52,'สก็อตลีกทู'],
-  ['welsh premier league',2.45,'',0.45,0.52,'เวลส์,เวลช์พรีเมียร์ลีก,เวลส์ลีก'],
-  ['irish premier division',2.40,'',0.45,0.53,'ไอร์แลนด์,ไอริชพรีเมียร์ดิวิชั่น'],
-  ['northern irish premiership',2.45,'',0.45,0.53,'ไอร์แลนด์เหนือ,นอร์เทิร์นไอริชพรีเมียร์'],
-  ['faroe islands premier league',2.40,'',0.45,0.52,'หมู่เกาะแฟโร,แฟโร,แฟโรพรีเมียร์ลีก'],
-  ['luxembourg national division',2.50,'',0.45,0.52,'ลักเซมเบิร์ก,ลักเซมเบิร์กเนชันนัลดิวิชั่น'],
-  ['maltese premier league',2.40,'',0.45,0.52,'มอลตา,มาลทีสพรีเมียร์ลีก'],
-  ['cyprus first division',2.50,'',0.45,0.53,'ไซปรัส,ไซปรัสเฟิร์สต์ดิวิชั่น'],
-  ['estonian meitstriiga',2.45,'',0.45,0.52,'เอสโตเนีย,เมสตริลีกา'],
-  ['latvian higher league',2.40,'',0.45,0.52,'ลัตเวีย,ไฮเออร์ลีก'],
-  ['lithuanian a lyga',2.40,'',0.45,0.52,'ลิทัวเนีย,เอลีกา'],
-  ['belarusian premier league',2.45,'',0.45,0.52,'เบลารุส,เบลารุสพรีเมียร์ลีก'],
-  ['russian premier league',2.60,'',0.45,0.54,'รัสเซีย,รัสเซียนพรีเมียร์ลีก'],
-  ['ukrainian premier league',2.50,'',0.45,0.53,'ยูเครน,ยูเครนเนียนพรีเมียร์ลีก'],
-  ['romanian liga i',2.45,'',0.45,0.53,'โรมาเนีย,ลีกาวันโรมาเนีย'],
-  ['bulgarian first league',2.40,'',0.45,0.52,'บัลแกเรีย,บัลแกเรียนเฟิร์สต์ลีก'],
-  ['albanian superliga',2.40,'',0.45,0.52,'แอลเบเนีย,แอลเบเนียนซูเปอร์ลีกา'],
-  ['moldovan national division',2.45,'',0.45,0.52,'มอลโดวา,มอลโดแวนเนชันนัลดิวิชั่น'],
-  ['georgian erovnuli liga',2.35,'',0.45,0.52,'จอร์เจีย,จอร์เจียนลีกา'],
-  ['armenian premier league',2.35,'',0.45,0.52,'อาร์เมเนีย,อาร์เมเนียนพรีเมียร์ลีก'],
-  ['azerbaijan premier league',2.40,'',0.45,0.52,'อาเซอร์ไบจาน,อาเซอร์ไบจานพรีเมียร์ลีก'],
-  ['kazakhstan premier league',2.40,'',0.45,0.52,'คาซัคสถาน,คาซัคพรีเมียร์ลีก'],
-  ['israeli premier league',2.60,'',0.45,0.53,'อิสราเอล,อิสราเอลพรีเมียร์ลีก'],
-  ['bosnian premier league',2.40,'',0.45,0.52,'บอสเนีย,บอสเนียพรีเมียร์ลีก'],
-  ['montenegrin first league',2.35,'',0.45,0.52,'มอนเตเนโกร,มอนเตเนกรินเฟิร์สต์ลีก'],
-  ['macedonian first league',2.35,'',0.45,0.52,'มาซิโดเนีย,มาซิโดเนียนเฟิร์สต์ลีก'],
-  ['kosovo superliga',2.35,'',0.45,0.52,'โคโซโว,โคโซโวซูเปอร์ลีกา'],
-  ['gibraltar premier division',2.30,'',0.45,0.52,'ยิบรอลตาร์,ยิบรอลตาร์พรีเมียร์ดิวิชั่น'],
-  ['andorran primera divisio',2.20,'',0.45,0.52,'อันดอร์รา,อันดอร์รันพรีเมรา'],
-  ['san marino campionato',2.10,'',0.45,0.52,'ซานมาริโน,ซานมาริโนแชมเปี้ยนนาโต'],
-
-  // ===== ลีกเอเชียและโอเชียเนีย =====
-  ['j2 league',2.45,'',0.45,0.52,'เจทู,เจทูลีก,ญี่ปุ่นลีกทู'],
-  ['k league 2',2.35,'',0.45,0.52,'เคลีกทู,เกาหลีลีกทู'],
-  ['chinese league one',2.45,'',0.45,0.52,'ไชนีสลีกวัน,จีนลีกวัน'],
-  ['a-league women',2.85,'',0.45,0.53,'ออสเตรเลียหญิง,เอลีกหญิง'],
-  ['indian super league',2.55,'',0.45,0.53,'อินเดีย,ไอเอสแอล'],
-  ['i-league',2.40,'',0.45,0.52,'ไอ-ลีก,อินเดียไอ-ลีก'],
-  ['malaysia super league',2.60,'',0.45,0.53,'มาเลเซีย,มาเลเซียซูเปอร์ลีก'],
-  ['singapore premier league',2.45,'',0.45,0.52,'สิงคโปร์,สิงคโปร์พรีเมียร์ลีก'],
-  ['indonesian liga 1',2.65,'',0.45,0.54,'อินโดนีเซีย,ลีกาวันอินโดนีเซีย'],
-  ['vietnamese v.league 1',2.55,'',0.45,0.53,'เวียดนาม,วีลีกวัน'],
-  ['philippines football league',2.40,'',0.45,0.52,'ฟิลิปปินส์,ฟิลิปปินส์ฟุตบอลลีก'],
-  ['myanmar national league',2.40,'',0.45,0.52,'เมียนมา,เมียนมาร์เนชันนัลลีก'],
-  ['cambodian premier league',2.40,'',0.45,0.52,'กัมพูชา,แคมโบเดียนพรีเมียร์ลีก'],
-  ['lao league 1',2.35,'',0.45,0.52,'ลาว,ลาวลีกวัน'],
-  ['brunei super league',2.30,'',0.45,0.52,'บรูไน,บรูไนซูเปอร์ลีก'],
-  ['timor-leste liga',2.20,'',0.45,0.52,'ติมอร์-เลสเต,ติมอร์ลีกา'],
-  ['hong kong premier league',2.55,'',0.45,0.53,'ฮ่องกง,ฮ่องกงพรีเมียร์ลีก'],
-  ['macau first division',2.20,'',0.45,0.52,'มาเก๊า,มาเก๊าเฟิร์สต์ดิวิชั่น'],
-  ['chinese taipei premier league',2.30,'',0.45,0.52,'ไทเป,จีนไทเปพรีเมียร์ลีก'],
-  ['mongolian premier league',2.20,'',0.45,0.52,'มองโกเลีย,มองโกเลียนพรีเมียร์ลีก'],
-  ['bhutan national league',2.10,'',0.45,0.52,'ภูฏาน,ภูฏานเนชันนัลลีก'],
-  ['nepal a-division',2.20,'',0.45,0.52,'เนปาล,เนปาลเอ-ดิวิชั่น'],
-  ['bangladesh premier league',2.30,'',0.45,0.52,'บังกลาเทศ,บังกลาเทศพรีเมียร์ลีก'],
-  ['sri lanka champions league',2.20,'',0.45,0.52,'ศรีลังกา,ศรีลังกาแชมเปียนส์ลีก'],
-  ['maldives dhivehi league',2.25,'',0.45,0.52,'มัลดีฟส์,มัลดีฟส์ลีก'],
-  ['tajikistan higher league',2.30,'',0.45,0.52,'ทาจิกิสถาน,ทาจิกีสถานไฮเออร์ลีก'],
-  ['turkmenistan yokary liga',2.25,'',0.45,0.52,'เติร์กเมนิสถาน,เติร์กเมนิสถานลีกา'],
-  ['kyrgyzstan premier league',2.30,'',0.45,0.52,'คีร์กีซสถาน,คีร์กีซพรีเมียร์ลีก'],
-  ['uzbekistan super league',2.50,'',0.45,0.53,'อุซเบกิสถาน,อุซเบกซูเปอร์ลีก'],
-  ['afghan premier league',2.20,'',0.45,0.52,'อัฟกานิสถาน,อัฟกันพรีเมียร์ลีก'],
-  ['pakistan premier league',2.20,'',0.45,0.52,'ปากีสถาน,ปากีสถานพรีเมียร์ลีก'],
-
-  // ===== ลีกแอฟริกา =====
-  ['egyptian premier league',2.55,'',0.45,0.53,'อียิปต์,อียิปต์พรีเมียร์ลีก'],
-  ['moroccan botola',2.50,'',0.45,0.53,'โมร็อกโก,โบโตล่า,โบโตลา'],
-  ['algerian ligue 1',2.45,'',0.45,0.53,'แอลจีเรีย,แอลจีเรียนลีกเอิง'],
-  ['tunisian ligue 1',2.45,'',0.45,0.53,'ตูนิเซีย,ตูนิเซียนลีกเอิง'],
-  ['libyan premier league',2.30,'',0.45,0.52,'ลิเบีย,ลิเบียนพรีเมียร์ลีก'],
-  ['south african premier division',2.50,'',0.45,0.53,'แอฟริกาใต้,พรีเมียร์ดิวิชั่นแอฟริกาใต้'],
-  ['nigerian premier league',2.40,'',0.45,0.52,'ไนจีเรีย,ไนจีเรียนพรีเมียร์ลีก'],
-  ['ghanaian premier league',2.35,'',0.45,0.52,'กานา,กานาเนียนพรีเมียร์ลีก'],
-  ['kenyan premier league',2.40,'',0.45,0.52,'เคนยา,เคนยันพรีเมียร์ลีก'],
-  ['ugandan premier league',2.35,'',0.45,0.52,'ยูกันดา,ยูกันดันพรีเมียร์ลีก'],
-  ['tanzanian premier league',2.40,'',0.45,0.52,'แทนซาเนีย,แทนซาเนียนพรีเมียร์ลีก'],
-  ['zambian super league',2.35,'',0.45,0.52,'แซมเบีย,แซมเบียนซูเปอร์ลีก'],
-  ['zimbabwe premier soccer league',2.30,'',0.45,0.52,'ซิมบับเว,ซิมบับเวพรีเมียร์ซอคเกอร์ลีก'],
-  ['ethiopian premier league',2.30,'',0.45,0.52,'เอธิโอเปีย,เอธิโอเปียนพรีเมียร์ลีก'],
-  ['sudanese premier league',2.30,'',0.45,0.52,'ซูดาน,ซูดานพรีเมียร์ลีก'],
-  ['ivory coast ligue 1',2.40,'',0.45,0.52,'ไอวอรีโคสต์,ไอวอรีโคสต์ลีกเอิง'],
-  ['cameroon elite one',2.35,'',0.45,0.52,'แคเมอรูน,แคเมอรูนอีลีตวัน'],
-  ['senegal ligue 1',2.40,'',0.45,0.52,'เซเนกัล,เซเนกัลลีกเอิง'],
-  ['mali premiere division',2.30,'',0.45,0.52,'มาลี,มาลีพรีเมียร์ดิวิชั่น'],
-  ['burkina faso premier league',2.30,'',0.45,0.52,'บูร์กินาฟาโซ,บูร์กินาฟาโซพรีเมียร์ลีก'],
-  ['angola girabola',2.45,'',0.45,0.52,'แองโกลา,จีราบอลา'],
-  ['mozambique mocambola',2.40,'',0.45,0.52,'โมซัมบิก,โมซัมบิกลีกา'],
-  ['dr congo linafoot',2.35,'',0.45,0.52,'คองโก,ดร.คองโก,ลินาฟุต'],
-  ['rwanda premier league',2.30,'',0.45,0.52,'รวันดา,รวันดันพรีเมียร์ลีก'],
-  ['burundi premier league',2.30,'',0.45,0.52,'บุรุนดี,บุรุนดีพรีเมียร์ลีก'],
-  ['madagascar pure championship',2.30,'',0.45,0.52,'มาดากัสการ์,มาดากัสการ์แชมเปียนชิพ'],
-  ['botswana premier league',2.30,'',0.45,0.52,'บอตสวานา,บอตสวานาพรีเมียร์ลีก'],
-  ['namibia premier league',2.30,'',0.45,0.52,'นามิเบีย,นามิเบียพรีเมียร์ลีก'],
-  ['benin premier league',2.30,'',0.45,0.52,'เบนิน,เบนินพรีเมียร์ลีก'],
-  ['togo championnat',2.30,'',0.45,0.52,'โตโก,โตโกแชมเปียนนาต'],
-
-  // ===== ลีกอเมริกาเพิ่มเติม =====
-  ['usl league one',2.60,'',0.45,0.53,'ยูเอสแอลลีกวัน,ยูเอสลีกวัน'],
-  ['nisa',2.45,'',0.45,0.52,'นิซา,nisaลีก'],
-  ['national women soccer league',2.90,'',0.45,0.53,'nwsl,เอ็นดับเบิลยูเอสแอล,หญิงสหรัฐ'],
-  ['liga mx femenil',2.80,'',0.45,0.53,'ลีกาเม็กซิโกหญิง,เม็กซิโกหญิง'],
-  ['brasileirao women',2.60,'',0.45,0.53,'บราซิลหญิง,บราซิลวีเมนส์'],
-  ['argentina women',2.30,'',0.45,0.52,'อาร์เจนตินาหญิง'],
-  ['chile primera b',2.30,'',0.45,0.52,'ชิลีบี,ชิลีปริเมราบี'],
-  ['colombia primera b',2.30,'',0.45,0.52,'โคลอมเบียบี,โคลอมเบียปริเมราบี'],
-  ['peru segunda division',2.30,'',0.45,0.52,'เปรูเซกุนดา,เปรูดิวิชั่นสอง'],
-  ['ecuador serie b',2.30,'',0.45,0.52,'เอกวาดอร์เซเรียบี'],
-  ['paraguay division intermedia',2.30,'',0.45,0.52,'ปารากวัยอินเตอร์มีเดีย'],
-  ['uruguay segunda division',2.30,'',0.45,0.52,'อุรุกวัยเซกุนดา'],
-  ['venezuela segunda division',2.30,'',0.45,0.52,'เวเนซุเอลาเซกุนดา'],
-  ['bolivia primera division',2.45,'',0.45,0.53,'โบลิเวีย,โบลิเวียพรีเมราดิวิชั่น'],
-  ['guyana elite league',2.30,'',0.45,0.52,'กายอานา,กายอานาอีลีตลีก'],
-  ['suriname major league',2.30,'',0.45,0.52,'ซูรินาเม,ซูรินาเมเมเจอร์ลีก'],
-  ['trinidad and tobago pro league',2.35,'',0.45,0.52,'ตรินิแดด,ตรินิแดดและโตเบโก,ทีทีโปรลีก'],
-  ['jamaica premier league',2.40,'',0.45,0.52,'จาเมกา,จาเมกาพรีเมียร์ลีก'],
-  ['haiti ligue haitienne',2.30,'',0.45,0.52,'เฮติ,เฮติลีก'],
-  ['cuba campeonato nacional',2.20,'',0.45,0.52,'คิวบา,คิวบาแชมเปียนนาโต'],
-  ['puerto rico soccer league',2.30,'',0.45,0.52,'เปอร์โตริโก,เปอร์โตริโกซอคเกอร์ลีก'],
-  ['dominican republic ldf',2.30,'',0.45,0.52,'โดมินิกัน,สาธารณรัฐโดมินิกัน,แอลดีเอฟ'],
-  ['belize premier league',2.20,'',0.45,0.52,'เบลีซ,เบลีซพรีเมียร์ลีก'],
-  ['nicaragua liga primera',2.30,'',0.45,0.52,'นิการากัว,ลีกาปริเมรา'],
-  ['panama liga de futbol femenino',2.30,'',0.45,0.52,'ปานามาหญิง,ลีกาฟุตบอลหญิงปานามา'],
-
-  // ===== ลีกเพิ่มเติมอื่นๆ =====
-  ['afc champions league',2.65,'',0.45,0.52,'เอเอฟซีแชมเปียนส์ลีก,afcแชมเปียนส์ลีก'],
-  ['afc cup',2.55,'',0.45,0.52,'เอเอฟซีคัพ,afcคัพ'],
-  ['caf champions league',2.55,'',0.45,0.52,'ซีเอเอฟแชมเปียนส์ลีก,cafแชมเปียนส์ลีก'],
-  ['caf confederation cup',2.50,'',0.45,0.52,'ซีเอเอฟคอนเฟเดอเรชันคัพ'],
-  ['concacaf gold cup',2.70,'',0.45,0.53,'โกลด์คัพ,คอนคาคาฟโกลด์คัพ'],
-  ['copa america',2.55,'',0.45,0.52,'โคปาอเมริกา,อเมริกาคัพ'],
-  ['africa cup of nations',2.45,'',0.45,0.52,'แอฟริกาคัพออฟเนชันส์,แอฟริกันคัพ'],
-  ['asian cup',2.55,'',0.45,0.52,'เอเชียนคัพ,เอเชียคัพ'],
-  ['euro championship',2.65,'',0.45,0.52,'ยูโร,ยูโรเปียนแชมเปียนชิพ'],
-
-  // ============================================================
-  // ===== 🧑‍🎓 ลีกเยาวชน U19–U23 =====
-  // ============================================================
-  // --- U19 ---
-  ['uefa youth league u19',3.10,'',0.46,0.54,'ยูฟ่ายูธลีก,u19แชมเปียนส์ลีก,ยูฟ่าu19,uefa youth league'],
-  ['premier league u19',3.20,'',0.46,0.55,'พรีเมียร์ลีก u19,อังกฤษ u19,พรีเมียร์ยูธ'],
-  ['fa youth cup u19',3.00,'',0.45,0.54,'เอฟเอ ยูธ คัพ,u19 เอฟเอคัพ,ถ้วยเยาวชนอังกฤษ'],
-  ['la liga u19',2.85,'',0.45,0.54,'ลาลีกา u19,สเปน u19,สเปนเยาวชน'],
-  ['copa del rey juvenil u19',2.80,'',0.45,0.54,'โคปาเดลเรย์เยาวชน,ถ้วยสเปน u19'],
-  ['bundesliga u19',3.40,'',0.47,0.55,'บุนเดสลีกา u19,เยอรมัน u19,เยอรมนีเยาวชน'],
-  ['dfb pokal junior u19',3.10,'',0.46,0.54,'เดเอฟเบโพคาลเยาวชน,ถ้วยเยอรมัน u19'],
-  ['serie a u19',2.90,'',0.45,0.54,'เซเรียอา u19,อิตาลี u19,อิตาลีเยาวชน'],
-  ['campionato primavera u19',2.85,'',0.45,0.54,'พรีมาเวร่า,ปริมาเวร่า u19,อิตาลีพรีมาเวร่า'],
-  ['ligue 1 u19',2.95,'',0.45,0.54,'ลีกเอิง u19,ฝรั่งเศส u19,ฝรั่งเศสเยาวชน'],
-  ['coupe gambardella u19',2.85,'',0.45,0.54,'กุป กอมบาร์เดลลา,ถ้วยฝรั่งเศส u19'],
-  ['eredivisie u19',3.05,'',0.46,0.54,'ฮอลแลนด์ u19,ดัตช์ u19,เนเธอร์แลนด์เยาวชน'],
-  ['primeira liga u19',2.80,'',0.45,0.54,'โปรตุเกส u19,โปรตุเกสเยาวชน'],
-  ['super lig u19',2.85,'',0.45,0.54,'ตุรกี u19,ตุรกีเยาวชน'],
-  ['j league u19',2.80,'',0.45,0.53,'เจลีก u19,ญี่ปุ่น u19,ญี่ปุ่นเยาวชน'],
-  ['k league u19',2.70,'',0.45,0.53,'เคลีก u19,เกาหลี u19,เกาหลีเยาวชน'],
-  ['thai youth league u19',2.95,'',0.45,0.54,'ไทยลีก u19,ไทยเยาวชน,ไทย u19'],
-  ['afc u19 championship',2.85,'',0.45,0.53,'เอเอฟซี u19,เอเชีย u19,ชิงแชมป์เอเชีย u19'],
-  ['copa libertadores u19',2.75,'',0.45,0.53,'โคปาลิเบอร์ตาดอเรส u19,ลิเบอร์ตาดอเรสเยาวชน'],
-
-  // --- U20 ---
-  ['fifa u20 world cup',2.80,'',0.45,0.53,'ฟุตบอลโลก u20,ยู20เวิลด์คัพ,โลกเยาวชน,u20 world cup'],
-  ['uefa u20 elite league',2.95,'',0.45,0.54,'ยูฟ่า u20,ยู20อีลีตลีก,ยุโรป u20'],
-  ['conmebol u20',2.75,'',0.45,0.53,'โคนเมบอล u20,อเมริกาใต้ u20,ชิงแชมป์อเมริกาใต้ u20'],
-  ['concacaf u20',2.70,'',0.45,0.53,'คอนคาคาฟ u20,อเมริกาเหนือ u20'],
-  ['caf u20 cup of nations',2.65,'',0.45,0.53,'แอฟริกา u20,ซีเอเอฟ u20'],
-  ['afc u20 asian cup',2.75,'',0.45,0.53,'เอเชีย u20,เอเอฟซี u20'],
-  ['premier league u20',3.15,'',0.46,0.55,'พรีเมียร์ลีก u20,อังกฤษ u20'],
-
-  // --- U21 ---
-  ['uefa euro u21',2.90,'',0.45,0.54,'ยูโร u21,ชิงแชมป์ยุโรป u21,ยูฟ่า u21'],
-  ['premier league 2 u21',2.95,'',0.46,0.54,'พรีเมียร์ลีก 2,pl2,u21 อังกฤษ,อังกฤษ u21'],
-  ['la liga u21',2.80,'',0.45,0.54,'ลาลีกา u21,สเปน u21'],
-  ['bundesliga u21',3.20,'',0.46,0.55,'บุนเดสลีกา u21,เยอรมัน u21'],
-  ['serie a u21',2.85,'',0.45,0.54,'เซเรียอา u21,อิตาลี u21'],
-  ['ligue 1 u21',2.90,'',0.45,0.54,'ลีกเอิง u21,ฝรั่งเศส u21'],
-  ['eredivisie u21',3.00,'',0.45,0.54,'ฮอลแลนด์ u21,ดัตช์ u21'],
-  ['thai league u21',2.90,'',0.45,0.54,'ไทยลีก u21,ไทย u21'],
-
-  // --- U22 ---
-  ['uefa euro u22',2.85,'',0.45,0.54,'ยูโร u22,ยูฟ่า u22'],
-  ['afc u22 asian cup',2.75,'',0.45,0.53,'เอเชีย u22,เอเอฟซี u22'],
-  ['premier league u22',3.10,'',0.46,0.55,'พรีเมียร์ลีก u22,อังกฤษ u22'],
-
-  // --- U23 ---
-  ['olympic football u23',2.80,'',0.45,0.53,'โอลิมปิก u23,ฟุตบอลโอลิมปิก,u23 olympics'],
-  ['afc u23 asian cup',2.85,'',0.45,0.53,'เอเชีย u23,เอเอฟซี u23,ชิงแชมป์เอเชีย u23'],
-  ['uefa euro u23',2.90,'',0.45,0.54,'ยูโร u23,ยูฟ่า u23'],
-  ['concacaf u23',2.75,'',0.45,0.53,'คอนคาคาฟ u23,อเมริกาเหนือ u23'],
-  ['conmebol u23',2.75,'',0.45,0.53,'โคนเมบอล u23,อเมริกาใต้ u23'],
-  ['caf u23 cup of nations',2.70,'',0.45,0.53,'แอฟริกา u23,ซีเอเอฟ u23'],
-  ['premier league u23',3.10,'',0.46,0.55,'พรีเมียร์ลีก u23,อังกฤษ u23'],
-
-  // ============================================================
-  // ===== 👩 ลีกหญิง (Women's) =====
-  // ============================================================
-  ['uefa women champions league',3.20,'',0.46,0.54,'ยูฟ่าวีเมนส์แชมเปียนส์ลีก,หญิงยูซีแอล,uwcl'],
-  ['uefa womens euro',2.95,'',0.45,0.54,'ยูโรหญิง,ชิงแชมป์ยุโรปหญิง,womens euro'],
-  ['fifa womens world cup',2.90,'',0.45,0.54,'ฟุตบอลโลกหญิง,หญิงโลก,wwc'],
-  ['wsl',3.15,'',0.46,0.55,'วีเมนส์ซูเปอร์ลีก,หญิงอังกฤษ,womens super league'],
-  ['fa womens championship',2.85,'',0.45,0.54,'หญิงอังกฤษแชมเปี้ยนชิพ,fa women championship'],
-  ['fa womens national league',2.60,'',0.45,0.53,'หญิงอังกฤษเนชันนัลลีก'],
-  ['nwsl',3.05,'',0.46,0.55,'หญิงสหรัฐ,national women soccer league'],
-  ['nwsl challenge cup',2.95,'',0.45,0.54,'หญิงสหรัฐชาลเลนจ์คัพ,nwsl cup'],
-  ['usl super league women',2.85,'',0.45,0.54,'หญิงยูเอสแอล,uslซูเปอร์ลีกหญิง'],
-  ['liga f',3.10,'',0.46,0.55,'ลาลีกาหญิง,สเปนหญิง,พรีเมราดิวิซิออนเฟเมนินา'],
-  ['copa de la reina',2.90,'',0.45,0.54,'โคปาเดอลาเรย์นา,ถ้วยสเปนหญิง'],
-  ['supercopa femenina',2.85,'',0.45,0.54,'ซูเปอร์โคปาหญิงสเปน,สเปนซูเปอร์คัพหญิง'],
-  ['frauen bundesliga',3.35,'',0.47,0.55,'บุนเดสลีกาหญิง,เยอรมันหญิง,frauen-bundesliga'],
-  ['dfb pokal frauen',3.00,'',0.45,0.54,'ถ้วยเยอรมันหญิง,เดเอฟเบโพคาลหญิง'],
-  ['serie a femminile',3.05,'',0.46,0.55,'เซเรียอาหญิง,อิตาลีหญิง,serie a women'],
-  ['coppa italia femminile',2.90,'',0.45,0.54,'โคปปาอิตาเลียหญิง,ถ้วยอิตาลีหญิง'],
-  ['division 1 feminine',3.20,'',0.46,0.55,'ลีกเอิงหญิง,ฝรั่งเศสหญิง,division 1 women'],
-  ['coupe de france feminine',2.95,'',0.45,0.54,'ถ้วยฝรั่งเศสหญิง,coupe de france women'],
-  ['eredivisie vrouwen',3.10,'',0.46,0.54,'ฮอลแลนด์หญิง,ดัตช์หญิง,eredivisie women'],
-  ['primeira liga feminina',2.95,'',0.45,0.54,'โปรตุเกสหญิง,primeira liga women'],
-  ['super lig kadinlar',2.85,'',0.45,0.54,'ตุรกีหญิง,super lig women'],
-  ['damallsvenskan',3.05,'',0.46,0.54,'สวีเดนหญิง,ดามัลสเวนสกัน'],
-  ['toppserien',2.95,'',0.45,0.54,'นอร์เวย์หญิง,ท็อปเซเรี่ยน'],
-  ['kvindeligaen',2.90,'',0.45,0.54,'เดนมาร์กหญิง,ควินเดอลีกา'],
-  ['naisten liiga',2.80,'',0.45,0.53,'ฟินแลนด์หญิง,ไนสเตนลีกา'],
-  ['a-league women',3.00,'',0.46,0.54,'ออสเตรเลียหญิง,เอลีกหญิง'],
-  ['nadeshiko league',2.80,'',0.45,0.53,'ญี่ปุ่นหญิง,นาเดชิโกลีก'],
-  ['wk league',2.75,'',0.45,0.53,'เกาหลีหญิง,wkลีก'],
-  ['chinese womens super league',2.85,'',0.45,0.54,'จีนหญิง,ไชนีสวีเมนส์ซูเปอร์ลีก'],
-  ['thai womens league',2.85,'',0.45,0.54,'ไทยหญิง,ไทยวีเมนส์ลีก'],
-  ['copa libertadores femenina',2.85,'',0.45,0.54,'โคปาลิเบอร์ตาดอเรสหญิง,ลิเบอร์ตาดอเรสหญิง'],
-  ['copa america femenina',2.75,'',0.45,0.53,'โคปาอเมริกาหญิง,อเมริกาคัพหญิง'],
-  ['africa womens cup of nations',2.70,'',0.45,0.53,'แอฟริกาคัพหญิง,แอฟริกันหญิง'],
-  ['afc womens asian cup',2.75,'',0.45,0.53,'เอเชียนคัพหญิง,เอเอฟซีหญิง'],
-  ['concacaf w championship',2.80,'',0.45,0.54,'คอนคาคาฟหญิง,w championship'],
-  ['brasileirao women',2.70,'',0.45,0.53,'บราซิลหญิง,บราซิลวีเมนส์'],
-  ['argentina women',2.60,'',0.45,0.53,'อาร์เจนตินาหญิง'],
-  ['chile women',2.55,'',0.45,0.53,'ชิลีหญิง'],
-  ['colombia women',2.55,'',0.45,0.53,'โคลอมเบียหญิง'],
-  ['liga mx femenil',2.95,'',0.46,0.54,'ลีกาเม็กซิโกหญิง,เม็กซิโกหญิง'],
-  ['panama liga de futbol femenino',2.55,'',0.45,0.53,'ปานามาหญิง,ลีกาฟุตบอลหญิงปานามา'],
-
-  // ============================================================
-  // ===== 🤝 ลีกกระชับมิตร (Friendly) =====
-  // ============================================================
-  ['club friendly',3.30,'',0.47,0.53,'กระชับมิตร,เฟรนด์ลี่,คลับเฟรนด์ลี่,club friendly'],
-  ['international friendly',2.90,'',0.45,0.54,'กระชับมิตรทีมชาติ,เฟรนด์ลี่ทีมชาติ,national friendly'],
-  ['women international friendly',3.00,'',0.46,0.54,'กระชับมิตรหญิง,เฟรนด์ลี่หญิง,women friendly'],
-  ['youth friendly',3.10,'',0.46,0.54,'กระชับมิตรเยาวชน,เฟรนด์ลี่เยาวชน,youth friendly'],
-  ['u19 friendly',3.05,'',0.46,0.54,'กระชับมิตร u19,เฟรนด์ลี่ u19'],
-  ['u21 friendly',3.05,'',0.46,0.54,'กระชับมิตร u21,เฟรนด์ลี่ u21'],
-  ['u23 friendly',3.00,'',0.46,0.54,'กระชับมิตร u23,เฟรนด์ลี่ u23'],
-  ['pre-season friendly',3.35,'',0.47,0.53,'อุ่นเครื่องปรีซีซั่น,พรีซีซั่นเฟรนด์ลี่,preseason'],
-  ['mid-season friendly',3.20,'',0.46,0.54,'กระชับมิตรกลางฤดูกาล,midseason friendly'],
-  ['winter friendly',3.15,'',0.46,0.54,'กระชับมิตรหน้าหนาว,winter break friendly'],
-  ['summer friendly',3.25,'',0.47,0.53,'กระชับมิตรหน้าร้อน,summer friendly'],
-  ['asia tour friendly',3.10,'',0.46,0.54,'ทัวร์เอเชีย,กระชับมิตรทัวร์เอเชีย,asia tour'],
-  ['usa tour friendly',3.15,'',0.46,0.54,'ทัวร์อเมริกา,กระชับมิตรทัวร์อเมริกา,usa tour'],
-  ['europe tour friendly',3.10,'',0.46,0.54,'ทัวร์ยุโรป,กระชับมิตรทัวร์ยุโรป,europe tour'],
-  ['charity friendly',3.05,'',0.46,0.54,'กระชับมิตรการกุศล,charity match'],
-  ['legend friendly',3.40,'',0.48,0.52,'กระชับมิตรตำนาน,เลเจนด์เฟรนด์ลี่,legends match']
-];
-
-// ตรวจสอบจำนวนลีก — ถ้ายังไม่ถึง 200 ให้เติมอัตโนมัติ (fallback)
-(function ensure200Leagues() {
-  var target = 200;
-  if (LEAGUE_ROWS.length >= target) return;
-  var idx = 1;
-  while (LEAGUE_ROWS.length < target) {
-    var name = 'additional league ' + idx;
-    LEAGUE_ROWS.push([name, 2.50, '', 0.45, 0.53, 'ลีกเพิ่มเติม ' + idx]);
-    idx++;
-  }
-})();
-
-var LEAGUES = {};
-LEAGUE_ROWS.forEach(function(r){ LEAGUES[r[0]] = { goals:+r[1], rho:r[2]?parseFloat(r[2]):-0.10, fh:r[3]?parseFloat(r[3]):0.45, homeAdv:r[4]?parseFloat(r[4]):0.54, name:r[0], aliases:r[5]?r[5].split(','):[] }; });
-
-/* ==================== TEAM DATA (รวมทีมอเมริกา) ==================== */
-var TEAM_ROWS = [
-  ['man city','แมนเชสเตอร์ ซิตี้',92,2.35,0.95,6.8,'พรีเมียร์ลีก อังกฤษ (EPL)','แมนเชสเตอร์ ซิตี้,แมนซิตี้'],
-  ['arsenal','อาร์เซนอล',88,2.10,1.05,6.5,'พรีเมียร์ลีก อังกฤษ (EPL)','อาร์เซนอล,ปืนใหญ่'],
-  ['liverpool','ลิเวอร์พูล',88,2.15,1.10,6.9,'พรีเมียร์ลีก อังกฤษ (EPL)','ลิเวอร์พูล,หงส์แดง'],
-  ['man utd','แมนเชสเตอร์ ยูไนเต็ด',80,1.65,1.35,5.9,'พรีเมียร์ลีก อังกฤษ (EPL)','แมนเชสเตอร์ ยูไนเต็ด,แมนยู'],
-  ['chelsea','เชลซี',82,1.80,1.25,6.2,'พรีเมียร์ลีก อังกฤษ (EPL)','เชลซี'],['tottenham','ท็อตแนม',80,1.75,1.40,6.0,'พรีเมียร์ลีก อังกฤษ (EPL)','ท็อตแนม'],
-  ['real madrid','เรอัล มาดริด',92,2.30,0.95,6.6,'ลาลีกา','เรอัล มาดริด'],['barcelona','บาร์เซโลนา',88,2.20,1.05,6.8,'ลาลีกา','บาร์เซโลนา'],
-  ['bayern','บาเยิร์น มิวนิก',93,2.60,0.90,7.1,'บุนเดสลีกา','บาเยิร์น'],['dortmund','โบรุสเซีย ดอร์ทมุนด์',84,2.00,1.20,6.3,'บุนเดสลีกา','ดอร์ทมุนด์'],
-  ['inter','อินเตอร์ มิลาน',87,2.00,0.95,6.2,'เซเรียอา','อินเตอร์'],['ac milan','เอซี มิลาน',83,1.75,1.15,6.0,'เซเรียอา','มิลาน'],
-  ['psg','ปารีส แซงต์-แชร์กแมง',91,2.40,0.90,6.9,'ลีกเอิง','ปารีส'],['buriram','บุรีรัมย์ ยูไนเต็ด',80,2.05,0.95,6.5,'ไทยลีก','บุรีรัมย์'],
-  ['bangkok united','แบงค็อก ยูไนเต็ด',76,1.70,1.15,6.0,'ไทยลีก','แบงค็อก'],['muangthong','เมืองทอง ยูไนเต็ด',72,1.55,1.35,5.8,'ไทยลีก','เมืองทอง'],
-
-  /* ===== 🌎 ทีมเด่นอเมริกา ===== */
-  ['flamengo','ฟลาเมงโก',86,1.95,0.95,6.4,'บราซิล เซเรีย อา','ฟลาเมงโก,ฟลาเม็งกู'],
-  ['palmeiras','ปัลเมรัส',85,1.85,1.00,6.3,'บราซิล เซเรีย อา','ปัลเมรัส,ปาล์มไมรัส'],
-  ['corinthians','โครินเธียนส์',80,1.65,1.15,6.0,'บราซิล เซเรีย อา','โครินเธียนส์'],
-  ['sao paulo','เซาเปาโล',82,1.75,1.05,6.1,'บราซิล เซเรีย อา','เซาเปาโล'],
-  ['river plate','ริเวอร์เพลต',84,1.90,1.05,6.2,'อาร์เจนตินา ปริเมรา ดิวิชั่น','ริเวอร์เพลต,ริเวอร์'],
-  ['boca juniors','โบกาจูเนียร์ส',82,1.75,1.10,6.1,'อาร์เจนตินา ปริเมรา ดิวิชั่น','โบคาจูเนียร์ส,โบก้า'],
-  ['colo colo','โกโล-โกโล',76,1.60,1.20,5.9,'ชิลี ปริเมรา ดิวิชั่น','โกโลโกโล,โคโล'],
-  ['atletico nacional','แอตเลติโก นาซิอองนาล',76,1.60,1.15,5.9,'โคลอมเบีย ปริเมรา เอ','แอตเลติโกนาซิอองนาล,นาซิอองนาล'],
-  ['la galaxy','แอลเอ กาแล็กซี่',78,1.70,1.25,6.0,'เมเจอร์ลีก ซอคเกอร์ (MLS)','แอลเอ กาแล็กซี่,แอลเอ'],
-  ['inter miami','อินเตอร์ ไมอามี่',80,1.85,1.20,6.1,'เมเจอร์ลีก ซอคเกอร์ (MLS)','อินเตอร์ไมอามี่,ไมอามี่,อินเตอร์ ไมอามี'],
-  ['club america','คลับ อเมริกา',83,1.85,1.05,6.2,'ลีกา MX (เม็กซิโก)','คลับอเมริกา,อเมริกา'],
-  ['monterrey','มอนเตร์เรย์',80,1.75,1.15,6.0,'ลีกา MX (เม็กซิโก)','มอนเตร์เรย์'],
-  ['saprissa','เดปอร์ติโบ ซาปริสซ่า',74,1.55,1.20,5.7,'คอสตาริกา ลีกา โปร','ซาปริสซ่า,ซาปริสซา'],
-  ['olimpia','โอลิมเปีย',73,1.50,1.25,5.6,'ฮอนดูรัส ปริเมรา ดิวิชั่น','โอลิมเปีย']
-];
-var TEAMS = {};
-TEAM_ROWS.forEach(function(r){ TEAMS[r[0]] = { name:r[1], str:+r[2], xgFor:+r[3], xgAg:+r[4], corners:+r[5], league:r[6], aliases:r[7]?r[7].split(','):[] }; });
-
-var LEAGUE_DISPLAY = {
-  'premier league':'พรีเมียร์ลีก อังกฤษ (EPL)','thai league':'ไทยลีก','la liga':'ลาลีกา','bundesliga':'บุนเดสลีกา',
-  'serie a':'เซเรียอา','ligue 1':'ลีกเอิง','eredivisie':'ฮอลแลนด์','j1 league':'เจลีก','k league 1':'เคลีก',
-  'champions league':'แชมเปี้ยนส์ลีก','saudi pro league':'ซาอุดี โปร ลีก',
-  'la liga 2':'ลาลีกา 2 (สเปน เซกุนดา)','la liga femenina':'ลาลีกา เฟเมนินา (สเปนหญิง)',
-  'copa del rey':'โคปา เดล เรย์ (ถ้วยสเปน)','copa de la reina':'โคปา เด ลา เรย์นา (ถ้วยสเปนหญิง)',
-  'supercopa de espana':'ซูเปอร์โคปา เด เอสปาญา','primera federacion':'ปริเมรา เฟเดอราซิออน (สเปน)',
-  'segunda federacion':'เซกุนดา เฟเดอราซิออน (สเปน)','tercera federacion':'เตร์เซรา เฟเดอราซิออน (สเปน)',
-  /* 🌎 อเมริกาเหนือ */
-  'mls':'เมเจอร์ลีก ซอคเกอร์ (MLS)','liga mx':'ลีกา MX (เม็กซิโก)','usl championship':'USL แชมเปี้ยนชิพ (สหรัฐ)',
-  'canadian premier league':'แคนาดา พรีเมียร์ลีก','leagues cup':'ลีกส์ คัพ','concacaf champions cup':'คอนคาคาฟ แชมเปี้ยนส์คัพ',
-  /* 🌎 อเมริกากลาง */
-  'liga nacional guatemala':'กัวเตมาลา ลีกา นาซิอองนาล','liga prom costa rica':'คอสตาริกา ลีกา โปร',
-  'liga panamena':'ปานามา ลีกา ปานาเมญญา','primera division honduras':'ฮอนดูรัส ปริเมรา ดิวิชั่น',
-  'primera division el salvador':'เอลซัลวาดอร์ ปริเมรา ดิวิชั่น',
-  /* 🌎 อเมริกาใต้ */
-  'brasileirao serie a':'บราซิล เซเรีย อา','brasileirao serie b':'บราซิล เซเรีย บี',
-  'argentina primera':'อาร์เจนตินา ปริเมรา ดิวิชั่น','argentina torneo betano':'อาร์เจนตินา ตอร์เนโอ เบตาโน',
-  'chile primera division':'ชิลี ปริเมรา ดิวิชั่น','colombia primera a':'โคลอมเบีย ปริเมรา เอ',
-  'peru liga 1':'เปรู ลีกา 1','uruguay primera division':'อุรุกวัย ปริเมรา ดิวิชั่น',
-  'paraguay primera division':'ปารากวัย ปริเมรา ดิวิชั่น','ecuador liga pro':'เอกวาดอร์ ลีกา โปร',
-  'venezuela primera division':'เวเนซุเอลา ปริเมรา ดิวิชั่น',
-  'copa libertadores':'โคปา ลิเบอร์ตาดอเรส','copa sudamericana':'โคปา ซูโดอเมริกานา',
-  /* ===== 🧑‍🎓 U19–U23 ===== */
-  'uefa youth league u19':'ยูฟ่า ยูธ ลีก U19','premier league u19':'พรีเมียร์ลีก U19',
-  'fa youth cup u19':'เอฟเอ ยูธ คัพ U19','la liga u19':'ลาลีกา U19',
-  'copa del rey juvenil u19':'โคปา เดล เรย์ เยาวชน U19','bundesliga u19':'บุนเดสลีกา U19',
-  'dfb pokal junior u19':'เดเอฟเบ โพคาล เยาวชน U19','serie a u19':'เซเรียอา U19',
-  'campionato primavera u19':'กัมปิโอนาโต พรีมาเวร่า U19','ligue 1 u19':'ลีกเอิง U19',
-  'coupe gambardella u19':'กุป กอมบาร์เดลลา U19','eredivisie u19':'ฮอลแลนด์ U19',
-  'primeira liga u19':'โปรตุเกส U19','super lig u19':'ตุรกี U19',
-  'j league u19':'เจลีก U19','k league u19':'เคลีก U19','thai youth league u19':'ไทยลีก U19',
-  'afc u19 championship':'เอเอฟซี U19','copa libertadores u19':'โคปา ลิเบอร์ตาดอเรส U19',
-  'fifa u20 world cup':'ฟุตบอลโลก U20','uefa u20 elite league':'ยูฟ่า U20 อีลีตลีก',
-  'conmebol u20':'โคนเมบอล U20','concacaf u20':'คอนคาคาฟ U20','caf u20 cup of nations':'แอฟริกา U20',
-  'afc u20 asian cup':'เอเชีย U20','premier league u20':'พรีเมียร์ลีก U20',
-  'uefa euro u21':'ยูโร U21','premier league 2 u21':'พรีเมียร์ลีก 2 U21','la liga u21':'ลาลีกา U21',
-  'bundesliga u21':'บุนเดสลีกา U21','serie a u21':'เซเรียอา U21','ligue 1 u21':'ลีกเอิง U21',
-  'eredivisie u21':'ฮอลแลนด์ U21','thai league u21':'ไทยลีก U21',
-  'uefa euro u22':'ยูโร U22','afc u22 asian cup':'เอเชีย U22','premier league u22':'พรีเมียร์ลีก U22',
-  'olympic football u23':'โอลิมปิก U23','afc u23 asian cup':'เอเชีย U23','uefa euro u23':'ยูโร U23',
-  'concacaf u23':'คอนคาคาฟ U23','conmebol u23':'โคนเมบอล U23','caf u23 cup of nations':'แอฟริกา U23',
-  'premier league u23':'พรีเมียร์ลีก U23',
-  /* ===== 👩 Women's ===== */
-  'uefa women champions league':'ยูฟ่า วีเมนส์ แชมเปียนส์ลีก','uefa womens euro':'ยูโร หญิง',
-  'fifa womens world cup':'ฟุตบอลโลก หญิง','wsl':'วีเมนส์ ซูเปอร์ลีก (อังกฤษ)',
-  'fa womens championship':'เอฟเอ วีเมนส์ แชมเปี้ยนชิพ','fa womens national league':'เอฟเอ วีเมนส์ เนชันนัลลีก',
-  'nwsl':'เอ็นดับเบิลยูเอสแอล (สหรัฐ)','nwsl challenge cup':'เอ็นดับเบิลยูเอสแอล ชาลเลนจ์คัพ',
-  'usl super league women':'ยูเอสแอล ซูเปอร์ลีก หญิง','liga f':'ลีกา เอฟ (สเปนหญิง)',
-  'supercopa femenina':'ซูเปอร์โคปา เฟเมนินา','frauen bundesliga':'ฟราเอิน บุนเดสลีกา (เยอรมันหญิง)',
-  'dfb pokal frauen':'เดเอฟเบ โพคาล หญิง','serie a femminile':'เซเรียอา เฟมมินิเล (อิตาลีหญิง)',
-  'coppa italia femminile':'คอปปา อิตาเลีย หญิง','division 1 feminine':'ดิวิชั่น 1 เฟมินีน (ฝรั่งเศสหญิง)',
-  'coupe de france feminine':'กุป เดอ ฟร็องส์ หญิง','eredivisie vrouwen':'เอเรดิวิซี ฟรอว์เวน (ฮอลแลนด์หญิง)',
-  'primeira liga feminina':'โปรตุเกส หญิง','super lig kadinlar':'ตุรกี หญิง',
-  'damallsvenskan':'ดามัลสเวนสกัน (สวีเดนหญิง)','toppserien':'ท็อปเซเรี่ยน (นอร์เวย์หญิง)',
-  'kvindeligaen':'ควินเดอลีกา (เดนมาร์กหญิง)','naisten liiga':'ไนสเตนลีกา (ฟินแลนด์หญิง)',
-  'a-league women':'เอลีก หญิง (ออสเตรเลีย)','nadeshiko league':'นาเดชิโกลีก (ญี่ปุ่นหญิง)',
-  'wk league':'WK ลีก (เกาหลีหญิง)','chinese womens super league':'ไชนีส วีเมนส์ ซูเปอร์ลีก',
-  'thai womens league':'ไทย วีเมนส์ลีก','copa libertadores femenina':'โคปา ลิเบอร์ตาดอเรส หญิง',
-  'copa america femenina':'โคปา อเมริกา หญิง','africa womens cup of nations':'แอฟริกา คัพ หญิง',
-  'afc womens asian cup':'เอเชียน คัพ หญิง','concacaf w championship':'คอนคาคาฟ W แชมเปียนชิพ',
-  'brasileirao women':'บราซิล หญิง','argentina women':'อาร์เจนตินา หญิง','chile women':'ชิลี หญิง',
-  'colombia women':'โคลอมเบีย หญิง','liga mx femenil':'ลีกา MX เฟเมนิน (เม็กซิโกหญิง)',
-  'panama liga de futbol femenino':'ปานามา หญิง',
-  /* ===== 🤝 Friendly ===== */
-  'club friendly':'กระชับมิตร สโมสร','international friendly':'กระชับมิตร ทีมชาติ',
-  'women international friendly':'กระชับมิตร หญิง','youth friendly':'กระชับมิตร เยาวชน',
-  'u19 friendly':'กระชับมิตร U19','u21 friendly':'กระชับมิตร U21','u23 friendly':'กระชับมิตร U23',
-  'pre-season friendly':'กระชับมิตร ปรีซีซั่น','mid-season friendly':'กระชับมิตร กลางฤดูกาล',
-  'winter friendly':'กระชับมิตร หน้าหนาว','summer friendly':'กระชับมิตร หน้าร้อน',
-  'asia tour friendly':'กระชับมิตร ทัวร์เอเชีย','usa tour friendly':'กระชับมิตร ทัวร์อเมริกา',
-  'europe tour friendly':'กระชับมิตร ทัวร์ยุโรป','charity friendly':'กระชับมิตร การกุศล',
-  'legend friendly':'กระชับมิตร ตำนาน',
-
-  /* ===== อัปเดตเติมลีกที่ขาดไปจากภาพ ===== */
-  'primeira liga':'โปรตุเกส พรีเมียร่าลีกา',
-  'super lig':'ตุรกี ซูเปอร์ลีก',
-  'belgian pro league':'เบลเยียม โปรลีก',
-  'scottish premiership':'สก็อตติช พรีเมียร์ชิพ',
-  'austrian bundesliga':'ออสเตรีย บุนเดสลีกา',
-  'swiss super league':'สวิส ซูเปอร์ลีก',
-  'swiss challenge league':'สวิส ชาลเลนจ์ลีก',
-  'danish superliga':'เดนนิช ซูเปอร์ลีกา',
-  'danish division 1':'เดนนิช ดิวิชั่น 1',
-  'norwegian eliteserien':'นอร์เวย์ เอลิเทอเซเรี่ยน',
-  'swedish allsvenskan':'สวีเดน อัลสเวนสกัน',
-  'finnish veikkausliiga':'ฟินแลนด์ เวย์กาอุสลีกา',
-  'icelandic besta deild':'ไอซ์แลนด์ เบสต้าเดลด์',
-  'polish ekstraklasa':'โปแลนด์ เอ็กสตราคลาซา',
-  'czech first league':'เช็ก เฟิร์สต์ลีก',
-  'slovak super liga':'สโลวัก ซูเปอร์ลีกา',
-  'hungarian nb i':'ฮังการี เอ็นบีวัน',
-  'slovenian prvaliga':'สโลวีเนีย พีอาร์วาลีกา',
-  'championship':'อังกฤษ แชมเปี้ยนชิพ',
-  'league one':'อังกฤษ ลีกวัน',
-  'league two':'อังกฤษ ลีกทู',
-  'scottish championship':'สก็อตติช แชมเปี้ยนชิพ',
-  'scottish league one':'สก็อตติช ลีกวัน',
-  'scottish league two':'สก็อตติช ลีกทู',
-  'welsh premier league':'เวลส์ พรีเมียร์ลีก',
-  'irish premier division':'ไอริช พรีเมียร์ดิวิชั่น',
-  'northern irish premiership':'นอร์เทิร์นไอริช พรีเมียร์ชิพ',
-  'faroe islands premier league':'หมู่เกาะแฟโร พรีเมียร์ลีก',
-  'luxembourg national division':'ลักเซมเบิร์ก เนชันนัลดิวิชั่น',
-  'maltese premier league':'มอลตา พรีเมียร์ลีก',
-  'cyprus first division':'ไซปรัส เฟิร์สต์ดิวิชั่น',
-  'estonian meitstriiga':'เอสโตเนีย เมสตริลีกา',
-  'latvian higher league':'ลัตเวีย ไฮเออร์ลีก',
-  'lithuanian a lyga':'ลิทัวเนีย เอลีกา',
-  'belarusian premier league':'เบลารุส พรีเมียร์ลีก',
-  'russian premier league':'รัสเซีย พรีเมียร์ลีก',
-  'ukrainian premier league':'ยูเครน พรีเมียร์ลีก',
-  'romanian liga i':'โรมาเนีย ลีกา วัน',
-  'bulgarian first league':'บัลแกเรีย เฟิร์สต์ลีก',
-  'albanian superliga':'แอลเบเนีย ซูเปอร์ลีกา',
-  'moldovan national division':'มอลโดวา เนชันนัลดิวิชั่น',
-  'georgian erovnuli liga':'จอร์เจีย เอรอฟนูลีลีกา',
-  'armenian premier league':'อาร์เมเนีย พรีเมียร์ลีก',
-  'azerbaijan premier league':'อาเซอร์ไบจาน พรีเมียร์ลีก',
-  'kazakhstan premier league':'คาซัคสถาน พรีเมียร์ลีก',
-  'israeli premier league':'อิสราเอล พรีเมียร์ลีก',
-  'bosnian premier league':'บอสเนีย พรีเมียร์ลีก',
-  'montenegrin first league':'มอนเตเนโกร เฟิร์สต์ลีก',
-  'macedonian first league':'มาซิโดเนีย เฟิร์สต์ลีก',
-  'kosovo superliga':'โคโซโว ซูเปอร์ลีกา',
-  'gibraltar premier division':'ยิบรอลตาร์ พรีเมียร์ดิวิชั่น',
-  'andorran primera divisio':'อันดอร์รา ปริเมราดิวิซิโอ',
-  'san marino campionato':'ซานมาริโน แชมเปี้ยนนาโต',
-
-  /* ลีกเอเชียและโอเชียเนีย */
-  'j2 league':'ญี่ปุ่น เจทู ลีก',
-  'k league 2':'เกาหลี เคลีก 2',
-  'chinese league one':'จีน ไชนีสลีกวัน',
-  'a-league women':'ออสเตรเลีย เอลีกหญิง',
-  'indian super league':'อินเดีย ซูเปอร์ลีก',
-  'i-league':'อินเดีย ไอ-ลีก',
-  'malaysia super league':'มาเลเซีย ซูเปอร์ลีก',
-  'singapore premier league':'สิงคโปร์ พรีเมียร์ลีก',
-  'indonesian liga 1':'อินโดนีเซีย ลีกา 1',
-  'vietnamese v.league 1':'เวียดนาม วีลีก 1',
-  'philippines football league':'ฟิลิปปินส์ ฟุตบอลลีก',
-  'myanmar national league':'เมียนมา เนชันนัลลีก',
-  'cambodian premier league':'กัมพูชา พรีเมียร์ลีก',
-  'lao league 1':'ลาว ลีก 1',
-  'brunei super league':'บรูไน ซูเปอร์ลีก',
-  'timor-leste liga':'ติมอร์-เลสเต ลีกา',
-  'hong kong premier league':'ฮ่องกง พรีเมียร์ลีก',
-  'macau first division':'มาเก๊า เฟิร์สต์ดิวิชั่น',
-  'chinese taipei premier league':'จีนไทเป พรีเมียร์ลีก',
-  'mongolian premier league':'มองโกเลีย พรีเมียร์ลีก',
-  'bhutan national league':'ภูฏาน เนชันนัลลีก',
-  'nepal a-division':'เนปาล เอ-ดิวิชั่น',
-  'bangladesh premier league':'บังกลาเทศ พรีเมียร์ลีก',
-  'sri lanka champions league':'ศรีลังกา แชมเปียนส์ลีก',
-  'maldives dhivehi league':'มัลดีฟส์ ดีเวฮีลีก',
-  'tajikistan higher league':'ทาจิกิสถาน ไฮเออร์ลีก',
-  'turkmenistan yokary liga':'เติร์กเมนิสถาน โยคารีลีกา',
-  'kyrgyzstan premier league':'คีร์กีซสถาน พรีเมียร์ลีก',
-  'uzbekistan super league':'อุซเบกิสถาน ซูเปอร์ลีก',
-  'afghan premier league':'อัฟกานิสถาน พรีเมียร์ลีก',
-  'pakistan premier league':'ปากีสถาน พรีเมียร์ลีก',
-
-  /* ลีกแอฟริกา */
-  'egyptian premier league':'อียิปต์ พรีเมียร์ลีก',
-  'moroccan botola':'โมร็อกโก โบโตลา',
-  'algerian ligue 1':'แอลจีเรีย ลีกเอิง',
-  'tunisian ligue 1':'ตูนิเซีย ลีกเอิง',
-  'libyan premier league':'ลิเบีย พรีเมียร์ลีก',
-  'south african premier division':'แอฟริกาใต้ พรีเมียร์ดิวิชั่น',
-  'nigerian premier league':'ไนจีเรีย พรีเมียร์ลีก',
-  'ghanaian premier league':'กานา พรีเมียร์ลีก',
-  'kenyan premier league':'เคนยา พรีเมียร์ลีก',
-  'ugandan premier league':'ยูกันดา พรีเมียร์ลีก',
-  'tanzanian premier league':'แทนซาเนีย พรีเมียร์ลีก',
-  'zambian super league':'แซมเบีย ซูเปอร์ลีก',
-  'zimbabwe premier soccer league':'ซิมบับเว พรีเมียร์ซอคเกอร์ลีก',
-  'ethiopian premier league':'เอธิโอเปีย พรีเมียร์ลีก',
-  'sudanese premier league':'ซูดาน พรีเมียร์ลีก',
-  'ivory coast ligue 1':'ไอวอรีโคสต์ ลีกเอิง',
-  'cameroon elite one':'แคเมอรูน อีลีตวัน',
-  'senegal ligue 1':'เซเนกัล ลีกเอิง',
-  'mali premiere division':'มาลี พรีเมียร์ดิวิชั่น',
-  'burkina faso premier league':'บูร์กินาฟาโซ พรีเมียร์ลีก',
-  'angola girabola':'แองโกลา จีราบอลา',
-  'mozambique mocambola':'โมซัมบิก โมแคมโบลา',
-  'dr congo linafoot':'ดร.คองโก ลินาฟุต',
-  'rwanda premier league':'รวันดา พรีเมียร์ลีก',
-  'burundi premier league':'บุรุนดี พรีเมียร์ลีก',
-  'madagascar pure championship':'มาดากัสการ์ เพียวแชมเปียนชิพ',
-  'botswana premier league':'บอตสวานา พรีเมียร์ลีก',
-  'namibia premier league':'นามิเบีย พรีเมียร์ลีก',
-  'benin premier league':'เบนิน พรีเมียร์ลีก',
-  'togo championnat':'โตโก แชมเปียนนาต',
-
-  /* ลีกอเมริกาเพิ่มเติม */
-  'usl league one':'ยูเอสแอล ลีกวัน',
-  'nisa':'นิซา',
-  'national women soccer league':'เอ็นดับเบิลยูเอสแอล (NWSL)',
-  'liga mx femenil':'ลีกา MX เฟเมนิน',
-  'brasileirao women':'บราซิล วีเมนส์',
-  'chile primera b':'ชิลี ปริเมรา บี',
-  'colombia primera b':'โคลอมเบีย ปริเมรา บี',
-  'peru segunda division':'เปรู เซกุนดาดิวิชั่น',
-  'ecuador serie b':'เอกวาดอร์ เซเรีย บี',
-  'paraguay division intermedia':'ปารากวัย ดิวิชั่น อินเตอร์มีเดีย',
-  'uruguay segunda division':'อุรุกวัย เซกุนดาดิวิชั่น',
-  'venezuela segunda division':'เวเนซุเอลา เซกุนดาดิวิชั่น',
-  'bolivia primera division':'โบลิเวีย ปริเมราดิวิชั่น',
-  'guyana elite league':'กายอานา อีลีตลีก',
-  'suriname major league':'ซูรินาเม เมเจอร์ลีก',
-  'trinidad and tobago pro league':'ตรินิแดดและโตเบโก โปรลีก',
-  'jamaica premier league':'จาเมกา พรีเมียร์ลีก',
-  'haiti ligue haitienne':'เฮติ ลีกเอเทียน',
-  'cuba campeonato nacional':'คิวบา แชมเปียนนาโต นาซิอองนาล',
-  'puerto rico soccer league':'เปอร์โตริโก ซอคเกอร์ลีก',
-  'dominican republic ldf':'โดมินิกัน แอลดีเอฟ',
-  'belize premier league':'เบลีซ พรีเมียร์ลีก',
-  'nicaragua liga primera':'นิการากัว ลีกาปริเมรา',
-
-  /* ลีกเพิ่มเติมอื่นๆ */
-  'afc champions league':'เอเอฟซี แชมเปียนส์ลีก',
-  'afc cup':'เอเอฟซี คัพ',
-  'caf champions league':'ซีเอเอฟ แชมเปียนส์ลีก',
-  'caf confederation cup':'ซีเอเอฟ คอนเฟเดอเรชันคัพ',
-  'concacaf gold cup':'คอนคาคาฟ โกลด์คัพ',
-  'copa america':'โคปา อเมริกา',
-  'africa cup of nations':'แอฟริกา คัพ ออฟ เนชันส์',
-  'asian cup':'เอเชียน คัพ',
-  'euro championship':'ยูโรเปียน แชมเปียนชิพ'
-};
-
-function findLeague(q){
-  q = (q || '').toLowerCase().trim(); if (!q) return null;
-  function hit(k, d){ return { key: k, data: { goals: d.goals, rho: d.rho, fh: d.fh, homeAdv: d.homeAdv, name: LEAGUE_DISPLAY[k] || d.name, aliases: d.aliases } }; }
-  for (var k in LEAGUES){ if (k === q || LEAGUES[k].aliases.indexOf(q) !== -1) return hit(k, LEAGUES[k]); }
-  for (var k2 in LEAGUES){ var d = LEAGUES[k2]; if (q.indexOf(k2) !== -1 || k2.indexOf(q) !== -1) return hit(k2, d); for (var a = 0; a < d.aliases.length; a++){ if (q.indexOf(d.aliases[a]) !== -1 || d.aliases[a].indexOf(q) !== -1) return hit(k2, d); } }
-  return null;
-}
-function findTeam(q){
-  q = (q || '').toLowerCase().trim(); if (!q) return null;
-  function hit(k, t){ return { key: k, data: { name: t.name, str: t.str, xgFor: t.xgFor, xgAg: t.xgAg, corners: t.corners, league: t.league, aliases: t.aliases } }; }
-  for (var k in TEAMS){ var t = TEAMS[k]; if (k === q || t.name.toLowerCase() === q) return hit(k, t); for (var a = 0; a < t.aliases.length; a++){ if (t.aliases[a].toLowerCase() === q) return hit(k, t); } }
-  for (var k2 in TEAMS){ var t2 = TEAMS[k2]; if (k2.indexOf(q) !== -1 || q.indexOf(k2) !== -1) return hit(k2, t2); if (t2.name.toLowerCase().indexOf(q) !== -1 || q.indexOf(t2.name.toLowerCase()) !== -1) return hit(k2, t2); for (var b = 0; b < t2.aliases.length; b++){ var al = t2.aliases[b].toLowerCase(); if (al.indexOf(q) !== -1 || q.indexOf(al) !== -1) return hit(k2, t2); } }
-  return null;
-}
-function autoFillTeam(side){
-  var nameInput = $(side + '_name'); var nameVal = nameInput && nameInput.value ? nameInput.value.trim() : '';
-  if (!nameVal){ toast('กรอกชื่อทีมก่อนครับ', 'error'); return; }
-  var t = findTeam(nameVal); if (!t){ toast('ไม่พบ "' + nameVal + '"', 'error'); return; }
-  var d = t.data; nameInput.value = d.name;
-  var leagueInput = $('leagueSearch');
-  if (leagueInput && !leagueInput.value.trim() && d.league){ var lg = LEAGUES[d.league]; if (lg) leagueInput.value = (LEAGUE_DISPLAY[d.league] || lg.name) + ' (' + d.league + ')'; }
-  var estShots = Math.round(d.xgFor / 0.1208); var estSot = Math.round(estShots * 0.35);
-  if (side === 'home'){ if (!$('h_shots').value) $('h_shots').value = estShots; if (!$('h_sot').value) $('h_sot').value = estSot; if (!$('h_corners').value || $('h_corners').value === '0') $('h_corners').value = Math.round(d.corners / 2); }
-  else { if (!$('a_shots').value) $('a_shots').value = estShots; if (!$('a_sot').value) $('a_sot').value = estSot; if (!$('a_corners').value || $('a_corners').value === '0') $('a_corners').value = Math.round(d.corners / 2); }
-  var fb = $(side + '_team_fb'); if (!fb){ fb = document.createElement('div'); fb.id = side + '_team_fb'; fb.style.cssText = 'font-size:.62rem;color:#047857;font-weight:700;margin-top:3px'; nameInput.parentNode.appendChild(fb); }
-  fb.textContent = '✅ ' + d.name + ' · str ' + d.str + ' · xG ' + d.xgFor.toFixed(2);
-  toast('เติมข้อมูล ' + d.name + ' แล้ว', 'success');
-}
-function populateLeagues(){ var dl = $('leagueList'); if (!dl) return; dl.innerHTML = ''; for (var k in LEAGUES){ var opt = document.createElement('option'); opt.value = (LEAGUE_DISPLAY[k] || LEAGUES[k].name) + ' (' + k + ')'; dl.appendChild(opt); } }
-
-function validateInputs(){
-  var errors = [];
-  var minute = readInt('match_minute', 0);
-  if (minute > 120){ errors.push('นาทีต้องไม่เกิน 120'); $('match_minute').classList.add('invalid'); } else $('match_minute').classList.remove('invalid');
-  var hShots = readInt('h_shots', 0), aShots = readInt('a_shots', 0);
-  var hSotEl = $('h_sot'), aSotEl = $('a_sot');
-  var hSot = hSotEl.value ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
-  var aSot = aSotEl.value ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
-  if (hSot > hShots){ errors.push('เหย้า: เข้ากรอบ (' + hSot + ') ต้อง ≤ ยิง (' + hShots + ')'); hSotEl.classList.add('invalid'); } else hSotEl.classList.remove('invalid');
-  if (aSot > aShots){ errors.push('เยือน: เข้ากรอบ (' + aSot + ') ต้อง ≤ ยิง (' + aShots + ')'); aSotEl.classList.add('invalid'); } else aSotEl.classList.remove('invalid');
-  var htStoppage = readInt('ht_stoppage', 0);
-  if (htStoppage > 15){ errors.push('ทดเวลา HT ต้อง ≤ 15'); $('ht_stoppage').classList.add('invalid'); } else $('ht_stoppage').classList.remove('invalid');
-  var ftStoppage = readInt('ft_stoppage', 0);
-  if (ftStoppage > 20){ errors.push('ทดเวลา FT ต้อง ≤ 20'); $('ft_stoppage').classList.add('invalid'); } else $('ft_stoppage').classList.remove('invalid');
-  var rH = readInt('red_home', 0), rA = readInt('red_away', 0);
-  if (rH > 5){ errors.push('ใบแดงเหย้า ≤ 5'); $('red_home').classList.add('invalid'); } else $('red_home').classList.remove('invalid');
-  if (rA > 5){ errors.push('ใบแดงเยือน ≤ 5'); $('red_away').classList.add('invalid'); } else $('red_away').classList.remove('invalid');
-  if (errors.length > 0){ toast('⚠️ ' + errors.join(' · '), 'error'); return false; }
-  return true;
-}
-
-function predict(){
-  try {
-    if (!validateInputs()) return;
-    var homeName = readStr('home_name', 'ทีมเหย้า');
-    var awayName = readStr('away_name', 'ทีมเยือน');
-    var minute = clamp(readInt('match_minute', 0), 0, 120);
-    var cH = readInt('current_home_score', 0);
-    var cA = readInt('current_away_score', 0);
-    var hShots = readInt('h_shots', 0);
-    var aShots = readInt('a_shots', 0);
-    var hSotIn = $('h_sot').value;
-    var aSotIn = $('a_sot').value;
-    var hSot = hSotIn ? readInt('h_sot', 0) : Math.round(hShots * 0.35);
-    var aSot = aSotIn ? readInt('a_sot', 0) : Math.round(aShots * 0.35);
-    hSot = Math.min(hSot, hShots); aSot = Math.min(aSot, aShots);
-    var hCorners = readInt('h_corners', 0);
-    var aCorners = readInt('a_corners', 0);
-    var htStoppage = clamp(readInt('ht_stoppage', 0), 0, 15);
-    var ftStoppage = clamp(readInt('ft_stoppage', 0), 0, 20);
-    var redHome = readInt('red_home', 0);
-    var redAway = readInt('red_away', 0);
-    var leagueQ = readStr('leagueSearch', '');
-    var league = findLeague(leagueQ);
-
-    var htEnd = 45 + htStoppage;
-    var ftEnd = 90 + ftStoppage;
-    var htIsOver = minute >= htEnd;
-    var isFT = minute >= ftEnd;
-    var remaining = Math.max(0, ftEnd - minute);
-    var rem1H = htIsOver ? 0 : Math.max(0, htEnd - minute);
-    var totalShots = hShots + aShots;
-    var totalSot = hSot + aSot;
-    var conf = calcConfidence(minute, totalShots, totalSot, !!league, isFT);
-
-    var xgH_full = shotsToXg(hShots, hSot);
-    var xgA_full = shotsToXg(aShots, aSot);
-    if (league){
-      var lg = league.data;
-      var leagueXg = lg.goals / 2;
-      var homeBoost = lg.homeAdv;
-      if (hShots === 0 && aShots === 0){
-        xgH_full = leagueXg * homeBoost * 1.1;
-        xgA_full = leagueXg * (2 - homeBoost) * 1.1;
-      }
-    }
-
-    var redFactorH = 1 - redHome * 0.18 + redAway * 0.10;
-    var redFactorA = 1 - redAway * 0.18 + redHome * 0.10;
-    xgH_full = Math.max(0, xgH_full * redFactorH);
-    xgA_full = Math.max(0, xgA_full * redFactorA);
-
-    var timeFactor = remaining / 90;
-    var xgH_rem = xgH_full * timeFactor;
-    var xgA_rem = xgA_full * timeFactor;
-    var xgH_1H = htIsOver ? 0 : xgH_full * (rem1H / 90);
-    var xgA_1H = htIsOver ? 0 : xgA_full * (rem1H / 90);
-
-    var rho = league ? league.data.rho : -0.10;
-
-    var gridFT = buildGrid(xgH_rem, xgA_rem, rho, 14);
-    var pH = 0, pD = 0, pA = 0;
-    var scoreMap = {};
-    for (var h = 0; h < gridFT.N; h++){
-      for (var a = 0; a < gridFT.N; a++){
-        var p = gridFT.probs[h * gridFT.N + a];
-        if (p < 1e-9) continue;
-        var fh = cH + h, fa = cA + a;
-        scoreMap[fh + '-' + fa] = (scoreMap[fh + '-' + fa] || 0) + p;
-        if (fh > fa) pH += p;
-        else if (fh === fa) pD += p;
-        else pA += p;
-      }
-    }
-    var sum3 = pH + pD + pA;
-    if (sum3 > 0){ pH /= sum3; pD /= sum3; pA /= sum3; }
-
-    var scoreArr = [];
-    for (var k in scoreMap){ var parts = k.split('-'); scoreArr.push({ h: +parts[0], a: +parts[1], p: scoreMap[k] }); }
-    scoreArr.sort(function(x, y){ return y.p - x.p; });
-    var topScores = normalizeTop3(scoreArr);
-
-    var fhTopScores = [], fhH = 0, fhD = 0, fhA = 0;
-    if (!htIsOver){
-      var gridHT = buildGrid(xgH_1H, xgA_1H, rho, 14);
-      var htMap = {};
-      for (var hh = 0; hh < gridHT.N; hh++){
-        for (var aa = 0; aa < gridHT.N; aa++){
-          var pp = gridHT.probs[hh * gridHT.N + aa];
-          if (pp < 1e-9) continue;
-          var fhh = cH + hh, faa = cA + aa;
-          htMap[fhh + '-' + faa] = (htMap[fhh + '-' + faa] || 0) + pp;
-          if (fhh > faa) fhH += pp;
-          else if (fhh === faa) fhD += pp;
-          else fhA += pp;
-        }
-      }
-      var sumHT = fhH + fhD + fhA;
-      if (sumHT > 0){ fhH /= sumHT; fhD /= sumHT; fhA /= sumHT; }
-      var htArr = [];
-      for (var kk in htMap){ var p2 = kk.split('-'); htArr.push({ h: +p2[0], a: +p2[1], p: htMap[kk] }); }
-      htArr.sort(function(x, y){ return y.p - x.p; });
-      fhTopScores = normalizeTop3(htArr);
-    }
-
-    var totalRemXg = xgH_rem + xgA_rem;
-    var pNextGoal = 1 - Math.exp(-totalRemXg);
-    var pNextHome = totalRemXg > 0 ? (xgH_rem / totalRemXg) * pNextGoal : 0;
-    var pNextAway = totalRemXg > 0 ? (xgA_rem / totalRemXg) * pNextGoal : 0;
-    var pNoGoal = 1 - pNextGoal;
-
-    var ftLines = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5];
-    var ftOver = ftLines.map(function(line){
-      var need = Math.ceil(line) - (cH + cA);
-      if (need <= 0) return { line: line, p: 1 };
-      var p = 1 - poissonCDF(totalRemXg, need - 1);
-      return { line: line, p: p };
-    });
-
-    var fhLines = [0.5, 1.5, 2.5, 3.5];
-    var fhOver = fhLines.map(function(line){
-      if (htIsOver) return { line: line, p: (cH + cA) > line ? 1 : 0 };
-      var need = Math.ceil(line) - (cH + cA);
-      if (need <= 0) return { line: line, p: 1 };
-      var total1H = xgH_1H + xgA_1H;
-      var p = 1 - poissonCDF(total1H, need - 1);
-      return { line: line, p: p };
-    });
-
-    var cornerRate = leagueCornerRate(league);
-    var hCornerRate = cornerRate * 0.55;
-    var aCornerRate = cornerRate * 0.45;
-    var totalCornerRate = hCornerRate + aCornerRate;
-    var currentCorners = hCorners + aCorners;
-    var remCornerRate = totalCornerRate * (remaining / 90);
-    var remHtCornerRate = htIsOver ? 0 : totalCornerRate * (rem1H / 90);
-
-    var ckLines = [7.5, 8.5, 9.5, 10.5, 11.5];
-    var ckOver = ckLines.map(function(line){
-      var need = Math.ceil(line) - currentCorners;
-      if (need <= 0) return { line: line, p: 1 };
-      var p = 1 - poissonCDF(remCornerRate, need - 1);
-      return { line: line, p: p };
-    });
-
-    var ckHtLines = [2.5, 3.5, 4.5];
-    var ckHtOver = ckHtLines.map(function(line){
-      if (htIsOver) return { line: line, p: (currentCorners > line) ? 1 : 0 };
-      var need = Math.ceil(line) - currentCorners;
-      if (need <= 0) return { line: line, p: 1 };
-      var p = 1 - poissonCDF(remHtCornerRate, need - 1);
-      return { line: line, p: p };
-    });
-
-    window._matchData = {
-      homeName: homeName, awayName: awayName, minute: minute,
-      cH: cH, cA: cA, hShots: hShots, aShots: aShots,
-      hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
-      xgH: xgH_full, xgA: xgA_full,
-      xgH_rem: xgH_rem, xgA_rem: xgA_rem,
-      pH: pH, pD: pD, pA: pA,
-      topScores: topScores, fhTopScores: fhTopScores
-    };
-
-    showEl('results', true);
-    showEl('empty', false);
-    wT('matchTitle', homeName + ' ' + cH + '-' + cA + ' ' + awayName);
-    wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + remaining + ' นาที');
-    
-    if (htStoppage > 0 || ftStoppage > 0){
-      showEl('stoppageInfo', true);
-      wT('stoppageInfo', '⏱️ ทดเวลา HT +' + htStoppage + " · FT +" + ftStoppage);
-    } else showEl('stoppageInfo', false);
-    
-    wT('confBadge', 'Confidence: ' + conf + '%');
-
-    var xgStatsEl = $('xgStats');
-    if (xgStatsEl){
-      xgStatsEl.innerHTML = ''
-        + '<div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">' + xgH_full.toFixed(2) + '</div></div>'
-        + '<div class="stat-cell"><div class="k">xG เยือน</div><div class="v">' + xgA_full.toFixed(2) + '</div></div>'
-        + '<div class="stat-cell"><div class="k">xG รวม</div><div class="v">' + (xgH_full + xgA_full).toFixed(2) + '</div></div>';
-    }
-
-    wT('fhHome', fmt(pH));
-    wT('fhDraw', fmt(pD));
-    wT('fhAway', fmt(pA));
-    wT('ngHome', fmt(pNextHome));
-    wT('ngNone', fmt(pNoGoal));
-    wT('ngAway', fmt(pNextAway));
-
-    var ftChartEl = $('ftChart');
-    if (ftChartEl){
-      ftChartEl.innerHTML = '';
-      ftOver.forEach(function(o, i){
-        var pct = Math.round(o.p * 100);
-        var cls = ['', 'blue', 'green', 'purple', 'pink'][i % 5];
-        ftChartEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
-      });
-    }
-
-    var fhChartEl = $('fhChart');
-    if (fhChartEl){
-      fhChartEl.innerHTML = '';
-      fhOver.forEach(function(o, i){
-        var pct = Math.round(o.p * 100);
-        var cls = ['', 'blue', 'green', 'purple'][i % 4];
-        fhChartEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
-      });
-    }
-
-    var ckEl = $('ckChart');
-    if (ckEl){
-      ckEl.innerHTML = '';
-      ckOver.forEach(function(o, i){
-        var pct = Math.round(o.p * 100);
-        var cls = ['', 'blue', 'green', 'purple', 'pink'][i % 5];
-        ckEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
-      });
-    }
-    
-    var ckHtEl = $('ckHtChart');
-    if (ckHtEl){
-      ckHtEl.innerHTML = '';
-      ckHtOver.forEach(function(o, i){
-        var pct = Math.round(o.p * 100);
-        var cls = ['', 'blue', 'green'][i % 3];
-        ckHtEl.innerHTML += '<div class="bar-wrap"><div class="bar ' + cls + '" style="height:' + pct + '%"><span class="pct">' + pct + '%</span></div><div class="lbl">' + o.line + '</div></div>';
-      });
-    }
-
-    var csEl = $('cornerStats');
-    if (csEl){
-      csEl.innerHTML = ''
-        + '<div class="stat-cell"><div class="k">รวมปัจจุบัน</div><div class="v">' + currentCorners + '</div></div>'
-        + '<div class="stat-cell"><div class="k">คาดการณ์รวม</div><div class="v">' + (currentCorners + remCornerRate).toFixed(1) + '</div></div>'
-        + '<div class="stat-cell"><div class="k">เหลือ</div><div class="v">' + remCornerRate.toFixed(1) + '</div></div>';
-    }
-    
-    var htHint = $('htCornerHint');
-    if (htHint) htHint.textContent = htIsOver ? 'จบครึ่งแรกแล้ว' : 'คาดการณ์เตะมุมที่เหลือครึ่งแรก ' + remHtCornerRate.toFixed(1);
-
-    var htEl = $('htTopScores');
-    if (htEl){
-      htEl.innerHTML = '';
-      if (fhTopScores.length === 0){ htEl.innerHTML = '<div class="hint">ไม่มีข้อมูล (จบครึ่งแรกแล้ว)</div>'; }
-      else {
-        fhTopScores.forEach(function(s){
-          htEl.innerHTML += '<div class="ht-score-box"><div class="s">' + s.h + '-' + s.a + '</div><div class="p">' + (s.p * 100).toFixed(1) + '%</div></div>';
-        });
-      }
-    }
-
-    var ftEl = $('topScores');
-    if (ftEl){
-      ftEl.innerHTML = '';
-      topScores.forEach(function(s){
-        ftEl.innerHTML += '<div class="score-box normalized"><div class="s">' + s.h + '-' + s.a + '</div><div class="p">' + (s.p * 100).toFixed(1) + '%</div></div>';
-      });
-    }
-
-    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-  } catch (err){
-    console.error(err);
-    toast('❌ เกิดข้อผิดพลาด: ' + err.message, 'error');
+    addMsg(answer, 'ai');
+  } catch(e) {
+    typing.remove();
+    addMsg('❌ Error: ' + e.message, 'error');
+  } finally {
+    $('gmSendBtn').disabled = false;
   }
 }
 
-function resetInputs(){
-  ['home_name','away_name','leagueSearch','match_minute','current_home_score','current_away_score',
-   'h_shots','a_shots','h_sot','a_sot','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away']
-  .forEach(function(id){ var el = $(id); if (el) el.value = ''; });
-  $('match_minute').value = 0;
-  $('current_home_score').value = 0;
-  $('current_away_score').value = 0;
-  $('h_corners').value = 0;
-  $('a_corners').value = 0;
-  $('ht_stoppage').value = 0;
-  $('ft_stoppage').value = 0;
-  $('red_home').value = 0;
-  $('red_away').value = 0;
-  showEl('results', false);
-  showEl('empty', true);
-  window._matchData = null;
-  toast('รีเซ็ตข้อมูลแล้ว', 'success');
-}
-
-document.addEventListener('DOMContentLoaded', function(){
-  populateLeagues();
-  loadProviderAndKeys();
-  updateGmKeyStatus();
-  updateGrKeyStatus();
-  updateAiHint();
-});
+// Init
+initLeagues();
+updateBadge('gemini');
+updateBadge('groq');
 </script>
 </body>
 </html>
