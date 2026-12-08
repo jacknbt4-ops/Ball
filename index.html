@@ -424,8 +424,11 @@ async function callGemini(userQuestion){
   try {
     var res = await fetch(GM_API_URL + '?key=' + encodeURIComponent(apiKey), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.7, maxOutputTokens: 1200 } }),
-      signal: controller.signal
+            body: JSON.stringify({ 
+        contents: [{ parts: parts }], 
+        tools: [{ google_search: {} }], // <--- เพิ่มบรรทัดนี้
+        generationConfig: { temperature: 0.7, maxOutputTokens: 1200 } 
+      }),
     });
     clearTimeout(timeoutId);
     if (!res.ok){
