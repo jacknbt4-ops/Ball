@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v22.1 — Goals & Corners + AI</title>
+<title>JackAI Scanner v22.1 — Goals &amp; Corners + AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 /* ============================================================
    PROFESSIONAL THEME — high contrast, clean typography
    ============================================================ */
 :root{
-  --bg:            #0d1117;      /* deep slate */
-  --panel:         #161b22;      /* card background */
-  --panel-alt:     #1c2330;      /* inner panels */
-  --line:          #30363d;      /* borders */
-  --text:          #f0f6fc;      /* primary text — almost white */
-  --text-strong:   #ffffff;      /* headings */
-  --muted:         #8b949e;      /* secondary text */
-  --green:         #3fb950;      /* positive / home */
-  --green-bg:      #0f2a1a;      /* dark green tint */
-  --blue:          #58a6ff;      /* away */
+  --bg:            #0d1117;
+  --panel:         #161b22;
+  --panel-alt:     #1c2330;
+  --line:          #30363d;
+  --text:          #f0f6fc;
+  --text-strong:   #ffffff;
+  --muted:         #a0a8b8;
+  --green:         #3fb950;
+  --green-bg:      #0f2a1a;
+  --blue:          #58a6ff;
   --blue-bg:       #0d1f33;
-  --orange:        #f0883e;      /* accent */
+  --orange:        #f0883e;
   --orange-bg:     #2b1d0e;
   --red:           #f85149;
   --red-bg:        #2d1114;
@@ -180,6 +181,14 @@ input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:
   filter:brightness(1.08);
 }
 .btn-predict:active{transform:translateY(0)}
+.btn-predict:disabled{
+  background:#30363d;
+  color:var(--muted);
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+  filter:none;
+}
 .btn-reset{
   width:100%;
   padding:9px;
@@ -229,11 +238,11 @@ input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:
 
 /* ---------- Hints & badges ---------- */
 .hint{
-  font-size:.67rem;
+  font-size:.7rem;
   color:var(--muted);
   margin-top:8px;
-  font-style:italic;
-  font-weight:400;
+  font-weight:500;
+  line-height:1.5;
 }
 .conf{
   display:inline-block;
@@ -493,6 +502,8 @@ input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:
   font-weight:800;
   color:var(--green);
   margin-left:auto;
+  min-width:56px;
+  text-align:right;
 }
 .corner-rank-item .cr-bar{
   flex:1;
@@ -571,8 +582,8 @@ input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:
   display:flex;
   align-items:flex-end;
   justify-content:space-around;
-  height:170px;
-  padding:24px 12px 12px;
+  height:180px;
+  padding:28px 12px 12px;
   border-bottom:1px solid var(--line);
   margin-top:10px;
   background:#0d1117;
@@ -609,9 +620,10 @@ input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:
 }
 .bar-pct{
   position:absolute;
-  top:-22px;
+  bottom:100%;
   left:50%;
   transform:translateX(-50%);
+  margin-bottom:4px;
   font-size:.66rem;
   font-weight:700;
   color:var(--muted);
@@ -650,27 +662,27 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
     <div class="card">
       <h5>📋 ข้อมูลการแข่งขัน</h5>
       <div class="row r2">
-        <div><label>🏠 ทีมเหย้า</label><input id="home_name" placeholder="Home"></div>
-        <div><label>✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
+        <div><label for="home_name">🏠 ทีมเหย้า</label><input id="home_name" placeholder="Home"></div>
+        <div><label for="away_name">✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
       </div>
       <div class="row">
         <div class="league-wrap">
-          <label>🔍 ลีก (พิมพ์เพื่อค้นหา)</label>
+          <label for="leagueSearch">🔍 ลีก (พิมพ์เพื่อค้นหา)</label>
           <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก เช่น premier, ไทย, indonesia..." autocomplete="off">
           <div id="leagueList" class="league-list"></div>
           <input id="leagueSelect" type="hidden" value="premier league">
         </div>
       </div>
-      <div class="row"><div><label>Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
-      <div class="row"><div><label>⏱️ นาที</label><input id="match_minute" type="number" value="0" min="0" max="120"></div></div>
-      <div class="row r2"><div><label>🏠 สกอร์เหย้า</label><input id="current_home_score" type="number" value="0" min="0"></div><div><label>✈️ สกอร์เยือน</label><input id="current_away_score" type="number" value="0" min="0"></div></div>
-      <div class="row r2"><div><label>🏠 ยิง</label><input id="h_shots" type="number" min="0"></div><div><label>✈️ ยิง</label><input id="a_shots" type="number" min="0"></div></div>
-      <div class="row r2"><div><label>🏠 เข้ากรอบ</label><input id="h_sot" type="number" min="0"></div><div><label>✈️ เข้ากรอบ</label><input id="a_sot" type="number" min="0"></div></div>
-      <div class="row r2"><div><label>🚩 เตะมุม เหย้า</label><input id="h_corners" type="number" value="0" min="0"></div><div><label>🚩 เตะมุม เยือน</label><input id="a_corners" type="number" value="0" min="0"></div></div>
-      <div class="row r2"><div><label>⏱️ ทดเวลา HT</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div><div><label>⏱️ ทดเวลา FT</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div></div>
-      <div class="row r2"><div><label>🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div><div><label>🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div></div>
-      <button class="btn-predict" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
-      <button class="btn-reset" onclick="location.reload()">↻ รีเซ็ต</button>
+      <div class="row"><div><label for="handicapSelect">Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
+      <div class="row"><div><label for="match_minute">⏱️ นาที</label><input id="match_minute" type="number" value="0" min="0" max="120"></div></div>
+      <div class="row r2"><div><label for="current_home_score">🏠 สกอร์เหย้า</label><input id="current_home_score" type="number" value="0" min="0"></div><div><label for="current_away_score">✈️ สกอร์เยือน</label><input id="current_away_score" type="number" value="0" min="0"></div></div>
+      <div class="row r2"><div><label for="h_shots">🏠 ยิง</label><input id="h_shots" type="number" min="0"></div><div><label for="a_shots">✈️ ยิง</label><input id="a_shots" type="number" min="0"></div></div>
+      <div class="row r2"><div><label for="h_sot">🏠 เข้ากรอบ</label><input id="h_sot" type="number" min="0"></div><div><label for="a_sot">✈️ เข้ากรอบ</label><input id="a_sot" type="number" min="0"></div></div>
+      <div class="row r2"><div><label for="h_corners">🚩 เตะมุม เหย้า</label><input id="h_corners" type="number" value="0" min="0"></div><div><label for="a_corners">🚩 เตะมุม เยือน</label><input id="a_corners" type="number" value="0" min="0"></div></div>
+      <div class="row r2"><div><label for="ht_stoppage">⏱️ ทดเวลา HT</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div><div><label for="ft_stoppage">⏱️ ทดเวลา FT</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div></div>
+      <div class="row r2"><div><label for="red_home">🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div><div><label for="red_away">🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div></div>
+      <button class="btn-predict" id="predictBtn" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
+      <button class="btn-reset" onclick="resetForm()">↻ รีเซ็ต</button>
     </div>
   </div>
   
@@ -692,7 +704,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 
       <div class="provider-panel active" id="panel-gemini">
         <div class="gm-key-row">
-          <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza...)">
+          <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza...)" autocomplete="off">
           <button onclick="saveKey('gemini')">บันทึก Key</button>
           <span id="gmKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
         </div>
@@ -700,7 +712,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 
       <div class="provider-panel" id="panel-groq">
         <div class="gm-key-row">
-          <input id="grApiKey" type="password" placeholder="ใส่ Groq API Key (gsk_...)">
+          <input id="grApiKey" type="password" placeholder="ใส่ Groq API Key (gsk_...)" autocomplete="off">
           <button onclick="saveKey('groq')">บันทึก Key</button>
           <span id="grKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
         </div>
@@ -770,8 +782,19 @@ function fmt(v){ if (!isFinite(v)) return '-'; if (v < 0.0005) return '0.0%'; if
 function toast(msg, type){ var el = $('toast'); if (!el) return; el.className = 'toast show ' + (type || ''); el.textContent = msg; clearTimeout(window._toastT); window._toastT = setTimeout(function(){ el.className = 'toast ' + (type || ''); }, 3200); }
 
 var FACT = [1]; for (var i = 1; i <= 40; i++) FACT[i] = FACT[i-1] * i;
-function pois(l, k){ if (l <= 0) return k === 0 ? 1 : 0; return Math.exp(-l) * Math.pow(l, k) / FACT[k]; }
-function poissonCDF(l, k){ if (k < 0) return 0; var sum = 0, term = Math.exp(-l); for (var i = 0; i <= k; i++){ sum += term; term *= l / (i + 1); } return sum; }
+// FIX #11: guard k > 40 — return 0 instead of NaN
+function pois(l, k){
+  if (l <= 0) return k === 0 ? 1 : 0;
+  if (k < 0 || k >= FACT.length) return 0;
+  return Math.exp(-l) * Math.pow(l, k) / FACT[k];
+}
+// FIX #2: poissonCDF now actually used by renderGoalsChart
+function poissonCDF(l, k){
+  if (k < 0) return 0;
+  var sum = 0, term = Math.exp(-l);
+  for (var i = 0; i <= k; i++){ sum += term; term *= l / (i + 1); }
+  return sum;
+}
 function dixonColes(h, a, lH, lA, rho){ rho = clamp(rho, -0.3, 0.3); var t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(1e-6, t); }
 function buildGrid(xgH, xgA, rho, cap){ cap = cap || 10; var N = cap + 1, probs = new Float64Array(N * N); var tot = 0; for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){ var p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0){ var inv = 1 / tot; for (var i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs: probs, N: N }; }
 
@@ -1039,17 +1062,18 @@ function initLeagueSearch() {
     }
   });
 
-  // Close on outside click
   document.addEventListener('click', function(e) {
     if (!e.target.closest('.league-wrap')) listBox.classList.remove('show');
   });
 
-  // Ensure initial selected is set
   if (!LEAGUES[hiddenInput.value]) hiddenInput.value = 'premier league';
   selectLeague(hiddenInput.value);
 }
 
 // ==================== GOALS PREDICTION ====================
+// FIX #1: use 'let' in loops to avoid shadowing
+// FIX #2: use poissonCDF for pUnderThreshold
+// FIX #12: normalize probs once, then compute pOver from normalized probs
 function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore) {
   var container = $(containerId);
   var labelBox = $(labelId);
@@ -1057,20 +1081,23 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
 
   var probs = [];
   var sum = 0;
-  for (var i = 0; i <= 6; i++) {
+  for (let i = 0; i <= 6; i++) {
     var p = pois(lambda, i);
     probs.push({ g: i, p: p });
     sum += p;
   }
-  if (sum > 0) for (var i = 0; i < probs.length; i++) probs[i].p /= sum;
+  // FIX #12: normalize once here
+  if (sum > 0) {
+    for (let j = 0; j < probs.length; j++) probs[j].p /= sum;
+  }
 
   var maxP = Math.max.apply(null, probs.map(function(o){ return o.p; }));
   var html = '';
-  
-  for (var i = 0; i < probs.length; i++) {
+
+  for (let i = 0; i < probs.length; i++) {
     var item = probs[i];
     var pct = item.p * 100;
-    var h = (item.p / maxP) * 100; 
+    var h = (item.p / maxP) * 100;
     var isHighlight = (currentScore + item.g) >= threshold;
 
     html += '<div class="bar-wrap">' +
@@ -1082,23 +1109,28 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
   }
   container.innerHTML = html;
 
-  var pUnderThreshold = 0;
+  // FIX #12: pOver from normalized distribution (matches chart)
+  var pOver;
   var needed = threshold - currentScore;
   if (needed <= 0) {
-    pUnderThreshold = 0;
+    pOver = 1;
+  } else if (needed > 6) {
+    // beyond our normalized range; use CDF on raw lambda as fallback
+    pOver = 1 - poissonCDF(lambda, needed - 1);
   } else {
-    for (var i = 0; i < needed; i++) {
-      pUnderThreshold += pois(lambda, i);
-    }
+    var pUnder = 0;
+    for (let i = 0; i < needed; i++) pUnder += probs[i].p;
+    pOver = 1 - pUnder;
   }
-  var pOver = 1 - pUnderThreshold;
-  
+  pOver = clamp(pOver, 0, 1);
+
   if (labelBox) {
     labelBox.innerHTML = 'โอกาสเกิด <b>Over ' + threshold + '</b> (นับจากสกอร์ปัจจุบัน): <span class="over-badge">' + (pOver * 100).toFixed(1) + '%</span>';
   }
 }
 
 // ==================== CORNER PREDICTION ====================
+// FIX #5: clarified boundary at minute 45 (end of first half)
 function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
   var avgPerGame = lg.cornersPerGame;
   var halfAvg = avgPerGame / 2;
@@ -1106,12 +1138,15 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
   var baseCorners = 0;
 
   if (!isSecondHalf) {
+    // First half projection to minute 45
     var timePlayed = clamp(minute, 0, 45);
     var timeRemaining = 45 - timePlayed;
-    baseCorners = currentCorners; 
+    baseCorners = currentCorners;
     expectedRemaining = Math.max(0, halfAvg * (timeRemaining / 45));
   } else {
+    // Second half projection to minute 90
     if (minute <= 45) {
+      // At or before end of first half: the whole second half is ahead
       baseCorners = currentCorners;
       expectedRemaining = halfAvg;
     } else {
@@ -1125,14 +1160,14 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
   var maxC = 25;
   var probs = [];
   var sum = 0;
-  for (var i = 0; i <= maxC; i++) {
+  for (let i = 0; i <= maxC; i++) {
     var p = pois(expectedRemaining, i);
     var totalC = baseCorners + i;
     probs.push({ c: totalC, p: p });
     sum += p;
   }
-  
-  if (sum > 0) for (var i = 0; i < probs.length; i++) probs[i].p /= sum;
+
+  if (sum > 0) for (let i = 0; i < probs.length; i++) probs[i].p /= sum;
 
   probs.sort(function(a, b){ return b.p - a.p; });
   var top3 = probs.slice(0, 3);
@@ -1150,10 +1185,10 @@ function renderCornerRank(containerId, totalId, top3, expectedTotal) {
 
   var rankColors = ['gold', 'silver', 'bronze'];
   var html = '';
-  for (var i = 0; i < top3.length; i++) {
+  for (let i = 0; i < top3.length; i++) {
     var item = top3[i];
     var pct = item.p * 100;
-    var barW = Math.min(100, pct * 2.2); 
+    var barW = Math.min(100, pct * 2.2);
     html += '<div class="corner-rank-item">' +
       '<div class="rank ' + rankColors[i] + '">' + (i+1) + '</div>' +
       '<div class="cr-val">' + item.c + ' ลูก</div>' +
@@ -1169,10 +1204,24 @@ function renderCornerRank(containerId, totalId, top3, expectedTotal) {
 
 // ==================== PREDICT (MAIN) ====================
 window._matchData = null;
+
+function resetForm() {
+  // Reset form fields without reloading page (preserves API keys)
+  ['home_name','away_name'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
+  ['current_home_score','current_away_score','h_shots','a_shots','h_sot','a_sot','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ var el = $(id); if (el) el.value = '0'; });
+  var minuteEl = $('match_minute'); if (minuteEl) minuteEl.value = '0';
+  var hc = $('handicapSelect'); if (hc) hc.value = '0';
+  showEl('results', false);
+  window._matchData = null;
+  toast('รีเซ็ตฟอร์มแล้ว', 'success');
+}
+
 function predict(){
+  // FIX #3: removed unused xgTotal_rem
+  // FIX #9: clamp minute to 0–120 to avoid negative xG
   var lKey = $('leagueSelect').value;
   var lg = LEAGUES[lKey] || LEAGUES['premier league'];
-  var minute = readInt('match_minute', 0);
+  var minute = clamp(readInt('match_minute', 0), 0, 120);
   var cH = readInt('current_home_score', 0);
   var cA = readInt('current_away_score', 0);
   var hShots = readInt('h_shots', 0);
@@ -1183,8 +1232,6 @@ function predict(){
   var aCorners = readInt('a_corners', 0);
   var totalCorners = hCorners + aCorners;
 
-  var xgTotal_rem = Math.max(0.1, (90 - minute) / 90 * lg.goals);
-  
   var htMinRemaining = Math.max(0, 45 - minute);
   var xgHT_rem = (htMinRemaining / 90) * lg.goals;
 
@@ -1199,11 +1246,11 @@ function predict(){
   var grid = buildGrid(xgH_rem, xgA_rem, lg.rho, 10);
   var pH = 0, pD = 0, pA = 0;
   var N = grid.N;
-  for(var h=0; h<N; h++){
-    for(var a=0; a<N; a++){
+  for (var h = 0; h < N; h++){
+    for (var a = 0; a < N; a++){
       var p = grid.probs[h*N + a];
-      if(h > a) pH += p;
-      else if(h === a) pD += p;
+      if (h > a) pH += p;
+      else if (h === a) pD += p;
       else pA += p;
     }
   }
@@ -1211,11 +1258,11 @@ function predict(){
   var homeName = readStr('home_name', 'Home');
   var awayName = readStr('away_name', 'Away');
   wT('matchTitle', homeName + ' ' + cH + '-' + cA + ' ' + awayName);
-  wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + (90 - minute) + ' นาที');
+  wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + Math.max(0, 90 - minute) + ' นาที');
   wT('confBadge', 'Confidence: ' + Math.round(clamp(30 + minute*0.5, 30, 85)) + '%');
 
   wT('fhHome', fmt(pH)); wT('fhDraw', fmt(pD)); wT('fhAway', fmt(pA));
-  
+
   var xgStats = '<div class="stat-cell"><div class="k">xG เหย้า</div><div class="v">' + xgH_rem.toFixed(2) + '</div></div>' +
                 '<div class="stat-cell"><div class="k">xG เยือน</div><div class="v">' + xgA_rem.toFixed(2) + '</div></div>' +
                 '<div class="stat-cell"><div class="k">xG รวม</div><div class="v">' + (xgH_rem+xgA_rem).toFixed(2) + '</div></div>';
@@ -1223,13 +1270,13 @@ function predict(){
 
   var totalXg = xgH_rem + xgA_rem;
   var pNoGoal = Math.exp(-totalXg);
-  var pNextH = (1 - pNoGoal) * (xgH_rem / totalXg);
-  var pNextA = (1 - pNoGoal) * (xgA_rem / totalXg);
-  
+  var pNextH = totalXg > 0 ? (1 - pNoGoal) * (xgH_rem / totalXg) : 0;
+  var pNextA = totalXg > 0 ? (1 - pNoGoal) * (xgA_rem / totalXg) : 0;
+
   wT('ngHome', fmt(pNextH)); wT('ngNone', fmt(pNoGoal)); wT('ngAway', fmt(pNextA));
 
   var currentTotalScore = cH + cA;
-  
+
   if (minute >= 45) {
     renderGoalsChart('htGoalsChart', 'htOver3Label', 0.01, 3, currentTotalScore);
   } else {
@@ -1254,16 +1301,19 @@ function predict(){
     league: lKey
   };
 
+  // FIX #6: removed showEl('empty', false) — no such element
   showEl('results', true);
-  showEl('empty', false);
 }
 
 // ==================== AI LOGIC ====================
 var currentProvider = 'gemini';
+var abortController = null;
+
 function switchProvider(p){
   currentProvider = p;
   document.querySelectorAll('.provider-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.provider === p); });
   document.querySelectorAll('.provider-panel').forEach(function(panel){ panel.classList.toggle('active', panel.id === 'panel-' + p); });
+  try { localStorage.setItem('jackai_provider', p); } catch(e){}
 }
 
 function saveKey(type){
@@ -1288,6 +1338,67 @@ function addMsg(text, role){
   box.appendChild(el); box.scrollTop = box.scrollHeight;
 }
 
+// FIX #14: extract retry logic into a reusable helper
+async function fetchWithRetry(url, options, maxRetries, onRetry){
+  var lastError = null;
+  for (var attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      if (attempt > 0 && typeof onRetry === 'function') {
+        var waitTime = Math.pow(2, attempt) * 1000;
+        await onRetry(attempt, maxRetries, waitTime);
+        await new Promise(function(resolve){ setTimeout(resolve, waitTime); });
+      }
+      var res = await fetch(url, options);
+      if (!res.ok) {
+        var errData = await res.json().catch(function(){ return {}; });
+        var errMsg = (errData && errData.error && errData.error.message) || ('HTTP ' + res.status);
+        if (res.status === 503 || res.status === 429) {
+          lastError = new Error(errMsg);
+          if (attempt === maxRetries - 1) throw lastError;
+          continue;
+        }
+        throw new Error(errMsg);
+      }
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt === maxRetries - 1) throw lastError;
+    }
+  }
+  throw lastError || new Error('ไม่สามารถเชื่อมต่อ AI ได้');
+}
+
+// FIX #14: generic SSE stream reader
+async function readSSEStream(res, onChunk){
+  var reader = res.body.getReader();
+  var decoder = new TextDecoder();
+  var buffer = '';
+  var finishReason = null;
+
+  while (true) {
+    var chunk = await reader.read();
+    if (chunk.done) break;
+    buffer += decoder.decode(chunk.value, { stream: true });
+    var lines = buffer.split('\n');
+    buffer = lines.pop();
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line || line === 'data: [DONE]') continue;
+      if (line.indexOf('data: ') === 0) {
+        var payload = line.substring(6).trim();
+        if (!payload) continue;
+        try {
+          var json = JSON.parse(payload);
+          var text = onChunk(json);
+          if (text && json.__finishReason) finishReason = json.__finishReason;
+        } catch (e) { /* skip malformed chunks */ }
+      }
+    }
+  }
+  return finishReason;
+}
+
+// FIX #13: corrected Gemini model name
 async function sendAI(){
   var q = $('gmInput').value.trim();
   if(!q) { toast('พิมพ์คำถามก่อนครับ', 'error'); return; }
@@ -1301,12 +1412,11 @@ async function sendAI(){
   $('gmSendBtn').disabled = true;
 
   var typing = document.createElement('div');
-  typing.className='gm-msg system';
-  typing.textContent='⏳ กำลังวิเคราะห์...';
+  typing.className = 'gm-msg system';
+  typing.textContent = '⏳ กำลังวิเคราะห์...';
   $('gmMessages').appendChild(typing);
   $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
 
-  // ===== สร้าง context =====
   var d = window._matchData;
   var cornerCtx = '';
   if (d.htCornerTop3) {
@@ -1322,184 +1432,99 @@ async function sendAI(){
     cornerCtx += '\nคาดการณ์ยอดรวม ณ HT ' + d.htCornerExpected.toFixed(1) + ' ลูก, ณ FT ' + d.ftCornerExpected.toFixed(1) + ' ลูก';
   }
 
-  var ctx = `[ข้อมูลแมตช์]\nทีม: ${d.homeName} ${d.cH}-${d.cA} ${d.awayName} (นาที ${d.minute})\nยิง: ${d.hShots}-${d.aShots} (เข้ากรอบ ${d.hSot}-${d.aSot})\nเตะมุม: ${d.hCorners}-${d.aCorners}\nxG คงเหลือ: เหย้า ${d.xgH_rem.toFixed(2)}, เยือน ${d.xgA_rem.toFixed(2)}\nโอกาสชนะ: เหย้า ${(d.pH*100).toFixed(1)}%, เสมอ ${(d.pD*100).toFixed(1)}%, เยือน ${(d.pA*100).toFixed(1)}%${cornerCtx}\n\n[คำถาม]\n${q}`;
+  var ctx = '[ข้อมูลแมตช์]\nทีม: ' + d.homeName + ' ' + d.cH + '-' + d.cA + ' ' + d.awayName + ' (นาที ' + d.minute + ')\n' +
+            'ยิง: ' + d.hShots + '-' + d.aShots + ' (เข้ากรอบ ' + d.hSot + '-' + d.aSot + ')\n' +
+            'เตะมุม: ' + d.hCorners + '-' + d.aCorners + '\n' +
+            'xG คงเหลือ: เหย้า ' + d.xgH_rem.toFixed(2) + ', เยือน ' + d.xgA_rem.toFixed(2) + '\n' +
+            'โอกาสชนะ: เหย้า ' + (d.pH*100).toFixed(1) + '%, เสมอ ' + (d.pD*100).toFixed(1) + '%, เยือน ' + (d.pA*100).toFixed(1) + '%' +
+            cornerCtx + '\n\n[คำถาม]\n' + q;
 
   var aiMsgEl = document.createElement('div');
   aiMsgEl.className = 'gm-msg ai';
   aiMsgEl.textContent = '';
 
+  var systemPrompt = 'คุณคือ AI วิเคราะห์บอลมืออาชีพ กฎเหล็กคือ: 1. คุณสามารถวิเคราะห์เกมและแนะนำการเดิมพัน (เช่น แนะนำทีมที่ควรเดิมพัน, Over/Under, ผลเสมอ) ได้อย่างเต็มที่ 2. เรื่องลูกเตะมุม ห้ามพูดถึงเด็ดขาด เว้นแต่ผู้ใช้จะถามถึงลูกเตะมุมโดยตรง 3. ตอบสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค ห้ามพล่าม 4. เน้นอ้างอิงตัวเลขสถิติ (xG, โอกาสชนะ %) มาประกอบคำแนะนำ';
+
+  var maxRetries = 4;
+  var onRetry = function(attempt, total, waitTime){
+    typing.textContent = '⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ' + (waitTime/1000) + ' วินาที (ครั้งที่ ' + (attempt + 1) + '/' + total + ')...';
+  };
+
   try {
-    var maxRetries = 4;
-    var success = false;
-    var lastError = null;
+    if (currentProvider === 'gemini') {
+      var modelName = 'gemini-2.0-flash';
+      var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent?alt=sse&key=' + encodeURIComponent(key);
+      var body = {
+        contents: [{ parts: [{ text: ctx }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: { maxOutputTokens: 1024, temperature: 0.3 }
+      };
 
-    for (var attempt = 0; attempt < maxRetries; attempt++) {
-      try {
-        if (attempt > 0) {
-          var waitTime = Math.pow(2, attempt) * 1000; 
-          typing.textContent = `⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ${waitTime/1000} วินาที (ครั้งที่ ${attempt + 1}/${maxRetries})...`;
-          await new Promise(resolve => setTimeout(resolve, waitTime));
-          typing.textContent = '⏳ กำลังวิเคราะห์...';
+      var res = await fetchWithRetry(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }, maxRetries, onRetry);
+
+      typing.remove();
+      $('gmMessages').appendChild(aiMsgEl);
+
+      var finishReason = await readSSEStream(res, function(json){
+        var text = json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
+        if (text) {
+          aiMsgEl.textContent += text;
+          $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
         }
+        var fr = json.candidates && json.candidates[0] && json.candidates[0].finishReason;
+        if (fr) json.__finishReason = fr;
+        return text;
+      });
 
-        if(currentProvider === 'gemini') {
-          var modelName = 'gemini-3.5-flash-lite'; 
-
-          var res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:streamGenerateContent?alt=sse&key=${key}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: ctx }] }],
-                systemInstruction: {
-                  parts: [{ text: 'คุณคือ AI วิเคราะห์บอลมืออาชีพ กฎเหล็กคือ: 1. คุณสามารถวิเคราะห์เกมและแนะนำการเดิมพัน (เช่น แนะนำทีมที่ควรเดิมพัน, Over/Under, ผลเสมอ) ได้อย่างเต็มที่ 2. เรื่องลูกเตะมุม ห้ามพูดถึงเด็ดขาด เว้นแต่ผู้ใช้จะถามถึงลูกเตะมุมโดยตรง 3. ตอบสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค ห้ามพล่าม 4. เน้นอ้างอิงตัวเลขสถิติ (xG, โอกาสชนะ %) มาประกอบคำแนะนำ' }]
-                },
-                generationConfig: {
-                  maxOutputTokens: 1024,
-                  temperature: 0.3
-                }
-              })
-            }
-          );
-
-          if (!res.ok) {
-            var errData = await res.json().catch(function(){ return {}; });
-            var errMsg = errData.error?.message || ('Gemini HTTP ' + res.status);
-            if (res.status === 503 || res.status === 429) {
-              lastError = new Error(errMsg);
-              if (attempt === maxRetries - 1) throw lastError;
-              continue;
-            } else {
-              throw new Error(errMsg);
-            }
-          }
-
-          typing.remove();
-          $('gmMessages').appendChild(aiMsgEl);
-
-          var reader = res.body.getReader();
-          var decoder = new TextDecoder();
-          var buffer = '';
-          var finishReason = null;
-
-          while (true) {
-            var chunk = await reader.read();
-            if (chunk.done) break;
-            buffer += decoder.decode(chunk.value, { stream: true });
-            var lines = buffer.split('\n');
-            buffer = lines.pop();
-            for (var i = 0; i < lines.length; i++) {
-              var line = lines[i];
-              if (line.indexOf('data: ') === 0) {
-                var payload = line.substring(6).trim();
-                if (!payload) continue;
-                try {
-                  var json = JSON.parse(payload);
-                  var textChunk = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                  if (textChunk) {
-                    aiMsgEl.textContent += textChunk;
-                    $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
-                  }
-                  if (json.candidates?.[0]?.finishReason) {
-                    finishReason = json.candidates[0].finishReason;
-                  }
-                } catch (e) { /* skip */ }
-              }
-            }
-          }
-
-          if (finishReason === 'MAX_TOKENS') {
-            aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
-          }
-
-          success = true; 
-          break;
-
-        } else {
-          // Groq
-          var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-            body: JSON.stringify({
-              model: 'openai/gpt-oss-120b',
-              messages: [
-                { role: 'system', content: 'คุณคือ AI วิเคราะห์บอลมืออาชีพ กฎเหล็กคือ: 1. คุณสามารถวิเคราะห์เกมและแนะนำการเดิมพัน (เช่น แนะนำทีมที่ควรเดิมพัน, Over/Under, ผลเสมอ) ได้อย่างเต็มที่ 2. เรื่องลูกเตะมุม ห้ามพูดถึงเด็ดขาด เว้นแต่ผู้ใช้จะถามถึงลูกเตะมุมโดยตรง 3. ตอบสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค ห้ามพล่าม 4. เน้นอ้างอิงตัวเลขสถิติ (xG, โอกาสชนะ %) มาประกอบคำแนะนำ' },
-                { role: 'user', content: ctx }
-              ],
-              stream: true,
-              max_tokens: 400, 
-              temperature: 0.3 
-            })
-          });
-
-          if (!res.ok) {
-            var errData = await res.json().catch(function(){ return {}; });
-            var errMsg = errData.error?.message || ('Groq HTTP ' + res.status);
-            if (res.status === 503 || res.status === 429) {
-              lastError = new Error(errMsg);
-              if (attempt === maxRetries - 1) throw lastError;
-              continue;
-            } else {
-              throw new Error(errMsg);
-            }
-          }
-
-          typing.remove();
-          $('gmMessages').appendChild(aiMsgEl);
-
-          var reader = res.body.getReader();
-          var decoder = new TextDecoder();
-          var buffer = '';
-          var finishReason = null;
-
-          while (true) {
-            var chunk = await reader.read();
-            if (chunk.done) break;
-            buffer += decoder.decode(chunk.value, { stream: true });
-            var lines = buffer.split('\n');
-            buffer = lines.pop();
-            for (var i = 0; i < lines.length; i++) {
-              var line = lines[i].trim();
-              if (!line || line === 'data: [DONE]') continue;
-              if (line.indexOf('data: ') === 0) {
-                try {
-                  var json = JSON.parse(line.substring(6));
-                  var delta = json.choices?.[0]?.delta?.content || '';
-                  if (delta) {
-                    aiMsgEl.textContent += delta;
-                    $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
-                  }
-                  if (json.choices?.[0]?.finish_reason) {
-                    finishReason = json.choices[0].finish_reason;
-                  }
-                } catch (e) { /* skip */ }
-              }
-            }
-          }
-
-          if (finishReason === 'length') {
-            aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
-          }
-
-          success = true;
-          break;
-        }
-
-      } catch (err) {
-        lastError = err;
-        if (attempt === maxRetries - 1) throw lastError;
+      if (finishReason === 'MAX_TOKENS') {
+        aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
       }
-    }
+    } else {
+      // Groq
+      var url2 = 'https://api.groq.com/openai/v1/chat/completions';
+      var body2 = {
+        model: 'openai/gpt-oss-120b',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: ctx }
+        ],
+        stream: true,
+        max_tokens: 400,
+        temperature: 0.3
+      };
 
-    if (!success) {
-      throw lastError || new Error('ไม่สามารถเชื่อมต่อ AI ได้หลังจากลองหลายครั้ง');
+      var res2 = await fetchWithRetry(url2, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+        body: JSON.stringify(body2)
+      }, maxRetries, onRetry);
+
+      typing.remove();
+      $('gmMessages').appendChild(aiMsgEl);
+
+      var finishReason2 = await readSSEStream(res2, function(json){
+        var delta = json.choices && json.choices[0] && json.choices[0].delta && json.choices[0].delta.content;
+        if (delta) {
+          aiMsgEl.textContent += delta;
+          $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
+        }
+        var fr = json.choices && json.choices[0] && json.choices[0].finish_reason;
+        if (fr) json.__finishReason = fr;
+        return delta;
+      });
+
+      if (finishReason2 === 'length') {
+        aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
+      }
     }
 
     if (!aiMsgEl.textContent.trim()) {
       aiMsgEl.textContent = '(ไม่มีการตอบกลับจาก AI)';
     }
-
   } catch(e) {
     typing.remove();
     if (aiMsgEl.parentNode) aiMsgEl.remove();
@@ -1509,10 +1534,17 @@ async function sendAI(){
   }
 }
 
-// Init
+// ==================== INIT ====================
 initLeagueSearch();
 updateBadge('gemini');
 updateBadge('groq');
+// restore provider preference
+try {
+  var savedProvider = localStorage.getItem('jackai_provider');
+  if (savedProvider === 'gemini' || savedProvider === 'groq') {
+    switchProvider(savedProvider);
+  }
+} catch(e){}
 </script>
 </body>
 </html>
