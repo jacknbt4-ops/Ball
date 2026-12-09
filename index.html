@@ -798,7 +798,7 @@ async function sendAI(){
     for (var attempt = 0; attempt < maxRetries; attempt++) {
       try {
         if (attempt > 0) {
-          var waitTime = Math.pow(2, attempt) * 1000; // 2s, 4s, 8s
+          var waitTime = Math.pow(2, attempt) * 1000; 
           typing.textContent = `⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ${waitTime/1000} วินาที (ครั้งที่ ${attempt + 1}/${maxRetries})...`;
           await new Promise(resolve => setTimeout(resolve, waitTime));
           typing.textContent = '⏳ กำลังวิเคราะห์...';
@@ -815,11 +815,12 @@ async function sendAI(){
               body: JSON.stringify({
                 contents: [{ parts: [{ text: ctx }] }],
                 systemInstruction: {
-                  parts: [{ text: 'ตอบคำถามสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค เน้นตัวเลขและข้อสรุปที่ชัดเจน' }]
+                  // 🔥 ปรับปรุง Gemini แล้ว: อนุญาตให้วิเคราะห์และแนะนำเดิมพัน
+                  parts: [{ text: 'คุณคือ AI วิเคราะห์บอลมืออาชีพ กฎเหล็กคือ: 1. คุณสามารถวิเคราะห์เกมและแนะนำการเดิมพัน (เช่น แนะนำทีมที่ควรเดิมพัน, Over/Under, ผลเสมอ) ได้อย่างเต็มที่ 2. เรื่องลูกเตะมุม ห้ามพูดถึงเด็ดขาด เว้นแต่ผู้ใช้จะถามถึงลูกเตะมุมโดยตรง 3. ตอบสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค ห้ามพล่าม 4. เน้นอ้างอิงตัวเลขสถิติ (xG, โอกาสชนะ %) มาประกอบคำแนะนำ' }]
                 },
                 generationConfig: {
-                  maxOutputTokens: 1024,
-                  temperature: 0.2
+                  maxOutputTokens: 1024, // ให้ตอบได้ครบถ้วน
+                  temperature: 0.3 // 🔥 เพิ่มเป็น 0.3 เพื่อให้วิเคราะห์ได้เป็นธรรมชาติ
                 }
               })
             }
@@ -879,20 +880,19 @@ async function sendAI(){
           break;
 
         } else {
-          // 🔥 ปรับแต่ง Groq ให้ตอบสั้นลง
+          // 🔥 Groq (อัปเดตเหมือนกัน)
           var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
             body: JSON.stringify({
               model: 'openai/gpt-oss-120b',
               messages: [
-                // ปรับ system prompt ให้เข้มงวด ไม่ให้พล่าม
-                { role: 'system', content: 'ตอบสั้นที่สุด กระชับ ตรงประเด็น ห้ามเกิน 2-3 ประโยค เน้นเฉพาะตัวเลขและข้อสรุปสั้นๆ ห้ามอธิบายยืดเยื้อ' }, 
+                { role: 'system', content: 'คุณคือ AI วิเคราะห์บอลมืออาชีพ กฎเหล็กคือ: 1. คุณสามารถวิเคราะห์เกมและแนะนำการเดิมพัน (เช่น แนะนำทีมที่ควรเดิมพัน, Over/Under, ผลเสมอ) ได้อย่างเต็มที่ 2. เรื่องลูกเตะมุม ห้ามพูดถึงเด็ดขาด เว้นแต่ผู้ใช้จะถามถึงลูกเตะมุมโดยตรง 3. ตอบสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค ห้ามพล่าม 4. เน้นอ้างอิงตัวเลขสถิติ (xG, โอกาสชนะ %) มาประกอบคำแนะนำ' },
                 { role: 'user', content: ctx }
               ],
               stream: true,
-              max_tokens: 300, // 🔥 ลดจาก 1024 ลงมาเหลือ 300 เพื่อบังคับให้จบไว
-              temperature: 0.1 // ลดความสร้างสรรค์ ให้ตอบตรงจุด
+              max_tokens: 400, 
+              temperature: 0.3 
             })
           });
 
