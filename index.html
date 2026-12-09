@@ -805,7 +805,6 @@ async function sendAI(){
         }
 
         if(currentProvider === 'gemini') {
-          // 🔥 อัปเดตเป็นโมเดลที่ระบบแนะนำ
           var modelName = 'gemini-3.5-flash-lite'; 
 
           var res = await fetch(
@@ -880,19 +879,20 @@ async function sendAI(){
           break;
 
         } else {
-          // Groq
+          // 🔥 ปรับแต่ง Groq ให้ตอบสั้นลง
           var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
             body: JSON.stringify({
               model: 'openai/gpt-oss-120b',
               messages: [
-                { role: 'system', content: 'ตอบคำถามสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค' },
+                // ปรับ system prompt ให้เข้มงวด ไม่ให้พล่าม
+                { role: 'system', content: 'ตอบสั้นที่สุด กระชับ ตรงประเด็น ห้ามเกิน 2-3 ประโยค เน้นเฉพาะตัวเลขและข้อสรุปสั้นๆ ห้ามอธิบายยืดเยื้อ' }, 
                 { role: 'user', content: ctx }
               ],
               stream: true,
-              max_tokens: 1024,
-              temperature: 0.2
+              max_tokens: 300, // 🔥 ลดจาก 1024 ลงมาเหลือ 300 เพื่อบังคับให้จบไว
+              temperature: 0.1 // ลดความสร้างสรรค์ ให้ตอบตรงจุด
             })
           });
 
