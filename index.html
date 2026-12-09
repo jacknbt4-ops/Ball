@@ -441,7 +441,7 @@ var LEAGUES = {
   'cyprus division 1': makeLeague('ไซปรัส ดิวิชั่น 1', 2.40, 9.2),
   'south africa premier soccer league': makeLeague('แอฟริกาใต้ พรีเมียร์ชิพ', 2.30, 9.1),
   'uefa champions league': makeLeague('ยูฟ่า แชมเปี้ยนส์ ลีก', 3.00, 10.4),
-    'netherlands eerste divisie': makeLeague('ฮอลแลนด์ เอร์สเตอ ดีวีซี', 2.70, 9.7),
+  'netherlands eerste divisie': makeLeague('ฮอลแลนด์ เอร์สเตอ ดีวีซี', 2.70, 9.7),
   'japan_we_league': makeLeague('ญี่ปุ่น วีอี ลีก (หญิง)', 2.60, 9.7),
 };
 
@@ -754,15 +754,21 @@ async function sendAI(){
   var q = $('gmInput').value.trim();
   if(!q) { toast('พิมพ์คำถามก่อนครับ', 'error'); return; }
   if(!window._matchData) { toast('กรุณากดประมวลผลคาดการณ์ก่อนครับ', 'error'); return; }
-  
+
   var key = getKey(currentProvider);
   if(!key) { toast('กรุณาใส่ API Key ก่อนครับ', 'error'); return; }
 
   addMsg(q, 'user');
   $('gmInput').value = '';
   $('gmSendBtn').disabled = true;
-  var typing = document.createElement('div'); typing.className='gm-msg system'; typing.textContent='⏳ กำลังวิเคราะห์...'; $('gmMessages').appendChild(typing); $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
 
+  var typing = document.createElement('div');
+  typing.className='gm-msg system';
+  typing.textContent='⏳ กำลังวิเคราะห์...';
+  $('gmMessages').appendChild(typing);
+  $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
+
+  // ===== สร้าง context =====
   var d = window._matchData;
   var cornerCtx = '';
   if (d.htCornerTop3) {
@@ -780,35 +786,186 @@ async function sendAI(){
 
   var ctx = `[ข้อมูลแมตช์]\nทีม: ${d.homeName} ${d.cH}-${d.cA} ${d.awayName} (นาที ${d.minute})\nยิง: ${d.hShots}-${d.aShots} (เข้ากรอบ ${d.hSot}-${d.aSot})\nเตะมุม: ${d.hCorners}-${d.aCorners}\nxG คงเหลือ: เหย้า ${d.xgH_rem.toFixed(2)}, เยือน ${d.xgA_rem.toFixed(2)}\nโอกาสชนะ: เหย้า ${(d.pH*100).toFixed(1)}%, เสมอ ${(d.pD*100).toFixed(1)}%, เยือน ${(d.pA*100).toFixed(1)}%${cornerCtx}\n\n[คำถาม]\n${q}`;
 
+  var aiMsgEl = document.createElement('div');
+  aiMsgEl.className = 'gm-msg ai';
+  aiMsgEl.textContent = '';
+
   try {
-    var answer = '';
-    if(currentProvider === 'gemini') {
-      var res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${key}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: ctx }] }] })
-      });
-      var data = await res.json();
-      if(!res.ok) throw new Error(data.error?.message || 'Gemini Error');
-      answer = data.candidates[0].content.parts[0].text;
-    } else {
-      var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-        body: JSON.stringify({
-          model: 'openai/gpt-oss-120b',
-          messages: [{ role: 'user', content: ctx }]
-        })
-      });
-      var data = await res.json();
-      if(!res.ok) throw new Error(data.error?.message || 'Groq Error');
-      answer = data.choices[0].message.content;
+    var maxRetries = 4;
+    var success = false;
+    var lastError = null;
+
+    for (var attempt = 0; attempt < maxRetries; attempt++) {
+      try {
+        if (attempt > 0) {
+          var waitTime = Math.pow(2, attempt) * 1000; // 2s, 4s, 8s
+          typing.textContent = `⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ${waitTime/1000} วินาที (ครั้งที่ ${attempt + 1}/${maxRetries})...`;
+          await new Promise(resolve => setTimeout(resolve, waitTime));
+          typing.textContent = '⏳ กำลังวิเคราะห์...';
+        }
+
+        if(currentProvider === 'gemini') {
+          // 🔥 อัปเดตเป็นโมเดลที่ระบบแนะนำ
+          var modelName = 'gemini-3.5-flash-lite'; 
+
+          var res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:streamGenerateContent?alt=sse&key=${key}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: ctx }] }],
+                systemInstruction: {
+                  parts: [{ text: 'ตอบคำถามสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค เน้นตัวเลขและข้อสรุปที่ชัดเจน' }]
+                },
+                generationConfig: {
+                  maxOutputTokens: 1024,
+                  temperature: 0.2
+                }
+              })
+            }
+          );
+
+          if (!res.ok) {
+            var errData = await res.json().catch(function(){ return {}; });
+            var errMsg = errData.error?.message || ('Gemini HTTP ' + res.status);
+            if (res.status === 503 || res.status === 429) {
+              lastError = new Error(errMsg);
+              if (attempt === maxRetries - 1) throw lastError;
+              continue;
+            } else {
+              throw new Error(errMsg);
+            }
+          }
+
+          typing.remove();
+          $('gmMessages').appendChild(aiMsgEl);
+
+          var reader = res.body.getReader();
+          var decoder = new TextDecoder();
+          var buffer = '';
+          var finishReason = null;
+
+          while (true) {
+            var chunk = await reader.read();
+            if (chunk.done) break;
+            buffer += decoder.decode(chunk.value, { stream: true });
+            var lines = buffer.split('\n');
+            buffer = lines.pop();
+            for (var i = 0; i < lines.length; i++) {
+              var line = lines[i];
+              if (line.indexOf('data: ') === 0) {
+                var payload = line.substring(6).trim();
+                if (!payload) continue;
+                try {
+                  var json = JSON.parse(payload);
+                  var textChunk = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                  if (textChunk) {
+                    aiMsgEl.textContent += textChunk;
+                    $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
+                  }
+                  if (json.candidates?.[0]?.finishReason) {
+                    finishReason = json.candidates[0].finishReason;
+                  }
+                } catch (e) { /* skip */ }
+              }
+            }
+          }
+
+          if (finishReason === 'MAX_TOKENS') {
+            aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
+          }
+
+          success = true; 
+          break;
+
+        } else {
+          // Groq
+          var res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+            body: JSON.stringify({
+              model: 'openai/gpt-oss-120b',
+              messages: [
+                { role: 'system', content: 'ตอบคำถามสั้น กระชับ ตรงประเด็น ไม่เกิน 3-4 ประโยค' },
+                { role: 'user', content: ctx }
+              ],
+              stream: true,
+              max_tokens: 1024,
+              temperature: 0.2
+            })
+          });
+
+          if (!res.ok) {
+            var errData = await res.json().catch(function(){ return {}; });
+            var errMsg = errData.error?.message || ('Groq HTTP ' + res.status);
+            if (res.status === 503 || res.status === 429) {
+              lastError = new Error(errMsg);
+              if (attempt === maxRetries - 1) throw lastError;
+              continue;
+            } else {
+              throw new Error(errMsg);
+            }
+          }
+
+          typing.remove();
+          $('gmMessages').appendChild(aiMsgEl);
+
+          var reader = res.body.getReader();
+          var decoder = new TextDecoder();
+          var buffer = '';
+          var finishReason = null;
+
+          while (true) {
+            var chunk = await reader.read();
+            if (chunk.done) break;
+            buffer += decoder.decode(chunk.value, { stream: true });
+            var lines = buffer.split('\n');
+            buffer = lines.pop();
+            for (var i = 0; i < lines.length; i++) {
+              var line = lines[i].trim();
+              if (!line || line === 'data: [DONE]') continue;
+              if (line.indexOf('data: ') === 0) {
+                try {
+                  var json = JSON.parse(line.substring(6));
+                  var delta = json.choices?.[0]?.delta?.content || '';
+                  if (delta) {
+                    aiMsgEl.textContent += delta;
+                    $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
+                  }
+                  if (json.choices?.[0]?.finish_reason) {
+                    finishReason = json.choices[0].finish_reason;
+                  }
+                } catch (e) { /* skip */ }
+              }
+            }
+          }
+
+          if (finishReason === 'length') {
+            aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
+          }
+
+          success = true;
+          break;
+        }
+
+      } catch (err) {
+        lastError = err;
+        if (attempt === maxRetries - 1) throw lastError;
+      }
     }
-    
-    typing.remove();
-    addMsg(answer, 'ai');
+
+    if (!success) {
+      throw lastError || new Error('ไม่สามารถเชื่อมต่อ AI ได้หลังจากลองหลายครั้ง');
+    }
+
+    if (!aiMsgEl.textContent.trim()) {
+      aiMsgEl.textContent = '(ไม่มีการตอบกลับจาก AI)';
+    }
+
   } catch(e) {
     typing.remove();
+    if (aiMsgEl.parentNode) aiMsgEl.remove();
     addMsg('❌ Error: ' + e.message, 'error');
   } finally {
     $('gmSendBtn').disabled = false;
