@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v22.1 — Goals &amp; Corners + AI</title>
+<title>JackAI Scanner v22.1 — Goals & Corners + AI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
@@ -58,6 +58,7 @@ nav{
   gap:12px;
   box-shadow:0 2px 12px rgba(0,0,0,.4);
   flex-wrap:wrap;
+  justify-content:space-between;
 }
 nav .brand{
   font-weight:800;
@@ -80,6 +81,33 @@ nav .brand span{color:var(--green)}
   letter-spacing:.4px;
   margin-left:6px;
 }
+.nav-user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:.78rem;
+  color:var(--muted);
+}
+.nav-user .email{
+  color:var(--green);
+  font-weight:700;
+  max-width:220px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.nav-user button{
+  padding:6px 14px;
+  background:transparent;
+  color:var(--red);
+  border:1px solid var(--red);
+  border-radius:6px;
+  font-weight:700;
+  font-size:.72rem;
+  cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.nav-user button:hover{background:var(--red-bg);color:#ff8a84}
 
 /* ---------- Layout ---------- */
 main{
@@ -653,10 +681,149 @@ input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:
 /* ---------- Misc ---------- */
 hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 ::selection{background:rgba(63,185,80,.3);color:#fff}
+
+/* ============================================================
+   LOGIN OVERLAY
+   ============================================================ */
+.login-overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 30% 20%, #1a2130 0%, #0d1117 70%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10000;
+  padding:20px;
+}
+.login-overlay.hidden{display:none!important}
+.login-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:36px 32px;
+  width:100%;
+  max-width:420px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+  position:relative;
+}
+.login-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  border-radius:16px 16px 0 0;
+  background:linear-gradient(90deg,#238636,#1f6feb,#f0883e);
+}
+.login-logo{
+  text-align:center;
+  font-size:2.2rem;
+  margin-bottom:6px;
+}
+.login-title{
+  text-align:center;
+  font-size:1.3rem;
+  font-weight:800;
+  color:var(--text-strong);
+  margin:0 0 4px;
+  letter-spacing:.3px;
+}
+.login-title span{color:var(--green)}
+.login-sub{
+  text-align:center;
+  font-size:.8rem;
+  color:var(--muted);
+  margin-bottom:24px;
+  font-weight:500;
+}
+.login-box label{
+  font-size:.72rem;
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.login-box input{
+  padding:12px 14px;
+  font-size:.9rem;
+  margin-bottom:16px;
+}
+.login-box input.error{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(248,81,73,.18);
+}
+.login-error{
+  color:#ff8a84;
+  font-size:.74rem;
+  font-weight:600;
+  margin:-8px 0 12px;
+  min-height:1em;
+}
+.btn-login{
+  width:100%;
+  padding:13px;
+  background:linear-gradient(100deg,#238636,#1f6feb);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:.95rem;
+  font-weight:800;
+  cursor:pointer;
+  letter-spacing:.3px;
+  box-shadow:0 4px 16px rgba(35,134,54,.35);
+  transition:transform .1s, box-shadow .15s, filter .15s;
+}
+.btn-login:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 22px rgba(35,134,54,.45);
+  filter:brightness(1.08);
+}
+.btn-login:active{transform:translateY(0)}
+.login-note{
+  text-align:center;
+  font-size:.7rem;
+  color:var(--muted);
+  margin-top:18px;
+  line-height:1.6;
+}
+.login-note b{color:var(--green)}
 </style>
 </head>
 <body>
-<nav><div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v22.1 · Goals &amp; Corners</span></div></nav>
+
+<!-- ============================================================
+     LOGIN OVERLAY
+     ============================================================ -->
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-box">
+    <div class="login-logo">⚽</div>
+    <h2 class="login-title">JACK<span>AI</span> SCANNER</h2>
+    <p class="login-sub">Goals &amp; Corners Prediction + AI Assistant</p>
+
+    <label for="loginEmail">📧 อีเมลของคุณ</label>
+    <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" autofocus>
+    <div id="loginError" class="login-error"></div>
+
+    <button class="btn-login" onclick="doLogin()">เข้าใช้งาน ➤</button>
+
+    <p class="login-note">
+      ไม่ต้องใส่รหัสผ่าน · ใช้อีเมลเพื่อผูก <b>API Key</b> ของคุณ<br>
+      ข้อมูลจะถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN APP
+     ============================================================ -->
+<nav>
+  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v22.1 · Goals &amp; Corners</span></div>
+  <div class="nav-user">
+    <span>👤 <span class="email" id="navEmail">-</span></span>
+    <button onclick="doLogout()">ออกจากระบบ</button>
+  </div>
+</nav>
+
 <main>
   <div>
     <div class="card">
@@ -782,13 +949,11 @@ function fmt(v){ if (!isFinite(v)) return '-'; if (v < 0.0005) return '0.0%'; if
 function toast(msg, type){ var el = $('toast'); if (!el) return; el.className = 'toast show ' + (type || ''); el.textContent = msg; clearTimeout(window._toastT); window._toastT = setTimeout(function(){ el.className = 'toast ' + (type || ''); }, 3200); }
 
 var FACT = [1]; for (var i = 1; i <= 40; i++) FACT[i] = FACT[i-1] * i;
-// FIX #11: guard k > 40 — return 0 instead of NaN
 function pois(l, k){
   if (l <= 0) return k === 0 ? 1 : 0;
   if (k < 0 || k >= FACT.length) return 0;
   return Math.exp(-l) * Math.pow(l, k) / FACT[k];
 }
-// FIX #2: poissonCDF now actually used by renderGoalsChart
 function poissonCDF(l, k){
   if (k < 0) return 0;
   var sum = 0, term = Math.exp(-l);
@@ -797,6 +962,110 @@ function poissonCDF(l, k){
 }
 function dixonColes(h, a, lH, lA, rho){ rho = clamp(rho, -0.3, 0.3); var t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(1e-6, t); }
 function buildGrid(xgH, xgA, rho, cap){ cap = cap || 10; var N = cap + 1, probs = new Float64Array(N * N); var tot = 0; for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){ var p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0){ var inv = 1 / tot; for (var i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs: probs, N: N }; }
+
+// ==================== AUTH (email-only login) ====================
+// API keys are scoped per-email using localStorage keys like:
+//   jackai_<email>_gemini_key
+//   jackai_<email>_groq_key
+//   jackai_<email>_provider
+var CURRENT_EMAIL = null;
+
+function emailKey(suffix){
+  return 'jackai_' + CURRENT_EMAIL + '_' + suffix;
+}
+
+function isValidEmail(e){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+}
+
+function doLogin(){
+  var input = $('loginEmail');
+  var errBox = $('loginError');
+  var email = (input.value || '').trim().toLowerCase();
+
+  if (!email) {
+    errBox.textContent = 'กรุณากรอกอีเมล';
+    input.classList.add('error');
+    input.focus();
+    return;
+  }
+  if (!isValidEmail(email)) {
+    errBox.textContent = 'รูปแบบอีเมลไม่ถูกต้อง';
+    input.classList.add('error');
+    input.focus();
+    return;
+  }
+
+  // Save email and unlock app
+  try {
+    localStorage.setItem('jackai_current_email', email);
+  } catch(e){}
+  CURRENT_EMAIL = email;
+  unlockApp(email);
+}
+
+function unlockApp(email){
+  CURRENT_EMAIL = email;
+  $('loginOverlay').classList.add('hidden');
+  $('navEmail').textContent = email;
+
+  // Restore per-user state
+  var savedProvider = localStorage.getItem(emailKey('provider'));
+  if (savedProvider === 'gemini' || savedProvider === 'groq') {
+    switchProvider(savedProvider);
+  } else {
+    switchProvider('gemini');
+  }
+
+  // Populate key inputs (masked) if stored
+  var gemKey = localStorage.getItem(emailKey('gemini_key'));
+  var groqKey = localStorage.getItem(emailKey('groq_key'));
+  if (gemKey) $('gmApiKey').value = gemKey;
+  if (groqKey) $('grApiKey').value = groqKey;
+
+  updateBadge('gemini');
+  updateBadge('groq');
+
+  // Greet
+  addMsg('👋 ยินดีต้อนรับ ' + email + ' · API Key ของคุณจะถูกเก็บแยกตามอีเมลนี้', 'system');
+}
+
+function doLogout(){
+  if (!confirm('ออกจากระบบ? (API Key ยังถูกเก็บไว้ ผูกกับอีเมลของคุณ)')) return;
+  try {
+    localStorage.removeItem('jackai_current_email');
+  } catch(e){}
+  CURRENT_EMAIL = null;
+  // Clear sensitive UI state
+  $('gmApiKey').value = '';
+  $('grApiKey').value = '';
+  $('gmMessages').innerHTML = '<div class="gm-msg system">เลือก AI · ใส่ API Key · กดประมวลผลคาดการณ์ · แล้วถามได้เลย</div>';
+  showEl('results', false);
+  window._matchData = null;
+  // Show login
+  $('loginOverlay').classList.remove('hidden');
+  $('loginEmail').value = '';
+  $('loginError').textContent = '';
+  $('loginEmail').classList.remove('error');
+  $('loginEmail').focus();
+}
+
+// Allow Enter key to submit login
+document.addEventListener('DOMContentLoaded', function(){
+  var le = $('loginEmail');
+  if (le) {
+    le.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') doLogin();
+    });
+  }
+  // Auto-login if a session email exists
+  try {
+    var saved = localStorage.getItem('jackai_current_email');
+    if (saved && isValidEmail(saved)) {
+      unlockApp(saved);
+    }
+  } catch(e){}
+});
 
 // ==================== LEAGUE DATA ====================
 function makeLeague(name, goals, corners) {
@@ -1071,9 +1340,6 @@ function initLeagueSearch() {
 }
 
 // ==================== GOALS PREDICTION ====================
-// FIX #1: use 'let' in loops to avoid shadowing
-// FIX #2: use poissonCDF for pUnderThreshold
-// FIX #12: normalize probs once, then compute pOver from normalized probs
 function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore) {
   var container = $(containerId);
   var labelBox = $(labelId);
@@ -1086,7 +1352,6 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
     probs.push({ g: i, p: p });
     sum += p;
   }
-  // FIX #12: normalize once here
   if (sum > 0) {
     for (let j = 0; j < probs.length; j++) probs[j].p /= sum;
   }
@@ -1109,13 +1374,11 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
   }
   container.innerHTML = html;
 
-  // FIX #12: pOver from normalized distribution (matches chart)
   var pOver;
   var needed = threshold - currentScore;
   if (needed <= 0) {
     pOver = 1;
   } else if (needed > 6) {
-    // beyond our normalized range; use CDF on raw lambda as fallback
     pOver = 1 - poissonCDF(lambda, needed - 1);
   } else {
     var pUnder = 0;
@@ -1130,7 +1393,6 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
 }
 
 // ==================== CORNER PREDICTION ====================
-// FIX #5: clarified boundary at minute 45 (end of first half)
 function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
   var avgPerGame = lg.cornersPerGame;
   var halfAvg = avgPerGame / 2;
@@ -1138,15 +1400,12 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
   var baseCorners = 0;
 
   if (!isSecondHalf) {
-    // First half projection to minute 45
     var timePlayed = clamp(minute, 0, 45);
     var timeRemaining = 45 - timePlayed;
     baseCorners = currentCorners;
     expectedRemaining = Math.max(0, halfAvg * (timeRemaining / 45));
   } else {
-    // Second half projection to minute 90
     if (minute <= 45) {
-      // At or before end of first half: the whole second half is ahead
       baseCorners = currentCorners;
       expectedRemaining = halfAvg;
     } else {
@@ -1206,7 +1465,6 @@ function renderCornerRank(containerId, totalId, top3, expectedTotal) {
 window._matchData = null;
 
 function resetForm() {
-  // Reset form fields without reloading page (preserves API keys)
   ['home_name','away_name'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
   ['current_home_score','current_away_score','h_shots','a_shots','h_sot','a_sot','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ var el = $(id); if (el) el.value = '0'; });
   var minuteEl = $('match_minute'); if (minuteEl) minuteEl.value = '0';
@@ -1217,8 +1475,6 @@ function resetForm() {
 }
 
 function predict(){
-  // FIX #3: removed unused xgTotal_rem
-  // FIX #9: clamp minute to 0–120 to avoid negative xG
   var lKey = $('leagueSelect').value;
   var lg = LEAGUES[lKey] || LEAGUES['premier league'];
   var minute = clamp(readInt('match_minute', 0), 0, 120);
@@ -1301,36 +1557,38 @@ function predict(){
     league: lKey
   };
 
-  // FIX #6: removed showEl('empty', false) — no such element
   showEl('results', true);
 }
 
 // ==================== AI LOGIC ====================
 var currentProvider = 'gemini';
-var abortController = null;
 
 function switchProvider(p){
   currentProvider = p;
   document.querySelectorAll('.provider-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.provider === p); });
   document.querySelectorAll('.provider-panel').forEach(function(panel){ panel.classList.toggle('active', panel.id === 'panel-' + p); });
-  try { localStorage.setItem('jackai_provider', p); } catch(e){}
+  if (CURRENT_EMAIL) {
+    try { localStorage.setItem(emailKey('provider'), p); } catch(e){}
+  }
 }
 
 function saveKey(type){
   var el = type === 'gemini' ? $('gmApiKey') : $('grApiKey');
   var key = el ? el.value.trim() : '';
   if(!key) { toast('กรุณากรอก Key', 'error'); return; }
-  localStorage.setItem('jackai_' + type + '_key', key);
+  if(!CURRENT_EMAIL) { toast('กรุณาเข้าสู่ระบบก่อน', 'error'); return; }
+  try { localStorage.setItem(emailKey(type + '_key'), key); } catch(e){ toast('บันทึกไม่สำเร็จ (storage เต็ม?)', 'error'); return; }
   updateBadge(type);
-  toast('บันทึก Key สำเร็จ', 'success');
+  toast('บันทึก Key สำเร็จ · ผูกกับ ' + CURRENT_EMAIL, 'success');
 }
 function updateBadge(type){
-  var key = localStorage.getItem('jackai_' + type + '_key');
   var badge = type === 'gemini' ? $('gmKeyStatus') : $('grKeyStatus');
+  if (!badge) return;
+  var key = CURRENT_EMAIL ? localStorage.getItem(emailKey(type + '_key')) : null;
   if(key) { badge.className = 'gm-badge ok'; badge.textContent = '✅ พร้อมใช้'; }
   else { badge.className = 'gm-badge no'; badge.textContent = 'ยังไม่มี Key'; }
 }
-function getKey(type){ return localStorage.getItem('jackai_' + type + '_key'); }
+function getKey(type){ return CURRENT_EMAIL ? localStorage.getItem(emailKey(type + '_key')) : null; }
 
 function addMsg(text, role){
   var box = $('gmMessages');
@@ -1338,7 +1596,6 @@ function addMsg(text, role){
   box.appendChild(el); box.scrollTop = box.scrollHeight;
 }
 
-// FIX #14: extract retry logic into a reusable helper
 async function fetchWithRetry(url, options, maxRetries, onRetry){
   var lastError = null;
   for (var attempt = 0; attempt < maxRetries; attempt++) {
@@ -1368,7 +1625,6 @@ async function fetchWithRetry(url, options, maxRetries, onRetry){
   throw lastError || new Error('ไม่สามารถเชื่อมต่อ AI ได้');
 }
 
-// FIX #14: generic SSE stream reader
 async function readSSEStream(res, onChunk){
   var reader = res.body.getReader();
   var decoder = new TextDecoder();
@@ -1398,7 +1654,6 @@ async function readSSEStream(res, onChunk){
   return finishReason;
 }
 
-// FIX #13: corrected Gemini model name
 async function sendAI(){
   var q = $('gmInput').value.trim();
   if(!q) { toast('พิมพ์คำถามก่อนครับ', 'error'); return; }
@@ -1484,7 +1739,6 @@ async function sendAI(){
         aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
       }
     } else {
-      // Groq
       var url2 = 'https://api.groq.com/openai/v1/chat/completions';
       var body2 = {
         model: 'openai/gpt-oss-120b',
@@ -1536,15 +1790,6 @@ async function sendAI(){
 
 // ==================== INIT ====================
 initLeagueSearch();
-updateBadge('gemini');
-updateBadge('groq');
-// restore provider preference
-try {
-  var savedProvider = localStorage.getItem('jackai_provider');
-  if (savedProvider === 'gemini' || savedProvider === 'groq') {
-    switchProvider(savedProvider);
-  }
-} catch(e){}
 </script>
 </body>
 </html>
