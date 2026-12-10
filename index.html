@@ -1132,8 +1132,41 @@ async function sendAI(){
 - ห้ามเขียนตัวเลขทศนิยมที่มาจาก xG (เช่น 1.11, 0.42) ในคำตอบ
 - อนุญาตเฉพาะตัวเลข % (เช่น 67%, 58%) เท่านั้น`;
 
-  var maxRetries = 3;
+    var maxRetries = 3;
   var onRetry = function(attempt, total, waitTime){ typing.textContent = '⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ' + (waitTime/1000) + ' วินาที...'; };
+
+  // ===== Prompt สำหรับ Groq โดยเฉพาะ (เข้มงวด + Chain-of-Thought) =====
+  var groqSystemPrompt = `You are a football match analyst. Answer in Thai ONLY.
+
+【CRITICAL RULES — READ BEFORE ANSWERING】
+1.  The CURRENT SCORE from [ข้อมูลแมตช์] is the most important fact. Always base your main answer on it.
+2.  If a team is leading, DO NOT recommend them to "win". They are already winning. Recommend "maintain lead" or "not lose" instead.
+3.  For "who wins" questions:
+    -   If the score is NOT a draw: Answer based on the CURRENT SCORE, NOT on the model's pH/pD/pA probabilities.
+    -   If the score IS a draw: You may use pH/pD/pA as supporting information.
+4.  For corner questions: Use the exact numbers from [ข้อมูลลูกเตะมุม]. Never say "no data".
+5.  NEVER print "xG" or any decimal numbers derived from xG in your final answer. Only use % numbers.
+
+【THINKING PROCESS — FOLLOW SILENTLY】
+Before writing your answer, think step-by-step:
+1.  What is the current score? Who is leading?
+2.  What is the user asking? (HT, FT, or BOTH?)
+3.  What data from the context supports the answer?
+4.  What is the single most accurate recommendation based on the score and the question?
+Do NOT show this thinking process. Only output the final formatted answer.
+
+【OUTPUT FORMAT — STRICT】
+-   Every answer line MUST start with "✅ แนะนำ" (if prob ≥ 50%) or "❌ ไม่แนะนำ" (if prob < 50%).
+-   Follow with ONE short reason + ONE % number.
+-   If analyzing both halves, use headers 【HT】 and 【FT】.
+-   End with: "👉 เดิมพันที่แนะนำ: [1-2 bets]"
+-   Keep each section under 3 lines. Complete every sentence.
+
+【CORNER RULES】
+-   "HT กี่ลูก" → use "คาดการณ์รวม HT ~X.X ลูก" + top 3.
+-   "FT กี่ลูก" → use "คาดการณ์รวม FT ~X.X ลูก" + top 3.
+-   "ทีมไหนมากกว่า" → use current corner count (home X vs away Y).
+-   "over/under X.5" → compare with expected total (HT or FT).`;
 
   try {
     if (currentProvider === 'gemini') {
@@ -1155,12 +1188,19 @@ async function sendAI(){
       });
       if (finishReason === 'MAX_TOKENS') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัด — กรุณาถามใหม่แยกทีละคำถาม)';
     } else {
+      // ===== Groq ที่ปรับปรุงแล้ว =====
       var url2 = 'https://api.groq.com/openai/v1/chat/completions';
       var body2 = {
         model: 'openai/gpt-oss-120b',
-        messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: ctx }],
-        stream: true, max_tokens: 1500, temperature: 0.2,
-        frequency_penalty: 0.3, presence_penalty: 0.2
+        messages: [
+          { role: 'system', content: groqSystemPrompt },
+          { role: 'user', content: ctx }
+        ],
+        stream: true,
+        max_tokens: 2000,
+        temperature: 0.1,
+        top_p: 0.9,
+        reasoning_effort: 'low'
       };
       var res2 = await fetchWithRetry(url2, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify(body2) }, maxRetries, onRetry);
       typing.remove(); $('gmMessages').appendChild(aiMsgEl);
