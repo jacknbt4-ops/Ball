@@ -238,9 +238,9 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
       <div class="row">
         <div class="league-wrap">
           <label for="leagueSearch">🔍 ลีก (พิมพ์เพื่อค้นหา)</label>
-          <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก..." autocomplete="off">
+          <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก... (เว้นว่าง = ใช้ค่ากลาง)" autocomplete="off">
           <div id="leagueList" class="league-list"></div>
-          <input id="leagueSelect" type="hidden" value="premier league">
+          <input id="leagueSelect" type="hidden" value="">
         </div>
       </div>
       <div class="row"><div><label for="handicapSelect">Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
@@ -460,6 +460,14 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 
 function makeLeague(name, goals, corners, homeAdv) { return { name: name, goals: goals || 2.60, rho: -0.10, homeAdv: homeAdv || 0.35, cornersPerGame: corners || 10.0 }; }
+
+/* ─────────────────────────────────────────────
+   ✅ ค่ากลาง (Fallback) สำหรับกรณีไม่ระบุลีก
+   ใช้ค่ากึ่งกลางระหว่างลีกทั่วไป — ไม่เอียงไปทางใด
+   ───────────────────────────────────────────── */
+var DEFAULT_LEAGUE = makeLeague('— ไม่ระบุ (ค่ากลาง) —', 2.60, 9.8, 0.30);
+DEFAULT_LEAGUE.rho = -0.10;
+
 var LEAGUES = {
   'argentina primera': makeLeague('อาร์เจนตินา ปริเมรา ดิวิชั่น', 2.30, 9.3),
   'afc champions league': makeLeague('เอเอฟซี แชมเปียนส์ลีก', 2.60, 9.7),
@@ -553,31 +561,48 @@ var LEAGUES = {
 function initLeagueSearch() {
   var searchInput = $('leagueSearch'), listBox = $('leagueList'), hiddenInput = $('leagueSelect');
   if (!searchInput || !listBox || !hiddenInput) return;
-  var currentKey = hiddenInput.value || 'premier league';
-  searchInput.value = LEAGUES[currentKey] ? LEAGUES[currentKey].name : '';
+
+  /* ── เริ่มต้น: ถ้าค่าที่บันทึกไว้ไม่ถูกต้อง → ปล่อยว่าง (ใช้ค่ากลาง) ── */
+  var currentKey = hiddenInput.value || '';
+  if (currentKey && !LEAGUES[currentKey]) currentKey = '';
+  hiddenInput.value = currentKey;
+  searchInput.value = currentKey ? LEAGUES[currentKey].name : '';
+
   function renderList(filter) {
-    var f = (filter || '').toLowerCase().trim(), html = '', count = 0;
+    var f = (filter || '').toLowerCase().trim(), html = '';
+
+    /* ── ตัวเลือก "ไม่ระบุ" เสมอ (บนสุด) ── */
+    html += '<div class="li' + (hiddenInput.value === '' ? ' active' : '') + '" data-key=""><i>— ไม่ระบุลีก (ใช้ค่ากลาง) —</i></div>';
+
     Object.keys(LEAGUES).forEach(function(key) {
       var lg = LEAGUES[key], display = lg.name + ' · ' + key;
       if (!f || display.toLowerCase().indexOf(f) !== -1 || key.toLowerCase().indexOf(f) !== -1) {
         html += '<div class="li' + (key === hiddenInput.value ? ' active' : '') + '" data-key="' + key + '">' + lg.name + '<span class="sub">' + key + '</span></div>';
-        count++;
       }
     });
-    if (count === 0) html = '<div class="empty-item">ไม่พบลีกที่ค้นหา</div>';
     listBox.innerHTML = html; listBox.classList.add('show');
   }
+
   function selectLeague(key) {
+    if (!key) {
+      hiddenInput.value = '';
+      searchInput.value = '';
+      listBox.classList.remove('show');
+      return;
+    }
     if (!LEAGUES[key]) return;
     hiddenInput.value = key; searchInput.value = LEAGUES[key].name; listBox.classList.remove('show');
   }
-  searchInput.addEventListener('input', function() { renderList(this.value); });
+
+  searchInput.addEventListener('input', function() {
+    /* ถ้าพิมพ์ใหม่ ให้ล้างค่าที่เลือกไว้ จนกว่าจะเลือกจาก list */
+    hiddenInput.value = '';
+    renderList(this.value);
+  });
   searchInput.addEventListener('focus', function() { renderList(this.value); });
   searchInput.addEventListener('keydown', function(e) { if (e.key === 'Escape') { listBox.classList.remove('show'); searchInput.blur(); } });
-  listBox.addEventListener('mousedown', function(e) { var li = e.target.closest('.li'); if (li && li.dataset.key) { selectLeague(li.dataset.key); e.preventDefault(); } });
+  listBox.addEventListener('mousedown', function(e) { var li = e.target.closest('.li'); if (li) { selectLeague(li.dataset.key); e.preventDefault(); } });
   document.addEventListener('click', function(e) { if (!e.target.closest('.league-wrap')) listBox.classList.remove('show'); });
-  if (!LEAGUES[hiddenInput.value]) hiddenInput.value = 'premier league';
-  selectLeague(hiddenInput.value);
 }
 
 function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore) {
@@ -692,6 +717,9 @@ function resetForm() {
   ['current_home_score','current_away_score','h_shots','a_shots','h_sot','a_sot','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ var el = $(id); if (el) el.value = '0'; });
   var minuteEl = $('match_minute'); if (minuteEl) minuteEl.value = '0';
   var hc = $('handicapSelect'); if (hc) hc.value = '0';
+  /* เคลียร์ลีกกลับเป็น "ไม่ระบุ" */
+  var ls = $('leagueSelect'); if (ls) ls.value = '';
+  var lsearch = $('leagueSearch'); if (lsearch) lsearch.value = '';
   ['oddsHome','oddsDraw','oddsAway','oddsOver25','oddsUnder25'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
   showEl('results', false);
   window._matchData = null;
@@ -702,7 +730,9 @@ function resetForm() {
 
 function predict(){
   var lKey = $('leagueSelect').value;
-  var lg = LEAGUES[lKey] || LEAGUES['premier league'];
+  /* ✅ ถ้าไม่มีลีกที่เลือก → ใช้ค่ากลาง (DEFAULT_LEAGUE) แทนการบังคับ premier league */
+  var lg = (lKey && LEAGUES[lKey]) ? LEAGUES[lKey] : DEFAULT_LEAGUE;
+
   var minute = clamp(readInt('match_minute', 0), 0, 120);
   var cH = readInt('current_home_score', 0);
   var cA = readInt('current_away_score', 0);
@@ -711,8 +741,8 @@ function predict(){
   var hCorners = readInt('h_corners', 0), aCorners = readInt('a_corners', 0);
   var totalCorners = hCorners + aCorners;
 
-  var baseXgH = lg.goals / 2 + (lg.homeAdv || 0.35);
-  var baseXgA = lg.goals / 2 - (lg.homeAdv || 0.35);
+  var baseXgH = lg.goals / 2 + (lg.homeAdv || 0.30);
+  var baseXgA = lg.goals / 2 - (lg.homeAdv || 0.30);
   var matchWeight = clamp((minute - 15) / 45, 0, 1);
   var matchXgH_90 = 0, matchXgA_90 = 0;
 
@@ -819,7 +849,7 @@ function predict(){
     xgH_rem: xgH_rem, xgA_rem: xgA_rem, pH: pH, pD: pD, pA: pA,
     pOver25: pOver25, pUnder25: pUnder25,
     htCornerTop3: htCorner.top3, ftCornerTop3: ftCorner.top3,
-    htCornerExpected: htCorner.expectedTotal, ftCornerExpected: ftCorner.expectedTotal, league: lKey,
+    htCornerExpected: htCorner.expectedTotal, ftCornerExpected: ftCorner.expectedTotal, league: lKey || '(default)',
     valueBets: valueBets,
     scoreStatus: scoreStatus, scoreDiff: scoreDiff,
     htCornerPaceFactor: htCorner.paceFactor,
