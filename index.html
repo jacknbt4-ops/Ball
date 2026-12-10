@@ -3,258 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v25 — Dynamic xG & Quick Ask</title>
+<title>JackAI Scanner v28 — Score-Aware + Corner Pace</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
-/* ============================================================
-   PROFESSIONAL THEME — high contrast, clean typography
-   ============================================================ */
 :root{
-  --bg:            #0d1117;
-  --panel:         #161b22;
-  --panel-alt:     #1c2330;
-  --line:          #30363d;
-  --text:          #f0f6fc;
-  --text-strong:   #ffffff;
-  --muted:         #a0a8b8;
-  --green:         #3fb950;
-  --green-bg:      #0f2a1a;
-  --blue:          #58a6ff;
-  --blue-bg:       #0d1f33;
-  --orange:        #f0883e;
-  --orange-bg:     #2b1d0e;
-  --red:           #f85149;
-  --red-bg:        #2d1114;
-  --yellow:        #e3b341;
-  --yellow-bg:     #2b2410;
-  --purple:        #a371f7;
-  --purple-bg:     #1e1230;
-  --shadow:        0 4px 16px rgba(0,0,0,.45);
-  --radius:        12px;
+  --bg:#0d1117; --panel:#161b22; --panel-alt:#1c2330; --line:#30363d;
+  --text:#f0f6fc; --text-strong:#ffffff; --muted:#a0a8b8;
+  --green:#3fb950; --green-bg:#0f2a1a; --blue:#58a6ff; --blue-bg:#0d1f33;
+  --orange:#f0883e; --orange-bg:#2b1d0e; --red:#f85149; --red-bg:#2d1114;
+  --yellow:#e3b341; --yellow-bg:#2b2410; --purple:#a371f7; --purple-bg:#1e1230;
+  --shadow:0 4px 16px rgba(0,0,0,.45); --radius:12px;
 }
-
 *{box-sizing:border-box}
 html,body{height:100%}
-body{
-  margin:0;
-  font-family:'Segoe UI', Tahoma, system-ui, sans-serif;
-  font-size:.88rem;
-  font-weight:500;
-  color:var(--text);
-  background:var(--bg);
-  min-height:100vh;
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
+body{margin:0;font-family:'Segoe UI',Tahoma,system-ui,sans-serif;font-size:.88rem;font-weight:500;color:var(--text);background:var(--bg);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
 
-/* ---------- Navigation ---------- */
-nav{
-  background:linear-gradient(90deg,#161b22 0%, #1c2330 100%);
-  border-bottom:1px solid var(--line);
-  padding:14px 20px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  box-shadow:0 2px 12px rgba(0,0,0,.4);
-  flex-wrap:wrap;
-  justify-content:space-between;
-}
-nav .brand{
-  font-weight:800;
-  font-size:1.2rem;
-  letter-spacing:.3px;
-  color:var(--text-strong);
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
+nav{background:linear-gradient(90deg,#161b22 0%,#1c2330 100%);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,.4);flex-wrap:wrap;justify-content:space-between}
+nav .brand{font-weight:800;font-size:1.2rem;letter-spacing:.3px;color:var(--text-strong);display:flex;align-items:center;gap:8px}
 nav .brand span{color:var(--green)}
-.badge-v{
-  background:var(--green-bg);
-  color:var(--green);
-  border:1px solid var(--green);
-  font-size:.6rem;
-  padding:3px 10px;
-  border-radius:20px;
-  font-weight:700;
-  letter-spacing:.4px;
-  margin-left:6px;
-}
-.nav-user{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:.78rem;
-  color:var(--muted);
-}
-.nav-user .email{
-  color:var(--green);
-  font-weight:700;
-  max-width:220px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.nav-user button{
-  padding:6px 14px;
-  background:transparent;
-  color:var(--red);
-  border:1px solid var(--red);
-  border-radius:6px;
-  font-weight:700;
-  font-size:.72rem;
-  cursor:pointer;
-  transition:background .15s, color .15s;
-}
+.badge-v{background:var(--green-bg);color:var(--green);border:1px solid var(--green);font-size:.6rem;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.4px;margin-left:6px}
+.nav-user{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--muted)}
+.nav-user .email{color:var(--green);font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-user button{padding:6px 14px;background:transparent;color:var(--red);border:1px solid var(--red);border-radius:6px;font-weight:700;font-size:.72rem;cursor:pointer;transition:background .15s,color .15s}
 .nav-user button:hover{background:var(--red-bg);color:#ff8a84}
 
-/* ---------- Layout ---------- */
-main{
-  display:grid;
-  grid-template-columns:360px 1fr;
-  gap:16px;
-  padding:18px;
-  max-width:1440px;
-  margin:0 auto;
-}
-@media(max-width:960px){
-  main{grid-template-columns:1fr;padding:12px}
-}
+main{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:18px;max-width:1440px;margin:0 auto}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:12px}}
 
-/* ---------- Cards ---------- */
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:18px;
-  margin-bottom:14px;
-  box-shadow:var(--shadow);
-  color:var(--text);
-}
-h5{
-  margin:0 0 14px;
-  font-size:1rem;
-  color:var(--orange);
-  font-weight:800;
-  letter-spacing:.2px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-h6{
-  margin:0 0 10px;
-  font-size:.82rem;
-  color:var(--text-strong);
-  font-weight:700;
-  letter-spacing:.3px;
-  text-transform:uppercase;
-}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);color:var(--text)}
+h5{margin:0 0 14px;font-size:1rem;color:var(--orange);font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+h6{margin:0 0 10px;font-size:.82rem;color:var(--text-strong);font-weight:700;letter-spacing:.3px;text-transform:uppercase}
 
-/* ---------- Form controls ---------- */
-label{
-  font-size:.68rem;
-  color:var(--muted);
-  display:block;
-  margin-bottom:4px;
-  font-weight:600;
-  letter-spacing:.2px;
-  text-transform:uppercase;
-}
-input,select{
-  width:100%;
-  padding:9px 12px;
-  background:#0d1117;
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--text);
-  font-size:.85rem;
-  font-weight:600;
-  transition:border-color .15s, box-shadow .15s, background .15s;
-}
+label{font-size:.68rem;color:var(--muted);display:block;margin-bottom:4px;font-weight:600;letter-spacing:.2px;text-transform:uppercase}
+input,select{width:100%;padding:9px 12px;background:#0d1117;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:.85rem;font-weight:600;transition:border-color .15s,box-shadow .15s,background .15s}
 input::placeholder{color:#4b5563;font-weight:400}
-input:focus,select:focus{
-  outline:none;
-  border-color:var(--green);
-  box-shadow:0 0 0 3px rgba(63,185,80,.18);
-  background:#0d1117;
-}
-input[type="number"]{ -moz-appearance:textfield }
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:0 }
+input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.18);background:#0d1117}
+input[type="number"]{-moz-appearance:textfield}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
 .row{display:grid;gap:10px;margin-bottom:12px}
 .r2{grid-template-columns:1fr 1fr}
 .r3{grid-template-columns:1fr 1fr 1fr}
 
-/* ---------- Buttons ---------- */
-.btn-predict{
-  width:100%;
-  padding:14px;
-  background:linear-gradient(100deg,#238636,#1f6feb);
-  color:#fff;
-  border:none;
-  border-radius:10px;
-  font-size:1rem;
-  font-weight:800;
-  cursor:pointer;
-  margin-top:6px;
-  letter-spacing:.3px;
-  box-shadow:0 4px 16px rgba(35,134,54,.35);
-  transition:transform .1s, box-shadow .15s, filter .15s;
-}
-.btn-predict:hover{
-  transform:translateY(-1px);
-  box-shadow:0 6px 22px rgba(35,134,54,.45);
-  filter:brightness(1.08);
-}
+.btn-predict{width:100%;padding:14px;background:linear-gradient(100deg,#238636,#1f6feb);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer;margin-top:6px;letter-spacing:.3px;box-shadow:0 4px 16px rgba(35,134,54,.35);transition:transform .1s,box-shadow .15s,filter .15s}
+.btn-predict:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(35,134,54,.45);filter:brightness(1.08)}
 .btn-predict:active{transform:translateY(0)}
-.btn-predict:disabled{
-  background:#30363d;
-  color:var(--muted);
-  cursor:not-allowed;
-  transform:none;
-  box-shadow:none;
-  filter:none;
-}
-.btn-reset{
-  width:100%;
-  padding:9px;
-  background:transparent;
-  color:var(--red);
-  border:1px solid var(--red);
-  border-radius:8px;
-  font-size:.78rem;
-  font-weight:700;
-  cursor:pointer;
-  margin-top:10px;
-  transition:background .15s, color .15s;
-}
+.btn-predict:disabled{background:#30363d;color:var(--muted);cursor:not-allowed;transform:none;box-shadow:none;filter:none}
+.btn-reset{width:100%;padding:9px;background:transparent;color:var(--red);border:1px solid var(--red);border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;margin-top:10px;transition:background .15s,color .15s}
 .btn-reset:hover{background:var(--red-bg);color:#ff8a84}
 
-/* ---------- Tiles ---------- */
-.tile{
-  background:var(--panel-alt);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:12px 10px;
-  text-align:center;
-  transition:transform .12s;
-}
+.tile{background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;transition:transform .12s}
 .tile:hover{transform:translateY(-1px)}
-.tile .lbl{
-  font-size:.62rem;
-  color:var(--muted);
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-}
-.tile .val{
-  font-size:1.25rem;
-  font-weight:800;
-  color:var(--text-strong);
-  margin-top:3px;
-}
+.tile .lbl{font-size:.62rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tile .val{font-size:1.25rem;font-weight:800;color:var(--text-strong);margin-top:3px}
 .tile.home{background:var(--green-bg);border-color:#2d5a3a}
 .tile.home .val{color:var(--green)}
 .tile.draw{background:var(--yellow-bg);border-color:#5a4a1a}
@@ -264,708 +66,161 @@ input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none;margin:
 .tile.purple{background:var(--purple-bg);border-color:#3d2a5c}
 .tile.purple .val{color:var(--purple)}
 
-/* ---------- Hints & badges ---------- */
-.hint{
-  font-size:.7rem;
-  color:var(--muted);
-  margin-top:8px;
-  font-weight:500;
-  line-height:1.5;
-}
-.conf{
-  display:inline-block;
-  background:var(--green-bg);
-  border:1px solid var(--green);
-  color:var(--green);
-  padding:5px 14px;
-  border-radius:20px;
-  font-size:.72rem;
-  font-weight:700;
-  letter-spacing:.3px;
-}
+.hint{font-size:.7rem;color:var(--muted);margin-top:8px;font-weight:500;line-height:1.5}
+.conf{display:inline-block;background:var(--green-bg);border:1px solid var(--green);color:var(--green);padding:5px 14px;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.3px}
 .hidden{display:none!important}
 
-/* ---------- Stats grid ---------- */
-.stat-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:10px;
-}
-.stat-cell{
-  background:var(--panel-alt);
-  border-radius:8px;
-  padding:8px 10px;
-  text-align:center;
-  border:1px solid var(--line);
-}
-.stat-cell .k{
-  font-size:.6rem;
-  color:var(--muted);
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.4px;
-}
-.stat-cell .v{
-  font-size:.95rem;
-  font-weight:800;
-  color:var(--text-strong);
-  margin-top:3px;
-}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat-cell{background:var(--panel-alt);border-radius:8px;padding:8px 10px;text-align:center;border:1px solid var(--line)}
+.stat-cell .k{font-size:.6rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.stat-cell .v{font-size:.95rem;font-weight:800;color:var(--text-strong);margin-top:3px}
 
-/* ---------- AI chat card ---------- */
-.gm-card{
-  background:linear-gradient(145deg,#161b22 0%, #1a2130 100%);
-  border:1px solid #2f4a7a !important;
-  position:relative;
-}
-.gm-card::before{
-  content:'✨ AI Assistant';
-  position:absolute;
-  top:-11px;
-  right:16px;
-  background:linear-gradient(90deg,#1f6feb,#4285f4);
-  color:#fff;
-  font-size:.58rem;
-  font-weight:800;
-  padding:4px 12px;
-  border-radius:20px;
-  letter-spacing:.6px;
-  box-shadow:0 2px 8px rgba(31,111,235,.4);
-}
-.gm-messages{
-  max-height:420px;
-  overflow-y:auto;
-  padding:10px;
-  background:#0d1117;
-  border-radius:10px;
-  margin-bottom:10px;
-  min-height:160px;
-  border:1px solid var(--line);
-  scrollbar-width:thin;
-  scrollbar-color:var(--line) transparent;
-}
+.gm-card{background:linear-gradient(145deg,#161b22 0%,#1a2130 100%);border:1px solid #2f4a7a !important;position:relative}
+.gm-card::before{content:'✨ AI Assistant';position:absolute;top:-11px;right:16px;background:linear-gradient(90deg,#1f6feb,#4285f4);color:#fff;font-size:.58rem;font-weight:800;padding:4px 12px;border-radius:20px;letter-spacing:.6px;box-shadow:0 2px 8px rgba(31,111,235,.4)}
+.gm-messages{max-height:420px;overflow-y:auto;padding:10px;background:#0d1117;border-radius:10px;margin-bottom:10px;min-height:160px;border:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .gm-messages::-webkit-scrollbar{width:6px}
 .gm-messages::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-.gm-msg{
-  padding:9px 14px;
-  border-radius:14px;
-  margin-bottom:8px;
-  font-size:.8rem;
-  line-height:1.6;
-  max-width:92%;
-  word-wrap:break-word;
-  font-weight:500;
-  white-space:pre-wrap;
-}
-.gm-msg.user{
-  background:linear-gradient(135deg,#1f6feb,#388bfd);
-  color:#fff;
-  margin-left:auto;
-  border-bottom-right-radius:4px;
-}
-.gm-msg.ai{
-  background:#0f2a1a;
-  border:1px solid #2d5a3a;
-  border-bottom-left-radius:4px;
-  color:var(--text);
-}
-.gm-msg.system{
-  background:var(--yellow-bg);
-  border:1px solid #5a4a1a;
-  color:var(--yellow);
-  text-align:center;
-  font-style:italic;
-  font-size:.74rem;
-  max-width:100%;
-}
-.gm-msg.error{
-  background:var(--red-bg);
-  border:1px solid #5c2226;
-  color:#ff8a84;
-  font-size:.75rem;
-  max-width:100%;
-}
+.gm-msg{padding:9px 14px;border-radius:14px;margin-bottom:8px;font-size:.8rem;line-height:1.6;max-width:92%;word-wrap:break-word;font-weight:500;white-space:pre-wrap}
+.gm-msg.user{background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.gm-msg.ai{background:#0f2a1a;border:1px solid #2d5a3a;border-bottom-left-radius:4px;color:var(--text)}
+.gm-msg.system{background:var(--yellow-bg);border:1px solid #5a4a1a;color:var(--yellow);text-align:center;font-style:italic;font-size:.74rem;max-width:100%}
+.gm-msg.error{background:var(--red-bg);border:1px solid #5c2226;color:#ff8a84;font-size:.75rem;max-width:100%}
 .gm-input-row{display:flex;gap:8px;flex-wrap:wrap}
 .gm-input-row input[type="text"]{flex:1;font-size:.82rem}
-.gm-input-row button{
-  padding:9px 20px;
-  background:linear-gradient(135deg,#1f6feb,#4285f4);
-  color:#fff;
-  border:none;
-  border-radius:8px;
-  font-weight:700;
-  cursor:pointer;
-  font-size:.82rem;
-  white-space:nowrap;
-  transition:filter .15s, transform .1s;
-}
+.gm-input-row button{padding:9px 20px;background:linear-gradient(135deg,#1f6feb,#4285f4);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:.82rem;white-space:nowrap;transition:filter .15s,transform .1s}
 .gm-input-row button:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .gm-input-row button:disabled{background:#30363d;color:var(--muted);cursor:not-allowed;transform:none;filter:none}
-.gm-key-row{
-  display:flex;
-  gap:8px;
-  margin-bottom:10px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-.gm-key-row input{
-  flex:1;
-  font-size:.76rem;
-  padding:7px 10px;
-  min-width:180px;
-}
-.gm-key-row button{
-  padding:7px 14px;
-  background:var(--green);
-  color:#0d1117;
-  border:none;
-  border-radius:8px;
-  font-weight:800;
-  cursor:pointer;
-  font-size:.74rem;
-  white-space:nowrap;
-  transition:filter .15s;
-}
+.gm-key-row{display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+.gm-key-row input{flex:1;font-size:.76rem;padding:7px 10px;min-width:180px}
+.gm-key-row button{padding:7px 14px;background:var(--green);color:#0d1117;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:.74rem;white-space:nowrap;transition:filter .15s}
 .gm-key-row button:hover{filter:brightness(1.1)}
-.gm-badge{
-  display:inline-block;
-  padding:3px 10px;
-  border-radius:20px;
-  font-size:.64rem;
-  font-weight:800;
-  letter-spacing:.3px;
-}
+.gm-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.64rem;font-weight:800;letter-spacing:.3px}
 .gm-badge.ok{background:var(--green-bg);color:var(--green);border:1px solid #2d5a3a}
 .gm-badge.no{background:var(--red-bg);color:#ff8a84;border:1px solid #5c2226}
 
-/* ---------- Quick half-selector buttons ---------- */
-.gm-quick-row{
-  display:flex;
-  gap:8px;
-  margin-bottom:8px;
-  flex-wrap:wrap;
-}
-.gm-quick-btn{
-  flex:1;
-  min-width:80px;
-  padding:8px 12px;
-  background:#0d1117;
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--muted);
-  font-size:.76rem;
-  font-weight:800;
-  cursor:pointer;
-  transition:all .15s;
-  user-select:none;
-  text-align:center;
-  white-space:nowrap;
-}
-.gm-quick-btn:hover{
-  color:var(--text);
-  border-color:var(--green);
-}
-.gm-quick-btn.active[data-half="HT"]{
-  background:linear-gradient(135deg,#238636,#3fb950);
-  color:#fff;
-  border-color:var(--green);
-  box-shadow:0 2px 10px rgba(63,185,80,.35);
-}
-.gm-quick-btn.active[data-half="FT"]{
-  background:linear-gradient(135deg,#1f6feb,#58a6ff);
-  color:#fff;
-  border-color:var(--blue);
-  box-shadow:0 2px 10px rgba(88,166,255,.35);
-}
-.gm-quick-btn.active[data-half="BOTH"]{
-  background:linear-gradient(135deg,#f0883e,#e3b341);
-  color:#0d1117;
-  border-color:var(--orange);
-  box-shadow:0 2px 10px rgba(240,136,62,.35);
-}
-.gm-quick-label{
-  font-size:.66rem;
-  color:var(--muted);
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.4px;
-  margin-bottom:4px;
-  display:block;
-}
+.gm-quick-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.gm-quick-btn{flex:1;min-width:80px;padding:8px 12px;background:#0d1117;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.76rem;font-weight:800;cursor:pointer;transition:all .15s;user-select:none;text-align:center;white-space:nowrap}
+.gm-quick-btn:hover{color:var(--text);border-color:var(--green)}
+.gm-quick-btn.active[data-half="HT"]{background:linear-gradient(135deg,#238636,#3fb950);color:#fff;border-color:var(--green);box-shadow:0 2px 10px rgba(63,185,80,.35)}
+.gm-quick-btn.active[data-half="FT"]{background:linear-gradient(135deg,#1f6feb,#58a6ff);color:#fff;border-color:var(--blue);box-shadow:0 2px 10px rgba(88,166,255,.35)}
+.gm-quick-btn.active[data-half="BOTH"]{background:linear-gradient(135deg,#f0883e,#e3b341);color:#0d1117;border-color:var(--orange);box-shadow:0 2px 10px rgba(240,136,62,.35)}
+.gm-quick-label{font-size:.66rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;display:block}
 
-/* ---------- Quick bet-type buttons ---------- */
-.gm-bet-row{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:6px;
-  margin-bottom:10px;
-}
-.gm-bet-btn{
-  padding:7px 6px;
-  background:#0d1117;
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--muted);
-  font-size:.72rem;
-  font-weight:800;
-  cursor:pointer;
-  transition:all .15s;
-  user-select:none;
-  text-align:center;
-  white-space:nowrap;
-}
-.gm-bet-btn:hover{
-  color:var(--text);
-  border-color:var(--orange);
-  transform:translateY(-1px);
-}
-.gm-bet-btn.over{
-  border-color:#2d5a3a;
-  color:#3fb950;
-}
-.gm-bet-btn.over:hover{
-  background:var(--green-bg);
-  border-color:var(--green);
-}
-.gm-bet-btn.under{
-  border-color:#1f3a5c;
-  color:#58a6ff;
-}
-.gm-bet-btn.under:hover{
-  background:var(--blue-bg);
-  border-color:var(--blue);
-}
-.gm-bet-btn.btts{
-  border-color:#5a4a1a;
-  color:#e3b341;
-}
-.gm-bet-btn.btts:hover{
-  background:var(--yellow-bg);
-  border-color:var(--yellow);
-}
-.gm-bet-btn:disabled{
-  opacity:.4;
-  cursor:not-allowed;
-  transform:none;
-}
+.gm-bet-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.gm-bet-btn{padding:7px 6px;background:#0d1117;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.72rem;font-weight:800;cursor:pointer;transition:all .15s;user-select:none;text-align:center;white-space:nowrap}
+.gm-bet-btn:hover{color:var(--text);border-color:var(--orange);transform:translateY(-1px)}
+.gm-bet-btn.over{border-color:#2d5a3a;color:#3fb950}
+.gm-bet-btn.over:hover{background:var(--green-bg);border-color:var(--green)}
+.gm-bet-btn.under{border-color:#1f3a5c;color:#58a6ff}
+.gm-bet-btn.under:hover{background:var(--blue-bg);border-color:var(--blue)}
+.gm-bet-btn.btts{border-color:#5a4a1a;color:#e3b341}
+.gm-bet-btn.btts:hover{background:var(--yellow-bg);border-color:var(--yellow)}
+.gm-bet-btn.corner{border-color:#5a3a1a;color:#f0883e}
+.gm-bet-btn.corner:hover{background:var(--orange-bg);border-color:var(--orange)}
 
-/* ---------- Quick insight buttons ---------- */
-.gm-insight-row{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:6px;
-  margin-bottom:10px;
-}
-.gm-insight-btn{
-  padding:7px 4px;
-  background:#0d1117;
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--muted);
-  font-size:.7rem;
-  font-weight:800;
-  cursor:pointer;
-  transition:all .15s;
-  user-select:none;
-  text-align:center;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.gm-insight-btn:hover{
-  color:#fff;
-  background:linear-gradient(135deg,#1f6feb,#a371f7);
-  border-color:var(--purple);
-  transform:translateY(-1px);
-  box-shadow:0 2px 10px rgba(163,113,247,.35);
-}
-.gm-insight-btn:active{
-  transform:translateY(0);
-}
-@media(max-width:600px){
-  .gm-insight-row{grid-template-columns:repeat(2,1fr)}
-}
+.gm-insight-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.gm-insight-btn{padding:7px 4px;background:#0d1117;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.7rem;font-weight:800;cursor:pointer;transition:all .15s;user-select:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-insight-btn:hover{color:#fff;background:linear-gradient(135deg,#1f6feb,#a371f7);border-color:var(--purple);transform:translateY(-1px);box-shadow:0 2px 10px rgba(163,113,247,.35)}
+@media(max-width:600px){.gm-insight-row{grid-template-columns:repeat(2,1fr)}}
 
-/* ---------- Toast ---------- */
-.toast{
-  position:fixed;
-  bottom:24px;
-  right:24px;
-  background:#1c2330;
-  color:var(--text-strong);
-  padding:13px 20px;
-  border-radius:10px;
-  font-size:.8rem;
-  font-weight:600;
-  border:1px solid var(--line);
-  box-shadow:0 10px 32px rgba(0,0,0,.55);
-  z-index:9999;
-  transform:translateY(140%);
-  transition:transform .3s ease;
-  max-width:340px;
-}
+.toast{position:fixed;bottom:24px;right:24px;background:#1c2330;color:var(--text-strong);padding:13px 20px;border-radius:10px;font-size:.8rem;font-weight:600;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.55);z-index:9999;transform:translateY(140%);transition:transform .3s ease;max-width:340px}
 .toast.show{transform:translateY(0)}
 .toast.error{background:#2d1114;border-color:#5c2226;color:#ff8a84}
 .toast.success{background:#0f2a1a;border-color:#2d5a3a;color:var(--green)}
 
-/* ---------- Provider tabs ---------- */
 .provider-tabs{display:flex;gap:8px;margin-bottom:10px}
-.provider-tab{
-  flex:1;
-  padding:8px;
-  text-align:center;
-  border:1px solid var(--line);
-  border-radius:8px;
-  cursor:pointer;
-  font-size:.78rem;
-  font-weight:700;
-  background:#0d1117;
-  color:var(--muted);
-  transition:all .15s;
-  user-select:none;
-}
+.provider-tab{flex:1;padding:8px;text-align:center;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;background:#0d1117;color:var(--muted);transition:all .15s;user-select:none}
 .provider-tab:hover{color:var(--text)}
-.provider-tab.active[data-provider="gemini"]{
-  background:#1f6feb;
-  color:#fff;
-  border-color:#1f6feb;
-  box-shadow:0 2px 10px rgba(31,111,235,.35);
-}
-.provider-tab.active[data-provider="groq"]{
-  background:#f55036;
-  color:#fff;
-  border-color:#f55036;
-  box-shadow:0 2px 10px rgba(245,80,54,.35);
-}
+.provider-tab.active[data-provider="gemini"]{background:#1f6feb;color:#fff;border-color:#1f6feb;box-shadow:0 2px 10px rgba(31,111,235,.35)}
+.provider-tab.active[data-provider="groq"]{background:#f55036;color:#fff;border-color:#f55036;box-shadow:0 2px 10px rgba(245,80,54,.35)}
 .provider-panel{display:none}
 .provider-panel.active{display:block}
 
-/* ---------- Corner ranking ---------- */
 .corner-rank{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.corner-rank-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:var(--panel-alt);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:10px 14px;
-}
-.corner-rank-item .rank{
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:800;
-  font-size:.8rem;
-  color:#0d1117;
-  flex-shrink:0;
-}
+.corner-rank-item{display:flex;align-items:center;gap:12px;background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.corner-rank-item .rank{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:#0d1117;flex-shrink:0}
 .corner-rank-item .rank.gold{background:linear-gradient(135deg,#f0b429,#d97706);color:#fff}
 .corner-rank-item .rank.silver{background:linear-gradient(135deg,#c9d1d9,#8b949e);color:#0d1117}
 .corner-rank-item .rank.bronze{background:linear-gradient(135deg,#cd7f32,#92400e);color:#fff}
-.corner-rank-item .cr-val{
-  font-size:1rem;
-  font-weight:800;
-  color:var(--text-strong);
-  min-width:64px;
-}
-.corner-rank-item .cr-prob{
-  font-size:.8rem;
-  font-weight:800;
-  color:var(--green);
-  margin-left:auto;
-  min-width:56px;
-  text-align:right;
-}
-.corner-rank-item .cr-bar{
-  flex:1;
-  height:8px;
-  background:#0d1117;
-  border-radius:4px;
-  overflow:hidden;
-  min-width:60px;
-}
-.corner-rank-item .cr-bar > div{
-  height:100%;
-  background:linear-gradient(90deg,#238636,#3fb950);
-  border-radius:4px;
-  transition:width .45s ease;
-}
-.corner-total{
-  text-align:center;
-  margin-top:12px;
-  font-size:.76rem;
-  color:var(--muted);
-  font-weight:600;
-}
+.corner-rank-item .cr-val{font-size:1rem;font-weight:800;color:var(--text-strong);min-width:64px}
+.corner-rank-item .cr-prob{font-size:.8rem;font-weight:800;color:var(--green);margin-left:auto;min-width:56px;text-align:right}
+.corner-rank-item .cr-bar{flex:1;height:8px;background:#0d1117;border-radius:4px;overflow:hidden;min-width:60px}
+.corner-rank-item .cr-bar > div{height:100%;background:linear-gradient(90deg,#238636,#3fb950);border-radius:4px;transition:width .45s ease}
+.corner-total{text-align:center;margin-top:12px;font-size:.76rem;color:var(--muted);font-weight:600}
 .corner-total b{color:var(--orange);font-size:1rem}
 
-/* ---------- League searchable dropdown ---------- */
 .league-wrap{position:relative}
-.league-list{
-  position:absolute;
-  left:0;
-  right:0;
-  top:100%;
-  z-index:50;
-  background:#1c2330;
-  border:1px solid var(--green);
-  border-radius:0 0 10px 10px;
-  max-height:280px;
-  overflow-y:auto;
-  box-shadow:0 12px 32px rgba(0,0,0,.55);
-  display:none;
-  margin-top:-1px;
-  scrollbar-width:thin;
-  scrollbar-color:var(--line) transparent;
-}
-.league-list::-webkit-scrollbar{width:6px}
-.league-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.league-list{position:absolute;left:0;right:0;top:100%;z-index:50;background:#1c2330;border:1px solid var(--green);border-radius:0 0 10px 10px;max-height:280px;overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.55);display:none;margin-top:-1px}
 .league-list.show{display:block}
-.league-list .li{
-  padding:9px 14px;
-  font-size:.8rem;
-  font-weight:600;
-  cursor:pointer;
-  border-bottom:1px solid var(--line);
-  color:var(--text);
-  transition:background .1s;
-}
+.league-list .li{padding:9px 14px;font-size:.8rem;font-weight:600;cursor:pointer;border-bottom:1px solid var(--line);color:var(--text);transition:background .1s}
 .league-list .li:last-child{border-bottom:none}
-.league-list .li:hover,
-.league-list .li.active{background:var(--green-bg);color:var(--green)}
-.league-list .li .sub{
-  font-size:.68rem;
-  color:var(--muted);
-  font-weight:400;
-  display:block;
-  margin-top:1px;
-}
-.league-list .empty-item{
-  padding:12px 14px;
-  font-size:.76rem;
-  color:var(--muted);
-  text-align:center;
-  font-style:italic;
-}
+.league-list .li:hover,.league-list .li.active{background:var(--green-bg);color:var(--green)}
+.league-list .li .sub{font-size:.68rem;color:var(--muted);font-weight:400;display:block;margin-top:1px}
+.league-list .empty-item{padding:12px 14px;font-size:.76rem;color:var(--muted);text-align:center;font-style:italic}
 
-/* ---------- Charts ---------- */
-.chart-container{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-around;
-  height:180px;
-  padding:28px 12px 12px;
-  border-bottom:1px solid var(--line);
-  margin-top:10px;
-  background:#0d1117;
-  border-radius:10px;
-  border:1px solid var(--line);
-}
-.bar-wrap{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-end;
-  width:100%;
-  height:100%;
-  position:relative;
-}
-.bar{
-  width:60%;
-  max-width:42px;
-  background:linear-gradient(to top,#238636,#3fb950);
-  border-radius:5px 5px 0 0;
-  transition:height .5s ease;
-  position:relative;
-  box-shadow:0 0 12px rgba(63,185,80,.15);
-}
-.bar.highlight{
-  background:linear-gradient(to top,#c2410c,#f0883e);
-  box-shadow:0 0 12px rgba(240,136,62,.25);
-}
-.bar-label{
-  margin-top:8px;
-  font-size:.78rem;
-  font-weight:800;
-  color:var(--text-strong);
-}
-.bar-pct{
-  position:absolute;
-  bottom:100%;
-  left:50%;
-  transform:translateX(-50%);
-  margin-bottom:4px;
-  font-size:.66rem;
-  font-weight:700;
-  color:var(--muted);
-  white-space:nowrap;
-}
-.over-badge{
-  display:inline-block;
-  background:var(--yellow-bg);
-  border:1px solid #5a4a1a;
-  color:var(--yellow);
-  padding:3px 10px;
-  border-radius:6px;
-  font-size:.72rem;
-  font-weight:800;
-  margin-top:6px;
-}
+.chart-container{display:flex;align-items:flex-end;justify-content:space-around;height:180px;padding:28px 12px 12px;border-bottom:1px solid var(--line);margin-top:10px;background:#0d1117;border-radius:10px;border:1px solid var(--line)}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;height:100%;position:relative}
+.bar{width:60%;max-width:42px;background:linear-gradient(to top,#238636,#3fb950);border-radius:5px 5px 0 0;transition:height .5s ease;position:relative;box-shadow:0 0 12px rgba(63,185,80,.15)}
+.bar.highlight{background:linear-gradient(to top,#c2410c,#f0883e);box-shadow:0 0 12px rgba(240,136,62,.25)}
+.bar-label{margin-top:8px;font-size:.78rem;font-weight:800;color:var(--text-strong)}
+.bar-pct{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;font-size:.66rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.over-badge{display:inline-block;background:var(--yellow-bg);border:1px solid #5a4a1a;color:var(--yellow);padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:800;margin-top:6px}
 
-/* ---------- Minute info ---------- */
-.minute-info{
-  color:var(--orange) !important;
-  font-weight:800;
-  font-size:.85rem;
-  letter-spacing:.3px;
-  margin-top:6px;
-}
+.minute-info{color:var(--orange) !important;font-weight:800;font-size:.85rem;letter-spacing:.3px;margin-top:6px}
 
-/* ---------- Misc ---------- */
 hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 ::selection{background:rgba(63,185,80,.3);color:#fff}
 
-/* ============================================================
-   LOGIN OVERLAY
-   ============================================================ */
-.login-overlay{
-  position:fixed;
-  inset:0;
-  background:radial-gradient(circle at 30% 20%, #1a2130 0%, #0d1117 70%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:10000;
-  padding:20px;
+/* ---------- Score Status Banner ---------- */
+.score-banner{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:14px 20px;border-radius:12px;margin-bottom:12px;
+  font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.35);
+  border:1px solid;transition:all .3s ease;
 }
+.score-banner.draw{background:linear-gradient(135deg,#2b2410,#3d3215);border-color:#e3b341;color:#e3b341}
+.score-banner.home-leading{background:linear-gradient(135deg,#0f2a1a,#1a3d28);border-color:#3fb950;color:#3fb950}
+.score-banner.away-leading{background:linear-gradient(135deg,#0d1f33,#1a2d47);border-color:#58a6ff;color:#58a6ff}
+.score-banner .sb-icon{font-size:1.4rem;line-height:1}
+.score-banner .sb-team{font-size:1rem;font-weight:800;letter-spacing:.3px}
+.score-banner .sb-score{font-size:1.4rem;font-weight:900;letter-spacing:1px;padding:0 8px}
+.score-banner .sb-status{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:4px 12px;border-radius:20px;background:rgba(0,0,0,.25);margin-left:8px}
+
+.login-overlay{position:fixed;inset:0;background:radial-gradient(circle at 30% 20%,#1a2130 0%,#0d1117 70%);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px}
 .login-overlay.hidden{display:none!important}
-.login-box{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:36px 32px;
-  width:100%;
-  max-width:420px;
-  box-shadow:0 24px 60px rgba(0,0,0,.6);
-  position:relative;
-}
-.login-box::before{
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;
-  height:4px;
-  border-radius:16px 16px 0 0;
-  background:linear-gradient(90deg,#238636,#1f6feb,#f0883e);
-}
-.login-logo{
-  text-align:center;
-  font-size:2.2rem;
-  margin-bottom:6px;
-}
-.login-title{
-  text-align:center;
-  font-size:1.3rem;
-  font-weight:800;
-  color:var(--text-strong);
-  margin:0 0 4px;
-  letter-spacing:.3px;
-}
+.login-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 32px;width:100%;max-width:420px;box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative}
+.login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,#238636,#1f6feb,#f0883e)}
+.login-logo{text-align:center;font-size:2.2rem;margin-bottom:6px}
+.login-title{text-align:center;font-size:1.3rem;font-weight:800;color:var(--text-strong);margin:0 0 4px;letter-spacing:.3px}
 .login-title span{color:var(--green)}
-.login-sub{
-  text-align:center;
-  font-size:.8rem;
-  color:var(--muted);
-  margin-bottom:24px;
-  font-weight:500;
-}
-.login-box label{
-  font-size:.72rem;
-  color:var(--muted);
-  font-weight:700;
-  letter-spacing:.4px;
-  text-transform:uppercase;
-  margin-bottom:8px;
-}
-.login-box input{
-  padding:12px 14px;
-  font-size:.9rem;
-  margin-bottom:16px;
-}
-.login-box input.error{
-  border-color:var(--red);
-  box-shadow:0 0 0 3px rgba(248,81,73,.18);
-}
-.login-error{
-  color:#ff8a84;
-  font-size:.74rem;
-  font-weight:600;
-  margin:-8px 0 12px;
-  min-height:1em;
-}
-.btn-login{
-  width:100%;
-  padding:13px;
-  background:linear-gradient(100deg,#238636,#1f6feb);
-  color:#fff;
-  border:none;
-  border-radius:10px;
-  font-size:.95rem;
-  font-weight:800;
-  cursor:pointer;
-  letter-spacing:.3px;
-  box-shadow:0 4px 16px rgba(35,134,54,.35);
-  transition:transform .1s, box-shadow .15s, filter .15s;
-}
-.btn-login:hover{
-  transform:translateY(-1px);
-  box-shadow:0 6px 22px rgba(35,134,54,.45);
-  filter:brightness(1.08);
-}
-.btn-login:active{transform:translateY(0)}
-.login-note{
-  text-align:center;
-  font-size:.7rem;
-  color:var(--muted);
-  margin-top:18px;
-  line-height:1.6;
-}
+.login-sub{text-align:center;font-size:.8rem;color:var(--muted);margin-bottom:24px;font-weight:500}
+.login-box label{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:8px}
+.login-box input{padding:12px 14px;font-size:.9rem;margin-bottom:16px}
+.login-box input.error{border-color:var(--red);box-shadow:0 0 0 3px rgba(248,81,73,.18)}
+.login-error{color:#ff8a84;font-size:.74rem;font-weight:600;margin:-8px 0 12px;min-height:1em}
+.btn-login{width:100%;padding:13px;background:linear-gradient(100deg,#238636,#1f6feb);color:#fff;border:none;border-radius:10px;font-size:.95rem;font-weight:800;cursor:pointer;letter-spacing:.3px;box-shadow:0 4px 16px rgba(35,134,54,.35);transition:transform .1s,box-shadow .15s,filter .15s}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(35,134,54,.45);filter:brightness(1.08)}
+.login-note{text-align:center;font-size:.7rem;color:var(--muted);margin-top:18px;line-height:1.6}
 .login-note b{color:var(--green)}
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     LOGIN OVERLAY
-     ============================================================ -->
 <div id="loginOverlay" class="login-overlay">
   <div class="login-box">
     <div class="login-logo">⚽</div>
     <h2 class="login-title">JACK<span>AI</span> SCANNER</h2>
-    <p class="login-sub">Dynamic xG &amp; Corners Prediction + AI</p>
-
+    <p class="login-sub">Score-Aware AI · Corner Pace · Quick Ask</p>
     <label for="loginEmail">📧 อีเมลของคุณ</label>
     <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" autofocus>
     <div id="loginError" class="login-error"></div>
-
     <button class="btn-login" onclick="doLogin()">เข้าใช้งาน ➤</button>
-
-    <p class="login-note">
-      ไม่ต้องใส่รหัสผ่าน · ใช้อีเมลเพื่อผูก <b>API Key</b> ของคุณ<br>
-      ข้อมูลจะถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น
-    </p>
+    <p class="login-note">ไม่ต้องใส่รหัสผ่าน · ใช้อีเมลเพื่อผูก <b>API Key</b> ของคุณ<br>ข้อมูลจะถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
   </div>
 </div>
 
-<!-- ============================================================
-     MAIN APP
-     ============================================================ -->
 <nav>
-  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v25 · Quick Ask</span></div>
+  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28 · Corner Pace</span></div>
   <div class="nav-user">
     <span>👤 <span class="email" id="navEmail">-</span></span>
     <button onclick="doLogout()">ออกจากระบบ</button>
@@ -983,7 +238,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
       <div class="row">
         <div class="league-wrap">
           <label for="leagueSearch">🔍 ลีก (พิมพ์เพื่อค้นหา)</label>
-          <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก เช่น premier, ไทย, indonesia..." autocomplete="off">
+          <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก..." autocomplete="off">
           <div id="leagueList" class="league-list"></div>
           <input id="leagueSelect" type="hidden" value="premier league">
         </div>
@@ -1013,6 +268,14 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
   </div>
 
   <div id="results" class="hidden">
+    <div id="scoreBanner" class="score-banner draw">
+      <span class="sb-icon">⚖️</span>
+      <span class="sb-team" id="sbHome">Home</span>
+      <span class="sb-score" id="sbScore">0 - 0</span>
+      <span class="sb-team" id="sbAway">Away</span>
+      <span class="sb-status" id="sbStatus">เสมอกัน</span>
+    </div>
+
     <div class="card" style="text-align:center">
       <h5 id="matchTitle">ทีมเหย้า 0-0 ทีมเยือน</h5>
       <div id="minuteInfo" class="minute-info">นาทีที่ 0 · เหลือ 90 นาที</div>
@@ -1028,12 +291,10 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 
     <div class="card gm-card">
       <h6>AI Assistant (Gemini / Groq)</h6>
-
       <div class="provider-tabs">
         <div class="provider-tab active" data-provider="gemini" onclick="switchProvider('gemini')">✨ Gemini</div>
         <div class="provider-tab" data-provider="groq" onclick="switchProvider('groq')">⚡ Groq</div>
       </div>
-
       <div class="provider-panel active" id="panel-gemini">
         <div class="gm-key-row">
           <input id="gmApiKey" type="password" placeholder="ใส่ Gemini API Key (AIza...)" autocomplete="off">
@@ -1041,7 +302,6 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
           <span id="gmKeyStatus" class="gm-badge no">ยังไม่มี Key</span>
         </div>
       </div>
-
       <div class="provider-panel" id="panel-groq">
         <div class="gm-key-row">
           <input id="grApiKey" type="password" placeholder="ใส่ Groq API Key (gsk_...)" autocomplete="off">
@@ -1069,6 +329,13 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <button class="gm-bet-btn over"   onclick="quickAsk('Over 2.5')">Over 2.5</button>
         <button class="gm-bet-btn under"  onclick="quickAsk('Under 2.5')">Under 2.5</button>
         <button class="gm-bet-btn over"   onclick="quickAsk('Over 0.5')">Over 0.5</button>
+      </div>
+
+      <span class="gm-quick-label">🚩 ถามเรื่องเตะมุม:</span>
+      <div class="gm-bet-row">
+        <button class="gm-bet-btn corner" onclick="quickAsk('เตะมุม HT กี่ลูก')">🚩 เตะมุม HT</button>
+        <button class="gm-bet-btn corner" onclick="quickAsk('เตะมุม FT กี่ลูก')">🚩 เตะมุม FT</button>
+        <button class="gm-bet-btn corner" onclick="quickAsk('ทีมไหนได้เตะมุมมากกว่า')">🚩 ทีมไหนมากกว่า</button>
       </div>
 
       <span class="gm-quick-label">🧠 วิเคราะห์เชิงลึก:</span>
@@ -1104,7 +371,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
           <div style="text-align:center; margin-top:6px" id="ftOver7Label"></div>
         </div>
       </div>
-      <div class="hint" style="text-align:center">กราฟแสดงความน่าจะเป็นสะสม (โอกาสที่สกอร์รวมจะถึงหรือเกินตัวเลขนั้นๆ)</div>
+      <div class="hint" style="text-align:center">กราฟแสดงความน่าจะเป็นสะสม</div>
     </div>
 
     <div class="card">
@@ -1121,14 +388,12 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
           <div class="corner-total" id="ftCornerTotal"></div>
         </div>
       </div>
-      <div class="hint" style="text-align:center">คำนวณยอดรวม ณ สิ้นสุดแต่ละครึ่ง (ลูกที่เตะไปแล้ว + ลูกที่คาดว่าจะเกิดในเวลาที่เหลือ)</div>
     </div>
   </div>
 </main>
 <div id="toast" class="toast"></div>
 
 <script>
-// ==================== HELPERS ====================
 var $ = function(id){ return document.getElementById(id); };
 function readInt(id, def){ def = def || 0; var el = $(id); if (!el) return def; var v = parseInt(el.value, 10); return isFinite(v) ? Math.max(0, v) : def; }
 function readFloat(id, def){ def = def || 0; var el = $(id); if (!el) return def; var v = parseFloat(el.value); return isFinite(v) ? Math.max(0, v) : def; }
@@ -1140,28 +405,17 @@ function fmt(v){ if (!isFinite(v)) return '-'; if (v < 0.0005) return '0.0%'; if
 function toast(msg, type){ var el = $('toast'); if (!el) return; el.className = 'toast show ' + (type || ''); el.textContent = msg; clearTimeout(window._toastT); window._toastT = setTimeout(function(){ el.className = 'toast ' + (type || ''); }, 3200); }
 
 var FACT = [1]; for (var i = 1; i <= 40; i++) FACT[i] = FACT[i-1] * i;
-function pois(l, k){
-  if (l <= 0) return k === 0 ? 1 : 0;
-  if (k < 0 || k >= FACT.length) return 0;
-  return Math.exp(-l) * Math.pow(l, k) / FACT[k];
-}
-function poissonCDF(l, k){
-  if (k < 0) return 0;
-  var sum = 0, term = Math.exp(-l);
-  for (var i = 0; i <= k; i++){ sum += term; term *= l / (i + 1); }
-  return sum;
-}
+function pois(l, k){ if (l <= 0) return k === 0 ? 1 : 0; if (k < 0 || k >= FACT.length) return 0; return Math.exp(-l) * Math.pow(l, k) / FACT[k]; }
+function poissonCDF(l, k){ if (k < 0) return 0; var sum = 0, term = Math.exp(-l); for (var i = 0; i <= k; i++){ sum += term; term *= l / (i + 1); } return sum; }
 function dixonColes(h, a, lH, lA, rho){ rho = clamp(rho, -0.3, 0.3); var t = 1; if (h === 0 && a === 0) t = 1 - lH * lA * rho; else if (h === 0 && a === 1) t = 1 + lH * rho; else if (h === 1 && a === 0) t = 1 + lA * rho; else if (h === 1 && a === 1) t = 1 - rho; return Math.max(1e-6, t); }
 function buildGrid(xgH, xgA, rho, cap){ cap = cap || 10; var N = cap + 1, probs = new Float64Array(N * N); var tot = 0; for (var h = 0; h < N; h++) for (var a = 0; a < N; a++){ var p = pois(xgH, h) * pois(xgA, a) * dixonColes(h, a, xgH, xgA, rho); probs[h*N + a] = p; tot += p; } if (tot > 0){ var inv = 1 / tot; for (var i = 0; i < probs.length; i++) probs[i] *= inv; } return { probs: probs, N: N }; }
 
-// ==================== AUTH ====================
 var CURRENT_EMAIL = null;
 function emailKey(suffix){ return 'jackai_' + CURRENT_EMAIL + '_' + suffix; }
 function isValidEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
 
 function doLogin(){
-  var input = $('loginEmail');
-  var errBox = $('loginError');
+  var input = $('loginEmail'), errBox = $('loginError');
   var email = (input.value || '').trim().toLowerCase();
   if (!email) { errBox.textContent = 'กรุณากรอกอีเมล'; input.classList.add('error'); input.focus(); return; }
   if (!isValidEmail(email)) { errBox.textContent = 'รูปแบบอีเมลไม่ถูกต้อง'; input.classList.add('error'); input.focus(); return; }
@@ -1180,10 +434,8 @@ function unlockApp(email){
   var groqKey = localStorage.getItem(emailKey('groq_key'));
   if (gemKey) $('gmApiKey').value = gemKey;
   if (groqKey) $('grApiKey').value = groqKey;
-  updateBadge('gemini');
-  updateBadge('groq');
+  updateBadge('gemini'); updateBadge('groq');
   addMsg('👋 ยินดีต้อนรับ ' + email, 'system');
-  // ตั้งค่าเริ่มต้นปุ่ม half
   setHalf('BOTH', true);
 }
 
@@ -1204,13 +456,9 @@ function doLogout(){
 document.addEventListener('DOMContentLoaded', function(){
   var le = $('loginEmail');
   if (le) { le.addEventListener('keydown', function(e){ if (e.key === 'Enter') doLogin(); }); }
-  try {
-    var saved = localStorage.getItem('jackai_current_email');
-    if (saved && isValidEmail(saved)) { unlockApp(saved); }
-  } catch(e){}
+  try { var saved = localStorage.getItem('jackai_current_email'); if (saved && isValidEmail(saved)) { unlockApp(saved); } } catch(e){}
 });
 
-// ==================== LEAGUE DATA ====================
 function makeLeague(name, goals, corners, homeAdv) { return { name: name, goals: goals || 2.60, rho: -0.10, homeAdv: homeAdv || 0.35, cornersPerGame: corners || 10.0 }; }
 var LEAGUES = {
   'argentina primera': makeLeague('อาร์เจนตินา ปริเมรา ดิวิชั่น', 2.30, 9.3),
@@ -1220,10 +468,12 @@ var LEAGUES = {
   'afc champions league 2': makeLeague('เอเอฟซี แชมเปี้ยนส์ ลีก 2', 2.50, 9.5),
   'asean club championship': makeLeague('อาเซียน คลับ แชมเปี้ยนชิพ', 2.60, 9.5),
   'azerbaijan division 1': makeLeague('อาเซอร์ไบจาน ดิวีชั่น 1', 2.40, 9.0),
+
   'bundesliga': makeLeague('บุนเดสลีกา เยอรมัน', 3.42, 10.8),
   'brasileirao serie a': makeLeague('บราซิล เซเรีย อา', 2.60, 9.8),
   'brasileirao serie b': makeLeague('บราซิล เซเรีย บี', 2.40, 9.4),
   'belgian pro league': makeLeague('เบลเยียม โปรลีก', 2.90, 10.1),
+
   'championship': makeLeague('อังกฤษ แชมเปี้ยนชิพ', 2.60, 9.9),
   'concacaf champions cup': makeLeague('คอนคาคาฟ แชมเปี้ยนส์คัพ(อเมริกา)', 2.70, 9.7),
   'copa del rey': makeLeague('โคปา เดล เรย์ (สเปน)', 2.80, 10.1),
@@ -1236,20 +486,26 @@ var LEAGUES = {
   'copa catalunya': makeLeague('โคปา คาตาลุนยา', 2.70, 9.5),
   'colombian primera a': makeLeague('โคลอมเบีย พรีเมร่า เอ', 2.40, 9.3),
   'costa rican primera division': makeLeague('คอสตาริก้า พรีเมร่า ดิวิชั่น', 2.50, 9.2),
+
   'danish superliga': makeLeague('เดนมาร์ก ซูเปอร์ลีกา', 2.75, 9.9),
   'danish women a liga': makeLeague('เดนมาร์ก หญิง เอ ลีกา', 2.70, 9.3),
+
   'eredivisie': makeLeague('ฮอลแลนด์', 3.10, 10.6),
   'egyptian premier league': makeLeague('อียิปต์ พรีเมียร์ลีก', 2.35, 9.0),
   'english football league trophy': makeLeague('อังกฤษ ฟุตบอล ลีก โทรฟี่', 2.75, 10.0),
   'english national league': makeLeague('อังกฤษ เนชั่นแนล ลีก', 2.55, 9.5),
+
   'international friendly': makeLeague('กระชับมิตร ทีมชาติ', 2.80, 9.8),
   'indian super league': makeLeague('อินเดีย ซูเปอร์ลีก', 2.60, 9.4),
   'indian i-league': makeLeague('อินเดีย ไอ-ลีก (I-League)', 2.50, 9.2),
   'indonesian liga 1': makeLeague('อินโดนีเซีย ลีกา )', 2.60, 9.3),
+
   'j1 league': makeLeague('เจลีก (ญี่ปุ่น)', 2.70, 9.9),
   'japan emperor cup': makeLeague('เจแปน เอ็มเพอเรอ คัพ (ญี่ปุ่น)', 2.80, 9.7),
+
   'k league 1': makeLeague('เคลีก1 (เกาหลี)', 2.50, 9.5),
   'k league 2': makeLeague('เคลีก 2 (เกาหลี)', 2.45, 9.3),
+
   'la liga': makeLeague('ลาลีกา สเปน', 2.58, 9.8),
   'ligue 1': makeLeague('ลีกเอิง ฝรั่งเศส', 2.70, 9.6),
   'la liga 2': makeLeague('ลาลีกา 2 (สเปน เซกุนดา', 2.40, 9.2),
@@ -1257,19 +513,24 @@ var LEAGUES = {
   'leagues cup': makeLeague('ลีกส์ คัพ', 2.80, 9.8),
   'liga mx': makeLeague('ลีกา MX (เม็กซิโก)', 2.70, 9.9),
   'league one': makeLeague('อังกฤษ ลีกวัน', 2.50, 9.6),
+
   'mls': makeLeague('เมเจอร์ลีก ซอคเกอร์ (สหรัฐ MLS)', 3.00, 10.2),
   'malaysia super league': makeLeague('มาเลเซีย ซูเปอร์ลีก', 2.60, 9.3),
   'moroccan botola pro': makeLeague('โมร็อกโก โบโตลา โปร', 2.30, 8.9),
   'mumbai premier league': makeLeague('อินเดีย มุมไบ พรีเมียร์ ลีก', 3.92, 9.81, 0.45),
+
   'netherlands eerste divisie': makeLeague('ฮอลแลนด์ เอร์สเตอ ดีวีซี', 2.70, 9.7),
+  
   'premier league': makeLeague('พรีเมียร์ลีก อังกฤษ (EPL)', 3.24, 10.5),
   'primera federacion': makeLeague('ปริเมรา เฟเดอราซิออน (สเปน)', 2.30, 9.0),
   'primeira liga': makeLeague('โปรตุเกส พรีเมียร่าลีกา', 2.70, 9.9),
   'polish cup': makeLeague('โปแลนด์ คัพ', 2.70, 9.6),
+  
   'thai league': makeLeague('🇹🇭 ไทยลีก', 2.85, 9.2),
   'taiwan football premier league': makeLeague('ไต้หวัน ฟุตบอล พรีเมียร์ลีก', 2.55, 9.1),
   'tercera federacion': makeLeague('เตร์เซรา เฟเดอราซิออน (สเปน)', 2.20, 8.5),
   'tunisian professional league 1': makeLeague('ตูนิเซีย โปรเฟสชั่นแนล ลีก 1', 2.40, 9.0),
+  
   'saudi pro league': makeLeague('ซาอุดี โปร ลีก', 2.90, 9.8),
   'supercopa de espana': makeLeague('ซูเปอร์โคปา เด เอสปาญา (สเปน)', 2.90, 10.2),
   'segunda federacion': makeLeague('เซกุนดา เฟเดอราซิออน (สเปน)', 2.20, 8.8),
@@ -1279,15 +540,16 @@ var LEAGUES = {
   'serie b': makeLeague('เซเรียบี อิตาลี', 2.45, 9.6),
   'serie c': makeLeague('เซเรียซี อิตาลี', 2.35, 9.2),
   'spanish primera division femenina': makeLeague('สเปน พรีเมียร่า ดิวิชั่น หญิง', 2.85, 9.4),
-  'usl championship': makeLeague('USL แชมเปี้ยนชิพ (สหรัฐ)', 2.60, 9.5),
+  
+  'usl championship': makeLeague('USL แชมเปี้ยนชิพ (สหรัฐ)', 2.60, 9.5),  
   'uefa champions league': makeLeague('ยูฟ่า แชมเปี้ยนส์ ลีก', 3.00, 10.4),
-  'uzbekistan super league': makeLeague('อุซเบกิสถาน ซุปเปอร์ลีก', 2.60, 9.4),
+  'uzbekistan super league': makeLeague('อุซเบกิสถาน ซุปเปอร์ลีก', 2.60, 9.4),    
   'ukrainian premier league': makeLeague('ยูเครน พรีเมียร์ลีก', 2.50, 9.3),
+ 
   'vietnamese v.league 1': makeLeague('เวียดนาม วีลีก 1', 2.50, 9.2),
   'welsh premier league': makeLeague('เวลส์ พรีเมียร์ลีก', 2.65, 9.6),
 };
 
-// ==================== SEARCHABLE LEAGUE DROPDOWN ====================
 function initLeagueSearch() {
   var searchInput = $('leagueSearch'), listBox = $('leagueList'), hiddenInput = $('leagueSelect');
   if (!searchInput || !listBox || !hiddenInput) return;
@@ -1318,39 +580,23 @@ function initLeagueSearch() {
   selectLeague(hiddenInput.value);
 }
 
-// ==================== GOALS PREDICTION ====================
 function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore) {
-  var container = $(containerId);
-  var labelBox = $(labelId);
+  var container = $(containerId), labelBox = $(labelId);
   if (!container) return;
   var html = '';
   for (let i = 0; i <= 6; i++) {
     var targetScore = currentScore + i;
-    var pCumulative = 0;
-    if (i === 0) { pCumulative = 1.0; }
-    else { pCumulative = 1 - poissonCDF(lambda, i - 1); }
+    var pCumulative = (i === 0) ? 1.0 : (1 - poissonCDF(lambda, i - 1));
     var pct = pCumulative * 100;
-    var h = pct;
     var isHighlight = targetScore >= threshold;
-    html += '<div class="bar-wrap">' +
-      '<div class="bar ' + (isHighlight ? 'highlight' : '') + '" style="height:' + Math.max(5, h) + '%;">' +
-        '<div class="bar-pct">' + pct.toFixed(1) + '%</div>' +
-      '</div>' +
-      '<div class="bar-label">' + targetScore + '</div>' +
-    '</div>';
+    html += '<div class="bar-wrap"><div class="bar ' + (isHighlight ? 'highlight' : '') + '" style="height:' + Math.max(5, pct) + '%;"><div class="bar-pct">' + pct.toFixed(1) + '%</div></div><div class="bar-label">' + targetScore + '</div></div>';
   }
   container.innerHTML = html;
-  var pOver = 0;
-  var needed = threshold - currentScore;
-  if (needed <= 0) { pOver = 1; }
-  else { pOver = 1 - poissonCDF(lambda, needed - 1); }
+  var needed = threshold - currentScore, pOver = (needed <= 0) ? 1 : (1 - poissonCDF(lambda, needed - 1));
   pOver = clamp(pOver, 0, 1);
-  if (labelBox) {
-    labelBox.innerHTML = 'โอกาสเกิด <b>Over ' + threshold + '</b> (นับจากสกอร์ปัจจุบัน): <span class="over-badge">' + (pOver * 100).toFixed(1) + '%</span>';
-  }
+  if (labelBox) labelBox.innerHTML = 'โอกาสเกิด <b>Over ' + threshold + '</b>: <span class="over-badge">' + (pOver * 100).toFixed(1) + '%</span>';
 }
 
-// ==================== CORNER PREDICTION ====================
 function getCornerTimeWeight(minute) {
   if (minute <= 15) return 0.8;
   if (minute <= 30) return 1.0;
@@ -1360,32 +606,39 @@ function getCornerTimeWeight(minute) {
   return 1.5;
 }
 
-function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
+// ===== เตะมุม: ใช้ค่าจริงที่กรอก + pace adjustment =====
+function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners, aCorners) {
   var avgPerGame = lg.cornersPerGame;
   var halfAvg = avgPerGame / 2;
   var expectedRemaining = 0;
   var baseCorners = 0;
+
+  var actualPaceFactor = 1.0;
+  if (minute >= 15 && currentCorners > 0) {
+    var expectedSoFar = avgPerGame * (minute / 90);
+    actualPaceFactor = clamp(currentCorners / Math.max(expectedSoFar, 0.5), 0.5, 2.0);
+  }
 
   if (!isSecondHalf) {
     var timePlayed = clamp(minute, 0, 45);
     var timeRemaining = 45 - timePlayed;
     baseCorners = currentCorners;
     var weight = getCornerTimeWeight(timePlayed);
-    expectedRemaining = Math.max(0, halfAvg * (timeRemaining / 45) * weight);
+    expectedRemaining = Math.max(0, halfAvg * (timeRemaining / 45) * weight * actualPaceFactor);
   } else {
     if (minute <= 45) {
       baseCorners = currentCorners;
-      expectedRemaining = halfAvg;
+      expectedRemaining = halfAvg * actualPaceFactor;
     } else {
       var secondHalfMinPlayed = clamp(minute - 45, 0, 45);
       var secondHalfMinRemaining = 45 - secondHalfMinPlayed;
       baseCorners = currentCorners;
       var weight2 = getCornerTimeWeight(minute);
-      expectedRemaining = Math.max(0, halfAvg * (secondHalfMinRemaining / 45) * weight2);
+      expectedRemaining = Math.max(0, halfAvg * (secondHalfMinRemaining / 45) * weight2 * actualPaceFactor);
     }
   }
 
-  var maxC = 25, probs = [], sum = 0;
+  var maxC = 30, probs = [], sum = 0;
   for (let i = 0; i <= maxC; i++) {
     var p = pois(expectedRemaining, i);
     probs.push({ c: baseCorners + i, p: p });
@@ -1393,7 +646,13 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf) {
   }
   if (sum > 0) for (let i = 0; i < probs.length; i++) probs[i].p /= sum;
   probs.sort(function(a, b){ return b.p - a.p; });
-  return { top3: probs.slice(0, 3), expectedTotal: baseCorners + expectedRemaining };
+  return { 
+    top3: probs.slice(0, 3), 
+    expectedTotal: baseCorners + expectedRemaining,
+    paceFactor: actualPaceFactor,
+    baseCorners: baseCorners,
+    expectedRemaining: expectedRemaining
+  };
 }
 
 function renderCornerRank(containerId, totalId, top3, expectedTotal) {
@@ -1402,19 +661,31 @@ function renderCornerRank(containerId, totalId, top3, expectedTotal) {
   var rankColors = ['gold', 'silver', 'bronze'], html = '';
   for (let i = 0; i < top3.length; i++) {
     var item = top3[i], pct = item.p * 100, barW = Math.min(100, pct * 2.2);
-    html += '<div class="corner-rank-item">' +
-      '<div class="rank ' + rankColors[i] + '">' + (i+1) + '</div>' +
-      '<div class="cr-val">' + item.c + ' ลูก</div>' +
-      '<div class="cr-bar"><div style="width:' + barW + '%"></div></div>' +
-      '<div class="cr-prob">' + pct.toFixed(1) + '%</div>' +
-    '</div>';
+    html += '<div class="corner-rank-item"><div class="rank ' + rankColors[i] + '">' + (i+1) + '</div><div class="cr-val">' + item.c + ' ลูก</div><div class="cr-bar"><div style="width:' + barW + '%"></div></div><div class="cr-prob">' + pct.toFixed(1) + '%</div></div>';
   }
   box.innerHTML = html;
   if (totBox) totBox.innerHTML = 'คาดการณ์รวม <b>' + expectedTotal.toFixed(1) + '</b> ลูก';
 }
 
-// ==================== PREDICT (MAIN) ====================
+function renderScoreBanner(homeName, awayName, cH, cA, minute){
+  var banner = $('scoreBanner');
+  if (!banner) return;
+  var diff = cH - cA;
+  var status = '', icon = '⚽', cls = 'draw';
+  if (diff > 0) { status = homeName + ' นำ ' + diff + ' ลูก'; icon = '🏠'; cls = 'home-leading'; }
+  else if (diff < 0) { status = awayName + ' นำ ' + Math.abs(diff) + ' ลูก'; icon = '✈️'; cls = 'away-leading'; }
+  else { status = 'เสมอกัน'; icon = '⚖️'; cls = 'draw'; }
+  banner.className = 'score-banner ' + cls;
+  $('sbHome').textContent = homeName;
+  $('sbAway').textContent = awayName;
+  $('sbScore').textContent = cH + ' - ' + cA;
+  $('sbStatus').textContent = status;
+  banner.querySelector('.sb-icon').textContent = icon;
+}
+
 window._matchData = null;
+var CURRENT_HALF = 'BOTH';
+var currentProvider = 'gemini';
 
 function resetForm() {
   ['home_name','away_name'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
@@ -1424,7 +695,6 @@ function resetForm() {
   ['oddsHome','oddsDraw','oddsAway','oddsOver25','oddsUnder25'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
   showEl('results', false);
   window._matchData = null;
-  // reset quick half
   CURRENT_HALF = 'BOTH';
   document.querySelectorAll('.gm-quick-btn').forEach(function(b){ b.classList.remove('active'); });
   toast('รีเซ็ตฟอร์มแล้ว', 'success');
@@ -1449,8 +719,7 @@ function predict(){
   if (minute > 15) {
     var paceH = (hShots * 0.10 + hSot * 0.35) / minute;
     var paceA = (aShots * 0.10 + aSot * 0.35) / minute;
-    matchXgH_90 = paceH * 90;
-    matchXgA_90 = paceA * 90;
+    matchXgH_90 = paceH * 90; matchXgA_90 = paceA * 90;
   }
 
   var estXgH_90 = (baseXgH * (1 - matchWeight)) + (matchXgH_90 * matchWeight);
@@ -1459,26 +728,16 @@ function predict(){
   var redDiff = readInt('red_home', 0) - readInt('red_away', 0);
   if (redDiff !== 0) {
     var timeFactor = clamp((90 - minute) / 90, 0, 1);
-    if (redDiff > 0) {
-      estXgH_90 *= Math.pow(0.75, redDiff * timeFactor);
-      estXgA_90 *= Math.pow(1.25, redDiff * timeFactor);
-    } else {
-      estXgH_90 *= Math.pow(1.25, Math.abs(redDiff) * timeFactor);
-      estXgA_90 *= Math.pow(0.75, Math.abs(redDiff) * timeFactor);
-    }
+    if (redDiff > 0) { estXgH_90 *= Math.pow(0.75, redDiff * timeFactor); estXgA_90 *= Math.pow(1.25, redDiff * timeFactor); }
+    else { estXgH_90 *= Math.pow(1.25, Math.abs(redDiff) * timeFactor); estXgA_90 *= Math.pow(0.75, Math.abs(redDiff) * timeFactor); }
   }
 
   var scoreDiff = cH - cA;
   if (scoreDiff !== 0) {
     var scoreTimeFactor = clamp(minute / 90, 0, 1);
     var adj = 0.05 * Math.abs(scoreDiff) * scoreTimeFactor;
-    if (scoreDiff > 0) {
-      estXgH_90 *= (1 - adj);
-      estXgA_90 *= (1 + adj);
-    } else {
-      estXgH_90 *= (1 + adj);
-      estXgA_90 *= (1 - adj);
-    }
+    if (scoreDiff > 0) { estXgH_90 *= (1 - adj); estXgA_90 *= (1 + adj); }
+    else { estXgH_90 *= (1 + adj); estXgA_90 *= (1 - adj); }
   }
 
   var timeRemaining = Math.max(0, 90 - minute);
@@ -1486,41 +745,33 @@ function predict(){
   var xgA_rem = Math.max(0.01, estXgA_90 * (timeRemaining / 90));
   var totalXg_rem = xgH_rem + xgA_rem;
 
-  var homeName = readStr('home_name', 'Home');
-  var awayName = readStr('away_name', 'Away');
+  var homeName = readStr('home_name', 'Home'), awayName = readStr('away_name', 'Away');
   wT('matchTitle', homeName + ' ' + cH + '-' + cA + ' ' + awayName);
   wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + timeRemaining + ' นาที');
+  renderScoreBanner(homeName, awayName, cH, cA, minute);
 
   var poissonSE = Math.sqrt(1 / Math.max(totalXg_rem, 0.01));
   var confidence = clamp(100 - poissonSE * 30, 30, 90);
   wT('confBadge', 'Confidence: ' + Math.round(confidence) + '%');
 
-  var xgStats = '<div class="stat-cell"><div class="k">xG เหย้า (คงเหลือ)</div><div class="v">' + xgH_rem.toFixed(2) + '</div></div>' +
-                '<div class="stat-cell"><div class="k">xG เยือน (คงเหลือ)</div><div class="v">' + xgA_rem.toFixed(2) + '</div></div>' +
-                '<div class="stat-cell"><div class="k">xG รวม (คงเหลือ)</div><div class="v">' + totalXg_rem.toFixed(2) + '</div></div>';
-  $('xgStats').innerHTML = xgStats;
+  $('xgStats').innerHTML = '<div class="stat-cell"><div class="k">xG เหย้า (คงเหลือ)</div><div class="v">' + xgH_rem.toFixed(2) + '</div></div>' +
+    '<div class="stat-cell"><div class="k">xG เยือน (คงเหลือ)</div><div class="v">' + xgA_rem.toFixed(2) + '</div></div>' +
+    '<div class="stat-cell"><div class="k">xG รวม (คงเหลือ)</div><div class="v">' + totalXg_rem.toFixed(2) + '</div></div>';
 
   var pNoGoal = Math.exp(-totalXg_rem);
   var pNextH = totalXg_rem > 0 ? (1 - pNoGoal) * (xgH_rem / totalXg_rem) : 0;
   var pNextA = totalXg_rem > 0 ? (1 - pNoGoal) * (xgA_rem / totalXg_rem) : 0;
-  wT('ngHome', fmt(pNextH));
-  wT('ngNone', fmt(pNoGoal));
-  wT('ngAway', fmt(pNextA));
+  wT('ngHome', fmt(pNextH)); wT('ngNone', fmt(pNoGoal)); wT('ngAway', fmt(pNextA));
 
   var grid = buildGrid(xgH_rem, xgA_rem, lg.rho, 10);
   var pH = 0, pD = 0, pA = 0;
-  for (var h = 0; h < grid.N; h++){
-    for (var a = 0; a < grid.N; a++){
-      var p = grid.probs[h*grid.N + a];
-      if (h > a) pH += p;
-      else if (h === a) pD += p;
-      else pA += p;
-    }
+  for (var h = 0; h < grid.N; h++) for (var a = 0; a < grid.N; a++){
+    var p = grid.probs[h*grid.N + a];
+    if (h > a) pH += p; else if (h === a) pD += p; else pA += p;
   }
   wT('fhHome', fmt(pH)); wT('fhDraw', fmt(pD)); wT('fhAway', fmt(pA));
 
   var currentTotalScore = cH + cA;
-
   if (minute >= 45) {
     $('htGoalsChart').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.85rem;font-weight:600;width:100%">จบครึ่งแรกแล้ว</div>';
     $('htOver3Label').innerHTML = 'ผลสกอร์ครึ่งแรก: <span class="over-badge">' + currentTotalScore + ' ประตู</span>';
@@ -1529,18 +780,15 @@ function predict(){
     var expectedXg1H_so_far = expectedXg1H_full * (minute / 45);
     var actualGoalsSoFar = cH + cA;
     var paceMultiplier = 1.0;
-    if (minute > 10) {
-      paceMultiplier = clamp(1 + ((actualGoalsSoFar - expectedXg1H_so_far) * 0.2), 0.5, 1.5);
-    }
+    if (minute > 10) paceMultiplier = clamp(1 + ((actualGoalsSoFar - expectedXg1H_so_far) * 0.2), 0.5, 1.5);
     var xgHT_rem = (expectedXg1H_full - (expectedXg1H_full * (minute / 45))) * paceMultiplier;
     xgHT_rem = Math.max(0.01, xgHT_rem);
     renderGoalsChart('htGoalsChart', 'htOver3Label', xgHT_rem, 3, currentTotalScore);
   }
-
   renderGoalsChart('ftGoalsChart', 'ftOver7Label', totalXg_rem, 7, currentTotalScore);
 
-  var htCorner = predictCornersTotal(lg, minute, totalCorners, false);
-  var ftCorner = predictCornersTotal(lg, minute, totalCorners, true);
+  var htCorner = predictCornersTotal(lg, minute, totalCorners, false, hCorners, aCorners);
+  var ftCorner = predictCornersTotal(lg, minute, totalCorners, true, hCorners, aCorners);
   renderCornerRank('htCornerRank', 'htCornerTotal', htCorner.top3, htCorner.expectedTotal);
   renderCornerRank('ftCornerRank', 'ftCornerTotal', ftCorner.top3, ftCorner.expectedTotal);
 
@@ -1548,11 +796,8 @@ function predict(){
   pOver25 = clamp(pOver25, 0, 1);
   var pUnder25 = 1 - pOver25;
 
-  var oddsHome = readFloat('oddsHome', 0);
-  var oddsDraw = readFloat('oddsDraw', 0);
-  var oddsAway = readFloat('oddsAway', 0);
-  var oddsOver25 = readFloat('oddsOver25', 0);
-  var oddsUnder25 = readFloat('oddsUnder25', 0);
+  var oddsHome = readFloat('oddsHome', 0), oddsDraw = readFloat('oddsDraw', 0), oddsAway = readFloat('oddsAway', 0);
+  var oddsOver25 = readFloat('oddsOver25', 0), oddsUnder25 = readFloat('oddsUnder25', 0);
 
   var valueBets = [];
   function checkValue(label, modelProb, odds) {
@@ -1560,17 +805,14 @@ function predict(){
       var edge = (modelProb * odds) - 1;
       if (edge > 0.05) {
         var kelly = (modelProb * odds - 1) / (odds - 1);
-        var fractionKelly = kelly * 0.25;
-        valueBets.push({ label: label, prob: modelProb, odds: odds, edge: edge, kelly: fractionKelly });
+        valueBets.push({ label: label, prob: modelProb, odds: odds, edge: edge, kelly: kelly * 0.25 });
       }
     }
   }
-  checkValue('เหย้าชนะ (1)', pH, oddsHome);
-  checkValue('เสมอ (X)', pD, oddsDraw);
-  checkValue('เยือนชนะ (2)', pA, oddsAway);
-  checkValue('Over 2.5', pOver25, oddsOver25);
-  checkValue('Under 2.5', pUnder25, oddsUnder25);
+  checkValue('เหย้าชนะ (1)', pH, oddsHome); checkValue('เสมอ (X)', pD, oddsDraw); checkValue('เยือนชนะ (2)', pA, oddsAway);
+  checkValue('Over 2.5', pOver25, oddsOver25); checkValue('Under 2.5', pUnder25, oddsUnder25);
 
+  var scoreStatus = cH > cA ? 'home_leading' : (cH < cA ? 'away_leading' : 'draw');
   window._matchData = {
     homeName: homeName, awayName: awayName, minute: minute, cH: cH, cA: cA,
     hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
@@ -1578,7 +820,14 @@ function predict(){
     pOver25: pOver25, pUnder25: pUnder25,
     htCornerTop3: htCorner.top3, ftCornerTop3: ftCorner.top3,
     htCornerExpected: htCorner.expectedTotal, ftCornerExpected: ftCorner.expectedTotal, league: lKey,
-    valueBets: valueBets
+    valueBets: valueBets,
+    scoreStatus: scoreStatus, scoreDiff: scoreDiff,
+    htCornerPaceFactor: htCorner.paceFactor,
+    ftCornerPaceFactor: ftCorner.paceFactor,
+    htCornerBase: htCorner.baseCorners,
+    ftCornerBase: ftCorner.baseCorners,
+    htCornerRemaining: htCorner.expectedRemaining,
+    ftCornerRemaining: ftCorner.expectedRemaining
   };
 
   var vbHtml = '';
@@ -1591,19 +840,13 @@ function predict(){
         '<div><div style="font-weight:800;color:var(--green);font-size:.85rem">' + vb.label + '</div>' +
         '<div style="font-size:.72rem;color:var(--muted);margin-top:2px">Model: ' + (vb.prob*100).toFixed(1) + '% | Odds: ' + vb.odds.toFixed(2) + '</div></div>' +
         '<div style="text-align:right"><div style="font-weight:800;color:var(--yellow);font-size:.9rem">Edge: +' + (vb.edge*100).toFixed(1) + '%</div>' +
-        '<div style="font-size:.72rem;color:var(--muted)">Kelly: ' + (vb.kelly*100).toFixed(1) + '% ของ Bankroll</div></div>' +
-      '</div>';
+        '<div style="font-size:.72rem;color:var(--muted)">Kelly: ' + (vb.kelly*100).toFixed(1) + '% ของ Bankroll</div></div></div>';
     });
     vbHtml += '</div>';
   }
   $('valueBetsBox').innerHTML = vbHtml;
-
   showEl('results', true);
 }
-
-// ==================== AI LOGIC ====================
-var currentProvider = 'gemini';
-var CURRENT_HALF = 'BOTH';
 
 function switchProvider(p){
   currentProvider = p;
@@ -1618,8 +861,7 @@ function saveKey(type){
   if(!key) { toast('กรุณากรอก Key', 'error'); return; }
   if(!CURRENT_EMAIL) { toast('กรุณาเข้าสู่ระบบก่อน', 'error'); return; }
   try { localStorage.setItem(emailKey(type + '_key'), key); } catch(e){ toast('บันทึกไม่สำเร็จ', 'error'); return; }
-  updateBadge(type);
-  toast('บันทึก Key สำเร็จ', 'success');
+  updateBadge(type); toast('บันทึก Key สำเร็จ', 'success');
 }
 function updateBadge(type){
   var badge = type === 'gemini' ? $('gmKeyStatus') : $('grKeyStatus');
@@ -1636,38 +878,28 @@ function addMsg(text, role){
   box.appendChild(el); box.scrollTop = box.scrollHeight;
 }
 
-// ==================== QUICK HALF SELECTOR ====================
 function setHalf(half, silent){
   CURRENT_HALF = half;
-  document.querySelectorAll('.gm-quick-btn').forEach(function(btn){
-    btn.classList.toggle('active', btn.dataset.half === half);
-  });
+  document.querySelectorAll('.gm-quick-btn').forEach(function(btn){ btn.classList.toggle('active', btn.dataset.half === half); });
   if (!silent) {
     var label = half === 'HT' ? 'ครึ่งแรก (HT)' : half === 'FT' ? 'ครึ่งหลัง (FT)' : 'ทั้งสองครึ่ง';
     toast('เลือก: ' + label, 'success');
   }
 }
 
-// ==================== QUICK ASK ====================
 function quickAsk(betType){
   var input = $('gmInput');
   if (!input) return;
   var cur = input.value.trim();
+  if (cur.indexOf(betType) !== -1) { toast('มี "' + betType + '" อยู่แล้ว', 'error'); return; }
 
-  if (cur.indexOf(betType) !== -1) {
-    toast('มี "' + betType + '" อยู่แล้ว', 'error');
-    return;
-  }
-
-  var insightTypes = ['สกอร์ที่คาด', 'ใครชนะ', 'ประตูถัดไป', 'ทีมไหนได้เตะมุมมากกว่า'];
+  var insightTypes = [
+    'สกอร์ที่คาด', 'ใครชนะ', 'ประตูถัดไป',
+    'ทีมไหนได้เตะมุมมากกว่า',
+    'เตะมุม HT กี่ลูก', 'เตะมุม FT กี่ลูก'
+  ];
   var isInsight = insightTypes.indexOf(betType) !== -1;
-
-  var piece;
-  if (isInsight) {
-    piece = betType;
-  } else {
-    piece = betType + ' ไหม';
-  }
+  var piece = isInsight ? betType : (betType + ' ไหม');
 
   var newQ = cur ? (cur + ' และ ' + piece) : piece;
   input.value = newQ;
@@ -1697,10 +929,7 @@ async function fetchWithRetry(url, options, maxRetries, onRetry){
         throw new Error(errMsg);
       }
       return res;
-    } catch (err) {
-      lastError = err;
-      if (attempt === maxRetries - 1) throw lastError;
-    }
+    } catch (err) { lastError = err; if (attempt === maxRetries - 1) throw lastError; }
   }
   throw lastError || new Error('ไม่สามารถเชื่อมต่อ AI ได้');
 }
@@ -1741,72 +970,137 @@ async function sendAI(){
   $('gmMessages').appendChild(typing); $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
 
   var d = window._matchData;
+
+  // ===== เตะมุม context =====
   var cornerCtx = '';
   if (d.htCornerTop3) {
-    cornerCtx += '\n[คาดการณ์ลูกเตะมุม (ยอดรวม ณ สิ้นสุดแต่ละครึ่ง)]\n';
-    cornerCtx += 'ครึ่งแรก (HT) 3 อันดับ: ';
+    var hc = d.hCorners || 0, ac = d.aCorners || 0;
+    var totalCornersNow = hc + ac;
+    var cornerLeader = hc > ac ? d.homeName + ' นำ ' + (hc - ac) + ' ลูก'
+                      : ac > hc ? d.awayName + ' นำ ' + (ac - hc) + ' ลูก'
+                      : 'เสมอกัน';
+
+    cornerCtx += '\n[ข้อมูลลูกเตะมุม]\n';
+    cornerCtx += '📊 เตะมุมปัจจุบัน: ' + d.homeName + ' ' + hc + ' - ' + ac + ' ' + d.awayName + ' (รวม ' + totalCornersNow + ' ลูก)\n';
+    cornerCtx += '📌 สถานะเตะมุม: ' + cornerLeader + '\n';
+    if (d.minute > 0 && totalCornersNow > 0) {
+      var cornersPerMin = totalCornersNow / d.minute;
+      cornerCtx += '⏱️ อัตราเตะมุม: ' + cornersPerMin.toFixed(3) + ' ลูก/นาที\n';
+      cornerCtx += '📈 คาดการณ์ทั้งเกม (จากอัตรานี้): ' + (cornersPerMin * 90).toFixed(1) + ' ลูก\n';
+    }
+
+    cornerCtx += '\n[คาดการณ์ยอดรวม ณ สิ้นสุดแต่ละครึ่ง]\n';
+    cornerCtx += 'HT 3 อันดับ: ';
     d.htCornerTop3.forEach(function(item, i){ cornerCtx += (i+1) + '. ' + item.c + ' ลูก (' + (item.p*100).toFixed(1) + '%) '; });
-    cornerCtx += '\nครึ่งหลัง (FT) 3 อันดับ: ';
+    cornerCtx += '\nFT 3 อันดับ: ';
     d.ftCornerTop3.forEach(function(item, i){ cornerCtx += (i+1) + '. ' + item.c + ' ลูก (' + (item.p*100).toFixed(1) + '%) '; });
-    cornerCtx += '\nคาดการณ์ยอดรวม ณ HT ' + d.htCornerExpected.toFixed(1) + ' ลูก, ณ FT ' + d.ftCornerExpected.toFixed(1) + ' ลูก';
+    cornerCtx += '\n📊 คาดการณ์รวม: HT ~' + d.htCornerExpected.toFixed(1) + ' ลูก, FT ~' + d.ftCornerExpected.toFixed(1) + ' ลูก\n';
+
+    cornerCtx += '\n[วิธีตอบคำถามเรื่องเตะมุม]\n';
+    cornerCtx += '- ถ้าถาม "HT จะมีกี่ลูก" → ตอบโดยอ้างอิง "คาดการณ์รวม HT ~X.X ลูก" + 3 อันดับ\n';
+    cornerCtx += '- ถ้าถาม "FT จะมีกี่ลูก" → ตอบโดยอ้างอิง "คาดการณ์รวม FT ~X.X ลูก" + 3 อันดับ\n';
+    cornerCtx += '- ถ้าถาม "ทีมไหนเตะมุมมากกว่า" → ดูจากสถานะเตะมุมปัจจุบัน (เหย้า X vs เยือน Y)\n';
+    cornerCtx += '- ถ้าถาม "over/under เตะมุม X.5" → เทียบค่าคาดการณ์รวมกับเส้นที่ถาม\n';
+    cornerCtx += '- ต้องตอบโดยอ้างอิงตัวเลขจริงเท่านั้น ห้ามบอกว่า "ไม่มีข้อมูล"';
   }
 
   var valueCtx = '';
   if (d.valueBets && d.valueBets.length > 0) {
-    valueCtx += '\n[Value Bets ที่พบ]\n';
-    d.valueBets.forEach(function(vb) {
-      valueCtx += '- ' + vb.label + ': Model ' + (vb.prob*100).toFixed(1) + '% vs Odds ' + vb.odds.toFixed(2) + ' (Edge +' + (vb.edge*100).toFixed(1) + '%, Kelly ' + (vb.kelly*100).toFixed(1) + '%)\n';
-    });
-  } else {
-    valueCtx += '\n[Value Bets] ไม่พบ Value Bet ที่มี Edge > 5%\n';
-  }
+    valueCtx += '\n[Value Bets]\n';
+    d.valueBets.forEach(function(vb) { valueCtx += '- ' + vb.label + ': ' + (vb.prob*100).toFixed(1) + '% vs Odds ' + vb.odds.toFixed(2) + ' (Edge +' + (vb.edge*100).toFixed(1) + '%)\n'; });
+  } else { valueCtx += '\n[Value Bets] ไม่พบ\n'; }
 
   var halfHint = '';
   if (CURRENT_HALF === 'HT') halfHint = '\n\n[ผู้ใช้เลือก: วิเคราะห์เฉพาะครึ่งแรก (HT, 45 นาที)]';
   else if (CURRENT_HALF === 'FT') halfHint = '\n\n[ผู้ใช้เลือก: วิเคราะห์เฉพาะครึ่งหลัง (FT, 90 นาที)]';
   else halfHint = '\n\n[ผู้ใช้เลือก: วิเคราะห์ทั้งครึ่งแรก (HT) และครึ่งหลัง (FT)]';
 
-  var ctx = '[ข้อมูลแมตช์]\nทีม: ' + d.homeName + ' ' + d.cH + '-' + d.cA + ' ' + d.awayName + ' (นาที ' + d.minute + ')\n' +
-            'ยิง: ' + d.hShots + '-' + d.aShots + ' (เข้ากรอบ ' + d.hSot + '-' + d.aSot + ')\n' +
-            'เตะมุม: ' + d.hCorners + '-' + d.aCorners + '\n' +
-            'xG คงเหลือ: เหย้า ' + d.xgH_rem.toFixed(2) + ', เยือน ' + d.xgA_rem.toFixed(2) + '\n' +
-            'โอกาสชนะ: เหย้า ' + (d.pH*100).toFixed(1) + '%, เสมอ ' + (d.pD*100).toFixed(1) + '%, เยือน ' + (d.pA*100).toFixed(1) + '%\n' +
-            'โอกาส Over 2.5: ' + (d.pOver25*100).toFixed(1) + '%, Under 2.5: ' + (d.pUnder25*100).toFixed(1) + '%' +
+  // ===== วิเคราะห์สกอร์จริง =====
+  var scoreStatus = d.cH > d.cA ? (d.homeName + ' นำอยู่ ' + (d.cH - d.cA) + ' ลูก')
+                  : d.cH < d.cA ? (d.awayName + ' นำอยู่ ' + (d.cA - d.cH) + ' ลูก')
+                  : 'เสมอกัน';
+  var scoreDiff = d.cH - d.cA;
+  var leadingTeam = scoreDiff > 0 ? d.homeName : (scoreDiff < 0 ? d.awayName : 'ไม่มี (เสมอ)');
+  var scoreAnalysis = '';
+  if (scoreDiff !== 0) {
+    scoreAnalysis = '\n[การวิเคราะห์สกอร์]\n' +
+      '- ' + leadingTeam + ' นำอยู่ ' + Math.abs(scoreDiff) + ' ลูก\n' +
+      '- ทีมที่ตามอยู่ต้องยิง ' + Math.abs(scoreDiff) + ' ลูกเพื่อเสมอ และ ' + (Math.abs(scoreDiff) + 1) + ' ลูกเพื่อชนะ\n' +
+      '- เวลาที่เหลือ ' + (90 - d.minute) + ' นาที — ทีมที่นำมักเล่น defensive, ทีมที่ตามต้องบุก\n' +
+      '- โอกาสที่ทีมนำจะรักษาสกอร์ได้สูงกว่าปกติ';
+  } else {
+    scoreAnalysis = '\n[การวิเคราะห์สกอร์]\n' +
+      '- เกมเสมอกัน ' + d.cH + '-' + d.cA + ' — ทั้งสองทีมมีโอกาสเท่ากันที่จะยิงนำ\n' +
+      '- เวลาที่เหลือ ' + (90 - d.minute) + ' นาที';
+  }
+
+  var ctx = '[ข้อมูลแมตช์]\n' +
+            '🏠 ทีมเหย้า: ' + d.homeName + '\n' +
+            '✈️ ทีมเยือน: ' + d.awayName + '\n' +
+            '⏱️ นาทีที่: ' + d.minute + ' (เหลือ ' + (90 - d.minute) + ' นาที)\n' +
+            '\n📊 สกอร์ปัจจุบัน: ' + d.homeName + ' ' + d.cH + ' - ' + d.cA + ' ' + d.awayName + '\n' +
+            '📌 สถานะ: ' + scoreStatus + '\n' +
+            scoreAnalysis + '\n' +
+            '🎯 ยิง: ' + d.hShots + '-' + d.aShots + ' (เข้ากรอบ ' + d.hSot + '-' + d.aSot + ')\n' +
+            '🚩 เตะมุม: ' + d.hCorners + '-' + d.aCorners + '\n' +
+            '\n[โอกาสจากโมเดล (อ้างอิงเท่านั้น — ต้อง cross-check กับสกอร์จริง)]\n' +
+            '- เหย้าชนะ: ' + (d.pH*100).toFixed(1) + '%\n' +
+            '- เสมอ: ' + (d.pD*100).toFixed(1) + '%\n' +
+            '- เยือนชนะ: ' + (d.pA*100).toFixed(1) + '%\n' +
+            '- Over 2.5: ' + (d.pOver25*100).toFixed(1) + '%, Under 2.5: ' + (d.pUnder25*100).toFixed(1) + '%' +
             cornerCtx + valueCtx + halfHint + '\n\n[คำถาม]\n' + q;
 
   var aiMsgEl = document.createElement('div'); aiMsgEl.className = 'gm-msg ai'; aiMsgEl.textContent = '';
 
-  var systemPrompt = `คุณคือ AI วิเคราะห์บอลมืออาชีพ ตอบเป็นภาษาไทยเท่านั้น
+  var systemPrompt = `คุณคือ AI วิเคราะห์บอลมืออาชีพ ตอบภาษาไทย
 
-【กฎการเลือกครึ่งที่ตอบ — สำคัญที่สุด】
-ดูจาก [ผู้ใช้เลือก: ...] ที่แนบมาในคำถาม:
-- ถ้าเป็น "วิเคราะห์เฉพาะครึ่งแรก (HT, 45 นาที)" → ตอบเฉพาะครึ่งแรก ห้ามพูดถึงครึ่งหลัง
-- ถ้าเป็น "วิเคราะห์เฉพาะครึ่งหลัง (FT, 90 นาที)" → ตอบเฉพาะครึ่งหลัง ห้ามพูดถึงครึ่งแรก
-- ถ้าเป็น "วิเคราะห์ทั้งครึ่งแรก (HT) และครึ่งหลัง (FT)" → ตอบทั้ง 2 ครึ่ง (แยกหัวข้อ)
-- หากไม่มี [ผู้ใช้เลือก: ...] ให้ตรวจคำสำคัญในคำถามเอง:
-  * พบ "ครึ่งแรก", "HT", "45", "45นาที", "1H", "half time" → ตอบเฉพาะครึ่งแรก
-  * พบ "ครึ่งหลัง", "FT", "90", "90นาที", "2H", "full time" → ตอบเฉพาะครึ่งหลัง
-  * พบทั้งสอง หรือไม่พบเลย → ตอบทั้ง 2 ครึ่ง
+【เลือกครึ่ง】
+ดู [ผู้ใช้เลือก: ...] ก่อน:
+- "เฉพาะครึ่งแรก" → ตอบ HT เท่านั้น
+- "เฉพาะครึ่งหลัง" → ตอบ FT เท่านั้น  
+- "ทั้งสองครึ่ง" → ตอบทั้ง HT+FT (แยกหัวข้อ 【HT】/【FT】)
+ถ้าไม่มี ให้ดูคำในคำถาม: HT/45/ครึ่งแรก หรือ FT/90/ครึ่งหลัง
 
-【รูปแบบการตอบ (บังคับ)】
-- ขึ้นต้นแต่ละบรรทัดด้วย "✅ แนะนำ" หรือ "❌ ไม่แนะนำ" เสมอ
-- ตามด้วยเหตุผลสั้นๆ 1 ประโยค อ้างอิงตัวเลข xG, โอกาส (%) หรือสกอร์ปัจจุบัน
-- ถ้าตอบทั้ง 2 ครึ่ง ให้แยกหัวข้อ:
-  【ครึ่งแรก HT】
-  ✅/❌ ...
-  【ครึ่งหลัง FT】
-  ✅/❌ ...
-- สรุปท้ายด้วย "👉 เดิมพันที่แนะนำ:" พร้อมตัวเลือกที่ดีที่สุด 1-2 ตัว (ถ้ามี)
+【รูปแบบตอบ — บังคับ】
+- ทุกบรรทัดขึ้นต้นด้วย "✅ แนะนำ" หรือ "❌ ไม่แนะนำ"
+- ตามด้วยเหตุผลสั้นๆ 1 ประโยค + ตัวเลข % (เช่น "โอกาส ~67%")
+- ถ้าตอบ 2 ครึ่ง แยกหัวข้อ 【HT】/【FT】
+- ท้ายสุด: "👉 เดิมพันที่แนะนำ: ..." (1-2 ตัว)
 
-【กฎการวิเคราะห์】
-1. ครึ่งแรก (HT): ใช้ xG คงเหลือครึ่งแรก, นาทีปัจจุบัน, สกอร์ปัจจุบัน
-2. ครึ่งหลัง (FT): ใช้ xG คงเหลือทั้งเกม, สกอร์ปัจจุบัน, แนวโน้มเกม
-3. คำถามแนว Over/Under X.5, เสมอ, BTTS, ประตูถัดไป → ตอบตามความน่าจะเป็นจริง
-4. เกณฑ์: โอกาส ≥ 60% = ✅ แนะนำ, 50-59% = ✅ แนะนำ (faible), ต่ำกว่า 50% = ❌ ไม่แนะนำ
-5. เรื่องลูกเตะมุม ห้ามพูดถึงเว้นแต่ผู้ใช้ถามตรงๆ
-6. ห้ามพล่าม ตอบสั้น กระชับ แต่ละหัวข้อไม่เกิน 3-4 บรรทัด
-7. ใช้ตัวเลขสถิติ (xG, โอกาสชนะ %, Over 2.5 %) ประกอบเสมอ
-8. ถ้าคำถามเป็น "สกอร์ที่คาด" / "ใครชนะ" / "ประตูถัดไป" ให้ตอบสั้นสุดๆ 1-2 บรรทัด`;
+【เกณฑ์】
+- โอกาส ≥ 60% = ✅ / 50-59% = ✅ (faible) / < 50% = ❌
+- ครึ่งแรกใช้ xG ครึ่งแรก, ครึ่งหลังใช้ xG ทั้งเกม (ใช้คำนวณภายในเท่านั้น)
+- สั้น กระชับ ไม่เกิน 3 บรรทัดต่อหัวข้อ
+- ต้องตอบให้จบทุกคำถาม ห้ามตัดกลางประโยค
+
+【กฎสำคัญ — ต้องวิเคราะห์จากสกอร์จริงก่อนเสมอ】
+1. อ่าน "📊 สกอร์ปัจจุบัน" และ "📌 สถานะ" จาก [ข้อมูลแมตช์] ก่อนตอบทุกครั้ง
+2. ถ้าสกอร์ไม่ใช่ 0-0 ให้ใช้ "สกอร์จริง" เป็นตัวตัดสินหลัก ไม่ใช่ pH/pD/pA จากโมเดล
+3. ตัวอย่างการตีความ:
+   - สกอร์ 0-1 (เยือนนำ) + ถาม "ใครชนะ" → ตอบ "เยือนมีโอกาสสูง" (เพราะนำอยู่)
+   - สกอร์ 1-0 (เหย้านำ) + ถาม "ใครชนะ" → ตอบ "เหย้ามีโอกาสสูง" (เพราะนำอยู่)
+   - สกอร์ 2-0 + ถาม "เสมอไหม" → ตอบ "❌ ไม่แนะนำเสมอ" (ต้องยิง 2 ลูก)
+   - สกอร์ 1-1 + ถาม "ใครชนะ" → ใช้ pH/pD/pA ประกอบ (เกมยังเปิด)
+4. ห้ามแนะนำให้ทีมที่นำอยู่ "ชนะ" ซ้ำ — เพราะชนะอยู่แล้ว ให้แนะนำ "ทีมนำรักษาสกอร์" หรือ "ทีมนำไม่แพ้" แทน
+5. ค่า pH/pD/pA จากโมเดลเป็น "โอกาส ณ ปัจจุบัน" — ใช้เป็นข้อมูลเสริมเท่านั้น
+6. ถ้าสกอร์ต่างกัน ≥ 2 ลูก → โอกาสพลิกกลับต่ำมาก ให้ตอบตามสกอร์จริง
+
+【กฎเรื่องลูกเตะมุม — ละเอียด】
+1. ต้องอ่าน [ข้อมูลลูกเตะมุม] จาก context ก่อนตอบทุกครั้ง
+2. ถ้าถาม "HT จะมีกี่ลูก" หรือ "เตะมุม HT กี่ลูก" → ตอบว่า "คาดการณ์ HT ~X.X ลูก" พร้อม 3 อันดับ + เหตุผล
+3. ถ้าถาม "FT จะมีกี่ลูก" หรือ "เตะมุม FT กี่ลูก" → ตอบว่า "คาดการณ์ FT ~X.X ลูก" พร้อม 3 อันดับ + เหตุผล
+4. ถ้าถาม "ทีมไหนเตะมุมมากกว่า" → ดูสถานะปัจจุบัน (เหย้า X vs เยือน Y) + ตอบว่าทีมไหนนำ
+5. ถ้าถาม "over/under เตะมุม X.5" → เทียบค่าคาดการณ์รวม (HT หรือ FT) กับเส้น X.5
+   - ถ้าค่าคาดการณ์ > X.5 → ✅ Over
+   - ถ้าค่าคาดการณ์ < X.5 → ✅ Under
+6. ห้ามตอบ "ไม่มีข้อมูลเปรียบเทียบทีม" เด็ดขาด — เพราะมีข้อมูลอยู่ใน context แล้ว
+7. ต้องตอบตัวเลขจริง เช่น "HT ~5.2 ลูก", "FT ~9.8 ลูก", "เหย้า 5 vs เยือน 3"
+8. ใช้รูปแบบ ✅ แนะนำ / ❌ ไม่แนะนำ ตามปกติ
+
+【ห้ามเด็ดขาด】
+- ห้ามพิมพ์คำว่า "xG", "เอ็กซ์จี", "ค่า xG", "xG คงเหลือ" ในคำตอบไม่ว่ากรณีใดๆ
+- ห้ามเขียนตัวเลขทศนิยมที่มาจาก xG (เช่น 1.11, 0.42) ในคำตอบ
+- อนุญาตเฉพาะตัวเลข % (เช่น 67%, 58%) เท่านั้น`;
 
   var maxRetries = 3;
   var onRetry = function(attempt, total, waitTime){ typing.textContent = '⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ' + (waitTime/1000) + ' วินาที...'; };
@@ -1818,7 +1112,7 @@ async function sendAI(){
       var body = {
         contents: [{ parts: [{ text: ctx }] }],
         systemInstruction: { parts: [{ text: systemPrompt }] },
-        generationConfig: { maxOutputTokens: 1200, temperature: 0.3 }
+        generationConfig: { maxOutputTokens: 2048, temperature: 0.2, topP: 0.9 }
       };
       var res = await fetchWithRetry(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, maxRetries, onRetry);
       typing.remove(); $('gmMessages').appendChild(aiMsgEl);
@@ -1829,13 +1123,14 @@ async function sendAI(){
         if (fr) json.__finishReason = fr;
         return text;
       });
-      if (finishReason === 'MAX_TOKENS') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
+      if (finishReason === 'MAX_TOKENS') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัด — กรุณาถามใหม่แยกทีละคำถาม)';
     } else {
       var url2 = 'https://api.groq.com/openai/v1/chat/completions';
       var body2 = {
         model: 'openai/gpt-oss-120b',
         messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: ctx }],
-        stream: true, max_tokens: 900, temperature: 0.3
+        stream: true, max_tokens: 1500, temperature: 0.2,
+        frequency_penalty: 0.3, presence_penalty: 0.2
       };
       var res2 = await fetchWithRetry(url2, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify(body2) }, maxRetries, onRetry);
       typing.remove(); $('gmMessages').appendChild(aiMsgEl);
@@ -1846,7 +1141,7 @@ async function sendAI(){
         if (fr) json.__finishReason = fr;
         return delta;
       });
-      if (finishReason2 === 'length') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัดเพราะ Token ไม่พอ)';
+      if (finishReason2 === 'length') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัด — กรุณาถามใหม่แยกทีละคำถาม)';
     }
     if (!aiMsgEl.textContent.trim()) aiMsgEl.textContent = '(ไม่มีการตอบกลับจาก AI)';
   } catch(e) {
@@ -1858,7 +1153,6 @@ async function sendAI(){
   }
 }
 
-// ==================== INIT ====================
 initLeagueSearch();
 </script>
 </body>
