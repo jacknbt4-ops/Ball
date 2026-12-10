@@ -1355,14 +1355,35 @@ function predict(){
   }
   wT('fhHome', fmt(pH)); wT('fhDraw', fmt(pD)); wT('fhAway', fmt(pA));
 
+  // --- 5. Charts & HT logic (Dynamic 1H Projection) ---
   var currentTotalScore = cH + cA;
-  var matchTotalXg_90 = estXgH_90 + estXgA_90;
 
   if (minute >= 45) {
     $('htGoalsChart').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.85rem;font-weight:600;width:100%">จบครึ่งแรกแล้ว</div>';
     $('htOver3Label').innerHTML = 'ผลสกอร์ครึ่งแรก: <span class="over-badge">' + currentTotalScore + ' ประตู</span>';
   } else {
-    var xgHT_rem = matchTotalXg_90 * ((45 - minute) / 90);
+    // 1. ประเมิน xG ที่จะเกิดในครึ่งแรก (90 นาทีแรก) โดยแบ่งให้ครึ่งแรก 45%
+    var expectedXg1H_full = (estXgH_90 + estXgA_90) * 0.45; 
+    
+    // 2. คำนวณ xG ที่ควรจะเกิดขึ้นแล้วจนถึงนาทีปัจจุบัน (เพื่อดูว่าเกมเร็วหรือช้ากว่าปกติ)
+    var expectedXg1H_so_far = expectedXg1H_full * (minute / 45);
+    
+    // 3. ดูว่าในเกมนี้เกิดประตูไปแล้วกี่ลูก เทียบกับที่คาดไว้
+    var actualGoalsSoFar = cH + cA;
+    
+    // 4. ปรับความเร็วเกม (Pace Adjustment)
+    var paceMultiplier = 1.0;
+    if (minute > 10) {
+      paceMultiplier = clamp(1 + ((actualGoalsSoFar - expectedXg1H_so_far) * 0.2), 0.5, 1.5);
+    }
+
+    // 5. คำนวณ xG ที่จะเกิดในเวลาที่เหลือของครึ่งแรก (Dynamic)
+    var xgHT_rem = (expectedXg1H_full - (expectedXg1H_full * (minute / 45))) * paceMultiplier;
+    
+    // ป้องกันไม่ให้ค่าติดลบ
+    xgHT_rem = Math.max(0.01, xgHT_rem);
+
+    // แสดงผลกราฟ Over 3
     renderGoalsChart('htGoalsChart', 'htOver3Label', xgHT_rem, 3, currentTotalScore);
   }
 
