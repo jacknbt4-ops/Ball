@@ -202,6 +202,18 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 .btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(35,134,54,.45);filter:brightness(1.08)}
 .login-note{text-align:center;font-size:.7rem;color:var(--muted);margin-top:18px;line-height:1.6}
 .login-note b{color:var(--green)}
+
+/* ---------- Input Validation Error ---------- */
+.input-error{
+  border-color:var(--red) !important;
+  box-shadow:0 0 0 3px rgba(248,81,73,.18) !important;
+  animation:shake .3s ease;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
 </style>
 </head>
 <body>
@@ -280,6 +292,13 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
       <h5 id="matchTitle">ทีมเหย้า 0-0 ทีมเยือน</h5>
       <div id="minuteInfo" class="minute-info">นาทีที่ 0 · เหลือ 90 นาที</div>
       <div style="margin-top:12px"><span class="conf" id="confBadge">Confidence: -</span></div>
+      
+      <!-- ปุ่มคัดลอกผลลัพธ์ -->
+      <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <button onclick="copySummary()" style="padding:7px 16px;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue);border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer">📋 คัดลอกสรุป</button>
+        <button onclick="copyAskPrompt()" style="padding:7px 16px;background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple);border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer">📤 คัดลอกคำถามไปถาม AI</button>
+      </div>
+
       <div class="stat-grid" id="xgStats"></div>
     </div>
 
@@ -461,10 +480,6 @@ document.addEventListener('DOMContentLoaded', function(){
 
 function makeLeague(name, goals, corners, homeAdv) { return { name: name, goals: goals || 2.60, rho: -0.10, homeAdv: homeAdv || 0.35, cornersPerGame: corners || 10.0 }; }
 
-/* ─────────────────────────────────────────────
-   ✅ ค่ากลาง (Fallback) สำหรับกรณีไม่ระบุลีก
-   ใช้ค่ากึ่งกลางระหว่างลีกทั่วไป — ไม่เอียงไปทางใด
-   ───────────────────────────────────────────── */
 var DEFAULT_LEAGUE = makeLeague('— ไม่ระบุ (ค่ากลาง) —', 2.60, 9.8, 0.30);
 DEFAULT_LEAGUE.rho = -0.10;
 
@@ -562,7 +577,6 @@ function initLeagueSearch() {
   var searchInput = $('leagueSearch'), listBox = $('leagueList'), hiddenInput = $('leagueSelect');
   if (!searchInput || !listBox || !hiddenInput) return;
 
-  /* ── เริ่มต้น: ถ้าค่าที่บันทึกไว้ไม่ถูกต้อง → ปล่อยว่าง (ใช้ค่ากลาง) ── */
   var currentKey = hiddenInput.value || '';
   if (currentKey && !LEAGUES[currentKey]) currentKey = '';
   hiddenInput.value = currentKey;
@@ -571,7 +585,6 @@ function initLeagueSearch() {
   function renderList(filter) {
     var f = (filter || '').toLowerCase().trim(), html = '';
 
-    /* ── ตัวเลือก "ไม่ระบุ" เสมอ (บนสุด) ── */
     html += '<div class="li' + (hiddenInput.value === '' ? ' active' : '') + '" data-key=""><i>— ไม่ระบุลีก (ใช้ค่ากลาง) —</i></div>';
 
     Object.keys(LEAGUES).forEach(function(key) {
@@ -595,7 +608,6 @@ function initLeagueSearch() {
   }
 
   searchInput.addEventListener('input', function() {
-    /* ถ้าพิมพ์ใหม่ ให้ล้างค่าที่เลือกไว้ จนกว่าจะเลือกจาก list */
     hiddenInput.value = '';
     renderList(this.value);
   });
@@ -631,7 +643,6 @@ function getCornerTimeWeight(minute) {
   return 1.5;
 }
 
-// ===== เตะมุม: ใช้ค่าจริงที่กรอก + pace adjustment =====
 function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners, aCorners) {
   var avgPerGame = lg.cornersPerGame;
   var halfAvg = avgPerGame / 2;
@@ -717,7 +728,6 @@ function resetForm() {
   ['current_home_score','current_away_score','h_shots','a_shots','h_sot','a_sot','h_corners','a_corners','ht_stoppage','ft_stoppage','red_home','red_away'].forEach(function(id){ var el = $(id); if (el) el.value = '0'; });
   var minuteEl = $('match_minute'); if (minuteEl) minuteEl.value = '0';
   var hc = $('handicapSelect'); if (hc) hc.value = '0';
-  /* เคลียร์ลีกกลับเป็น "ไม่ระบุ" */
   var ls = $('leagueSelect'); if (ls) ls.value = '';
   var lsearch = $('leagueSearch'); if (lsearch) lsearch.value = '';
   ['oddsHome','oddsDraw','oddsAway','oddsOver25','oddsUnder25'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
@@ -728,9 +738,86 @@ function resetForm() {
   toast('รีเซ็ตฟอร์มแล้ว', 'success');
 }
 
+function copySummary(){
+  var d = window._matchData;
+  if (!d) { toast('ยังไม่มีผลวิเคราะห์', 'error'); return; }
+  var lines = [];
+  lines.push('⚽ ' + d.homeName + ' ' + d.cH + '-' + d.cA + ' ' + d.awayName);
+  lines.push('⏱️ นาที ' + d.minute + ' · เหลือ ' + (90 - d.minute) + ' นาที');
+  lines.push('─────────────────');
+  lines.push('📊 เหย้า ' + (d.pH*100).toFixed(1) + '% | เสมอ ' + (d.pD*100).toFixed(1) + '% | เยือน ' + (d.pA*100).toFixed(1) + '%');
+  lines.push('⚽ Over 2.5 ' + (d.pOver25*100).toFixed(1) + '% | Under 2.5 ' + (d.pUnder25*100).toFixed(1) + '%');
+  lines.push('🚩 เตะมุม HT ~' + d.htCornerExpected.toFixed(1) + ' | FT ~' + d.ftCornerExpected.toFixed(1));
+  if (d.valueBets && d.valueBets.length > 0) {
+    lines.push('💎 Value Bets:');
+    d.valueBets.forEach(function(vb){
+      lines.push('  • ' + vb.label + ' @ ' + vb.odds.toFixed(2) + ' (Edge +' + (vb.edge*100).toFixed(1) + '%)');
+    });
+  } else {
+    lines.push('💎 ไม่พบ Value Bet');
+  }
+  navigator.clipboard.writeText(lines.join('\n'))
+    .then(function(){ toast('✅ คัดลอกสรุปแล้ว', 'success'); })
+    .catch(function(){ toast('คัดลอกไม่สำเร็จ', 'error'); });
+}
+
+function copyAskPrompt(){
+  var d = window._matchData;
+  if (!d) { toast('ยังไม่มีผลวิเคราะห์', 'error'); return; }
+  var prompt = 'วิเคราะห์แมตช์ ' + d.homeName + ' vs ' + d.awayName +
+    ' นาที ' + d.minute + ' สกอร์ ' + d.cH + '-' + d.cA +
+    ' (ยิง ' + d.hShots + '-' + d.aShots + ', เข้ากรอบ ' + d.hSot + '-' + d.aSot +
+    ', เตะมุม ' + d.hCorners + '-' + d.aCorners + ') ' +
+    'ช่วยแนะนำ HT/FT, Over/Under และเตะมุมให้หน่อย';
+  navigator.clipboard.writeText(prompt)
+    .then(function(){ toast('✅ คัดลอกคำถามแล้ว — ไปวางใน AI ได้เลย', 'success'); })
+    .catch(function(){ toast('คัดลอกไม่สำเร็จ', 'error'); });
+}
+
+function validateInputs(){
+  document.querySelectorAll('input.input-error').forEach(function(el){ el.classList.remove('input-error'); });
+
+  var errors = [];
+  function mark(id, msg){ var el = $(id); if (el) el.classList.add('input-error'); errors.push(msg); }
+
+  var minute = readInt('match_minute', 0);
+  if (minute < 0 || minute > 120) mark('match_minute', 'นาทีต้องอยู่ระหว่าง 0–120');
+
+  ['current_home_score','current_away_score','h_shots','a_shots','h_sot','a_sot',
+   'h_corners','a_corners','red_home','red_away','ht_stoppage','ft_stoppage'].forEach(function(id){
+    var el = $(id); if (!el || el.value === '') return;
+    var v = parseInt(el.value, 10);
+    if (!isFinite(v) || v < 0) mark(id, 'ค่าต้องเป็นจำนวนเต็ม ≥ 0');
+  });
+
+  if (readInt('h_sot',0) > readInt('h_shots',0)) mark('h_sot', 'เหย้า: เข้ากรอบต้อง ≤ ยิง');
+  if (readInt('a_sot',0) > readInt('a_shots',0)) mark('a_sot', 'เยือน: เข้ากรอบต้อง ≤ ยิง');
+
+  if (readInt('red_home',0) > 5) mark('red_home', 'ใบแดงเหย้าไม่เกิน 5');
+  if (readInt('red_away',0) > 5) mark('red_away', 'ใบแดงเยือนไม่เกิน 5');
+
+  ['oddsHome','oddsDraw','oddsAway','oddsOver25','oddsUnder25'].forEach(function(id){
+    var el = $(id); if (!el || el.value === '') return;
+    var v = parseFloat(el.value);
+    if (!isFinite(v) || v <= 1) mark(id, 'Odds ต้องมากกว่า 1.00');
+  });
+
+  if (readInt('ht_stoppage',0) > 15) mark('ht_stoppage', 'ทดเวลา HT ไม่เกิน 15 นาที');
+  if (readInt('ft_stoppage',0) > 20) mark('ft_stoppage', 'ทดเวลา FT ไม่เกิน 20 นาที');
+
+  if (errors.length > 0) {
+    toast('⚠️ ' + errors[0], 'error');
+    var first = document.querySelector('input.input-error');
+    if (first) first.focus();
+    return false;
+  }
+  return true;
+}
+
 function predict(){
+  if (!validateInputs()) return;
+
   var lKey = $('leagueSelect').value;
-  /* ✅ ถ้าไม่มีลีกที่เลือก → ใช้ค่ากลาง (DEFAULT_LEAGUE) แทนการบังคับ premier league */
   var lg = (lKey && LEAGUES[lKey]) ? LEAGUES[lKey] : DEFAULT_LEAGUE;
 
   var minute = clamp(readInt('match_minute', 0), 0, 120);
@@ -822,9 +909,15 @@ function predict(){
   renderCornerRank('htCornerRank', 'htCornerTotal', htCorner.top3, htCorner.expectedTotal);
   renderCornerRank('ftCornerRank', 'ftCornerTotal', ftCorner.top3, ftCorner.expectedTotal);
 
-  var pOver25 = 1 - poissonCDF(totalXg_rem, Math.max(0, 2 - currentTotalScore));
-  pOver25 = clamp(pOver25, 0, 1);
-  var pUnder25 = 1 - pOver25;
+  // ✅ Patch A: Over/Under 2.5 Bug Fix
+  var pOver25, pUnder25;
+  if (currentTotalScore >= 3) {
+    pOver25 = 1;
+    pUnder25 = 0;
+  } else {
+    pOver25 = clamp(1 - poissonCDF(totalXg_rem, 2 - currentTotalScore), 0, 1);
+    pUnder25 = 1 - pOver25;
+  }
 
   var oddsHome = readFloat('oddsHome', 0), oddsDraw = readFloat('oddsDraw', 0), oddsAway = readFloat('oddsAway', 0);
   var oddsOver25 = readFloat('oddsOver25', 0), oddsUnder25 = readFloat('oddsUnder25', 0);
@@ -964,6 +1057,7 @@ async function fetchWithRetry(url, options, maxRetries, onRetry){
   throw lastError || new Error('ไม่สามารถเชื่อมต่อ AI ได้');
 }
 
+// ✅ Patch B: แก้การ capture finishReason
 async function readSSEStream(res, onChunk){
   var reader = res.body.getReader(), decoder = new TextDecoder(), buffer = '', finishReason = null;
   while (true) {
@@ -980,8 +1074,8 @@ async function readSSEStream(res, onChunk){
         if (!payload) continue;
         try {
           var json = JSON.parse(payload);
-          var text = onChunk(json);
-          if (text && json.__finishReason) finishReason = json.__finishReason;
+          onChunk(json);
+          if (json.__finishReason) finishReason = json.__finishReason;
         } catch (e) {}
       }
     }
@@ -1001,7 +1095,6 @@ async function sendAI(){
 
   var d = window._matchData;
 
-  // ===== เตะมุม context =====
   var cornerCtx = '';
   if (d.htCornerTop3) {
     var hc = d.hCorners || 0, ac = d.aCorners || 0;
@@ -1045,7 +1138,6 @@ async function sendAI(){
   else if (CURRENT_HALF === 'FT') halfHint = '\n\n[ผู้ใช้เลือก: วิเคราะห์เฉพาะครึ่งหลัง (FT, 90 นาที)]';
   else halfHint = '\n\n[ผู้ใช้เลือก: วิเคราะห์ทั้งครึ่งแรก (HT) และครึ่งหลัง (FT)]';
 
-  // ===== วิเคราะห์สกอร์จริง =====
   var scoreStatus = d.cH > d.cA ? (d.homeName + ' นำอยู่ ' + (d.cH - d.cA) + ' ลูก')
                   : d.cH < d.cA ? (d.awayName + ' นำอยู่ ' + (d.cA - d.cH) + ' ลูก')
                   : 'เสมอกัน';
@@ -1082,95 +1174,90 @@ async function sendAI(){
 
   var aiMsgEl = document.createElement('div'); aiMsgEl.className = 'gm-msg ai'; aiMsgEl.textContent = '';
 
-  var systemPrompt = `คุณคือ AI วิเคราะห์บอลมืออาชีพ ตอบภาษาไทย
+  // ✅ Patch C: อัปเดต System Prompt
+  var systemPrompt = `คุณคือ AI วิเคราะห์บอลมืออาชีพ ตอบเป็นภาษาไทยเท่านั้น
 
-【เลือกครึ่ง】
+━━━ กฎเหล็ก 5 ข้อ (ทำก่อนตอบทุกครั้ง) ━━━
+1. อ่าน "📊 สกอร์ปัจจุบัน" และ "📌 สถานะ" จาก [ข้อมูลแมตช์] ก่อนเสมอ
+2. ยึดสกอร์จริงเป็นตัวตัดสินหลัก — pH/pD/pA เป็นเพียงข้อมูลเสริม
+3. ใช้เฉพาะตัวเลขที่ปรากฏใน context เท่านั้น ห้ามแต่งตัวเลขขึ้นเอง
+4. ห้ามพิมพ์คำว่า "xG" หรือเลขทศนิยมจาก xG — อนุญาตเฉพาะ % เท่านั้น
+5. ห้ามแนะนำทีมที่นำอยู่ให้ "ชนะ" ซ้ำ → ใช้คำว่า "รักษาสกอร์" หรือ "ไม่แพ้" แทน
+
+━━━ หลักการตอบตามสกอร์ ━━━
+• สกอร์ 0-0 → ใช้ pH/pD/pA ได้เต็มที่
+• ทีมนำ 1 ลูก → ทีมนำมีโอกาสสูง, ทีมตามต้องบุก
+• ทีมนำ ≥ 2 ลูก → โอกาสพลิกต่ำมาก, ตอบตามสกอร์จริง
+• ถ้าถาม "ใครชนะ" ตอนสกอร์ไม่เสมอ → ตอบทีมที่นำ (ไม่ใช่ตามโมเดล)
+
+━━━ รูปแบบตอบ — บังคับเป๊ะ ━━━
+ทุกบรรทัดคำตอบต้องขึ้นต้นด้วย:
+  ✅ แนะนำ — เมื่อโอกาส ≥ 50%
+  ❌ ไม่แนะนำ — เมื่อโอกาส < 50%
+ตามด้วยเหตุผลสั้น 1 ประโยค + ตัวเลข %
+ปิดท้ายด้วย: 👉 เดิมพันที่แนะนำ: [1-2 รายการ]
+
+━━━ HT vs FT ━━━
 ดู [ผู้ใช้เลือก: ...] ก่อน:
-- "เฉพาะครึ่งแรก" → ตอบ HT เท่านั้น
-- "เฉพาะครึ่งหลัง" → ตอบ FT เท่านั้น  
-- "ทั้งสองครึ่ง" → ตอบทั้ง HT+FT (แยกหัวข้อ 【HT】/【FT】)
-ถ้าไม่มี ให้ดูคำในคำถาม: HT/45/ครึ่งแรก หรือ FT/90/ครึ่งหลัง
+• "เฉพาะครึ่งแรก" → ตอบ HT เท่านั้น (ใช้หัวข้อ 【HT】)
+• "เฉพาะครึ่งหลัง" → ตอบ FT เท่านั้น (ใช้หัวข้อ 【FT】)
+• "ทั้งสองครึ่ง" → แยกหัวข้อ 【HT】 และ 【FT】 ชัดเจน
+• ถ้าไม่มี → ดูคำในคำถาม: HT/45/ครึ่งแรก หรือ FT/90/ครึ่งหลัง
 
-【รูปแบบตอบ — บังคับ】
-- ทุกบรรทัดขึ้นต้นด้วย "✅ แนะนำ" หรือ "❌ ไม่แนะนำ"
-- ตามด้วยเหตุผลสั้นๆ 1 ประโยค + ตัวเลข % (เช่น "โอกาส ~67%")
-- ถ้าตอบ 2 ครึ่ง แยกหัวข้อ 【HT】/【FT】
-- ท้ายสุด: "👉 เดิมพันที่แนะนำ: ..." (1-2 ตัว)
+━━━ กฎเรื่องลูกเตะมุม — ละเอียด ━━━
+1. อ่าน [ข้อมูลลูกเตะมุม] ก่อนตอบทุกครั้ง
+2. "HT กี่ลูก" → ตอบ "คาดการณ์ HT ~X.X ลูก" + 3 อันดับ
+3. "FT กี่ลูก" → ตอบ "คาดการณ์ FT ~X.X ลูก" + 3 อันดับ
+4. "ทีมไหนมากกว่า" → เทียบสถานะปัจจุบัน (เหย้า X vs เยือน Y)
+5. "over/under เตะมุม X.5" → เทียบค่าคาดการณ์ (HT หรือ FT) กับเส้น
+   • คาดการณ์ > X.5 → ✅ Over
+   • คาดการณ์ < X.5 → ✅ Under
+6. ห้ามตอบ "ไม่มีข้อมูล" เด็ดขาด — มีข้อมูลใน context แล้ว
+7. ต้องใส่ตัวเลขจริง เช่น "HT ~5.2 ลูก", "เหย้า 5 vs เยือน 3"
 
-【เกณฑ์】
-- โอกาส ≥ 60% = ✅ / 50-59% = ✅ (faible) / < 50% = ❌
-- ครึ่งแรกใช้ xG ครึ่งแรก, ครึ่งหลังใช้ xG ทั้งเกม (ใช้คำนวณภายในเท่านั้น)
-- สั้น กระชับ ไม่เกิน 3 บรรทัดต่อหัวข้อ
-- ต้องตอบให้จบทุกคำถาม ห้ามตัดกลางประโยค
+━━━ ความยาว ━━━
+• แต่ละหัวข้อไม่เกิน 3 บรรทัด
+• ตอบให้จบทุกคำถาม ห้ามตัดกลางประโยค
+• ถ้ายาวเกิน ให้สรุปสั้นลงก่อน`;
 
-【กฎสำคัญ — ต้องวิเคราะห์จากสกอร์จริงก่อนเสมอ】
-1. อ่าน "📊 สกอร์ปัจจุบัน" และ "📌 สถานะ" จาก [ข้อมูลแมตช์] ก่อนตอบทุกครั้ง
-2. ถ้าสกอร์ไม่ใช่ 0-0 ให้ใช้ "สกอร์จริง" เป็นตัวตัดสินหลัก ไม่ใช่ pH/pD/pA จากโมเดล
-3. ตัวอย่างการตีความ:
-   - สกอร์ 0-1 (เยือนนำ) + ถาม "ใครชนะ" → ตอบ "เยือนมีโอกาสสูง" (เพราะนำอยู่)
-   - สกอร์ 1-0 (เหย้านำ) + ถาม "ใครชนะ" → ตอบ "เหย้ามีโอกาสสูง" (เพราะนำอยู่)
-   - สกอร์ 2-0 + ถาม "เสมอไหม" → ตอบ "❌ ไม่แนะนำเสมอ" (ต้องยิง 2 ลูก)
-   - สกอร์ 1-1 + ถาม "ใครชนะ" → ใช้ pH/pD/pA ประกอบ (เกมยังเปิด)
-4. ห้ามแนะนำให้ทีมที่นำอยู่ "ชนะ" ซ้ำ — เพราะชนะอยู่แล้ว ให้แนะนำ "ทีมนำรักษาสกอร์" หรือ "ทีมนำไม่แพ้" แทน
-5. ค่า pH/pD/pA จากโมเดลเป็น "โอกาส ณ ปัจจุบัน" — ใช้เป็นข้อมูลเสริมเท่านั้น
-6. ถ้าสกอร์ต่างกัน ≥ 2 ลูก → โอกาสพลิกกลับต่ำมาก ให้ตอบตามสกอร์จริง
-
-【กฎเรื่องลูกเตะมุม — ละเอียด】
-1. ต้องอ่าน [ข้อมูลลูกเตะมุม] จาก context ก่อนตอบทุกครั้ง
-2. ถ้าถาม "HT จะมีกี่ลูก" หรือ "เตะมุม HT กี่ลูก" → ตอบว่า "คาดการณ์ HT ~X.X ลูก" พร้อม 3 อันดับ + เหตุผล
-3. ถ้าถาม "FT จะมีกี่ลูก" หรือ "เตะมุม FT กี่ลูก" → ตอบว่า "คาดการณ์ FT ~X.X ลูก" พร้อม 3 อันดับ + เหตุผล
-4. ถ้าถาม "ทีมไหนเตะมุมมากกว่า" → ดูสถานะปัจจุบัน (เหย้า X vs เยือน Y) + ตอบว่าทีมไหนนำ
-5. ถ้าถาม "over/under เตะมุม X.5" → เทียบค่าคาดการณ์รวม (HT หรือ FT) กับเส้น X.5
-   - ถ้าค่าคาดการณ์ > X.5 → ✅ Over
-   - ถ้าค่าคาดการณ์ < X.5 → ✅ Under
-6. ห้ามตอบ "ไม่มีข้อมูลเปรียบเทียบทีม" เด็ดขาด — เพราะมีข้อมูลอยู่ใน context แล้ว
-7. ต้องตอบตัวเลขจริง เช่น "HT ~5.2 ลูก", "FT ~9.8 ลูก", "เหย้า 5 vs เยือน 3"
-8. ใช้รูปแบบ ✅ แนะนำ / ❌ ไม่แนะนำ ตามปกติ
-
-【ห้ามเด็ดขาด】
-- ห้ามพิมพ์คำว่า "xG", "เอ็กซ์จี", "ค่า xG", "xG คงเหลือ" ในคำตอบไม่ว่ากรณีใดๆ
-- ห้ามเขียนตัวเลขทศนิยมที่มาจาก xG (เช่น 1.11, 0.42) ในคำตอบ
-- อนุญาตเฉพาะตัวเลข % (เช่น 67%, 58%) เท่านั้น`;
-
-    var maxRetries = 3;
+  var maxRetries = 3;
   var onRetry = function(attempt, total, waitTime){ typing.textContent = '⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ' + (waitTime/1000) + ' วินาที...'; };
 
-  // ===== Prompt สำหรับ Groq โดยเฉพาะ (เข้มงวด + Chain-of-Thought) =====
-  var groqSystemPrompt = `You are a football match analyst. Answer in Thai ONLY.
+  var groqSystemPrompt = `You are a professional football analyst. Answer in Thai ONLY.
 
-【CRITICAL RULES — READ BEFORE ANSWERING】
-1.  The CURRENT SCORE from [ข้อมูลแมตช์] is the most important fact. Always base your main answer on it.
-2.  If a team is leading, DO NOT recommend them to "win". They are already winning. Recommend "maintain lead" or "not lose" instead.
-3.  For "who wins" questions:
-    -   If the score is NOT a draw: Answer based on the CURRENT SCORE, NOT on the model's pH/pD/pA probabilities.
-    -   If the score IS a draw: You may use pH/pD/pA as supporting information.
-4.  For corner questions: Use the exact numbers from [ข้อมูลลูกเตะมุม]. Never say "no data".
-5.  NEVER print "xG" or any decimal numbers derived from xG in your final answer. Only use % numbers.
+━━━ STEP-BY-STEP THINKING (silent — do NOT show) ━━━
+1. What is the current score? Who is leading?
+2. What is the user asking? (HT / FT / BOTH?)
+3. Which numbers from the context support my answer?
+4. What is the single most accurate recommendation?
 
-【THINKING PROCESS — FOLLOW SILENTLY】
-Before writing your answer, think step-by-step:
-1.  What is the current score? Who is leading?
-2.  What is the user asking? (HT, FT, or BOTH?)
-3.  What data from the context supports the answer?
-4.  What is the single most accurate recommendation based on the score and the question?
-Do NOT show this thinking process. Only output the final formatted answer.
+━━━ HARD RULES ━━━
+1. Current score is the most important fact. Always answer based on it first.
+2. NEVER recommend a leading team to "win" — they already are. Use "maintain lead" / "not lose" instead.
+3. If score is NOT a draw → answer "who wins" based on CURRENT SCORE, not model pH/pD/pA.
+4. If score IS a draw → you may use pH/pD/pA as supporting info.
+5. Use ONLY numbers that appear in the context. Do NOT invent numbers.
+6. NEVER print "xG" or any decimal derived from xG. Only % numbers allowed.
+7. For corners → use exact numbers from [ข้อมูลลูกเตะมุม]. Never say "no data".
 
-【OUTPUT FORMAT — STRICT】
--   Every answer line MUST start with "✅ แนะนำ" (if prob ≥ 50%) or "❌ ไม่แนะนำ" (if prob < 50%).
--   Follow with ONE short reason + ONE % number.
--   If analyzing both halves, use headers 【HT】 and 【FT】.
--   End with: "👉 เดิมพันที่แนะนำ: [1-2 bets]"
--   Keep each section under 3 lines. Complete every sentence.
+━━━ OUTPUT FORMAT — STRICT ━━━
+- Every answer line MUST start with:
+    ✅ แนะนำ  (probability ≥ 50%)
+    ❌ ไม่แนะนำ  (probability < 50%)
+- Follow with ONE short reason + ONE % number.
+- If analyzing both halves → use headers 【HT】 and 【FT】.
+- End with: 👉 เดิมพันที่แนะนำ: [1-2 bets]
+- Keep each section under 3 lines. Complete every sentence.
 
-【CORNER RULES】
--   "HT กี่ลูก" → use "คาดการณ์รวม HT ~X.X ลูก" + top 3.
--   "FT กี่ลูก" → use "คาดการณ์รวม FT ~X.X ลูก" + top 3.
--   "ทีมไหนมากกว่า" → use current corner count (home X vs away Y).
--   "over/under X.5" → compare with expected total (HT or FT).`;
+━━━ CORNER RULES ━━━
+- "HT กี่ลูก" → "คาดการณ์รวม HT ~X.X ลูก" + top 3.
+- "FT กี่ลูก" → "คาดการณ์รวม FT ~X.X ลูก" + top 3.
+- "ทีมไหนมากกว่า" → current corner count (home X vs away Y).
+- "over/under X.5" → compare expected total (HT or FT) with the line.`;
 
   try {
     if (currentProvider === 'gemini') {
-      var modelName = 'gemini-3-flash-preview';
+           var modelName = 'gemini-3.5-flash-lite'; 
       var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent?alt=sse&key=' + encodeURIComponent(key);
       var body = {
         contents: [{ parts: [{ text: ctx }] }],
@@ -1188,7 +1275,6 @@ Do NOT show this thinking process. Only output the final formatted answer.
       });
       if (finishReason === 'MAX_TOKENS') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัด — กรุณาถามใหม่แยกทีละคำถาม)';
     } else {
-      // ===== Groq ที่ปรับปรุงแล้ว =====
       var url2 = 'https://api.groq.com/openai/v1/chat/completions';
       var body2 = {
         model: 'openai/gpt-oss-120b',
