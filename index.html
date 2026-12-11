@@ -3,26 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v28 — Score-Aware + Corner Pace</title>
+<title>JackAI Scanner v28.1 — Injury Time Aware</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
-/* ==========================================
-   MODERN SPORTS PRO THEME (Glassmorphism)
-   ========================================== */
 :root{
-  /* Base Colors */
   --bg: #0a0f1d; 
   --panel: rgba(19, 26, 43, 0.85); 
   --panel-alt: rgba(30, 41, 59, 0.6); 
   --line: rgba(255, 255, 255, 0.08);
-  
-  /* Text */
   --text: #e2e8f0; 
   --text-strong: #ffffff; 
   --muted: #94a3b8;
-  
-  /* Accents */
   --green: #10b981; 
   --green-bg: rgba(16, 185, 129, 0.12); 
   --blue: #3b82f6; 
@@ -35,15 +27,12 @@
   --yellow-bg: rgba(251, 191, 36, 0.12); 
   --purple: #8b5cf6; 
   --purple-bg: rgba(139, 92, 246, 0.12);
-  
-  /* Shadows & Effects */
   --shadow: 0 8px 32px rgba(0,0,0,0.3); 
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   --glow-green: 0 0 15px rgba(16, 185, 129, 0.4);
   --glow-blue: 0 0 15px rgba(59, 130, 246, 0.4);
   --radius: 14px;
 }
-
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -60,8 +49,6 @@ body{
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
-
-/* --- Navbar --- */
 nav{
   background: rgba(10, 15, 29, 0.8);
   backdrop-filter: blur(12px);
@@ -80,12 +67,8 @@ nav .brand span{color:var(--green); text-shadow: var(--glow-green);}
 .nav-user .email{color:var(--green); font-weight:700; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .nav-user button{padding:7px 16px; background:transparent; color:var(--red); border:1px solid var(--red); border-radius:8px; font-weight:700; font-size:.75rem; cursor:pointer; transition:all .2s}
 .nav-user button:hover{background:var(--red-bg); box-shadow: 0 0 10px rgba(239,68,68,0.3);}
-
-/* --- Layout --- */
 main{display:grid; grid-template-columns:380px 1fr; gap:20px; padding:24px; max-width:1500px; margin:0 auto}
 @media(max-width:1024px){main{grid-template-columns:1fr; padding:16px}}
-
-/* --- Cards --- */
 .card{
   background: var(--panel);
   backdrop-filter: blur(16px);
@@ -99,11 +82,8 @@ main{display:grid; grid-template-columns:380px 1fr; gap:20px; padding:24px; max-
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
-
 h5{margin:0 0 16px; font-size:1.05rem; color:var(--orange); font-weight:800; letter-spacing:.3px; display:flex; align-items:center; gap:8px}
 h6{margin:0 0 12px; font-size:.85rem; color:var(--text-strong); font-weight:800; letter-spacing:.5px; text-transform:uppercase; border-bottom: 1px solid var(--line); padding-bottom: 8px;}
-
-/* --- Forms --- */
 label{font-size:.7rem; color:var(--muted); display:block; margin-bottom:6px; font-weight:700; letter-spacing:.3px; text-transform:uppercase}
 input,select{
   width:100%; padding:11px 14px;
@@ -121,12 +101,9 @@ input:focus,select:focus{
 }
 input[type="number"]{-moz-appearance:textfield}
 input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-
 .row{display:grid; gap:12px; margin-bottom:14px}
 .r2{grid-template-columns:1fr 1fr}
 .r3{grid-template-columns:1fr 1fr 1fr}
-
-/* --- Buttons --- */
 .btn-predict{
   width:100%; padding:15px;
   background: linear-gradient(135deg, #10b981, #3b82f6);
@@ -146,11 +123,8 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .btn-predict:hover{transform:translateY(-2px); box-shadow: 0 6px 20px rgba(16,185,129,0.5);}
 .btn-predict:active{transform:translateY(0)}
 .btn-predict:disabled{background:#334155; color:var(--muted); cursor:not-allowed; transform:none; box-shadow:none; filter:none}
-
 .btn-reset{width:100%; padding:10px; background:transparent; color:var(--red); border:1px solid rgba(239,68,68,0.5); border-radius:10px; font-size:.8rem; font-weight:700; cursor:pointer; margin-top:12px; transition:all .2s}
 .btn-reset:hover{background:var(--red-bg); color:#fca5a5}
-
-/* --- Tiles & Stats --- */
 .tile{
   background: var(--panel-alt);
   border: 1px solid var(--line);
@@ -163,14 +137,12 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .tile:hover{transform:translateY(-2px); background: rgba(30,41,59,0.9);}
 .tile .lbl{font-size:.65rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.5px}
 .tile .val{font-size:1.4rem; font-weight:900; color:var(--text-strong); margin-top:4px; text-shadow: 0 0 10px rgba(255,255,255,0.2);}
-
 .tile.home{background: linear-gradient(180deg, rgba(16,185,129,0.1) 0%, var(--panel-alt) 100%); border-color: rgba(16,185,129,0.3);}
 .tile.home .val{color:var(--green); text-shadow: var(--glow-green);}
 .tile.draw{background: linear-gradient(180deg, rgba(251,191,36,0.1) 0%, var(--panel-alt) 100%); border-color: rgba(251,191,36,0.3);}
 .tile.draw .val{color:var(--yellow); text-shadow: 0 0 15px rgba(251,191,36,0.4);}
 .tile.away{background: linear-gradient(180deg, rgba(59,130,246,0.1) 0%, var(--panel-alt) 100%); border-color: rgba(59,130,246,0.3);}
 .tile.away .val{color:var(--blue); text-shadow: var(--glow-blue);}
-
 .hint{font-size:.72rem; color:var(--muted); margin-top:10px; font-weight:500; line-height:1.6; text-align:center}
 .conf{
   display:inline-block; background:rgba(16,185,129,0.1);
@@ -179,13 +151,10 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
   letter-spacing:.5px; box-shadow: var(--glow-green);
 }
 .hidden{display:none!important}
-
 .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
 .stat-cell{background:rgba(0,0,0,0.2); border-radius:10px; padding:10px; text-align:center; border:1px solid var(--line)}
 .stat-cell .k{font-size:.65rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.5px}
 .stat-cell .v{font-size:1.1rem; font-weight:800; color:var(--blue); margin-top:4px; text-shadow: var(--glow-blue)}
-
-/* --- Score Banner --- */
 .score-banner{
   display:flex; align-items:center; justify-content:center; gap:16px;
   padding:16px 24px; border-radius:14px; margin-bottom:16px;
@@ -204,8 +173,6 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .score-banner .sb-team{font-size:1.1rem; font-weight:800; letter-spacing:.5px}
 .score-banner .sb-score{font-size:1.8rem; font-weight:900; letter-spacing:2px; padding:0 12px; text-shadow: 0 0 10px currentColor;}
 .score-banner .sb-status{font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.5px; padding:6px 14px; border-radius:20px; background:rgba(0,0,0,0.3); margin-left:12px; border:1px solid currentColor;}
-
-/* --- AI Assistant --- */
 .gm-card{background: linear-gradient(145deg, rgba(19,26,43,0.95) 0%, rgba(30,41,59,0.8) 100%); border: 1px solid rgba(59,130,246,0.3) !important; position:relative; box-shadow: 0 0 30px rgba(59,130,246,0.1);}
 .gm-card::before{content:'✨ AI Assistant'; position:absolute; top:-12px; right:20px; background:linear-gradient(90deg,#3b82f6,#8b5cf6); color:#fff; font-size:.65rem; font-weight:800; padding:4px 14px; border-radius:20px; letter-spacing:.5px; box-shadow:0 4px 12px rgba(59,130,246,0.4);}
 .gm-messages{max-height:450px; overflow-y:auto; padding:16px; background:rgba(0,0,0,0.3); border-radius:12px; margin-bottom:12px; min-height:200px; border:1px solid var(--line); box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);}
@@ -213,28 +180,23 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .gm-messages::-webkit-scrollbar-track{background:transparent}
 .gm-messages::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px}
 .gm-messages::-webkit-scrollbar-thumb:hover{background:#475569}
-
 .gm-msg{padding:12px 18px; border-radius:16px; margin-bottom:12px; font-size:.85rem; line-height:1.6; max-width:90%; word-wrap:break-word; font-weight:500; white-space:pre-wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
 .gm-msg.user{background:linear-gradient(135deg, #3b82f6, #2563eb); color:#fff; margin-left:auto; border-bottom-right-radius:4px;}
 .gm-msg.ai{background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-bottom-left-radius:4px; color:var(--text-strong);}
 .gm-msg.system{background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.2); color:var(--yellow); text-align:center; font-style:italic; font-size:.75rem; max-width:100%; border-radius:10px;}
 .gm-msg.error{background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; font-size:.8rem; max-width:100%; border-radius:10px;}
-
 .gm-input-row{display:flex; gap:10px; flex-wrap:wrap}
 .gm-input-row input[type="text"]{flex:1; font-size:.9rem; border-radius:12px;}
 .gm-input-row button{padding:10px 24px; background:linear-gradient(135deg,#3b82f6,#8b5cf6); color:#fff; border:none; border-radius:12px; font-weight:800; cursor:pointer; font-size:.9rem; white-space:nowrap; transition:all .2s; box-shadow: 0 4px 15px rgba(59,130,246,0.3);}
 .gm-input-row button:hover{filter:brightness(1.1); transform:translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,0.4);}
 .gm-input-row button:disabled{background:#334155; color:var(--muted); cursor:not-allowed; transform:none; box-shadow:none;}
-
 .gm-key-row{display:flex; gap:10px; margin-bottom:14px; align-items:center; flex-wrap:wrap}
 .gm-key-row input{flex:1; font-size:.8rem; padding:10px 14px; min-width:200px}
 .gm-key-row button{padding:10px 16px; background:var(--green); color:#0a0f1d; border:none; border-radius:10px; font-weight:800; cursor:pointer; font-size:.8rem; transition:all .2s}
 .gm-key-row button:hover{filter:brightness(1.1); box-shadow: var(--glow-green);}
-
 .gm-badge{display:inline-block; padding:4px 12px; border-radius:20px; font-size:.7rem; font-weight:800; letter-spacing:.3px}
 .gm-badge.ok{background:var(--green-bg); color:var(--green); border:1px solid rgba(16,185,129,0.3)}
 .gm-badge.no{background:var(--red-bg); color:var(--red); border:1px solid rgba(239,68,68,0.3)}
-
 .provider-tabs{display:flex; gap:10px; margin-bottom:14px}
 .provider-tab{flex:1; padding:10px; text-align:center; border:1px solid var(--line); border-radius:10px; cursor:pointer; font-size:.85rem; font-weight:800; background:rgba(0,0,0,0.2); color:var(--muted); transition:all .2s;}
 .provider-tab:hover{color:var(--text-strong); background:rgba(255,255,255,0.05);}
@@ -242,8 +204,6 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .provider-tab.active[data-provider="groq"]{background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; border-color:transparent; box-shadow: 0 4px 15px rgba(249,115,22,0.4);}
 .provider-panel{display:none}
 .provider-panel.active{display:block}
-
-/* --- Quick Ask Buttons --- */
 .gm-quick-label{font-size:.7rem; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; display:block}
 .gm-quick-row{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap}
 .gm-quick-btn{flex:1; min-width:90px; padding:10px; background:rgba(0,0,0,0.2); border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:.8rem; font-weight:800; cursor:pointer; transition:all .2s; text-align:center;}
@@ -251,7 +211,6 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .gm-quick-btn.active[data-half="HT"]{background:linear-gradient(135deg,#10b981,#059669); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(16,185,129,0.3);}
 .gm-quick-btn.active[data-half="FT"]{background:linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(59,130,246,0.3);}
 .gm-quick-btn.active[data-half="BOTH"]{background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(245,158,11,0.3);}
-
 .gm-bet-row{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px}
 .gm-bet-btn{padding:10px 8px; background:rgba(0,0,0,0.2); border:1px solid var(--line); border-radius:10px; color:var(--text); font-size:.78rem; font-weight:800; cursor:pointer; transition:all .2s; text-align:center;}
 .gm-bet-btn:hover{transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.2);}
@@ -259,13 +218,10 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .gm-bet-btn.under:hover{border-color:var(--blue); color:var(--blue); background:var(--blue-bg);}
 .gm-bet-btn.btts:hover{border-color:var(--yellow); color:var(--yellow); background:var(--yellow-bg);}
 .gm-bet-btn.corner:hover{border-color:var(--orange); color:var(--orange); background:var(--orange-bg);}
-
 .gm-insight-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px}
 .gm-insight-btn{padding:10px 6px; background:rgba(0,0,0,0.2); border:1px solid var(--line); border-radius:10px; color:var(--text); font-size:.75rem; font-weight:800; cursor:pointer; transition:all .2s; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .gm-insight-btn:hover{color:#fff; background:linear-gradient(135deg,#8b5cf6,#6d28d9); border-color:transparent; transform:translateY(-2px); box-shadow:0 4px 15px rgba(139,92,246,0.4);}
 @media(max-width:600px){.gm-insight-row{grid-template-columns:repeat(2,1fr)}}
-
-/* --- Corners & Charts --- */
 .corner-rank{display:flex; flex-direction:column; gap:10px; margin-top:12px}
 .corner-rank-item{display:flex; align-items:center; gap:14px; background:rgba(0,0,0,0.2); border:1px solid var(--line); border-radius:12px; padding:12px 16px;}
 .corner-rank-item .rank{width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:.9rem; color:#fff; flex-shrink:0; box-shadow: 0 2px 8px rgba(0,0,0,0.3);}
@@ -278,7 +234,6 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .corner-rank-item .cr-bar > div{height:100%; background:linear-gradient(90deg,#10b981,#3b82f6); border-radius:4px; transition:width .5s ease}
 .corner-total{text-align:center; margin-top:14px; font-size:.8rem; color:var(--muted); font-weight:600}
 .corner-total b{color:var(--orange); font-size:1.1rem; text-shadow: 0 0 10px rgba(245,158,11,0.3)}
-
 .chart-container{display:flex; align-items:flex-end; justify-content:space-around; height:180px; padding:30px 16px 16px; border-bottom:1px solid var(--line); margin-top:12px; background:rgba(0,0,0,0.2); border-radius:12px; border:1px solid var(--line)}
 .bar-wrap{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; width:100%; height:100%; position:relative}
 .bar{width:70%; max-width:48px; background:linear-gradient(to top, #059669, #10b981); border-radius:6px 6px 0 0; transition:height .5s ease; position:relative; box-shadow:0 -4px 15px rgba(16,185,129,0.2)}
@@ -286,8 +241,6 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .bar-label{margin-top:10px; font-size:.85rem; font-weight:800; color:var(--text-strong)}
 .bar-pct{position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:6px; font-size:.7rem; font-weight:800; color:var(--text-strong); background:rgba(0,0,0,0.5); padding:2px 6px; border-radius:4px; white-space:nowrap}
 .over-badge{display:inline-block; background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.5); color:var(--yellow); padding:4px 12px; border-radius:8px; font-size:.8rem; font-weight:800; margin-top:8px;}
-
-/* --- League Search --- */
 .league-wrap{position:relative}
 .league-list{position:absolute; left:0; right:0; top:100%; z-index:50; background:#1e293b; border:1px solid var(--blue); border-radius:0 0 12px 12px; max-height:280px; overflow-y:auto; box-shadow:0 12px 32px rgba(0,0,0,0.6); display:none; margin-top:-2px}
 .league-list.show{display:block}
@@ -296,19 +249,13 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .league-list .li:hover,.league-list .li.active{background:var(--blue-bg); color:var(--blue)}
 .league-list .li .sub{font-size:.7rem; color:var(--muted); font-weight:500; display:block; margin-top:2px}
 .league-list .empty-item{padding:14px; font-size:.8rem; color:var(--muted); text-align:center; font-style:italic}
-
-/* --- Input Validation & Misc --- */
 .minute-info{color:var(--orange) !important; font-weight:800; font-size:.9rem; letter-spacing:.5px; margin-top:8px}
 hr{border:none; border-top:1px solid var(--line); margin:16px 0}
 ::selection{background:rgba(59,130,246,0.4); color:#fff}
-
-/* --- Toast --- */
 .toast{position:fixed; bottom:24px; right:24px; background:rgba(30,41,59,0.95); backdrop-filter:blur(10px); color:var(--text-strong); padding:14px 24px; border-radius:12px; font-size:.85rem; font-weight:600; border:1px solid var(--line); box-shadow:0 10px 40px rgba(0,0,0,0.6); z-index:9999; transform:translateY(150%); transition:transform .3s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width:340px}
 .toast.show{transform:translateY(0)}
 .toast.error{background:rgba(239,68,68,0.95); border-color:#ef4444; color:#fff;}
 .toast.success{background:rgba(16,185,129,0.95); border-color:#10b981; color:#fff;}
-
-/* --- Login Overlay --- */
 .login-overlay{position:fixed; inset:0; background:radial-gradient(circle at 50% 50%, #1e293b 0%, #0a0f1d 100%); display:flex; align-items:center; justify-content:center; z-index:10000; padding:20px}
 .login-overlay.hidden{display:none!important}
 .login-box{background:rgba(19,26,43,0.85); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:40px 36px; width:100%; max-width:440px; box-shadow:0 30px 80px rgba(0,0,0,0.8); position:relative}
@@ -325,8 +272,6 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
 .btn-login:hover{transform:translateY(-2px); box-shadow:0 8px 25px rgba(16,185,129,0.6); filter:brightness(1.1)}
 .login-note{text-align:center; font-size:.75rem; color:var(--muted); margin-top:20px; line-height:1.6}
 .login-note b{color:var(--green)}
-
-/* --- Shake Animation for Errors --- */
 .input-error{
   border-color:var(--red) !important;
   box-shadow:0 0 0 3px rgba(239,68,68,0.2) !important;
@@ -345,7 +290,7 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
   <div class="login-box">
     <div class="login-logo">⚽</div>
     <h2 class="login-title">JACK<span>AI</span> SCANNER</h2>
-    <p class="login-sub">Score-Aware AI · Corner Pace · Quick Ask</p>
+    <p class="login-sub">Injury Time Aware · Corner Pace · Quick Ask</p>
     <label for="loginEmail">📧 อีเมลของคุณ</label>
     <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" autofocus>
     <div id="loginError" class="login-error"></div>
@@ -355,7 +300,7 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
 </div>
 
 <nav>
-  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28 · Corner Pace</span></div>
+  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28.1 · Injury Time</span></div>
   <div class="nav-user">
     <span>👤 <span class="email" id="navEmail">-</span></span>
     <button onclick="doLogout()">ออกจากระบบ</button>
@@ -463,12 +408,10 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
       </div>
 
       <span class="gm-quick-label">🎯 กดถามเร็ว:</span>
-      <div class="gm-bet-row">
+      <div class="gm-bet-row" style="grid-template-columns:repeat(2,1fr)">
         <button class="gm-bet-btn over"   onclick="quickAsk('Over 1.5')">Over 1.5</button>
-        <button class="gm-bet-btn under"  onclick="quickAsk('Under 1.5')">Under 1.5</button>
         <button class="gm-bet-btn btts"   onclick="quickAsk('BTTS (ทั้งสองทีมยิง)')">BTTS</button>
         <button class="gm-bet-btn over"   onclick="quickAsk('Over 2.5')">Over 2.5</button>
-        <button class="gm-bet-btn under"  onclick="quickAsk('Under 2.5')">Under 2.5</button>
         <button class="gm-bet-btn over"   onclick="quickAsk('Over 0.5')">Over 0.5</button>
       </div>
 
@@ -512,7 +455,7 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
           <div style="text-align:center; margin-top:10px" id="ftOver7Label"></div>
         </div>
       </div>
-      <div class="hint">กราฟแสดงความน่าจะเป็นสะสม</div>
+      <div class="hint">กราฟแสดงความน่าจะเป็นสะสม · รวมเวลาทดเจ็บ HT/FT แล้ว</div>
     </div>
 
     <div class="card">
@@ -613,12 +556,10 @@ var LEAGUES = {
   'afc champions league 2': makeLeague('เอเอฟซี แชมเปี้ยนส์ ลีก 2', 2.50, 9.5),
   'asean club championship': makeLeague('อาเซียน คลับ แชมเปี้ยนชิพ', 2.60, 9.5),
   'azerbaijan division 1': makeLeague('อาเซอร์ไบจาน ดิวีชั่น 1', 2.40, 9.0),
-
   'bundesliga': makeLeague('บุนเดสลีกา เยอรมัน', 3.42, 10.8),
   'brasileirao serie a': makeLeague('บราซิล เซเรีย อา', 2.60, 9.8),
   'brasileirao serie b': makeLeague('บราซิล เซเรีย บี', 2.40, 9.4),
   'belgian pro league': makeLeague('เบลเยียม โปรลีก', 2.90, 10.1),
-
   'championship': makeLeague('อังกฤษ แชมเปี้ยนชิพ', 2.60, 9.9),
   'concacaf champions cup': makeLeague('คอนคาคาฟ แชมเปี้ยนส์คัพ(อเมริกา)', 2.70, 9.7),
   'copa del rey': makeLeague('โคปา เดล เรย์ (สเปน)', 2.80, 10.1),
@@ -631,26 +572,20 @@ var LEAGUES = {
   'copa catalunya': makeLeague('โคปา คาตาลุนยา', 2.70, 9.5),
   'colombian primera a': makeLeague('โคลอมเบีย พรีเมร่า เอ', 2.40, 9.3),
   'costa rican primera division': makeLeague('คอสตาริก้า พรีเมร่า ดิวิชั่น', 2.50, 9.2),
-
   'danish superliga': makeLeague('เดนมาร์ก ซูเปอร์ลีกา', 2.75, 9.9),
   'danish women a liga': makeLeague('เดนมาร์ก หญิง เอ ลีกา', 2.70, 9.3),
-
   'eredivisie': makeLeague('ฮอลแลนด์', 3.10, 10.6),
   'egyptian premier league': makeLeague('อียิปต์ พรีเมียร์ลีก', 2.35, 9.0),
   'english football league trophy': makeLeague('อังกฤษ ฟุตบอล ลีก โทรฟี่', 2.75, 10.0),
   'english national league': makeLeague('อังกฤษ เนชั่นแนล ลีก', 2.55, 9.5),
-
   'international friendly': makeLeague('กระชับมิตร ทีมชาติ', 2.80, 9.8),
   'indian super league': makeLeague('อินเดีย ซูเปอร์ลีก', 2.60, 9.4),
   'indian i-league': makeLeague('อินเดีย ไอ-ลีก (I-League)', 2.50, 9.2),
   'indonesian liga 1': makeLeague('อินโดนีเซีย ลีกา )', 2.60, 9.3),
-
   'j1 league': makeLeague('เจลีก (ญี่ปุ่น)', 2.70, 9.9),
   'japan emperor cup': makeLeague('เจแปน เอ็มเพอเรอ คัพ (ญี่ปุ่น)', 2.80, 9.7),
-
   'k league 1': makeLeague('เคลีก1 (เกาหลี)', 2.50, 9.5),
   'k league 2': makeLeague('เคลีก 2 (เกาหลี)', 2.45, 9.3),
-
   'la liga': makeLeague('ลาลีกา สเปน', 2.58, 9.8),
   'ligue 1': makeLeague('ลีกเอิง ฝรั่งเศส', 2.70, 9.6),
   'la liga 2': makeLeague('ลาลีกา 2 (สเปน เซกุนดา', 2.40, 9.2),
@@ -658,24 +593,19 @@ var LEAGUES = {
   'leagues cup': makeLeague('ลีกส์ คัพ', 2.80, 9.8),
   'liga mx': makeLeague('ลีกา MX (เม็กซิโก)', 2.70, 9.9),
   'league one': makeLeague('อังกฤษ ลีกวัน', 2.50, 9.6),
-
   'mls': makeLeague('เมเจอร์ลีก ซอคเกอร์ (สหรัฐ MLS)', 3.00, 10.2),
   'malaysia super league': makeLeague('มาเลเซีย ซูเปอร์ลีก', 2.60, 9.3),
   'moroccan botola pro': makeLeague('โมร็อกโก โบโตลา โปร', 2.30, 8.9),
   'mumbai premier league': makeLeague('อินเดีย มุมไบ พรีเมียร์ ลีก', 3.92, 9.81, 0.45),
-
   'netherlands eerste divisie': makeLeague('ฮอลแลนด์ เอร์สเตอ ดีวีซี', 2.70, 9.7),
-  
   'premier league': makeLeague('พรีเมียร์ลีก อังกฤษ (EPL)', 3.24, 10.5),
   'primera federacion': makeLeague('ปริเมรา เฟเดอราซิออน (สเปน)', 2.30, 9.0),
   'primeira liga': makeLeague('โปรตุเกส พรีเมียร่าลีกา', 2.70, 9.9),
   'polish cup': makeLeague('โปแลนด์ คัพ', 2.70, 9.6),
-  
   'thai league': makeLeague('🇹🇭 ไทยลีก', 2.85, 9.2),
   'taiwan football premier league': makeLeague('ไต้หวัน ฟุตบอล พรีเมียร์ลีก', 2.55, 9.1),
   'tercera federacion': makeLeague('เตร์เซรา เฟเดอราซิออน (สเปน)', 2.20, 8.5),
   'tunisian professional league 1': makeLeague('ตูนิเซีย โปรเฟสชั่นแนล ลีก 1', 2.40, 9.0),
-  
   'saudi pro league': makeLeague('ซาอุดี โปร ลีก', 2.90, 9.8),
   'supercopa de espana': makeLeague('ซูเปอร์โคปา เด เอสปาญา (สเปน)', 2.90, 10.2),
   'segunda federacion': makeLeague('เซกุนดา เฟเดอราซิออน (สเปน)', 2.20, 8.8),
@@ -685,12 +615,10 @@ var LEAGUES = {
   'serie b': makeLeague('เซเรียบี อิตาลี', 2.45, 9.6),
   'serie c': makeLeague('เซเรียซี อิตาลี', 2.35, 9.2),
   'spanish primera division femenina': makeLeague('สเปน พรีเมียร่า ดิวิชั่น หญิง', 2.85, 9.4),
-  
   'usl championship': makeLeague('USL แชมเปี้ยนชิพ (สหรัฐ)', 2.60, 9.5),  
   'uefa champions league': makeLeague('ยูฟ่า แชมเปี้ยนส์ ลีก', 3.00, 10.4),
   'uzbekistan super league': makeLeague('อุซเบกิสถาน ซุปเปอร์ลีก', 2.60, 9.4),    
   'ukrainian premier league': makeLeague('ยูเครน พรีเมียร์ลีก', 2.50, 9.3),
- 
   'vietnamese v.league 1': makeLeague('เวียดนาม วีลีก 1', 2.50, 9.2),
   'welsh premier league': makeLeague('เวลส์ พรีเมียร์ลีก', 2.65, 9.6),
 };
@@ -765,11 +693,15 @@ function getCornerTimeWeight(minute) {
   return 1.5;
 }
 
-function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners, aCorners) {
+// === PATCH 1: Injury Time aware corners ===
+function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners, aCorners, htStoppage, ftStoppage) {
+  htStoppage = htStoppage || 0;
+  ftStoppage = ftStoppage || 0;
+
   var avgPerGame = lg.cornersPerGame;
-  var halfAvg = avgPerGame / 2;
-  var expectedRemaining = 0;
-  var baseCorners = 0;
+  var perMinRate = avgPerGame / 90;
+  var totalFirstHalfTime = 45 + htStoppage;
+  var totalMatchTime = 90 + ftStoppage;
 
   var actualPaceFactor = 1.0;
   if (minute >= 15 && currentCorners > 0) {
@@ -777,23 +709,17 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners,
     actualPaceFactor = clamp(currentCorners / Math.max(expectedSoFar, 0.5), 0.5, 2.0);
   }
 
+  var baseCorners = currentCorners;
+  var expectedRemaining = 0;
+
   if (!isSecondHalf) {
-    var timePlayed = clamp(minute, 0, 45);
-    var timeRemaining = 45 - timePlayed;
-    baseCorners = currentCorners;
-    var weight = getCornerTimeWeight(timePlayed);
-    expectedRemaining = Math.max(0, halfAvg * (timeRemaining / 45) * weight * actualPaceFactor);
+    var timeRemaining = Math.max(0, totalFirstHalfTime - minute);
+    var weight = getCornerTimeWeight(Math.min(minute, 45));
+    expectedRemaining = perMinRate * timeRemaining * weight * actualPaceFactor;
   } else {
-    if (minute <= 45) {
-      baseCorners = currentCorners;
-      expectedRemaining = halfAvg * actualPaceFactor;
-    } else {
-      var secondHalfMinPlayed = clamp(minute - 45, 0, 45);
-      var secondHalfMinRemaining = 45 - secondHalfMinPlayed;
-      baseCorners = currentCorners;
-      var weight2 = getCornerTimeWeight(minute);
-      expectedRemaining = Math.max(0, halfAvg * (secondHalfMinRemaining / 45) * weight2 * actualPaceFactor);
-    }
+    var timeRemaining = Math.max(0, totalMatchTime - minute);
+    var weight2 = getCornerTimeWeight(minute);
+    expectedRemaining = perMinRate * timeRemaining * weight2 * actualPaceFactor;
   }
 
   var maxC = 30, probs = [], sum = 0;
@@ -804,8 +730,8 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners,
   }
   if (sum > 0) for (let i = 0; i < probs.length; i++) probs[i].p /= sum;
   probs.sort(function(a, b){ return b.p - a.p; });
-  return { 
-    top3: probs.slice(0, 3), 
+  return {
+    top3: probs.slice(0, 3),
     expectedTotal: baseCorners + expectedRemaining,
     paceFactor: actualPaceFactor,
     baseCorners: baseCorners,
@@ -860,12 +786,13 @@ function resetForm() {
   toast('รีเซ็ตฟอร์มแล้ว', 'success');
 }
 
+// === PATCH 8: copySummary uses timeRemaining ===
 function copySummary(){
   var d = window._matchData;
   if (!d) { toast('ยังไม่มีผลวิเคราะห์', 'error'); return; }
   var lines = [];
   lines.push('⚽ ' + d.homeName + ' ' + d.cH + '-' + d.cA + ' ' + d.awayName);
-  lines.push('⏱️ นาที ' + d.minute + ' · เหลือ ' + (90 - d.minute) + ' นาที');
+  lines.push('⏱️ นาที ' + d.minute + ' · เหลือ ' + d.timeRemaining + ' นาที (ทดเจ็บ HT +' + d.htStoppage + ' / FT +' + d.ftStoppage + ')');
   lines.push('─────────────────');
   lines.push('📊 เหย้า ' + (d.pH*100).toFixed(1) + '% | เสมอ ' + (d.pD*100).toFixed(1) + '% | เยือน ' + (d.pA*100).toFixed(1) + '%');
   lines.push('⚽ Over 2.5 ' + (d.pOver25*100).toFixed(1) + '% | Under 2.5 ' + (d.pUnder25*100).toFixed(1) + '%');
@@ -936,6 +863,7 @@ function validateInputs(){
   return true;
 }
 
+// === predict() with Injury Time integration (Patches 2-6, 9) ===
 function predict(){
   if (!validateInputs()) return;
 
@@ -949,6 +877,12 @@ function predict(){
   var hSot = readInt('h_sot', 0), aSot = readInt('a_sot', 0);
   var hCorners = readInt('h_corners', 0), aCorners = readInt('a_corners', 0);
   var totalCorners = hCorners + aCorners;
+
+  // === Injury Time Integration ===
+  var htStoppage = readInt('ht_stoppage', 0);
+  var ftStoppage = readInt('ft_stoppage', 0);
+  var totalFirstHalfTime = 45 + htStoppage;
+  var totalMatchTime = 90 + ftStoppage;
 
   var baseXgH = lg.goals / 2 + (lg.homeAdv || 0.30);
   var baseXgA = lg.goals / 2 - (lg.homeAdv || 0.30);
@@ -964,9 +898,10 @@ function predict(){
   var estXgH_90 = (baseXgH * (1 - matchWeight)) + (matchXgH_90 * matchWeight);
   var estXgA_90 = (baseXgA * (1 - matchWeight)) + (matchXgA_90 * matchWeight);
 
+  // Red card factor: based on actual total match time
   var redDiff = readInt('red_home', 0) - readInt('red_away', 0);
   if (redDiff !== 0) {
-    var timeFactor = clamp((90 - minute) / 90, 0, 1);
+    var timeFactor = clamp((totalMatchTime - minute) / totalMatchTime, 0, 1);
     if (redDiff > 0) { estXgH_90 *= Math.pow(0.75, redDiff * timeFactor); estXgA_90 *= Math.pow(1.25, redDiff * timeFactor); }
     else { estXgH_90 *= Math.pow(1.25, Math.abs(redDiff) * timeFactor); estXgA_90 *= Math.pow(0.75, Math.abs(redDiff) * timeFactor); }
   }
@@ -979,14 +914,19 @@ function predict(){
     else { estXgH_90 *= (1 + adj); estXgA_90 *= (1 - adj); }
   }
 
-  var timeRemaining = Math.max(0, 90 - minute);
+  // === TimeRemaining uses FT stoppage ===
+  var timeRemaining = Math.max(0, totalMatchTime - minute);
   var xgH_rem = Math.max(0.01, estXgH_90 * (timeRemaining / 90));
   var xgA_rem = Math.max(0.01, estXgA_90 * (timeRemaining / 90));
   var totalXg_rem = xgH_rem + xgA_rem;
 
   var homeName = readStr('home_name', 'Home'), awayName = readStr('away_name', 'Away');
   wT('matchTitle', homeName + ' ' + cH + '-' + cA + ' ' + awayName);
-  wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + timeRemaining + ' นาที');
+  
+  // Show stoppage in minuteInfo
+  var stopText = '';
+  if (htStoppage > 0 || ftStoppage > 0) stopText = ' (ทดเจ็บ HT +' + htStoppage + ' / FT +' + ftStoppage + ')';
+  wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + timeRemaining + ' นาที' + stopText);
   renderScoreBanner(homeName, awayName, cH, cA, minute);
 
   var poissonSE = Math.sqrt(1 / Math.max(totalXg_rem, 0.01));
@@ -1011,23 +951,25 @@ function predict(){
   wT('fhHome', fmt(pH)); wT('fhDraw', fmt(pD)); wT('fhAway', fmt(pA));
 
   var currentTotalScore = cH + cA;
-  if (minute >= 45) {
+  // === HT chart uses (45 + ht_stoppage) ===
+  if (minute >= totalFirstHalfTime) {
     $('htGoalsChart').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.85rem;font-weight:600;width:100%">จบครึ่งแรกแล้ว</div>';
-    $('htOver3Label').innerHTML = 'ผลสกอร์ครึ่งแรก: <span class="over-badge">' + currentTotalScore + ' ประตู</span>';
+    $('htOver3Label').innerHTML = 'สกอร์รวมที่กรอก: <span class="over-badge">' + currentTotalScore + ' ประตู</span>';
   } else {
-    var expectedXg1H_full = (estXgH_90 + estXgA_90) * 0.45;
-    var expectedXg1H_so_far = expectedXg1H_full * (minute / 45);
+    var expectedXg1H_full = (estXgH_90 + estXgA_90) * (totalFirstHalfTime / 90);
+    var expectedXg1H_so_far = expectedXg1H_full * (minute / totalFirstHalfTime);
     var actualGoalsSoFar = cH + cA;
     var paceMultiplier = 1.0;
     if (minute > 10) paceMultiplier = clamp(1 + ((actualGoalsSoFar - expectedXg1H_so_far) * 0.2), 0.5, 1.5);
-    var xgHT_rem = (expectedXg1H_full - (expectedXg1H_full * (minute / 45))) * paceMultiplier;
+    var xgHT_rem = expectedXg1H_full * (1 - minute / totalFirstHalfTime) * paceMultiplier;
     xgHT_rem = Math.max(0.01, xgHT_rem);
     renderGoalsChart('htGoalsChart', 'htOver3Label', xgHT_rem, 3, currentTotalScore);
   }
   renderGoalsChart('ftGoalsChart', 'ftOver7Label', totalXg_rem, 7, currentTotalScore);
 
-  var htCorner = predictCornersTotal(lg, minute, totalCorners, false, hCorners, aCorners);
-  var ftCorner = predictCornersTotal(lg, minute, totalCorners, true, hCorners, aCorners);
+  // === Corner predictions with stoppage ===
+  var htCorner = predictCornersTotal(lg, minute, totalCorners, false, hCorners, aCorners, htStoppage, ftStoppage);
+  var ftCorner = predictCornersTotal(lg, minute, totalCorners, true, hCorners, aCorners, htStoppage, ftStoppage);
   renderCornerRank('htCornerRank', 'htCornerTotal', htCorner.top3, htCorner.expectedTotal);
   renderCornerRank('ftCornerRank', 'ftCornerTotal', ftCorner.top3, ftCorner.expectedTotal);
 
@@ -1057,8 +999,12 @@ function predict(){
   checkValue('Over 2.5', pOver25, oddsOver25); checkValue('Under 2.5', pUnder25, oddsUnder25);
 
   var scoreStatus = cH > cA ? 'home_leading' : (cH < cA ? 'away_leading' : 'draw');
+  // === matchData now includes stoppage fields ===
   window._matchData = {
     homeName: homeName, awayName: awayName, minute: minute, cH: cH, cA: cA,
+    htStoppage: htStoppage, ftStoppage: ftStoppage,
+    totalFirstHalfTime: totalFirstHalfTime, totalMatchTime: totalMatchTime,
+    timeRemaining: timeRemaining,
     hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
     xgH_rem: xgH_rem, xgA_rem: xgA_rem, pH: pH, pD: pD, pA: pA,
     pOver25: pOver25, pUnder25: pUnder25,
@@ -1232,12 +1178,13 @@ async function sendAI(){
       cornerCtx += '📈 คาดการณ์ทั้งเกม (จากอัตรานี้): ' + (cornersPerMin * 90).toFixed(1) + ' ลูก\n';
     }
 
-    cornerCtx += '\n[คาดการณ์ยอดรวม ณ สิ้นสุดแต่ละครึ่ง]\n';
+    cornerCtx += '\n[คาดการณ์ยอดรวม ณ สิ้นสุดแต่ละครึ่ง — รวมเวลาทดเจ็บแล้ว]\n';
     cornerCtx += 'HT 3 อันดับ: ';
     d.htCornerTop3.forEach(function(item, i){ cornerCtx += (i+1) + '. ' + item.c + ' ลูก (' + (item.p*100).toFixed(1) + '%) '; });
     cornerCtx += '\nFT 3 อันดับ: ';
     d.ftCornerTop3.forEach(function(item, i){ cornerCtx += (i+1) + '. ' + item.c + ' ลูก (' + (item.p*100).toFixed(1) + '%) '; });
     cornerCtx += '\n📊 คาดการณ์รวม: HT ~' + d.htCornerExpected.toFixed(1) + ' ลูก, FT ~' + d.ftCornerExpected.toFixed(1) + ' ลูก\n';
+    cornerCtx += '⏱️ เวลาทดเจ็บ: HT +' + d.htStoppage + ', FT +' + d.ftStoppage + ' นาที\n';
 
     cornerCtx += '\n[วิธีตอบคำถามเรื่องเตะมุม]\n';
     cornerCtx += '- ถ้าถาม "HT จะมีกี่ลูก" → ตอบโดยอ้างอิง "คาดการณ์รวม HT ~X.X ลูก" + 3 อันดับ\n';
@@ -1268,18 +1215,18 @@ async function sendAI(){
     scoreAnalysis = '\n[การวิเคราะห์สกอร์]\n' +
       '- ' + leadingTeam + ' นำอยู่ ' + Math.abs(scoreDiff) + ' ลูก\n' +
       '- ทีมที่ตามอยู่ต้องยิง ' + Math.abs(scoreDiff) + ' ลูกเพื่อเสมอ และ ' + (Math.abs(scoreDiff) + 1) + ' ลูกเพื่อชนะ\n' +
-      '- เวลาที่เหลือ ' + (90 - d.minute) + ' นาที — ทีมที่นำมักเล่น defensive, ทีมที่ตามต้องบุก\n' +
+      '- เวลาที่เหลือ ' + d.timeRemaining + ' นาที (รวมทดเวลา FT ' + d.ftStoppage + ' นาที) — ทีมที่นำมักเล่น defensive, ทีมที่ตามต้องบุก\n' +
       '- โอกาสที่ทีมนำจะรักษาสกอร์ได้สูงกว่าปกติ';
   } else {
     scoreAnalysis = '\n[การวิเคราะห์สกอร์]\n' +
       '- เกมเสมอกัน ' + d.cH + '-' + d.cA + ' — ทั้งสองทีมมีโอกาสเท่ากันที่จะยิงนำ\n' +
-      '- เวลาที่เหลือ ' + (90 - d.minute) + ' นาที';
+      '- เวลาที่เหลือ ' + d.timeRemaining + ' นาที (รวมทดเวลา FT ' + d.ftStoppage + ' นาที)';
   }
 
   var ctx = '[ข้อมูลแมตช์]\n' +
             '🏠 ทีมเหย้า: ' + d.homeName + '\n' +
             '✈️ ทีมเยือน: ' + d.awayName + '\n' +
-            '⏱️ นาทีที่: ' + d.minute + ' (เหลือ ' + (90 - d.minute) + ' นาที)\n' +
+            '⏱️ นาทีที่: ' + d.minute + ' (เหลือ ' + d.timeRemaining + ' นาที · HT +' + d.htStoppage + ', FT +' + d.ftStoppage + ')\n' +
             '\n📊 สกอร์ปัจจุบัน: ' + d.homeName + ' ' + d.cH + ' - ' + d.cA + ' ' + d.awayName + '\n' +
             '📌 สถานะ: ' + scoreStatus + '\n' +
             scoreAnalysis + '\n' +
