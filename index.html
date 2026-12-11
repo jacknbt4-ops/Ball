@@ -136,25 +136,25 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 }
 .tile:hover{transform:translateY(-2px); background: rgba(30,41,59,0.9);}
 .tile .lbl{font-size:.65rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.5px}
-.tile .val{font-size:1.4rem; font-weight:900; color:var(--text-strong); margin-top:4px; text-shadow: 0 0 10px rgba(255,255,255,0.2);}
+.tile .val{font-size:1.4rem; font-weight:900; color:var(--text-strong); margin-top:4px;}
 .tile.home{background: linear-gradient(180deg, rgba(16,185,129,0.1) 0%, var(--panel-alt) 100%); border-color: rgba(16,185,129,0.3);}
-.tile.home .val{color:var(--green); text-shadow: var(--glow-green);}
+.tile.home .val{color:var(--green);}
 .tile.draw{background: linear-gradient(180deg, rgba(251,191,36,0.1) 0%, var(--panel-alt) 100%); border-color: rgba(251,191,36,0.3);}
-.tile.draw .val{color:var(--yellow); text-shadow: 0 0 15px rgba(251,191,36,0.4);}
+.tile.draw .val{color:var(--yellow);}
 .tile.away{background: linear-gradient(180deg, rgba(59,130,246,0.1) 0%, var(--panel-alt) 100%); border-color: rgba(59,130,246,0.3);}
-.tile.away .val{color:var(--blue); text-shadow: var(--glow-blue);}
+.tile.away .val{color:var(--blue);}
 .hint{font-size:.72rem; color:var(--muted); margin-top:10px; font-weight:500; line-height:1.6; text-align:center}
 .conf{
   display:inline-block; background:rgba(16,185,129,0.1);
   border:1px solid var(--green); color:var(--green);
   padding:6px 16px; border-radius:20px; font-size:.75rem; font-weight:800;
-  letter-spacing:.5px; box-shadow: var(--glow-green);
+  letter-spacing:.5px;
 }
 .hidden{display:none!important}
 .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
 .stat-cell{background:rgba(0,0,0,0.2); border-radius:10px; padding:10px; text-align:center; border:1px solid var(--line)}
 .stat-cell .k{font-size:.65rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.5px}
-.stat-cell .v{font-size:1.1rem; font-weight:800; color:var(--blue); margin-top:4px; text-shadow: var(--glow-blue)}
+.stat-cell .v{font-size:1.1rem; font-weight:800; color:var(--blue); margin-top:4px;}
 .score-banner{
   display:flex; align-items:center; justify-content:center; gap:16px;
   padding:16px 24px; border-radius:14px; margin-bottom:16px;
@@ -166,12 +166,12 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
   content: ''; position: absolute; top:0; left:0; right:0; bottom:0; z-index:-1; opacity: 0.15;
   background: radial-gradient(circle at center, #fff 0%, transparent 70%);
 }
-.score-banner.draw{background: rgba(251, 191, 36, 0.1); border-color: rgba(251,191,36,0.5); color:var(--yellow); box-shadow: 0 0 20px rgba(251,191,36,0.15);}
-.score-banner.home-leading{background: rgba(16, 185, 129, 0.1); border-color: rgba(16,185,129,0.5); color:var(--green); box-shadow: 0 0 20px rgba(16,185,129,0.15);}
-.score-banner.away-leading{background: rgba(59, 130, 246, 0.1); border-color: rgba(59,130,246,0.5); color:var(--blue); box-shadow: 0 0 20px rgba(59,130,246,0.15);}
-.score-banner .sb-icon{font-size:1.6rem; line-height:1; filter: drop-shadow(0 0 8px currentColor);}
+.score-banner.draw{background: rgba(251, 191, 36, 0.1); border-color: rgba(251,191,36,0.5); color:var(--yellow);}
+.score-banner.home-leading{background: rgba(16, 185, 129, 0.1); border-color: rgba(16,185,129,0.5); color:var(--green);}
+.score-banner.away-leading{background: rgba(59, 130, 246, 0.1); border-color: rgba(59,130,246,0.5); color:var(--blue);}
+.score-banner .sb-icon{font-size:1.6rem; line-height:1;}
 .score-banner .sb-team{font-size:1.1rem; font-weight:800; letter-spacing:.5px}
-.score-banner .sb-score{font-size:1.8rem; font-weight:900; letter-spacing:2px; padding:0 12px; text-shadow: 0 0 10px currentColor;}
+.score-banner .sb-score{font-size:1.8rem; font-weight:900; letter-spacing:2px; padding:0 12px;}
 .score-banner .sb-status{font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.5px; padding:6px 14px; border-radius:20px; background:rgba(0,0,0,0.3); margin-left:12px; border:1px solid currentColor;}
 .gm-card{background: linear-gradient(145deg, rgba(19,26,43,0.95) 0%, rgba(30,41,59,0.8) 100%); border: 1px solid rgba(59,130,246,0.3) !important; position:relative; box-shadow: 0 0 30px rgba(59,130,246,0.1);}
 .gm-card::before{content:'✨ AI Assistant'; position:absolute; top:-12px; right:20px; background:linear-gradient(90deg,#3b82f6,#8b5cf6); color:#fff; font-size:.65rem; font-weight:800; padding:4px 14px; border-radius:20px; letter-spacing:.5px; box-shadow:0 4px 12px rgba(59,130,246,0.4);}
@@ -193,7 +193,7 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .gm-key-row{display:flex; gap:10px; margin-bottom:14px; align-items:center; flex-wrap:wrap}
 .gm-key-row input{flex:1; font-size:.8rem; padding:10px 14px; min-width:200px}
 .gm-key-row button{padding:10px 16px; background:var(--green); color:#0a0f1d; border:none; border-radius:10px; font-weight:800; cursor:pointer; font-size:.8rem; transition:all .2s}
-.gm-key-row button:hover{filter:brightness(1.1); box-shadow: var(--glow-green);}
+.gm-key-row button:hover{filter:brightness(1.1);}
 .gm-badge{display:inline-block; padding:4px 12px; border-radius:20px; font-size:.7rem; font-weight:800; letter-spacing:.3px}
 .gm-badge.ok{background:var(--green-bg); color:var(--green); border:1px solid rgba(16,185,129,0.3)}
 .gm-badge.no{background:var(--red-bg); color:var(--red); border:1px solid rgba(239,68,68,0.3)}
@@ -233,7 +233,7 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .corner-rank-item .cr-bar{flex:1; height:8px; background:rgba(0,0,0,0.3); border-radius:4px; overflow:hidden; min-width:60px}
 .corner-rank-item .cr-bar > div{height:100%; background:linear-gradient(90deg,#10b981,#3b82f6); border-radius:4px; transition:width .5s ease}
 .corner-total{text-align:center; margin-top:14px; font-size:.8rem; color:var(--muted); font-weight:600}
-.corner-total b{color:var(--orange); font-size:1.1rem; text-shadow: 0 0 10px rgba(245,158,11,0.3)}
+.corner-total b{color:var(--orange); font-size:1.1rem;}
 .chart-container{display:flex; align-items:flex-end; justify-content:space-around; height:180px; padding:30px 16px 16px; border-bottom:1px solid var(--line); margin-top:12px; background:rgba(0,0,0,0.2); border-radius:12px; border:1px solid var(--line)}
 .bar-wrap{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; width:100%; height:100%; position:relative}
 .bar{width:70%; max-width:48px; background:linear-gradient(to top, #059669, #10b981); border-radius:6px 6px 0 0; transition:height .5s ease; position:relative; box-shadow:0 -4px 15px rgba(16,185,129,0.2)}
@@ -260,9 +260,9 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
 .login-overlay.hidden{display:none!important}
 .login-box{background:rgba(19,26,43,0.85); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:40px 36px; width:100%; max-width:440px; box-shadow:0 30px 80px rgba(0,0,0,0.8); position:relative}
 .login-box::before{content:''; position:absolute; top:0; left:0; right:0; height:5px; border-radius:20px 20px 0 0; background:linear-gradient(90deg,#10b981,#3b82f6,#8b5cf6)}
-.login-logo{text-align:center; font-size:2.5rem; margin-bottom:8px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));}
+.login-logo{text-align:center; font-size:2.5rem; margin-bottom:8px;}
 .login-title{text-align:center; font-size:1.5rem; font-weight:900; color:var(--text-strong); margin:0 0 6px; letter-spacing:.5px}
-.login-title span{color:var(--green); text-shadow: var(--glow-green);}
+.login-title span{color:var(--green);}
 .login-sub{text-align:center; font-size:.85rem; color:var(--muted); margin-bottom:28px; font-weight:500}
 .login-box label{font-size:.75rem; color:var(--muted); font-weight:800; letter-spacing:.5px; text-transform:uppercase; margin-bottom:8px}
 .login-box input{padding:14px 16px; font-size:.95rem; margin-bottom:16px; border-radius:12px}
@@ -284,23 +284,23 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
 }
 
 /* ==========================================
-   ✨ NEON TEXT GLOW — every text glows
+   ✨ SUBTLE NEON — only headings glow softly
    ========================================== */
-* {
-  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
-}
-h5, h6, label, .form-group-title, .brand, .login-title, .login-sub, .hint {
-  text-shadow: 0 0 5px currentColor, 0 0 12px currentColor, 0 0 20px currentColor;
-}
-button, .btn-predict, .btn-login, .btn-reset, .gm-key-row button, .gm-input-row button {
-  text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
-}
-input::placeholder, textarea::placeholder {
-  text-shadow: 0 0 4px rgba(75, 85, 99, 0.5);
-}
-.login-title { text-shadow: 0 0 8px currentColor, 0 0 18px currentColor, 0 0 30px currentColor; }
-.login-title span { text-shadow: 0 0 8px currentColor, 0 0 18px currentColor, 0 0 30px currentColor; }
-.badge-v { text-shadow: 0 0 6px currentColor, 0 0 12px currentColor; }
+h5, h6 { text-shadow: 0 0 6px currentColor; }
+.form-group-title { text-shadow: 0 0 6px currentColor; }
+.brand { text-shadow: 0 0 8px rgba(255,255,255,0.5); }
+.brand span { text-shadow: 0 0 10px rgba(16,185,129,0.7); }
+.login-title { text-shadow: 0 0 10px rgba(255,255,255,0.4); }
+.login-title span { text-shadow: 0 0 12px rgba(16,185,129,0.8); }
+.btn-predict { text-shadow: 0 0 4px rgba(255,255,255,0.5); }
+.btn-login { text-shadow: 0 0 4px rgba(255,255,255,0.5); }
+.badge-v { text-shadow: 0 0 4px rgba(16,185,129,0.6); }
+.score-banner .sb-score { text-shadow: 0 0 8px currentColor; }
+.score-banner .sb-icon { text-shadow: 0 0 8px currentColor; }
+.tile .val { text-shadow: 0 0 6px currentColor; }
+.corner-total b { text-shadow: 0 0 6px rgba(245,158,11,0.6); }
+.minute-info { text-shadow: 0 0 5px rgba(245,158,11,0.5); }
+.conf { text-shadow: 0 0 5px rgba(16,185,129,0.5); }
 
 /* ==========================================
    📦 FORM GROUPS (5 sections)
@@ -370,7 +370,6 @@ input::placeholder, textarea::placeholder {
     <div class="card">
       <h5>📋 ข้อมูลการแข่งขัน</h5>
 
-      <!-- ===== กลุ่มที่ 1 ===== -->
       <div class="form-group">
         <div class="form-group-title">🏟️ กลุ่มที่ 1 · ข้อมูลทีม & ลีก</div>
         <div class="row r2">
@@ -390,7 +389,6 @@ input::placeholder, textarea::placeholder {
         </div>
       </div>
 
-      <!-- ===== กลุ่มที่ 2 ===== -->
       <div class="form-group">
         <div class="form-group-title">⏱️ กลุ่มที่ 2 · นาที & สกอร์</div>
         <div class="row">
@@ -402,7 +400,6 @@ input::placeholder, textarea::placeholder {
         </div>
       </div>
 
-      <!-- ===== กลุ่มที่ 3 ===== -->
       <div class="form-group">
         <div class="form-group-title">🎯 กลุ่มที่ 3 · สถิติการยิง</div>
         <div class="row r2">
@@ -415,7 +412,6 @@ input::placeholder, textarea::placeholder {
         </div>
       </div>
 
-      <!-- ===== กลุ่มที่ 4 ===== -->
       <div class="form-group">
         <div class="form-group-title">🚩 กลุ่มที่ 4 · เตะมุม & ใบแดง & ทดเจ็บ</div>
         <div class="row r2">
@@ -432,7 +428,6 @@ input::placeholder, textarea::placeholder {
         </div>
       </div>
 
-      <!-- ===== กลุ่มที่ 5 ===== -->
       <div class="form-group">
         <div class="form-group-title">💰 กลุ่มที่ 5 · Odds</div>
         <div class="row r3">
@@ -1123,7 +1118,7 @@ function predict(){
       vbHtml += '<div style="background:var(--green-bg);border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.1)">' +
         '<div><div style="font-weight:800;color:var(--green);font-size:.9rem">' + vb.label + '</div>' +
         '<div style="font-size:.75rem;color:var(--muted);margin-top:4px">Model: <b style="color:#fff">' + (vb.prob*100).toFixed(1) + '%</b> | Odds: <b style="color:#fff">' + vb.odds.toFixed(2) + '</b></div></div>' +
-        '<div style="text-align:right"><div style="font-weight:900;color:var(--yellow);font-size:1rem;text-shadow:0 0 10px rgba(251,191,36,0.3)">Edge: +' + (vb.edge*100).toFixed(1) + '%</div>' +
+        '<div style="text-align:right"><div style="font-weight:900;color:var(--yellow);font-size:1rem">Edge: +' + (vb.edge*100).toFixed(1) + '%</div>' +
         '<div style="font-size:.72rem;color:var(--muted);margin-top:2px">Kelly: <b>' + (vb.kelly*100).toFixed(1) + '%</b></div></div></div>';
     });
     vbHtml += '</div>';
