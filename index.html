@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v28.1 — Injury Time Aware</title>
+<title>JackAI Scanner v28.2 — Neon Glow</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
@@ -282,6 +282,64 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
   25%{transform:translateX(-5px)}
   75%{transform:translateX(5px)}
 }
+
+/* ==========================================
+   ✨ NEON TEXT GLOW — every text glows
+   ========================================== */
+* {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+}
+h5, h6, label, .form-group-title, .brand, .login-title, .login-sub, .hint {
+  text-shadow: 0 0 5px currentColor, 0 0 12px currentColor, 0 0 20px currentColor;
+}
+button, .btn-predict, .btn-login, .btn-reset, .gm-key-row button, .gm-input-row button {
+  text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+}
+input::placeholder, textarea::placeholder {
+  text-shadow: 0 0 4px rgba(75, 85, 99, 0.5);
+}
+.login-title { text-shadow: 0 0 8px currentColor, 0 0 18px currentColor, 0 0 30px currentColor; }
+.login-title span { text-shadow: 0 0 8px currentColor, 0 0 18px currentColor, 0 0 30px currentColor; }
+.badge-v { text-shadow: 0 0 6px currentColor, 0 0 12px currentColor; }
+
+/* ==========================================
+   📦 FORM GROUPS (5 sections)
+   ========================================== */
+.form-group {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+  border-left: 3px solid rgba(245, 158, 11, 0.7);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  position: relative;
+  box-shadow: 
+    inset 0 0 30px rgba(59, 130, 246, 0.03),
+    0 0 12px rgba(245, 158, 11, 0.06);
+  transition: all 0.25s ease;
+}
+.form-group:hover {
+  border-left-color: var(--orange);
+  box-shadow: 
+    inset 0 0 30px rgba(59, 130, 246, 0.06),
+    0 0 20px rgba(245, 158, 11, 0.2);
+}
+.form-group-title {
+  font-size: .72rem;
+  font-weight: 900;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(245, 158, 11, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-group .row:last-child {
+  margin-bottom: 0;
+}
 </style>
 </head>
 <body>
@@ -300,7 +358,7 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
 </div>
 
 <nav>
-  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28.1 · Injury Time</span></div>
+  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28.2 · Neon</span></div>
   <div class="nav-user">
     <span>👤 <span class="email" id="navEmail">-</span></span>
     <button onclick="doLogout()">ออกจากระบบ</button>
@@ -311,35 +369,81 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
   <div>
     <div class="card">
       <h5>📋 ข้อมูลการแข่งขัน</h5>
-      <div class="row r2">
-        <div><label for="home_name">🏠 ทีมเหย้า</label><input id="home_name" placeholder="Home"></div>
-        <div><label for="away_name">✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
-      </div>
-      <div class="row">
-        <div class="league-wrap">
-          <label for="leagueSearch">🔍 ลีก (พิมพ์เพื่อค้นหา)</label>
-          <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก... (เว้นว่าง = ใช้ค่ากลาง)" autocomplete="off">
-          <div id="leagueList" class="league-list"></div>
-          <input id="leagueSelect" type="hidden" value="">
+
+      <!-- ===== กลุ่มที่ 1 ===== -->
+      <div class="form-group">
+        <div class="form-group-title">🏟️ กลุ่มที่ 1 · ข้อมูลทีม & ลีก</div>
+        <div class="row r2">
+          <div><label for="home_name">🏠 ทีมเหย้า</label><input id="home_name" placeholder="Home"></div>
+          <div><label for="away_name">✈️ ทีมเยือน</label><input id="away_name" placeholder="Away"></div>
+        </div>
+        <div class="row">
+          <div class="league-wrap">
+            <label for="leagueSearch">🔍 ลีก (พิมพ์เพื่อค้นหา)</label>
+            <input id="leagueSearch" type="text" placeholder="พิมพ์ชื่อลีก... (เว้นว่าง = ใช้ค่ากลาง)" autocomplete="off">
+            <div id="leagueList" class="league-list"></div>
+            <input id="leagueSelect" type="hidden" value="">
+          </div>
+        </div>
+        <div class="row">
+          <div><label for="handicapSelect">Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div>
         </div>
       </div>
-      <div class="row"><div><label for="handicapSelect">Asian Handicap</label><select id="handicapSelect"><option value="0">0 (เสมอ)</option><option value="0.25">+0.25</option><option value="0.5">+0.5</option><option value="0.75">+0.75</option><option value="1.0">+1.0</option><option value="1.5">+1.5</option><option value="-0.25">-0.25</option><option value="-0.5">-0.5</option><option value="-0.75">-0.75</option><option value="-1.0">-1.0</option><option value="-1.5">-1.5</option></select></div></div>
-      <div class="row"><div><label for="match_minute">⏱️ นาที</label><input id="match_minute" type="number" value="0" min="0" max="120"></div></div>
-      <div class="row r2"><div><label for="current_home_score">🏠 สกอร์เหย้า</label><input id="current_home_score" type="number" value="0" min="0"></div><div><label for="current_away_score">✈️ สกอร์เยือน</label><input id="current_away_score" type="number" value="0" min="0"></div></div>
-      <div class="row r2"><div><label for="h_shots">🏠 ยิง</label><input id="h_shots" type="number" min="0" value="0"></div><div><label for="a_shots">✈️ ยิง</label><input id="a_shots" type="number" min="0" value="0"></div></div>
-      <div class="row r2"><div><label for="h_sot">🏠 เข้ากรอบ</label><input id="h_sot" type="number" min="0" value="0"></div><div><label for="a_sot">✈️ เข้ากรอบ</label><input id="a_sot" type="number" min="0" value="0"></div></div>
-      <div class="row r2"><div><label for="h_corners">🚩 เตะมุม เหย้า</label><input id="h_corners" type="number" value="0" min="0"></div><div><label for="a_corners">🚩 เตะมุม เยือน</label><input id="a_corners" type="number" value="0" min="0"></div></div>
-      <div class="row r2"><div><label for="ht_stoppage">⏱️ ทดเวลา HT</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div><div><label for="ft_stoppage">⏱️ ทดเวลา FT</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div></div>
-      <div class="row r2"><div><label for="red_home">🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div><div><label for="red_away">🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div></div>
 
-      <div class="row r3">
-        <div><label for="oddsHome">💰 Odds เหย้า</label><input id="oddsHome" type="number" step="0.01" min="1" placeholder="2.10"></div>
-        <div><label for="oddsDraw">💰 Odds เสมอ</label><input id="oddsDraw" type="number" step="0.01" min="1" placeholder="3.40"></div>
-        <div><label for="oddsAway">💰 Odds เยือน</label><input id="oddsAway" type="number" step="0.01" min="1" placeholder="3.80"></div>
+      <!-- ===== กลุ่มที่ 2 ===== -->
+      <div class="form-group">
+        <div class="form-group-title">⏱️ กลุ่มที่ 2 · นาที & สกอร์</div>
+        <div class="row">
+          <div><label for="match_minute">⏱️ นาที</label><input id="match_minute" type="number" value="0" min="0" max="120"></div>
+        </div>
+        <div class="row r2">
+          <div><label for="current_home_score">🏠 สกอร์เหย้า</label><input id="current_home_score" type="number" value="0" min="0"></div>
+          <div><label for="current_away_score">✈️ สกอร์เยือน</label><input id="current_away_score" type="number" value="0" min="0"></div>
+        </div>
       </div>
-      <div class="row r2">
-        <div><label for="oddsOver25">💰 Odds Over 2.5</label><input id="oddsOver25" type="number" step="0.01" min="1" placeholder="1.85"></div>
-        <div><label for="oddsUnder25">💰 Odds Under 2.5</label><input id="oddsUnder25" type="number" step="0.01" min="1" placeholder="1.95"></div>
+
+      <!-- ===== กลุ่มที่ 3 ===== -->
+      <div class="form-group">
+        <div class="form-group-title">🎯 กลุ่มที่ 3 · สถิติการยิง</div>
+        <div class="row r2">
+          <div><label for="h_shots">🏠 ยิง</label><input id="h_shots" type="number" min="0" value="0"></div>
+          <div><label for="a_shots">✈️ ยิง</label><input id="a_shots" type="number" min="0" value="0"></div>
+        </div>
+        <div class="row r2">
+          <div><label for="h_sot">🏠 เข้ากรอบ</label><input id="h_sot" type="number" min="0" value="0"></div>
+          <div><label for="a_sot">✈️ เข้ากรอบ</label><input id="a_sot" type="number" min="0" value="0"></div>
+        </div>
+      </div>
+
+      <!-- ===== กลุ่มที่ 4 ===== -->
+      <div class="form-group">
+        <div class="form-group-title">🚩 กลุ่มที่ 4 · เตะมุม & ใบแดง & ทดเจ็บ</div>
+        <div class="row r2">
+          <div><label for="h_corners">🚩 เตะมุม เหย้า</label><input id="h_corners" type="number" value="0" min="0"></div>
+          <div><label for="a_corners">🚩 เตะมุม เยือน</label><input id="a_corners" type="number" value="0" min="0"></div>
+        </div>
+        <div class="row r2">
+          <div><label for="ht_stoppage">⏱️ ทดเวลา HT</label><input id="ht_stoppage" type="number" value="0" min="0" max="15"></div>
+          <div><label for="ft_stoppage">⏱️ ทดเวลา FT</label><input id="ft_stoppage" type="number" value="0" min="0" max="20"></div>
+        </div>
+        <div class="row r2">
+          <div><label for="red_home">🟥 ใบแดง เหย้า</label><input id="red_home" type="number" value="0" min="0" max="5"></div>
+          <div><label for="red_away">🟥 ใบแดง เยือน</label><input id="red_away" type="number" value="0" min="0" max="5"></div>
+        </div>
+      </div>
+
+      <!-- ===== กลุ่มที่ 5 ===== -->
+      <div class="form-group">
+        <div class="form-group-title">💰 กลุ่มที่ 5 · Odds</div>
+        <div class="row r3">
+          <div><label for="oddsHome">💰 Odds เหย้า</label><input id="oddsHome" type="number" step="0.01" min="1" placeholder="2.10"></div>
+          <div><label for="oddsDraw">💰 Odds เสมอ</label><input id="oddsDraw" type="number" step="0.01" min="1" placeholder="3.40"></div>
+          <div><label for="oddsAway">💰 Odds เยือน</label><input id="oddsAway" type="number" step="0.01" min="1" placeholder="3.80"></div>
+        </div>
+        <div class="row r2">
+          <div><label for="oddsOver25">💰 Odds Over 2.5</label><input id="oddsOver25" type="number" step="0.01" min="1" placeholder="1.85"></div>
+          <div><label for="oddsUnder25">💰 Odds Under 2.5</label><input id="oddsUnder25" type="number" step="0.01" min="1" placeholder="1.95"></div>
+        </div>
       </div>
 
       <button class="btn-predict" id="predictBtn" onclick="predict()">🧠 ประมวลผลคาดการณ์</button>
@@ -693,7 +797,6 @@ function getCornerTimeWeight(minute) {
   return 1.5;
 }
 
-// === PATCH 1: Injury Time aware corners ===
 function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners, aCorners, htStoppage, ftStoppage) {
   htStoppage = htStoppage || 0;
   ftStoppage = ftStoppage || 0;
@@ -786,7 +889,6 @@ function resetForm() {
   toast('รีเซ็ตฟอร์มแล้ว', 'success');
 }
 
-// === PATCH 8: copySummary uses timeRemaining ===
 function copySummary(){
   var d = window._matchData;
   if (!d) { toast('ยังไม่มีผลวิเคราะห์', 'error'); return; }
@@ -863,7 +965,6 @@ function validateInputs(){
   return true;
 }
 
-// === predict() with Injury Time integration (Patches 2-6, 9) ===
 function predict(){
   if (!validateInputs()) return;
 
@@ -878,7 +979,6 @@ function predict(){
   var hCorners = readInt('h_corners', 0), aCorners = readInt('a_corners', 0);
   var totalCorners = hCorners + aCorners;
 
-  // === Injury Time Integration ===
   var htStoppage = readInt('ht_stoppage', 0);
   var ftStoppage = readInt('ft_stoppage', 0);
   var totalFirstHalfTime = 45 + htStoppage;
@@ -898,7 +998,6 @@ function predict(){
   var estXgH_90 = (baseXgH * (1 - matchWeight)) + (matchXgH_90 * matchWeight);
   var estXgA_90 = (baseXgA * (1 - matchWeight)) + (matchXgA_90 * matchWeight);
 
-  // Red card factor: based on actual total match time
   var redDiff = readInt('red_home', 0) - readInt('red_away', 0);
   if (redDiff !== 0) {
     var timeFactor = clamp((totalMatchTime - minute) / totalMatchTime, 0, 1);
@@ -914,7 +1013,6 @@ function predict(){
     else { estXgH_90 *= (1 + adj); estXgA_90 *= (1 - adj); }
   }
 
-  // === TimeRemaining uses FT stoppage ===
   var timeRemaining = Math.max(0, totalMatchTime - minute);
   var xgH_rem = Math.max(0.01, estXgH_90 * (timeRemaining / 90));
   var xgA_rem = Math.max(0.01, estXgA_90 * (timeRemaining / 90));
@@ -923,7 +1021,6 @@ function predict(){
   var homeName = readStr('home_name', 'Home'), awayName = readStr('away_name', 'Away');
   wT('matchTitle', homeName + ' ' + cH + '-' + cA + ' ' + awayName);
   
-  // Show stoppage in minuteInfo
   var stopText = '';
   if (htStoppage > 0 || ftStoppage > 0) stopText = ' (ทดเจ็บ HT +' + htStoppage + ' / FT +' + ftStoppage + ')';
   wT('minuteInfo', 'นาทีที่ ' + minute + ' · เหลือ ' + timeRemaining + ' นาที' + stopText);
@@ -951,7 +1048,6 @@ function predict(){
   wT('fhHome', fmt(pH)); wT('fhDraw', fmt(pD)); wT('fhAway', fmt(pA));
 
   var currentTotalScore = cH + cA;
-  // === HT chart uses (45 + ht_stoppage) ===
   if (minute >= totalFirstHalfTime) {
     $('htGoalsChart').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.85rem;font-weight:600;width:100%">จบครึ่งแรกแล้ว</div>';
     $('htOver3Label').innerHTML = 'สกอร์รวมที่กรอก: <span class="over-badge">' + currentTotalScore + ' ประตู</span>';
@@ -967,7 +1063,6 @@ function predict(){
   }
   renderGoalsChart('ftGoalsChart', 'ftOver7Label', totalXg_rem, 7, currentTotalScore);
 
-  // === Corner predictions with stoppage ===
   var htCorner = predictCornersTotal(lg, minute, totalCorners, false, hCorners, aCorners, htStoppage, ftStoppage);
   var ftCorner = predictCornersTotal(lg, minute, totalCorners, true, hCorners, aCorners, htStoppage, ftStoppage);
   renderCornerRank('htCornerRank', 'htCornerTotal', htCorner.top3, htCorner.expectedTotal);
@@ -999,7 +1094,6 @@ function predict(){
   checkValue('Over 2.5', pOver25, oddsOver25); checkValue('Under 2.5', pUnder25, oddsUnder25);
 
   var scoreStatus = cH > cA ? 'home_leading' : (cH < cA ? 'away_leading' : 'draw');
-  // === matchData now includes stoppage fields ===
   window._matchData = {
     homeName: homeName, awayName: awayName, minute: minute, cH: cH, cA: cA,
     htStoppage: htStoppage, ftStoppage: ftStoppage,
