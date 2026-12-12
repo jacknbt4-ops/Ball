@@ -1396,11 +1396,13 @@ async function sendAI(){
 • ถ้าถาม "ใครชนะ" ตอนสกอร์ไม่เสมอ → ตอบทีมที่นำ (ไม่ใช่ตามโมเดล)
 
 ━━━ รูปแบบตอบ — บังคับเป๊ะ ━━━
-ทุกบรรทัดคำตอบต้องขึ้นต้นด้วย:
-  ✅ แนะนำ — เมื่อโอกาส ≥ 50%
-  ❌ ไม่แนะนำ — เมื่อโอกาส < 50%
-ตามด้วยเหตุผลสั้น 1 ประโยค + ตัวเลข %
-ปิดท้ายด้วย: 👉 เดิมพันที่แนะนำ: [1-2 รายการ]
+• แต่ละประเด็น (แต่ละ bet) ให้เลือกตอบเพียงอย่างเดียว:
+    ✅ แนะนำ — เมื่อโอกาส ≥ 50%
+    ❌ ไม่แนะนำ — เมื่อโอกาส < 50%
+• ห้ามตอบทั้ง ✅ และ ❌ ในประเด็นเดียวกันเด็ดขาด
+• ตามด้วยเหตุผลสั้น 1 ประโยค + ตัวเลข %
+• ถ้ามีหลายประเด็น → แต่ละประเด็นมี ✅ หรือ ❌ อย่างใดอย่างหนึ่งเท่านั้น
+• ปิดท้ายด้วย: 👉 เดิมพันที่แนะนำ: [1-2 รายการ]
 
 ━━━ HT vs FT ━━━
 ดู [ผู้ใช้เลือก: ...] ก่อน:
@@ -1458,13 +1460,15 @@ async function sendAI(){
 - If the user asks about corners → use ONLY the [ข้อมูลลูกเตะมุม] data.
 
 ━━━ OUTPUT FORMAT — STRICT ━━━
-- Every answer line MUST start with:
+- For EACH bet/topic, pick ONLY ONE:
     ✅ แนะนำ  (probability ≥ 50%)
     ❌ ไม่แนะนำ  (probability < 50%)
+- NEVER output both ✅ and ❌ for the same bet/topic.
 - Follow with ONE short reason + ONE % number.
 - If analyzing both halves → use headers 【HT】 and 【FT】.
+- If multiple bets → each bet has only ONE of ✅ or ❌.
 - End with: 👉 เดิมพันที่แนะนำ: [1-2 bets]
-- Keep each section under 3 lines. Complete every sentence.`;
+- Keep each section under 3 lines. Complete every sentence.
 
   try {
     if (currentProvider === 'gemini') {
