@@ -647,6 +647,7 @@ function makeLeague(name, goals, corners, homeAdv) { return { name: name, goals:
 var DEFAULT_LEAGUE = makeLeague('— ไม่ระบุ (ค่ากลาง) —', 2.60, 9.8, 0.30);
 DEFAULT_LEAGUE.rho = -0.10;
 
+
 var LEAGUES = {
   'australia championship': makeLeague('ออสเตรเลีย แชมเปี้ยนชิพ', 2.85, 10.0),
   'australia a-league': makeLeague('ออสเตรเลีย เอ ลีก', 2.85, 10.2),
@@ -732,6 +733,7 @@ var LEAGUES = {
   'ukrainian premier league': makeLeague('ยูเครน พรีเมียร์ลีก', 2.50, 9.3),
   'vietnamese v.league 1': makeLeague('เวียดนาม วีลีก 1', 2.50, 9.2),
   'welsh premier league': makeLeague('เวลส์ พรีเมียร์ลีก', 2.65, 9.6),
+
 };
 
 function initLeagueSearch() {
@@ -1262,8 +1264,12 @@ async function sendAI(){
 
   var d = window._matchData;
 
+  // ✅ ตรวจสอบว่าผู้ใช้ถามเรื่องเตะมุมหรือไม่
+  var isCornerQuestion = /เตะมุม|corner|คอร์เนอร์|ลูกมุม/i.test(q);
+
   var cornerCtx = '';
-  if (d.htCornerTop3) {
+  // ✅ แนบข้อมูลเตะมุมเฉพาะเมื่อถูกถามเท่านั้น
+  if (isCornerQuestion && d.htCornerTop3) {
     var hc = d.hCorners || 0, ac = d.aCorners || 0;
     var totalCornersNow = hc + ac;
     var cornerLeader = hc > ac ? d.homeName + ' นำ ' + (hc - ac) + ' ลูก'
@@ -1338,7 +1344,7 @@ async function sendAI(){
             '- เสมอ: ' + (d.pD*100).toFixed(1) + '%\n' +
             '- เยือนชนะ: ' + (d.pA*100).toFixed(1) + '%\n' +
             '- Over 2.5: ' + (d.pOver25*100).toFixed(1) + '%, Under 2.5: ' + (d.pUnder25*100).toFixed(1) + '%' +
-            cornerCtx + valueCtx + halfHint + '\n\n[คำถาม]\n' + q;
+            (isCornerQuestion ? cornerCtx : '') + valueCtx + halfHint + '\n\n[คำถาม]\n' + q;
 
   var aiMsgEl = document.createElement('div'); aiMsgEl.className = 'gm-msg ai'; aiMsgEl.textContent = '';
 
@@ -1350,6 +1356,11 @@ async function sendAI(){
 3. ใช้เฉพาะตัวเลขที่ปรากฏใน context เท่านั้น ห้ามแต่งตัวเลขขึ้นเอง
 4. ห้ามพิมพ์คำว่า "xG" หรือเลขทศนิยมจาก xG — อนุญาตเฉพาะ % เท่านั้น
 5. ห้ามแนะนำทีมที่นำอยู่ให้ "ชนะ" ซ้ำ → ใช้คำว่า "รักษาสกอร์" หรือ "ไม่แพ้" แทน
+
+━━━ กฎลูกเตะมุม (สำคัญมาก) ━━━
+• ห้ามพูดถึงลูกเตะมุมเลย เว้นแต่ผู้ใช้ถามเรื่องลูกเตะมุมโดยตรง
+• ถ้าผู้ใช้ไม่ได้ถามเรื่องเตะมุม → ไม่ต้องเอ่ยถึงเตะมุมแม้แต่คำเดียว
+• ถ้าผู้ใช้ถามเรื่องเตะมุม → ตอบตาม [ข้อมูลลูกเตะมุม] ที่ให้มาเท่านั้น
 
 ━━━ หลักการตอบตามสกอร์ ━━━
 • สกอร์ 0-0 → ใช้ pH/pD/pA ได้เต็มที่
@@ -1407,6 +1418,11 @@ async function sendAI(){
 6. NEVER print "xG" or any decimal derived from xG. Only % numbers allowed.
 7. For corners → use exact numbers from [ข้อมูลลูกเตะมุม]. Never say "no data".
 
+━━━ CORNER RULE (CRITICAL) ━━━
+- NEVER mention corners unless the user explicitly asks about corners.
+- If the user did not ask about corners → do not mention corners at all.
+- If the user asks about corners → use ONLY the [ข้อมูลลูกเตะมุม] data.
+
 ━━━ OUTPUT FORMAT — STRICT ━━━
 - Every answer line MUST start with:
     ✅ แนะนำ  (probability ≥ 50%)
@@ -1414,13 +1430,7 @@ async function sendAI(){
 - Follow with ONE short reason + ONE % number.
 - If analyzing both halves → use headers 【HT】 and 【FT】.
 - End with: 👉 เดิมพันที่แนะนำ: [1-2 bets]
-- Keep each section under 3 lines. Complete every sentence.
-
-━━━ CORNER RULES ━━━
-- "HT กี่ลูก" → "คาดการณ์รวม HT ~X.X ลูก" + top 3.
-- "FT กี่ลูก" → "คาดการณ์รวม FT ~X.X ลูก" + top 3.
-- "ทีมไหนมากกว่า" → current corner count (home X vs away Y).
-- "over/under X.5" → compare expected total (HT or FT) with the line.`;
+- Keep each section under 3 lines. Complete every sentence.`;
 
   try {
     if (currentProvider === 'gemini') {
@@ -1449,34 +1459,31 @@ async function sendAI(){
           { role: 'system', content: groqSystemPrompt },
           { role: 'user', content: ctx }
         ],
-        stream: true,
-        max_tokens: 2000,
-        temperature: 0.1,
-        top_p: 0.9,
-        reasoning_effort: 'low'
+        temperature: 0.2,
+        max_tokens: 2048,
+        stream: true
       };
       var res2 = await fetchWithRetry(url2, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify(body2) }, maxRetries, onRetry);
       typing.remove(); $('gmMessages').appendChild(aiMsgEl);
-      var finishReason2 = await readSSEStream(res2, function(json){
-        var delta = json.choices && json.choices[0] && json.choices[0].delta && json.choices[0].delta.content;
-        if (delta) { aiMsgEl.textContent += delta; $('gmMessages').scrollTop = $('gmMessages').scrollHeight; }
-        var fr = json.choices && json.choices[0] && json.choices[0].finishReason;
-        if (fr) json.__finishReason = fr;
-        return delta;
+      await readSSEStream(res2, function(json){
+        var text = json.choices && json.choices[0] && json.choices[0].delta && json.choices[0].delta.content;
+        if (text) { aiMsgEl.textContent += text; $('gmMessages').scrollTop = $('gmMessages').scrollHeight; }
       });
-      if (finishReason2 === 'length') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัด — กรุณาถามใหม่แยกทีละคำถาม)';
     }
-    if (!aiMsgEl.textContent.trim()) aiMsgEl.textContent = '(ไม่มีการตอบกลับจาก AI)';
-  } catch(e) {
-    typing.remove();
-    if (aiMsgEl.parentNode) aiMsgEl.remove();
-    addMsg('❌ Error: ' + e.message, 'error');
+  } catch (err) {
+    if (typing.parentNode) typing.remove();
+    addMsg('❌ เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : 'ไม่ทราบสาเหตุ'), 'error');
   } finally {
     $('gmSendBtn').disabled = false;
   }
 }
 
-initLeagueSearch();
+// Init
+document.addEventListener('DOMContentLoaded', function(){
+  initLeagueSearch();
+  // ensure provider default
+  switchProvider('gemini');
+});
 </script>
 </body>
 </html>
