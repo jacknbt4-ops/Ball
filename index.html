@@ -647,7 +647,6 @@ function makeLeague(name, goals, corners, homeAdv) { return { name: name, goals:
 var DEFAULT_LEAGUE = makeLeague('— ไม่ระบุ (ค่ากลาง) —', 2.60, 9.8, 0.30);
 DEFAULT_LEAGUE.rho = -0.10;
 
-
 var LEAGUES = {
   'australia championship': makeLeague('ออสเตรเลีย แชมเปี้ยนชิพ', 2.85, 10.0),
   'australia a-league': makeLeague('ออสเตรเลีย เอ ลีก', 2.85, 10.2),
@@ -733,7 +732,6 @@ var LEAGUES = {
   'ukrainian premier league': makeLeague('ยูเครน พรีเมียร์ลีก', 2.50, 9.3),
   'vietnamese v.league 1': makeLeague('เวียดนาม วีลีก 1', 2.50, 9.2),
   'welsh premier league': makeLeague('เวลส์ พรีเมียร์ลีก', 2.65, 9.6),
-
 };
 
 function initLeagueSearch() {
@@ -1057,16 +1055,18 @@ function predict(){
   wT('fhHome', fmt(pH)); wT('fhDraw', fmt(pD)); wT('fhAway', fmt(pA));
 
   var currentTotalScore = cH + cA;
+  var xgHT_rem = 0;
   if (minute >= totalFirstHalfTime) {
     $('htGoalsChart').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.85rem;font-weight:600;width:100%">จบครึ่งแรกแล้ว</div>';
     $('htOver3Label').innerHTML = 'สกอร์รวมที่กรอก: <span class="over-badge">' + currentTotalScore + ' ประตู</span>';
+    xgHT_rem = 0;
   } else {
     var expectedXg1H_full = (estXgH_90 + estXgA_90) * (totalFirstHalfTime / 90);
     var expectedXg1H_so_far = expectedXg1H_full * (minute / totalFirstHalfTime);
     var actualGoalsSoFar = cH + cA;
     var paceMultiplier = 1.0;
     if (minute > 10) paceMultiplier = clamp(1 + ((actualGoalsSoFar - expectedXg1H_so_far) * 0.2), 0.5, 1.5);
-    var xgHT_rem = expectedXg1H_full * (1 - minute / totalFirstHalfTime) * paceMultiplier;
+    xgHT_rem = expectedXg1H_full * (1 - minute / totalFirstHalfTime) * paceMultiplier;
     xgHT_rem = Math.max(0.01, xgHT_rem);
     renderGoalsChart('htGoalsChart', 'htOver3Label', xgHT_rem, 3, currentTotalScore);
   }
@@ -1120,7 +1120,9 @@ function predict(){
     htCornerBase: htCorner.baseCorners,
     ftCornerBase: ftCorner.baseCorners,
     htCornerRemaining: htCorner.expectedRemaining,
-    ftCornerRemaining: ftCorner.expectedRemaining
+    ftCornerRemaining: ftCorner.expectedRemaining,
+    htXgRemaining: xgHT_rem,
+    totalXg_rem: totalXg_rem
   };
 
   var vbHtml = '';
@@ -1264,6 +1266,22 @@ async function sendAI(){
 
   var d = window._matchData;
 
+  // ✅ สร้าง context เปรียบเทียบ "สิ่งที่เหลือ" ของ HT และ FT — ส่งเสมอทุกคำถาม
+  var htRemainMin = Math.max(0, d.totalFirstHalfTime - d.minute);
+  var ftRemainMin = Math.max(0, d.totalMatchTime - d.minute);
+  var remainingCtx = '\n[คาดการณ์สิ่งที่เหลือ — ต้องใช้เทียบทุกคำตอบ]\n';
+  remainingCtx += '⏱️ ครึ่งแรก (HT) เหลือ ' + htRemainMin + ' นาที (รวมทดเจ็บ HT +' + d.htStoppage + ')\n';
+  remainingCtx += '   • ประตูที่คาดว่าจะเกิดขึ้นอีก: ~' + (d.htXgRemaining || 0).toFixed(2) + ' ลูก\n';
+  remainingCtx += '   • เตะมุมที่คาดว่าจะเกิดขึ้นอีก: ~' + (d.htCornerRemaining || 0).toFixed(1) + ' ลูก (รวมแล้วทั้งครึ่ง ~' + d.htCornerExpected.toFixed(1) + ')\n';
+  remainingCtx += '⏱️ ครึ่งหลัง (FT) เหลือ ' + ftRemainMin + ' นาที (รวมทดเจ็บ FT +' + d.ftStoppage + ')\n';
+  remainingCtx += '   • ประตูที่คาดว่าจะเกิดขึ้นอีก: ~' + (d.totalXg_rem || 0).toFixed(2) + ' ลูก\n';
+  remainingCtx += '   • เตะมุมที่คาดว่าจะเกิดขึ้นอีก: ~' + (d.ftCornerRemaining || 0).toFixed(1) + ' ลูก (รวมแล้วทั้งเกม ~' + d.ftCornerExpected.toFixed(1) + ')\n';
+  remainingCtx += '\n[กฎการตอบ]\n';
+  remainingCtx += '- ทุกคำตอบต้องเปรียบเทียบ HT กับ FT ให้เห็นชัดเจน\n';
+  remainingCtx += '- ระบุว่าครึ่งไหน "คุ้มกว่า" หรือ "มีแนวโน้มมากกว่า" พร้อมตัวเลข\n';
+  remainingCtx += '- ถ้าถามเรื่องประตู → เทียบประตูที่เหลือ HT vs FT\n';
+  remainingCtx += '- ถ้าถามเรื่องเตะมุม → เทียบเตะมุมที่เหลือ HT vs FT (เฉพาะเมื่อถูกถามเรื่องเตะมุม)\n';
+
   // ✅ ตรวจสอบว่าผู้ใช้ถามเรื่องเตะมุมหรือไม่
   var isCornerQuestion = /เตะมุม|corner|คอร์เนอร์|ลูกมุม/i.test(q);
 
@@ -1344,18 +1362,27 @@ async function sendAI(){
             '- เสมอ: ' + (d.pD*100).toFixed(1) + '%\n' +
             '- เยือนชนะ: ' + (d.pA*100).toFixed(1) + '%\n' +
             '- Over 2.5: ' + (d.pOver25*100).toFixed(1) + '%, Under 2.5: ' + (d.pUnder25*100).toFixed(1) + '%' +
-            (isCornerQuestion ? cornerCtx : '') + valueCtx + halfHint + '\n\n[คำถาม]\n' + q;
+            remainingCtx + (isCornerQuestion ? cornerCtx : '') + valueCtx + halfHint + '\n\n[คำถาม]\n' + q;
 
   var aiMsgEl = document.createElement('div'); aiMsgEl.className = 'gm-msg ai'; aiMsgEl.textContent = '';
 
   var systemPrompt = `คุณคือ AI วิเคราะห์บอลมืออาชีพ ตอบเป็นภาษาไทยเท่านั้น
 
-━━━ กฎเหล็ก 5 ข้อ (ทำก่อนตอบทุกครั้ง) ━━━
+━━━ กฎเหล็ก 6 ข้อ (ทำก่อนตอบทุกครั้ง) ━━━
 1. อ่าน "📊 สกอร์ปัจจุบัน" และ "📌 สถานะ" จาก [ข้อมูลแมตช์] ก่อนเสมอ
 2. ยึดสกอร์จริงเป็นตัวตัดสินหลัก — pH/pD/pA เป็นเพียงข้อมูลเสริม
 3. ใช้เฉพาะตัวเลขที่ปรากฏใน context เท่านั้น ห้ามแต่งตัวเลขขึ้นเอง
 4. ห้ามพิมพ์คำว่า "xG" หรือเลขทศนิยมจาก xG — อนุญาตเฉพาะ % เท่านั้น
 5. ห้ามแนะนำทีมที่นำอยู่ให้ "ชนะ" ซ้ำ → ใช้คำว่า "รักษาสกอร์" หรือ "ไม่แพ้" แทน
+6. ต้องเปรียบเทียบ HT vs FT ทุกคำตอบ โดยใช้ [คาดการณ์สิ่งที่เหลือ]
+
+━━━ กฎการเปรียบเทียบ HT vs FT (บังคับ) ━━━
+• ทุกคำตอบต้องเปรียบเทียบ "สิ่งที่เหลือ" ของครึ่งแรก (HT) กับครึ่งหลัง (FT)
+• ใช้ตัวเลขจาก [คาดการณ์สิ่งที่เหลือ] เท่านั้น
+• ระบุชัดว่า "HT เหลือ ~X ลูก / FT เหลือ ~Y ลูก" ทุกครั้งที่ตอบเรื่องประตูหรือเตะมุม
+• สรุปท้ายว่าครึ่งไหนน่าสนใจกว่าพร้อมเหตุผล 1 ประโยค
+• ถ้าถามเรื่องเตะมุม → เปรียบเทียบเตะมุมที่เหลือ HT vs FT
+• ถ้าไม่ได้ถามเตะมุม → ห้ามพูดถึงเตะมุม แต่ยังต้องเปรียบเทียบประตู HT vs FT
 
 ━━━ กฎลูกเตะมุม (สำคัญมาก) ━━━
 • ห้ามพูดถึงลูกเตะมุมเลย เว้นแต่ผู้ใช้ถามเรื่องลูกเตะมุมโดยตรง
@@ -1417,6 +1444,13 @@ async function sendAI(){
 5. Use ONLY numbers that appear in the context. Do NOT invent numbers.
 6. NEVER print "xG" or any decimal derived from xG. Only % numbers allowed.
 7. For corners → use exact numbers from [ข้อมูลลูกเตะมุม]. Never say "no data".
+
+━━━ HT vs FT COMPARISON (MANDATORY) ━━━
+- Every answer MUST compare "remaining" HT vs FT using [คาดการณ์สิ่งที่เหลือ].
+- State clearly: "HT remaining ~X goals / FT remaining ~Y goals".
+- Conclude which half is more interesting with 1 short reason.
+- If user asks about corners → compare remaining corners HT vs FT.
+- If user does NOT ask about corners → do NOT mention corners, but still compare goals HT vs FT.
 
 ━━━ CORNER RULE (CRITICAL) ━━━
 - NEVER mention corners unless the user explicitly asks about corners.
@@ -1481,7 +1515,6 @@ async function sendAI(){
 // Init
 document.addEventListener('DOMContentLoaded', function(){
   initLeagueSearch();
-  // ensure provider default
   switchProvider('gemini');
 });
 </script>
