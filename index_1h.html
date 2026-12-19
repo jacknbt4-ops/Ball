@@ -208,7 +208,7 @@
     <span>Poisson Model</span>
     <span>Split Line รองรับ</span>
     <span>ค้นหาทีมแบบยืดหยุ่น</span>
-    <span>เกณฑ์เข้มงวด 60%</span>
+    <span>2 Over + 2 Under</span>
   </div>
 
   <div class="toolbar">
@@ -821,7 +821,7 @@
   }
 
   // ============================================================
-  // ===== วิเคราะห์คู่ =====
+  // ===== วิเคราะห์คู่ (คำนวณจาก λH/λA จริง + แสดง 2 Over + 2 Under) =====
   // ============================================================
   function analyzeMatch(homeName, awayName) {
     const home = findTeam(homeName);
@@ -843,59 +843,49 @@
       lambdaA = (LEAGUE_AVG_AWAY_GF + (home ? home.gaH : LEAGUE_AVG_HOME_GA)) / 2;
     }
 
+    // ปรับ lambda ตาม over25 ของทั้งสองทีม (ถ้ามีข้อมูลทั้งคู่)
     if (home && away) {
       const avgOver = (home.over25 + away.over25) / 2;
-      const adjust = 1 + (avgOver - 50) / 500;
+      const adjust = 1 + (avgOver - 50) / 500; // ±10% สูงสุด
       lambdaH *= adjust;
       lambdaA *= adjust;
     }
 
+    // คำนวณความน่าจะเป็นด้วยปัวซองจาก λH, λA จริง
     const probs = poissonOverUnder(lambdaH, lambdaA);
+
+    // เส้นแบบช่วง + เส้นเดี่ยว
+    const splitLines = ['0-0.5', '0.5-1', '1-1.5', '1.5-2', '2-2.5', '2.5-3', '3-3.5'];
+    const singleLines = ['0.5', '1.5', '2.5', '3.5'];
+    const allLines = [...splitLines, ...singleLines];
+
+    const allProbs = [];
+    allLines.forEach(line => {
+      const { over, under } = calcLineProb(probs, line);
+      allProbs.push({ type: 'over', line, pct: Math.round(over * 100) });
+      allProbs.push({ type: 'under', line, pct: Math.round(under * 100) });
+    });
+
+    const overList = allProbs.filter(x => x.type === 'over').sort((a, b) => b.pct - a.pct);
+    const underList = allProbs.filter(x => x.type === 'under').sort((a, b) => b.pct - a.pct);
+
+    // เอาเฉพาะ 2 อันดับแรกของ Over และ Under
+    const finalOver = overList.slice(0, 2);
+    const finalUnder = underList.slice(0, 2);
 
     const options = [];
     const recParts = [];
-    let recType = 'mix';
 
-    // เส้นแบบช่วงที่เว็บเดิมพันใช้บ่อย
-    const splitLines = ['0-0.5', '0.5-1', '1-1.5', '1.5-2', '2-2.5', '2.5-3', '3-3.5'];
-
-    splitLines.forEach(line => {
-      const { over, under } = calcLineProb(probs, line);
-      const overPct = Math.round(over * 100);
-      const underPct = Math.round(under * 100);
-
-      if (overPct >= 60) {
-        options.push(`over${line}`);
-        recParts.push(`Over ${line}`);
-      }
-      if (underPct >= 60) {
-        options.push(`under${line}`);
-        recParts.push(`Under ${line}`);
-      }
+    finalOver.forEach(x => {
+      options.push(`over${x.line}`);
+      recParts.push(`Over ${x.line}`);
+    });
+    finalUnder.forEach(x => {
+      options.push(`under${x.line}`);
+      recParts.push(`Under ${x.line}`);
     });
 
-    // เส้นเดี่ยวเดิม
-    if (probs.over05 >= 0.85) { options.push('over0.5'); recParts.push('Over 0.5'); }
-    if (probs.over15 >= 0.65) { options.push('over1.5'); recParts.push('Over 1.5'); }
-    if (probs.over25 >= 0.60) { options.push('over2.5'); recParts.push('Over 2.5'); }
-    if (probs.under25 >= 0.60) { options.push('under2.5'); recParts.push('Under 2.5'); }
-    if (probs.under35 >= 0.65) { options.push('under3.5'); recParts.push('Under 3.5'); }
-    if (probs.over35 >= 0.60) { options.push('over3.5'); recParts.push('Over 3.5'); }
-
-    if (options.length === 0) {
-      const candidates = [
-        { key: 'over0.5', p: probs.over05 },
-        { key: 'over1.5', p: probs.over15 },
-        { key: 'over2.5', p: probs.over25 },
-        { key: 'under2.5', p: probs.under25 },
-        { key: 'under3.5', p: probs.under35 }
-      ];
-      candidates.sort((a, b) => b.p - a.p);
-      options.push(candidates[0].key);
-      const level = candidates[0].key.replace('over', '').replace('under', '');
-      recParts.push(`${candidates[0].key.startsWith('over') ? 'Over' : 'Under'} ${level}`);
-    }
-
+    let recType = 'mix';
     const hasOver = options.some(o => o.startsWith('over'));
     const hasUnder = options.some(o => o.startsWith('under'));
     if (hasOver && hasUnder) recType = 'mix';
@@ -903,23 +893,14 @@
     else recType = 'under';
 
     const probLines = [];
-    options.forEach(opt => {
-      const type = opt.startsWith('over') ? 'over' : 'under';
-      const lv = opt.replace('over', '').replace('under', '');
-      if (lv.includes('-')) {
-        const { over, under } = calcLineProb(probs, lv);
-        const p = type === 'over' ? over : under;
-        probLines.push(`${type === 'over' ? 'Over' : 'Under'} ${lv}: <strong>${Math.round(p * 100)}%</strong>`);
-      } else {
-        const key = type + lv.replace('.', '');
-        const p = probs[key] ? Math.round(probs[key] * 100) : null;
-        if (p !== null) {
-          probLines.push(`${type === 'over' ? 'Over' : 'Under'} ${lv}: <strong>${p}%</strong>`);
-        }
-      }
+    finalOver.forEach(x => {
+      probLines.push(`Over ${x.line}: <strong>${x.pct}%</strong>`);
+    });
+    finalUnder.forEach(x => {
+      probLines.push(`Under ${x.line}: <strong>${x.pct}%</strong>`);
     });
 
-    const probText = probLines.join(' / ') + (known < 2 ? ' (ประมาณการ)' : '');
+    const probText = probLines.join('<br>') + (known < 2 ? ' <span style="color:#ff9800;">(ประมาณการ)</span>' : '');
 
     return {
       rec: recParts.join(' / '),
