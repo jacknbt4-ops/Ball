@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson + Split Line)</title>
+<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson + Split Line v2)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -205,10 +205,10 @@
   <h1>⚽ วิเคราะห์สเต็ปบอล 10 คู่</h1>
   <p class="subtitle">กรอกชื่อทีมทั้ง 2 ทีม แล้วกด "วิเคราะห์สเต็ป" เพื่อรับผลแนะนำ / ความน่าจะเป็น / ตัวเลือกทาย</p>
   <div class="model-badge">
-    <span>Poisson Model</span>
+    <span>Poisson Model v2</span>
     <span>Split Line รองรับ</span>
-    <span>ค้นหาทีมแบบยืดหยุ่น</span>
-    <span>2 Over + 2 Under</span>
+    <span>Dixon-Coles λ</span>
+    <span>เกณฑ์ 58% + fallback 2 ปุ่ม</span>
   </div>
 
   <div class="toolbar">
@@ -247,12 +247,9 @@
 <script>
   // ============================================================
   // ===== ฐานข้อมูลทีม (teamDB) =====
-  // เพิ่มลีกอื่นๆ ต่อจากนี้ได้เลย (คั่นด้วย comma)
-  // รูปแบบ: "ชื่อไทย (English)": { gfH, gaH, gfA, gaA, over25 }
+  // ===== 1. พรีเมียร์ลีกอังกฤษ (20 ทีม) =====
   // ============================================================
   const teamDB = {
-
-    // ===== 1. พรีเมียร์ลีกอังกฤษ (20 ทีม) =====
     "อาร์เซนอล (Arsenal)":                    { gfH: 2.00, gaH: 0.70, gfA: 1.60, gaA: 0.90, over25: 55 },
     "แมนเชสเตอร์ ซิตี้ (Manchester City)":     { gfH: 2.40, gaH: 0.80, gfA: 2.00, gaA: 1.00, over25: 72 },
     "ไบรท์ตัน (Brighton)":                    { gfH: 1.60, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 54 },
@@ -673,14 +670,16 @@
     "Scunthorpe United (สกันธอร์ป)":            { gfH: 1.30, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 50 },
   };
 
-  // ===== ค่าเฉลี่ยลีก (ใช้เมื่อไม่รู้จักทีม) =====
+  // ===== ค่าเฉลี่ยลีก =====
   const LEAGUE_AVG_HOME_GF = 1.5;
   const LEAGUE_AVG_HOME_GA = 1.1;
   const LEAGUE_AVG_AWAY_GF = 1.2;
   const LEAGUE_AVG_AWAY_GA = 1.4;
+  const LEAGUE_AVG_OVER25 = 52;  // ค่าเฉลี่ย Over 2.5 ของลีก (%)
+  const THRESHOLD = 58;          // เกณฑ์ขั้นต่ำ (%)
 
   // ============================================================
-  // ===== ฟังก์ชันค้นหาทีม (ไม่สนตัวพิมพ์ + ค้นหาบางส่วน) =====
+  // ===== ค้นหาทีม =====
   // ============================================================
   const teamIndex = Object.keys(teamDB).map(key => ({
     key,
@@ -695,32 +694,26 @@
     const q = normalizeName(name);
     if (!q) return null;
 
-    // 1) ตรงกันเป๊ะ
     const exact = teamIndex.find(t => t.norm === q);
     if (exact) return teamDB[exact.key];
 
-    // 2) ขึ้นต้นด้วย q
     const startsWith = teamIndex.find(t => t.norm.startsWith(q));
     if (startsWith) return teamDB[startsWith.key];
 
-    // 3) มี q อยู่ในชื่อ
     const contains = teamIndex.find(t => t.norm.includes(q));
     if (contains) return teamDB[contains.key];
 
-    // 4) ค้นหาในวงเล็บชื่ออังกฤษ
     const inParen = teamIndex.find(t => {
       const m = t.key.match(/\(([^)]+)\)/);
       return m && m[1].toLowerCase().includes(q);
     });
     if (inParen) return teamDB[inParen.key];
 
-    // 5) ค้นหาแบบคำต่อคำ
     const words = q.split(' ').filter(Boolean);
     if (words.length > 1) {
       const allWords = teamIndex.find(t => words.every(w => t.norm.includes(w)));
       if (allWords) return teamDB[allWords.key];
     }
-
     return null;
   }
 
@@ -736,7 +729,7 @@
   }
 
   // ============================================================
-  // ===== ฟังก์ชันปัวซอง =====
+  // ===== ปัวซอง =====
   // ============================================================
   function factorial(n) {
     if (n <= 1) return 1;
@@ -771,97 +764,83 @@
   }
 
   // ============================================================
-  // ===== ฟังก์ชันเส้นแบบช่วง (Split Line) =====
+  // ===== Split Line (คำนวณตรงจากปัวซอง) =====
   // ============================================================
   function parseLine(line) {
     if (line.includes('-')) {
       const parts = line.split('-').map(Number);
-      return {
-        type: 'split',
-        value: (parts[0] + parts[1]) / 2,
-        low: parts[0],
-        high: parts[1],
-        label: line
-      };
+      return { type: 'split', value: (parts[0] + parts[1]) / 2, low: parts[0], high: parts[1], label: line };
     }
-    return {
-      type: 'single',
-      value: Number(line),
-      label: line
-    };
+    return { type: 'single', value: Number(line), label: line };
   }
 
-  function calcLineProb(probs, line) {
+  // คำนวณความน่าจะเป็นตรงจากปัวซอง (ไม่ interpolate)
+  function calcLineProbExact(lambdaH, lambdaA, line) {
     const parsed = parseLine(line);
     const v = parsed.value;
-
-    const map = [
-      { v: 0.5, p: probs.over05 },
-      { v: 1.5, p: probs.over15 },
-      { v: 2.5, p: probs.over25 },
-      { v: 3.5, p: probs.over35 }
-    ];
-
-    const exact = map.find(m => Math.abs(m.v - v) < 0.01);
-    if (exact) {
-      return { over: exact.p, under: 1 - exact.p };
-    }
-
-    map.sort((a, b) => a.v - b.v);
-    for (let i = 0; i < map.length - 1; i++) {
-      if (v > map[i].v && v < map[i + 1].v) {
-        const ratio = (v - map[i].v) / (map[i + 1].v - map[i].v);
-        const p = map[i].p + ratio * (map[i + 1].p - map[i].p);
-        return { over: p, under: 1 - p };
+    const maxGoals = 15;
+    let pUnder = 0;
+    for (let h = 0; h <= maxGoals; h++) {
+      const ph = poissonProb(h, lambdaH);
+      for (let a = 0; a <= maxGoals; a++) {
+        const pa = poissonProb(a, lambdaA);
+        if (h + a <= Math.floor(v)) pUnder += ph * pa;
       }
     }
-
-    if (v < map[0].v) return { over: map[0].p, under: 1 - map[0].p };
-    return { over: map[map.length - 1].p, under: 1 - map[map.length - 1].p };
+    return { over: 1 - pUnder, under: pUnder };
   }
 
   // ============================================================
-  // ===== วิเคราะห์คู่ (คำนวณจาก λH/λA จริง + แสดง 2 Over + 2 Under) =====
+  // ===== วิเคราะห์คู่ (แก้ทั้ง 6 จุด) =====
   // ============================================================
   function analyzeMatch(homeName, awayName) {
+    // ---- จุดที่ 6: ตรวจทีมเหย้า = ทีมเยือน ----
+    if (normalizeName(homeName) === normalizeName(awayName)) {
+      return {
+        rec: '—', recType: 'none',
+        prob: '⚠️ ทีมเหย้าและทีมเยือนเป็นทีมเดียวกัน',
+        options: [], lambdaH: '0.00', lambdaA: '0.00',
+        lambdaLabel: '', warnings: ['ทีมซ้ำ']
+      };
+    }
+
     const home = findTeam(homeName);
     const away = findTeam(awayName);
 
-    let lambdaH, lambdaA;
-    let known = 0;
+    // ---- จุดที่ 6: แจ้งเตือนทีมไม่พบ ----
+    const warnings = [];
+    if (!home) warnings.push(`ไม่พบ "${homeName}"`);
+    if (!away) warnings.push(`ไม่พบ "${awayName}"`);
 
-    if (home) {
-      lambdaH = (home.gfH + (away ? away.gaA : LEAGUE_AVG_AWAY_GA)) / 2;
-      known++;
-    } else {
-      lambdaH = (LEAGUE_AVG_HOME_GF + (away ? away.gaA : LEAGUE_AVG_AWAY_GA)) / 2;
-    }
-    if (away) {
-      lambdaA = (away.gfA + (home ? home.gaH : LEAGUE_AVG_HOME_GA)) / 2;
-      known++;
-    } else {
-      lambdaA = (LEAGUE_AVG_AWAY_GF + (home ? home.gaH : LEAGUE_AVG_HOME_GA)) / 2;
-    }
+    // ---- จุดที่ 1: สูตร Dixon-Coles มาตรฐาน ----
+    const hGf = home ? home.gfH : LEAGUE_AVG_HOME_GF;
+    const hGa = home ? home.gaH : LEAGUE_AVG_HOME_GA;
+    const aGf = away ? away.gfA : LEAGUE_AVG_AWAY_GF;
+    const aGa = away ? away.gaA : LEAGUE_AVG_AWAY_GA;
 
-    // ปรับ lambda ตาม over25 ของทั้งสองทีม (ถ้ามีข้อมูลทั้งคู่)
-    if (home && away) {
-      const avgOver = (home.over25 + away.over25) / 2;
-      const adjust = 1 + (avgOver - 50) / 500; // ±10% สูงสุด
-      lambdaH *= adjust;
-      lambdaA *= adjust;
-    }
+    let lambdaH = (hGf * aGa) / LEAGUE_AVG_AWAY_GA;
+    let lambdaA = (aGf * hGa) / LEAGUE_AVG_HOME_GA;
 
-    // คำนวณความน่าจะเป็นด้วยปัวซองจาก λH, λA จริง
+    // ---- จุดที่ 4: ใช้ LEAGUE_AVG_OVER25 เมื่อทีมไม่มีข้อมูล ----
+    const hOver = home ? home.over25 : LEAGUE_AVG_OVER25;
+    const aOver = away ? away.over25 : LEAGUE_AVG_OVER25;
+    const avgOver = (hOver + aOver) / 2;
+    // ปรับ λ ตาม over25 (เบาๆ ±10% สูงสุด)
+    const adjust = 1 + (avgOver - 50) / 500;
+    lambdaH *= adjust;
+    lambdaA *= adjust;
+
     const probs = poissonOverUnder(lambdaH, lambdaA);
 
-    // เส้นแบบช่วง + เส้นเดี่ยว
+    // ---- เส้นแบบช่วง + เส้นเดี่ยว ----
     const splitLines = ['0-0.5', '0.5-1', '1-1.5', '1.5-2', '2-2.5', '2.5-3', '3-3.5'];
     const singleLines = ['0.5', '1.5', '2.5', '3.5'];
     const allLines = [...splitLines, ...singleLines];
 
     const allProbs = [];
     allLines.forEach(line => {
-      const { over, under } = calcLineProb(probs, line);
+      // ---- จุดที่ 3: คำนวณตรงจากปัวซอง ----
+      const { over, under } = calcLineProbExact(lambdaH, lambdaA, line);
       allProbs.push({ type: 'over', line, pct: Math.round(over * 100) });
       allProbs.push({ type: 'under', line, pct: Math.round(under * 100) });
     });
@@ -869,9 +848,23 @@
     const overList = allProbs.filter(x => x.type === 'over').sort((a, b) => b.pct - a.pct);
     const underList = allProbs.filter(x => x.type === 'under').sort((a, b) => b.pct - a.pct);
 
-    // เอาเฉพาะ 2 อันดับแรกของ Over และ Under
-    const finalOver = overList.slice(0, 2);
-    const finalUnder = underList.slice(0, 2);
+    // ---- จุดที่ 5: เกณฑ์ 58% + fallback ครบ 2 ปุ่ม ----
+    let finalOver = overList.slice(0, 2).filter(x => x.pct >= THRESHOLD);
+    let finalUnder = underList.slice(0, 2).filter(x => x.pct >= THRESHOLD);
+
+    // เติมให้ครบ 2 ปุ่มเสมอ
+    if (finalOver.length < 2) {
+      for (const x of overList) {
+        if (finalOver.length >= 2) break;
+        if (!finalOver.includes(x)) finalOver.push(x);
+      }
+    }
+    if (finalUnder.length < 2) {
+      for (const x of underList) {
+        if (finalUnder.length >= 2) break;
+        if (!finalUnder.includes(x)) finalUnder.push(x);
+      }
+    }
 
     const options = [];
     const recParts = [];
@@ -900,7 +893,15 @@
       probLines.push(`Under ${x.line}: <strong>${x.pct}%</strong>`);
     });
 
-    const probText = probLines.join('<br>') + (known < 2 ? ' <span style="color:#ff9800;">(ประมาณการ)</span>' : '');
+    // ---- จุดที่ 5: label λH/λA ----
+    const lambdaLabel = `ประตูคาด: เหย้า <strong>${lambdaH.toFixed(2)}</strong> / เยือน <strong>${lambdaA.toFixed(2)}</strong>`;
+
+    // ---- จุดที่ 6: ข้อความเตือน ----
+    const warnText = warnings.length
+      ? `<br><span style="color:#ff9800;">⚠️ ${warnings.join(', ')} — ใช้ค่าเฉลี่ยลีก</span>`
+      : '';
+
+    const probText = probLines.join('<br>') + warnText;
 
     return {
       rec: recParts.join(' / '),
@@ -908,7 +909,9 @@
       prob: probText,
       options,
       lambdaH: lambdaH.toFixed(2),
-      lambdaA: lambdaA.toFixed(2)
+      lambdaA: lambdaA.toFixed(2),
+      lambdaLabel,
+      warnings
     };
   }
 
@@ -942,7 +945,7 @@
 
       if (a) {
         recHtml = `<span class="rec ${recClass(a.recType)}">${a.rec}</span>`;
-        probHtml = `<span class="prob">${a.prob}<br><small style="color:#7f9bb5;">λH=${a.lambdaH}, λA=${a.lambdaA}</small></span>`;
+        probHtml = `<span class="prob">${a.prob}<br><small style="color:#7f9bb5;">${a.lambdaLabel}</small></span>`;
         pickHtml = a.options.map(opt => {
           const type = opt.startsWith('over') ? 'over' : 'under';
           const level = opt.replace('over', '').replace('under', '');
