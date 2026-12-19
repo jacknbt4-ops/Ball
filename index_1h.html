@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson Model)</title>
+<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson + Split Line)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -13,7 +13,7 @@
     padding: 20px;
     color: #fff;
   }
-  .container { max-width: 1200px; margin: 0 auto; }
+  .container { max-width: 1250px; margin: 0 auto; }
   h1 {
     text-align: center;
     font-size: 1.7rem;
@@ -74,7 +74,7 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 980px;
+    min-width: 1050px;
   }
   thead th {
     background: rgba(0,0,0,0.35);
@@ -94,7 +94,7 @@
   tbody tr:hover { background: rgba(255,255,255,0.05); }
   .team-input {
     width: 100%;
-    min-width: 105px;
+    min-width: 110px;
     padding: 7px 8px;
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 8px;
@@ -113,6 +113,7 @@
     font-size: 0.74rem;
     font-weight: bold;
     white-space: nowrap;
+    line-height: 1.4;
   }
   .rec-over { background: rgba(232,62,140,0.25); color: #ff8fab; border: 1px solid #e83e8c; }
   .rec-under { background: rgba(23,162,184,0.25); color: #4dd0e1; border: 1px solid #17a2b8; }
@@ -121,18 +122,19 @@
   .prob { color: #b0c4de; font-size: 0.76rem; line-height: 1.5; }
   .prob strong { color: #7fdbff; }
 
-  .pick-cell { white-space: nowrap; }
+  .pick-cell { white-space: nowrap; max-width: 320px; }
   .pick-btn {
-    padding: 6px 9px;
+    padding: 5px 8px;
     border: 2px solid rgba(255,255,255,0.25);
     background: rgba(255,255,255,0.05);
     color: #fff;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 600;
     transition: all 0.2s;
     margin: 2px 2px;
+    display: inline-block;
   }
   .pick-btn:hover { border-color: #ffd700; }
   .pick-btn.active.over {
@@ -144,6 +146,9 @@
     background: #17a2b8;
     border-color: #17a2b8;
     box-shadow: 0 0 10px rgba(23,162,184,0.6);
+  }
+  .pick-btn.split {
+    font-style: italic;
   }
 
   .summary {
@@ -201,8 +206,8 @@
   <p class="subtitle">กรอกชื่อทีมทั้ง 2 ทีม แล้วกด "วิเคราะห์สเต็ป" เพื่อรับผลแนะนำ / ความน่าจะเป็น / ตัวเลือกทาย</p>
   <div class="model-badge">
     <span>Poisson Model</span>
-    <span>126 ทีม (6 ลีก)</span>
-    <span>ค่าเฉลี่ยเหย้า/เยือนแยก</span>
+    <span>Split Line รองรับ</span>
+    <span>ค้นหาทีมแบบยืดหยุ่น</span>
     <span>เกณฑ์เข้มงวด 60%</span>
   </div>
 
@@ -219,12 +224,14 @@
           <th style="width:14%;">ทีมเยือน</th>
           <th style="width:16%;">แนะนำ</th>
           <th style="width:18%;">ความน่าจะเป็น (Poisson)</th>
-          <th style="width:24%;">เลือกผลทาย</th>
+          <th style="width:26%;">เลือกผลทาย</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
     </table>
   </div>
+
+  <datalist id="teamList"></datalist>
 
   <div class="summary">
     <h2>📋 สรุปสเต็ปของคุณ</h2>
@@ -238,33 +245,34 @@
 </div>
 
 <script>
-  // ===== ฐานข้อมูลทีม 126 ทีม (6 ลีก) =====
-  // gfH = ประตูเฉลี่ยต่อนัดเมื่อเล่นเหย้า, gaH = เสียประตูเฉลี่ยต่อนัดเมื่อเล่นเหย้า
-  // gfA = ประตูเฉลี่ยต่อนัดเมื่อเล่นเยือน, gaA = เสียประตูเฉลี่ยต่อนัดเมื่อเล่นเยือน
-  // over25 = % Over 2.5 ในฤดูกาลนี้ (ข้อมูลภายใน)
+  // ============================================================
+  // ===== ฐานข้อมูลทีม (teamDB) =====
+  // เพิ่มลีกอื่นๆ ต่อจากนี้ได้เลย (คั่นด้วย comma)
+  // รูปแบบ: "ชื่อไทย (English)": { gfH, gaH, gfA, gaA, over25 }
+  // ============================================================
   const teamDB = {
 
     // ===== 1. พรีเมียร์ลีกอังกฤษ (20 ทีม) =====
-    "อาร์เซนอล":              { gfH: 2.00, gaH: 0.70, gfA: 1.60, gaA: 0.90, over25: 55 },
-    "แมนเชสเตอร์ ซิตี้":       { gfH: 2.40, gaH: 0.80, gfA: 2.00, gaA: 1.00, over25: 72 },
-    "ไบรท์ตัน":               { gfH: 1.60, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 54 },
-    "ลิเวอร์พูล":              { gfH: 1.25, gaH: 0.88, gfA: 1.57, gaA: 1.14, over25: 55 },
-    "เบรนท์ฟอร์ด":            { gfH: 2.00, gaH: 0.63, gfA: 1.71, gaA: 1.14, over25: 55 },
-    "ฮัลล์ ซิตี้":             { gfH: 1.43, gaH: 0.86, gfA: 1.29, gaA: 1.14, over25: 29 },
-    "ลีดส์ ยูไนเต็ด":          { gfH: 1.71, gaH: 0.57, gfA: 0.88, gaA: 1.00, over25: 36 },
-    "เชลซี":                  { gfH: 2.38, gaH: 1.63, gfA: 1.57, gaA: 2.00, over25: 60 },
-    "แอสตัน วิลลา":           { gfH: 1.38, gaH: 1.38, gfA: 2.29, gaA: 1.71, over25: 56 },
-    "นิวคาสเซิล":             { gfH: 1.25, gaH: 1.38, gfA: 1.57, gaA: 1.29, over25: 62 },
-    "บอร์นมัธ":               { gfH: 1.13, gaH: 0.75, gfA: 1.71, gaA: 2.14, over25: 37 },
-    "ท็อตแนม":                { gfH: 1.38, gaH: 1.00, gfA: 0.83, gaA: 0.83, over25: 65 },
-    "เอฟเวอร์ตัน":             { gfH: 1.57, gaH: 1.14, gfA: 0.75, gaA: 1.63, over25: 40 },
-    "น็อตติงแฮม ฟอเรสต์":     { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.30, over25: 41 },
-    "โคเวนทรี ซิตี้":           { gfH: 1.30, gaH: 1.20, gfA: 1.00, gaA: 1.40, over25: 45 },
-    "ฟูแล่ม":                 { gfH: 1.14, gaH: 1.71, gfA: 0.88, gaA: 1.00, over25: 48 },
-    "ซันเดอร์แลนด์":           { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 46 },
-    "อิปสวิช ทาวน์":           { gfH: 1.20, gaH: 1.30, gfA: 0.90, gaA: 1.50, over25: 42 },
-    "แมนเชสเตอร์ ยูไนเต็ด":   { gfH: 1.70, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 58 },
-    "คริสตัล พาเลซ":          { gfH: 1.40, gaH: 0.90, gfA: 1.10, gaA: 1.10, over25: 42 },
+    "อาร์เซนอล (Arsenal)":                    { gfH: 2.00, gaH: 0.70, gfA: 1.60, gaA: 0.90, over25: 55 },
+    "แมนเชสเตอร์ ซิตี้ (Manchester City)":     { gfH: 2.40, gaH: 0.80, gfA: 2.00, gaA: 1.00, over25: 72 },
+    "ไบรท์ตัน (Brighton)":                    { gfH: 1.60, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 54 },
+    "ลิเวอร์พูล (Liverpool)":                  { gfH: 1.25, gaH: 0.88, gfA: 1.57, gaA: 1.14, over25: 55 },
+    "เบรนท์ฟอร์ด (Brentford)":                 { gfH: 2.00, gaH: 0.63, gfA: 1.71, gaA: 1.14, over25: 55 },
+    "ฮัลล์ ซิตี้ (Hull City)":                  { gfH: 1.43, gaH: 0.86, gfA: 1.29, gaA: 1.14, over25: 29 },
+    "ลีดส์ ยูไนเต็ด (Leeds United)":           { gfH: 1.71, gaH: 0.57, gfA: 0.88, gaA: 1.00, over25: 36 },
+    "เชลซี (Chelsea)":                        { gfH: 2.38, gaH: 1.63, gfA: 1.57, gaA: 2.00, over25: 60 },
+    "แอสตัน วิลลา (Aston Villa)":              { gfH: 1.38, gaH: 1.38, gfA: 2.29, gaA: 1.71, over25: 56 },
+    "นิวคาสเซิล (Newcastle)":                  { gfH: 1.25, gaH: 1.38, gfA: 1.57, gaA: 1.29, over25: 62 },
+    "บอร์นมัธ (Bournemouth)":                  { gfH: 1.13, gaH: 0.75, gfA: 1.71, gaA: 2.14, over25: 37 },
+    "ท็อตแนม (Tottenham)":                     { gfH: 1.38, gaH: 1.00, gfA: 0.83, gaA: 0.83, over25: 65 },
+    "เอฟเวอร์ตัน (Everton)":                   { gfH: 1.57, gaH: 1.14, gfA: 0.75, gaA: 1.63, over25: 40 },
+    "น็อตติงแฮม ฟอเรสต์ (Nottingham Forest)": { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.30, over25: 41 },
+    "โคเวนทรี ซิตี้ (Coventry City)":          { gfH: 1.30, gaH: 1.20, gfA: 1.00, gaA: 1.40, over25: 45 },
+    "ฟูแล่ม (Fulham)":                         { gfH: 1.14, gaH: 1.71, gfA: 0.88, gaA: 1.00, over25: 48 },
+    "ซันเดอร์แลนด์ (Sunderland)":              { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 46 },
+    "อิปสวิช ทาวน์ (Ipswich Town)":            { gfH: 1.20, gaH: 1.30, gfA: 0.90, gaA: 1.50, over25: 42 },
+    "แมนเชสเตอร์ ยูไนเต็ด (Manchester United)": { gfH: 1.70, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 58 },
+    "คริสตัล พาเลซ (Crystal Palace)":          { gfH: 1.40, gaH: 0.90, gfA: 1.10, gaA: 1.10, over25: 42 },
 
     // ===== 2. แชมเปี้ยนชิพอังกฤษ (24 ทีม) =====
     "มิดเดิลสโบรห์":           { gfH: 2.20, gaH: 1.10, gfA: 1.64, gaA: 1.18, over25: 55 },
@@ -383,8 +391,6 @@
     "อูดิเนเซ่":                { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 45 },
 
     // ===== 7. ตุรกี ซูเปอร์ลีก (18 ทีม) =====
-    // อ้างอิง: FootyStats 2025/26 (Over 2.5 % และประตูรวมเฉลี่ย/นัด)
-    // gfH/gaH/gfA/gaA เป็นค่าประมาณการจากประตูรวมเฉลี่ย/นัด (แบ่งเหย้า/เยือน 55%/45%)
     "กาลาตาซาราย":           { gfH: 1.73, gaH: 1.00, gfA: 1.42, gaA: 0.82, over25: 68 },
     "กาซีอันเทป":             { gfH: 1.63, gaH: 1.34, gfA: 1.34, gaA: 1.10, over25: 68 },
     "เฟเนร์บาห์เช":           { gfH: 1.84, gaH: 1.63, gfA: 1.51, gaA: 1.34, over25: 65 },
@@ -405,8 +411,6 @@
     "โคจาเอลิสปอร์":           { gfH: 1.03, gaH: 0.85, gfA: 0.85, gaA: 0.70, over25: 26 },
 
     // ===== 8. ลีกาโปรตุเกส (Primeira Liga) (18 ทีม) =====
-    // อ้างอิง: สถิติฤดูกาล 2025/26 (Over 2.5 %, ประตูได้/เสีย, ค่าเฉลี่ยประตูรวม/เกม)
-    // gfH/gaH/gfA/gaA เป็นค่าประมาณการจากค่าเฉลี่ยประตูรวม/เกม (แบ่งเหย้า/เยือน 55%/45%)
     "Sporting CP":            { gfH: 1.83, gaH: 1.32, gfA: 1.49, gaA: 1.08, over25: 71 },
     "Benfica":                { gfH: 1.60, gaH: 1.31, gfA: 1.31, gaA: 1.07, over25: 71 },
     "Arouca":                 { gfH: 1.79, gaH: 1.23, gfA: 1.47, gaA: 1.01, over25: 68 },
@@ -427,8 +431,6 @@
     "Santa Clara":            { gfH: 1.18, gaH: 0.97, gfA: 0.97, gaA: 0.79, over25: 35 },
 
     // ===== 9. เบลเยียม เฟิร์ส ดิวิชั่น เอ (Pro League) (16 ทีม) =====
-    // อ้างอิง: Betradar/StatsHub (Over 2.5 %), FootyStats/SoccerSTATS (ค่าเฉลี่ยประตูรวม/เกม)
-    // gfH/gaH/gfA/gaA เป็นค่าประมาณการจากค่าเฉลี่ยประตูรวม/เกม (แบ่งเหย้า/เยือน 55%/45%)
     "Club Brugge":            { gfH: 1.87, gaH: 1.53, gfA: 1.53, gaA: 1.25, over25: 65 },
     "Union Saint-Gilloise":   { gfH: 1.28, gaH: 1.05, gfA: 1.05, gaA: 0.86, over25: 40 },
     "Sint-Truiden":           { gfH: 1.49, gaH: 1.22, gfA: 1.22, gaA: 1.00, over25: 55 },
@@ -616,8 +618,8 @@
     "Sion (ซีออน)":                   { gfH: 1.10, gaH: 0.90, gfA: 0.90, gaA: 0.74, over25: 44 },
     "Lugano (ลูกาโน)":                { gfH: 1.44, gaH: 1.18, gfA: 1.18, gaA: 0.96, over25: 48 },
 
-     // ===== 17. สเปน ลา ลีกา 2 (Segunda División) (22 ทีม) =====
-    // อ้างอิง: All Football 2025/26 (Over 2.5 %, ประตูรวมเฉลี่ย/เกม)
+    // ===== 17. สเปน ลา ลีกา 2 (Segunda División) (22 ทีม) =====
+    // อ้างอิง: All Football/懂球帝 2025/26 (Over 2.5 %, ประตูรวมเฉลี่ย/เกม)
     // gfH/gaH/gfA/gaA เป็นค่าประมาณการจากค่าเฉลี่ยประตูรวม/เกม (แบ่งเหย้า/เยือน 55%/45%)
     "Córdoba (กอร์โดบา)":                    { gfH: 1.55, gaH: 1.26, gfA: 1.26, gaA: 1.03, over25: 60 },
     "CD Mirandés (มิรันเดส)":                { gfH: 1.52, gaH: 1.24, gfA: 1.24, gaA: 1.02, over25: 57 },
@@ -671,13 +673,71 @@
     "Scunthorpe United (สกันธอร์ป)":            { gfH: 1.30, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 50 },
   };
 
-  // ค่าเฉลี่ยลีก (ใช้เมื่อไม่รู้จักทีม)
+  // ===== ค่าเฉลี่ยลีก (ใช้เมื่อไม่รู้จักทีม) =====
   const LEAGUE_AVG_HOME_GF = 1.5;
   const LEAGUE_AVG_HOME_GA = 1.1;
   const LEAGUE_AVG_AWAY_GF = 1.2;
   const LEAGUE_AVG_AWAY_GA = 1.4;
 
+  // ============================================================
+  // ===== ฟังก์ชันค้นหาทีม (ไม่สนตัวพิมพ์ + ค้นหาบางส่วน) =====
+  // ============================================================
+  const teamIndex = Object.keys(teamDB).map(key => ({
+    key,
+    norm: key.toLowerCase().replace(/\s+/g, ' ').trim()
+  }));
+
+  function normalizeName(s) {
+    return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function findTeam(name) {
+    const q = normalizeName(name);
+    if (!q) return null;
+
+    // 1) ตรงกันเป๊ะ
+    const exact = teamIndex.find(t => t.norm === q);
+    if (exact) return teamDB[exact.key];
+
+    // 2) ขึ้นต้นด้วย q
+    const startsWith = teamIndex.find(t => t.norm.startsWith(q));
+    if (startsWith) return teamDB[startsWith.key];
+
+    // 3) มี q อยู่ในชื่อ
+    const contains = teamIndex.find(t => t.norm.includes(q));
+    if (contains) return teamDB[contains.key];
+
+    // 4) ค้นหาในวงเล็บชื่ออังกฤษ
+    const inParen = teamIndex.find(t => {
+      const m = t.key.match(/\(([^)]+)\)/);
+      return m && m[1].toLowerCase().includes(q);
+    });
+    if (inParen) return teamDB[inParen.key];
+
+    // 5) ค้นหาแบบคำต่อคำ
+    const words = q.split(' ').filter(Boolean);
+    if (words.length > 1) {
+      const allWords = teamIndex.find(t => words.every(w => t.norm.includes(w)));
+      if (allWords) return teamDB[allWords.key];
+    }
+
+    return null;
+  }
+
+  function populateDatalist() {
+    const dl = document.getElementById('teamList');
+    if (!dl) return;
+    dl.innerHTML = '';
+    Object.keys(teamDB).forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      dl.appendChild(opt);
+    });
+  }
+
+  // ============================================================
   // ===== ฟังก์ชันปัวซอง =====
+  // ============================================================
   function factorial(n) {
     if (n <= 1) return 1;
     let r = 1;
@@ -710,10 +770,62 @@
     };
   }
 
+  // ============================================================
+  // ===== ฟังก์ชันเส้นแบบช่วง (Split Line) =====
+  // ============================================================
+  function parseLine(line) {
+    if (line.includes('-')) {
+      const parts = line.split('-').map(Number);
+      return {
+        type: 'split',
+        value: (parts[0] + parts[1]) / 2,
+        low: parts[0],
+        high: parts[1],
+        label: line
+      };
+    }
+    return {
+      type: 'single',
+      value: Number(line),
+      label: line
+    };
+  }
+
+  function calcLineProb(probs, line) {
+    const parsed = parseLine(line);
+    const v = parsed.value;
+
+    const map = [
+      { v: 0.5, p: probs.over05 },
+      { v: 1.5, p: probs.over15 },
+      { v: 2.5, p: probs.over25 },
+      { v: 3.5, p: probs.over35 }
+    ];
+
+    const exact = map.find(m => Math.abs(m.v - v) < 0.01);
+    if (exact) {
+      return { over: exact.p, under: 1 - exact.p };
+    }
+
+    map.sort((a, b) => a.v - b.v);
+    for (let i = 0; i < map.length - 1; i++) {
+      if (v > map[i].v && v < map[i + 1].v) {
+        const ratio = (v - map[i].v) / (map[i + 1].v - map[i].v);
+        const p = map[i].p + ratio * (map[i + 1].p - map[i].p);
+        return { over: p, under: 1 - p };
+      }
+    }
+
+    if (v < map[0].v) return { over: map[0].p, under: 1 - map[0].p };
+    return { over: map[map.length - 1].p, under: 1 - map[map.length - 1].p };
+  }
+
+  // ============================================================
   // ===== วิเคราะห์คู่ =====
+  // ============================================================
   function analyzeMatch(homeName, awayName) {
-    const home = teamDB[homeName.trim()];
-    const away = teamDB[awayName.trim()];
+    const home = findTeam(homeName);
+    const away = findTeam(awayName);
 
     let lambdaH, lambdaA;
     let known = 0;
@@ -744,6 +856,25 @@
     const recParts = [];
     let recType = 'mix';
 
+    // เส้นแบบช่วงที่เว็บเดิมพันใช้บ่อย
+    const splitLines = ['0-0.5', '0.5-1', '1-1.5', '1.5-2', '2-2.5', '2.5-3', '3-3.5'];
+
+    splitLines.forEach(line => {
+      const { over, under } = calcLineProb(probs, line);
+      const overPct = Math.round(over * 100);
+      const underPct = Math.round(under * 100);
+
+      if (overPct >= 60) {
+        options.push(`over${line}`);
+        recParts.push(`Over ${line}`);
+      }
+      if (underPct >= 60) {
+        options.push(`under${line}`);
+        recParts.push(`Under ${line}`);
+      }
+    });
+
+    // เส้นเดี่ยวเดิม
     if (probs.over05 >= 0.85) { options.push('over0.5'); recParts.push('Over 0.5'); }
     if (probs.over15 >= 0.65) { options.push('over1.5'); recParts.push('Over 1.5'); }
     if (probs.over25 >= 0.60) { options.push('over2.5'); recParts.push('Over 2.5'); }
@@ -775,10 +906,16 @@
     options.forEach(opt => {
       const type = opt.startsWith('over') ? 'over' : 'under';
       const lv = opt.replace('over', '').replace('under', '');
-      const key = type + lv.replace('.', '');
-      const p = probs[key] ? Math.round(probs[key] * 100) : null;
-      if (p !== null) {
-        probLines.push(`${type === 'over' ? 'Over' : 'Under'} ${lv}: <strong>${p}%</strong>`);
+      if (lv.includes('-')) {
+        const { over, under } = calcLineProb(probs, lv);
+        const p = type === 'over' ? over : under;
+        probLines.push(`${type === 'over' ? 'Over' : 'Under'} ${lv}: <strong>${Math.round(p * 100)}%</strong>`);
+      } else {
+        const key = type + lv.replace('.', '');
+        const p = probs[key] ? Math.round(probs[key] * 100) : null;
+        if (p !== null) {
+          probLines.push(`${type === 'over' ? 'Over' : 'Under'} ${lv}: <strong>${p}%</strong>`);
+        }
       }
     });
 
@@ -794,7 +931,9 @@
     };
   }
 
+  // ============================================================
   // ===== UI =====
+  // ============================================================
   const defaultMatches = Array.from({ length: 10 }, () => ({ home: "", away: "" }));
   let analyses = defaultMatches.map(() => null);
   const picks = {};
@@ -827,14 +966,15 @@
           const type = opt.startsWith('over') ? 'over' : 'under';
           const level = opt.replace('over', '').replace('under', '');
           const active = picks[`${i}_${opt}`] ? 'active' : '';
-          return `<button class="pick-btn ${type} ${active}" data-idx="${i}" data-opt="${opt}">${type.toUpperCase()} ${level}</button>`;
+          const isSplit = level.includes('-') ? 'split' : '';
+          return `<button class="pick-btn ${type} ${isSplit} ${active}" data-idx="${i}" data-opt="${opt}">${type.toUpperCase()} ${level}</button>`;
         }).join('');
       }
 
       tr.innerHTML = `
         <td>${i + 1}</td>
-        <td><input class="team-input" type="text" value="${m.home}" placeholder="ทีมเหย้า" data-idx="${i}" data-side="home"></td>
-        <td><input class="team-input" type="text" value="${m.away}" placeholder="ทีมเยือน" data-idx="${i}" data-side="away"></td>
+        <td><input class="team-input" type="text" value="${m.home}" placeholder="ทีมเหย้า" list="teamList" data-idx="${i}" data-side="home"></td>
+        <td><input class="team-input" type="text" value="${m.away}" placeholder="ทีมเยือน" list="teamList" data-idx="${i}" data-side="away"></td>
         <td>${recHtml}</td>
         <td>${probHtml}</td>
         <td class="pick-cell">${pickHtml}</td>
@@ -953,6 +1093,8 @@
     statusEl.className = 'status';
   }
 
+  // เริ่มต้น
+  populateDatalist();
   renderTable();
   renderSummary();
 </script>
