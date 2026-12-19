@@ -1,1029 +1,672 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0b1120">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="1H Predictor">
-    <meta name="description" content="Live First-Half Football Analytics Engine — Half-Time Result Predictor">
-    <link rel="manifest" id="manifestLink">
-    <title>⚽ 1H Predictor Pro - JackZaa AI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        :root { --bg-color:#0b1120; --card-bg:rgba(30,41,59,0.75); --card-border:rgba(255,255,255,0.1); --text-main:#f8fafc; --text-muted:#94a3b8; --accent-blue:#38bdf8; --accent-green:#34d399; --accent-orange:#fbbf24; --accent-red:#f87171; --input-bg:#1e293b; --input-border:#334155; }
-        body { background: radial-gradient(circle at top left, #1e293b 0%, #0b1120 60%); color: var(--text-main); font-family: 'Inter','Segoe UI',Tahoma,sans-serif; padding: 15px; min-height: 100vh; }
-        .card { background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); color: var(--text-main); overflow: hidden; }
-        .card-header { background: linear-gradient(90deg, rgba(56,189,248,0.15) 0%, rgba(30,41,59,0) 100%); border-bottom: 1px solid var(--card-border); padding: 12px 16px; }
-        .card-header h5 { font-weight: 700; margin: 0; letter-spacing: 0.5px; color: var(--accent-blue); text-transform: uppercase; font-size: 0.95rem; }
-        .card-body { padding: 16px; }
-        .form-label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
-        .form-control, .form-select { background-color: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-main); border-radius: 10px; padding: 7px 10px; transition: all 0.2s ease; }
-        .form-control:focus, .form-select:focus { background-color: #263346; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); color: white; }
-        .form-select option, .form-select optgroup { background-color: #1e293b; color: #f8fafc; }
-        .form-select optgroup { font-weight: 700; color: #38bdf8; }
-        .form-control::placeholder { color: #64748b; }
-        .stepper-group { display: flex; align-items: center; background-color: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; overflow: hidden; }
-        .stepper-group.border-info { border-color: #0dcaf0 !important; }
-        .stepper-group.border-danger { border-color: #dc3545 !important; }
-        .stepper-group.border-primary { border-color: #0d6efd !important; }
-        .stepper-group.border-warning { border-color: #fbbf24 !important; }
-        .btn-step { background: rgba(255,255,255,0.05); border: none; color: var(--text-main); font-weight: 800; font-size: 1.05rem; width: 36px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; transition: background 0.15s; padding: 0; }
-        .btn-step:hover { background: rgba(56,189,248,0.2); color: var(--accent-blue); }
-        .btn-step:active { background: rgba(56,189,248,0.4); }
-        .stepper-input { border: none !important; background: transparent !important; text-align: center; font-weight: 700; padding: 6px 2px !important; box-shadow: none !important; width: 100%; min-width: 0; -moz-appearance: textfield; }
-        .stepper-input::-webkit-outer-spin-button, .stepper-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        .btn-primary { background: linear-gradient(135deg, #0ea5e9, #3b82f6); border: none; font-weight: 700; font-size: 0.95rem; padding: 11px; border-radius: 10px; box-shadow: 0 4px 15px rgba(14,165,233,0.4); transition: transform 0.2s, box-shadow 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
-        .btn-primary:hover { background: linear-gradient(135deg, #38bdf8, #60a5fa); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14,165,233,0.6); }
-        .btn-reset { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); font-weight: 700; font-size: 0.95rem; padding: 11px; border-radius: 10px; transition: all 0.2s; }
-        .btn-reset:hover { background: rgba(248,113,113,0.2); border-color: var(--accent-red); color: var(--accent-red); }
-        .result-card { background: rgba(255,255,255,0.03); border-radius: 12px; padding: 12px 8px; text-align: center; border: 1px solid var(--card-border); transition: transform 0.2s; }
-        .result-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.06); }
-        .result-card .prob-text { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
-        .bg-home { color: var(--accent-green); } .bg-draw { color: var(--accent-orange); } .bg-away { color: var(--accent-red); }
-        .progress { background-color: #1e293b; border-radius: 10px; height: 7px !important; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.5); margin-top: 4px; }
-        .progress-bar { transition: width 0.5s cubic-bezier(0.4,0,0.2,1); border-radius: 10px; }
-        .progress-bar.bg-success { background: linear-gradient(90deg,#059669,#34d399) !important; }
-        .progress-bar.bg-warning { background: linear-gradient(90deg,#d97706,#fbbf24) !important; }
-        .progress-bar.bg-danger { background: linear-gradient(90deg,#dc2626,#f87171) !important; }
-        .progress-bar.bg-info { background: linear-gradient(90deg,#0284c7,#38bdf8) !important; }
-        .progress-bar.bg-primary { background: linear-gradient(90deg,#2563eb,#60a5fa) !important; }
-        .progress-bar.bg-dark { background: linear-gradient(90deg,#4b5563,#9ca3af) !important; }
-        .badge.bg-info.text-dark { background: #0369a1 !important; color: #fff !important; }
-        .badge.bg-warning.text-dark { background: #f59e0b !important; color: #0b1120 !important; }
-        .badge.bg-primary.text-dark { background: #1d4ed8 !important; color: #fff !important; }
-        .text-muted { color: var(--text-muted) !important; }
-        .text-secondary { color: #cbd5e1 !important; }
-        .bg-score-1 { background: linear-gradient(135deg,#065f46,#047857) !important; color:#fff !important; }
-        .bg-score-2 { background: linear-gradient(135deg,#92400e,#b45309) !important; color:#fff !important; }
-        .bg-score-3 { background: linear-gradient(135deg,#1f2937,#374151) !important; color:#fff !important; }
-        .section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); text-align: center; margin: 16px 0 10px 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .section-title::before, .section-title::after { content: ""; flex: 1; height: 1px; background: var(--card-border); }
-        .adv-toggle { cursor: pointer; font-size: 0.8rem; color: var(--accent-blue); text-decoration: underline; }
-        .brand-footer { text-align: center; margin-top: 24px; font-size: 0.78rem; color: var(--text-muted); }
-        .signal-card { border-radius: 12px; padding: 11px 13px; margin-bottom: 9px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); animation: fadeIn 0.3s ease; }
-        .signal-card.hot { border-color: rgba(52,211,153,0.5); background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(30,41,59,0.7)); animation: fadeIn 0.3s ease, pulseGlow 3s infinite alternate; }
-        .signal-card.warn { border-color: rgba(251,191,36,0.5); background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(30,41,59,0.7)); }
-        .signal-card.info { border-color: rgba(56,189,248,0.35); background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(30,41,59,0.6)); }
-        .sig-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-bottom: 5px; display: inline-block; text-transform: uppercase; letter-spacing: 0.3px; }
-        .sig-title { font-weight: 700; color: #fff; font-size: 0.88rem; margin-bottom: 2px; }
-        .sig-desc { font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; }
-        .sig-conf { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; float: right; background: rgba(0,0,0,0.35); color: #fff; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
-        @keyframes pulseGlow { from { box-shadow: 0 0 8px rgba(56,189,248,0.1); } to { box-shadow: 0 0 18px rgba(56,189,248,0.25); } }
-        .timer-btn { background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); color: #34d399; padding: 0 11px; border-radius: 10px; font-size: 0.85rem; font-weight: 800; height: 38px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-        .timer-btn:hover { background: rgba(52,211,153,0.25); }
-        .timer-btn.running { background: rgba(248,113,113,0.2); border-color: rgba(248,113,113,0.5); color: #f87171; animation: pulseGlow 1.5s infinite alternate; }
-        .icon-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--text-muted); border-radius: 8px; padding: 4px 9px; font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
-        .icon-btn:hover { background: rgba(56,189,248,0.15); color: var(--accent-blue); border-color: var(--accent-blue); }
-        .icon-btn.active { background: rgba(52,211,153,0.2); color: #34d399; border-color: #34d399; }
-        .pressure-bar-home { background: linear-gradient(90deg,#059669,#34d399) !important; }
-        .pressure-bar-away { background: linear-gradient(90deg,#f87171,#dc2626) !important; }
-        .install-btn { background: linear-gradient(135deg,#10b981,#059669); color: white; font-weight: 700; font-size: 0.75rem; border: none; border-radius: 8px; padding: 5px 12px; margin-top: 6px; cursor: pointer; transition: transform 0.15s; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
-        .install-btn:hover { transform: translateY(-1px); }
-        .chart-wrap { position: relative; width: 100%; height: 195px; margin: 8px 0 4px 0; padding: 4px; background: rgba(255,255,255,0.02); border-radius: 10px; border: 1px solid var(--card-border); }
-        .chart-wrap canvas { display: block; width: 100%; height: 100%; }
-        .ah-table { width: 100%; font-size: 0.76rem; border-collapse: separate; border-spacing: 0 2px; margin-top: 4px; }
-        .ah-table th { color: var(--text-muted); font-weight: 600; font-size: 0.65rem; text-transform: uppercase; text-align: center; padding: 4px 3px; letter-spacing: 0.3px; }
-        .ah-table td { text-align: center; padding: 5px 3px; background: rgba(255,255,255,0.02); }
-        .ah-table td:first-child { border-radius: 6px 0 0 6px; font-weight: 700; text-align: left; padding-left: 8px; }
-        .ah-table td:last-child { border-radius: 0 6px 6px 0; }
-        .ah-table tr.fair td { background: rgba(56,189,248,0.14); }
-        .ah-table tr.fair td:first-child { color: var(--accent-blue); }
-        .form-control.auto-estimated { border-style: dashed !important; background-image: linear-gradient(135deg, rgba(56,189,248,0.04) 25%, transparent 25%, transparent 50%, rgba(56,189,248,0.04) 50%, rgba(56,189,248,0.04) 75%, transparent 75%, transparent); background-size: 12px 12px; }
-        @media (max-width: 768px) {
-            body { padding: 10px; } .card-body { padding: 14px; }
-            .result-card .prob-text { font-size: 1.2rem; }
-            .form-control, .form-select { font-size: 16px; }
-            .btn-step { width: 32px; height: 36px; } h2 { font-size: 1.3rem; }
-            .chart-wrap { height: 175px; } .ah-table { font-size: 0.7rem; } .ah-table th { font-size: 0.6rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson Model)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 {
+    text-align: center;
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+    color: #ffd700;
+    text-shadow: 0 2px 10px rgba(255,215,0,0.4);
+  }
+  .subtitle {
+    text-align: center;
+    color: #9ec5fe;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+  }
+  .model-badge {
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 0.78rem;
+    color: #7fdbff;
+  }
+  .model-badge span {
+    background: rgba(0,198,255,0.15);
+    border: 1px solid rgba(0,198,255,0.4);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin: 0 4px;
+    display: inline-block;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .btn-analyze-all {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0,114,255,0.45);
+    transition: all 0.2s;
+  }
+  .btn-analyze-all:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+  .table-wrap {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    overflow-x: auto;
+    backdrop-filter: blur(6px);
+    margin-bottom: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 980px;
+  }
+  thead th {
+    background: rgba(0,0,0,0.35);
+    color: #ffd700;
+    font-size: 0.8rem;
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 2px solid rgba(255,215,0,0.4);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    vertical-align: middle;
+  }
+  tbody tr:hover { background: rgba(255,255,255,0.05); }
+  .team-input {
+    width: 100%;
+    min-width: 105px;
+    padding: 7px 8px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 0.78rem;
+    outline: none;
+  }
+  .team-input:focus { border-color: #ffd700; }
+  .team-input::placeholder { color: #7f9bb5; }
+
+  .rec {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  .rec-over { background: rgba(232,62,140,0.25); color: #ff8fab; border: 1px solid #e83e8c; }
+  .rec-under { background: rgba(23,162,184,0.25); color: #4dd0e1; border: 1px solid #17a2b8; }
+  .rec-mix { background: rgba(255,215,0,0.2); color: #ffd700; border: 1px solid #ffd700; }
+  .rec-none { background: rgba(255,255,255,0.1); color: #aaa; border: 1px dashed #777; }
+  .prob { color: #b0c4de; font-size: 0.76rem; line-height: 1.5; }
+  .prob strong { color: #7fdbff; }
+
+  .pick-cell { white-space: nowrap; }
+  .pick-btn {
+    padding: 6px 9px;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    margin: 2px 2px;
+  }
+  .pick-btn:hover { border-color: #ffd700; }
+  .pick-btn.active.over {
+    background: #e83e8c;
+    border-color: #e83e8c;
+    box-shadow: 0 0 10px rgba(232,62,140,0.6);
+  }
+  .pick-btn.active.under {
+    background: #17a2b8;
+    border-color: #17a2b8;
+    box-shadow: 0 0 10px rgba(23,162,184,0.6);
+  }
+
+  .summary {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  .summary h2 { color: #ffd700; font-size: 1.1rem; margin-bottom: 12px; }
+  .summary-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .summary-item {
+    background: rgba(255,255,255,0.08);
+    padding: 8px 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+  .pick-over { color: #ff8fab; font-weight: bold; }
+  .pick-under { color: #4dd0e1; font-weight: bold; }
+  .pick-none { color: #999; }
+  .actions { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+  .btn {
+    flex: 1 1 140px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-submit { background: linear-gradient(135deg, #ffd700, #ffb300); color: #0f2027; }
+  .btn-submit:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-reset { background: rgba(255,255,255,0.15); color: #fff; }
+  .btn-reset:hover { background: rgba(255,255,255,0.25); }
+  .status { text-align: center; margin-top: 14px; font-weight: 600; min-height: 24px; }
+  .status.ok { color: #4caf50; }
+  .status.warn { color: #ff9800; }
+  .status.info { color: #00c6ff; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.3rem; }
+    thead th, tbody td { font-size: 0.7rem; padding: 7px 5px; }
+  }
+</style>
 </head>
 <body>
-    <div class="container" style="max-width: 1120px;">
-        <div class="text-center mb-4">
-            <h2 class="fw-bold mb-1" style="color: white; text-shadow: 0 0 20px rgba(56,189,248,0.3);">
-                ⚽ 1H Predictor <span class="badge bg-info text-dark" style="font-size:0.45em; vertical-align: middle; font-weight:800;">PRO</span>
-            </h2>
-            <small class="text-muted">Live First-Half Analytics Engine • ทำนายผล HALF TIME 45 นาที • by <span class="text-info fw-semibold">JackZaa AI</span></small>
-            <br>
-            <button id="installBtn" class="install-btn" style="display:none;" onclick="installPWA()">📲 ติดตั้งเป็นแอป</button>
-        </div>
+<div class="container">
+  <h1>⚽ วิเคราะห์สเต็ปบอล 10 คู่</h1>
+  <p class="subtitle">กรอกชื่อทีมทั้ง 2 ทีม แล้วกด "วิเคราะห์สเต็ป" เพื่อรับผลแนะนำ / ความน่าจะเป็น / ตัวเลือกทาย</p>
+  <div class="model-badge">
+    <span>Poisson Model</span>
+    <span>126 ทีม (6 ลีก)</span>
+    <span>ค่าเฉลี่ยเหย้า/เยือนแยก</span>
+    <span>เกณฑ์เข้มงวด 60%</span>
+  </div>
 
-        <div class="row">
-            <div class="col-lg-5 mb-4">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5>📋 ข้อมูลการแข่งขัน (1H: 0–45+ทดเจ็บ)</h5>
-                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50" style="font-size: 0.68rem;">⚡ Auto-Calc</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="row mb-3 g-2">
-                            <div class="col-6"><label class="form-label text-success">🏠 ทีมเหย้า</label><input type="text" id="teamH" class="form-control auto-calc" placeholder="ทีมเหย้า"></div>
-                            <div class="col-6"><label class="form-label text-danger">✈️ ทีมเยือน</label><input type="text" id="teamA" class="form-control auto-calc" placeholder="ทีมเยือน"></div>
-                        </div>
+  <div class="toolbar">
+    <button class="btn-analyze-all" onclick="analyzeAll()">🔍 วิเคราะห์สเต็ปทั้งหมด</button>
+  </div>
 
-                        <div class="row mb-3 g-2 bg-dark bg-opacity-25 p-2 rounded-3 border border-secondary border-opacity-25">
-                            <div class="text-center mb-1" style="font-size:0.7rem;color:#94a3b8;">⚽ สกอร์ปัจจุบัน (ก่อนเริ่ม 1H หรือระหว่าง 1H)</div>
-                            <div class="col-6">
-                                <label class="form-label text-center d-block text-success">สกอร์เหย้า</label>
-                                <div class="stepper-group">
-                                    <button type="button" class="btn-step" onclick="stepVal('scoreH', -1)">−</button>
-                                    <input type="number" id="scoreH" class="form-control stepper-input fs-5 text-success auto-calc" value="0" min="0" max="15">
-                                    <button type="button" class="btn-step" onclick="stepVal('scoreH', 1)">+</button>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label text-center d-block text-danger">สกอร์เยือน</label>
-                                <div class="stepper-group">
-                                    <button type="button" class="btn-step" onclick="stepVal('scoreA', -1)">−</button>
-                                    <input type="number" id="scoreA" class="form-control stepper-input fs-5 text-danger auto-calc" value="0" min="0" max="15">
-                                    <button type="button" class="btn-step" onclick="stepVal('scoreA', 1)">+</button>
-                                </div>
-                            </div>
-                        </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:30px;">#</th>
+          <th style="width:14%;">ทีมเหย้า</th>
+          <th style="width:14%;">ทีมเยือน</th>
+          <th style="width:16%;">แนะนำ</th>
+          <th style="width:18%;">ความน่าจะเป็น (Poisson)</th>
+          <th style="width:24%;">เลือกผลทาย</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
 
-                        <div class="mb-3 p-2 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="form-label text-warning fw-bold mb-0">⚖️ ราคาต่อรอง (AH ครึ่งแรก)</label>
-                                <span id="ahLabel" class="badge bg-warning text-dark" style="font-size: 0.68rem;">เสมอ (0.0)</span>
-                            </div>
-                            <select id="ahLine" class="form-select border-warning text-warning fw-bold auto-calc" onchange="updateAhLabel()">
-                                <option value="-2.0">เหย้าต่อ 2.0 (-2.0)</option>
-                                <option value="-1.75">เหย้าต่อ 1.5/2 (-1.75)</option>
-                                <option value="-1.5">เหย้าต่อ 1.5 (-1.5)</option>
-                                <option value="-1.25">เหย้าต่อ 1/1.5 (-1.25)</option>
-                                <option value="-1.0">เหย้าต่อ 1.0 (-1.0)</option>
-                                <option value="-0.75">เหย้าต่อ 0.5/1 (-0.75)</option>
-                                <option value="-0.5">เหย้าต่อ 0.5 (-0.5)</option>
-                                <option value="-0.25">เหย้าต่อ ปป. (-0.25)</option>
-                                <option value="0" selected>เสมอ / 0.0 (0)</option>
-                                <option value="0.25">เยือนต่อ ปป. (+0.25)</option>
-                                <option value="0.5">เยือนต่อ 0.5 (+0.5)</option>
-                                <option value="0.75">เยือนต่อ 0.5/1 (+0.75)</option>
-                                <option value="1.0">เยือนต่อ 1.0 (+1.0)</option>
-                                <option value="1.25">เยือนต่อ 1/1.5 (+1.25)</option>
-                                <option value="1.5">เยือนต่อ 1.5 (+1.5)</option>
-                                <option value="1.75">เยือนต่อ 1.5/2 (+1.75)</option>
-                                <option value="2.0">เยือนต่อ 2.0 (+2.0)</option>
-                            </select>
-                        </div>
-
-                        <div class="row mb-3 g-2">
-                            <div class="col-7">
-                                <label class="form-label">⏱️ นาทีที่แข่ง <span id="minuteDisplay" style="font-size:0.72rem;"></span></label>
-                                <div class="d-flex gap-1">
-                                    <div class="stepper-group flex-grow-1">
-                                        <button type="button" class="btn-step" onclick="stepVal('minute', -1)">−</button>
-                                        <input type="number" id="minute" class="form-control stepper-input auto-calc" value="0" min="0" max="60">
-                                        <button type="button" class="btn-step" onclick="stepVal('minute', 1)">+</button>
-                                    </div>
-                                    <button type="button" class="timer-btn" id="timerBtn" onclick="toggleTimer()" title="เริ่มเดินนาทีอัตโนมัติ">▶</button>
-                                </div>
-                                <small class="text-muted" style="font-size:0.65rem;">0 = เริ่มเตะ • 1–45 = ครึ่งแรก • 45+ = ทดเจ็บ</small>
-                            </div>
-                            <div class="col-5">
-                                <label class="form-label d-flex justify-content-between align-items-center">
-                                    <span>⏱️ ทดเจ็บ (1H)</span>
-                                    <span id="stoppageMode" class="badge bg-secondary" style="font-size:0.6rem;">AUTO</span>
-                                </label>
-                                <div class="stepper-group">
-                                    <button type="button" class="btn-step" onclick="stepVal('stoppage', -1)">−</button>
-                                    <input type="number" id="stoppage" class="form-control stepper-input auto-calc" value="2" min="0" max="15">
-                                    <button type="button" class="btn-step" onclick="stepVal('stoppage', 1)">+</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- ✅ NEW: League Dropdown ทั่วโลก -->
-                        <div class="row mb-3 g-2">
-                            <div class="col-12">
-                                <label class="form-label">⚽ เฉลี่ยประตู/เกม (ลีก) <small class="text-muted">— เลือกลีกหรือกำหนดเอง</small></label>
-                                <select id="leagueGoals" class="form-select fw-bold auto-calc" onchange="onLeagueChange()">
-                                    <optgroup label="⚡ ค่าที่ใช้บ่อย">
-                                        <option value="2.70" selected>ทั่วไป / ไม่แน่ใจ — 2.70</option>
-                                    </optgroup>
-                                    <optgroup label="🌍 ยุโรป - Top 5 ลีก">
-                                        <option value="2.85">Premier League (England) — 2.85</option>
-                                        <option value="2.55">La Liga (Spain) — 2.55</option>
-                                        <option value="2.65">Serie A (Italy) — 2.65</option>
-                                        <option value="3.15">Bundesliga (Germany) — 3.15</option>
-                                        <option value="2.70">Ligue 1 (France) — 2.70</option>
-                                    </optgroup>
-                                    <optgroup label="🌍 ยุโรป - ลีกอื่นๆ">
-                                        <option value="3.30">Eredivisie (Netherlands) — 3.30</option>
-                                        <option value="2.55">Primeira Liga (Portugal) — 2.55</option>
-                                        <option value="2.95">Belgian Pro League — 2.95</option>
-                                        <option value="2.90">Scottish Premiership — 2.90</option>
-                                        <option value="2.75">Süper Lig (Turkey) — 2.75</option>
-                                        <option value="2.60">Russian Premier League — 2.60</option>
-                                        <option value="2.45">Ukrainian Premier League — 2.45</option>
-                                        <option value="3.00">Austrian Bundesliga — 3.00</option>
-                                        <option value="3.10">Swiss Super League — 3.10</option>
-                                        <option value="2.90">Danish Superliga — 2.90</option>
-                                        <option value="2.80">Allsvenskan (Sweden) — 2.80</option>
-                                        <option value="2.95">Eliteserien (Norway) — 2.95</option>
-                                        <option value="2.70">Veikkausliiga (Finland) — 2.70</option>
-                                        <option value="2.65">Ekstraklasa (Poland) — 2.65</option>
-                                        <option value="2.70">Czech First League — 2.70</option>
-                                        <option value="2.40">Super League Greece — 2.40</option>
-                                        <option value="2.65">HNL (Croatia) — 2.65</option>
-                                        <option value="2.55">SuperLiga (Serbia) — 2.55</option>
-                                        <option value="2.45">Liga I (Romania) — 2.45</option>
-                                        <option value="2.40">First League (Bulgaria) — 2.40</option>
-                                        <option value="2.70">NB I (Hungary) — 2.70</option>
-                                        <option value="2.50">Israeli Premier League — 2.50</option>
-                                        <option value="2.45">Cypriot First Division — 2.45</option>
-                                        <option value="2.55">Championship (England) — 2.55</option>
-                                        <option value="2.65">League One (England) — 2.65</option>
-                                        <option value="2.70">League Two (England) — 2.70</option>
-                                        <option value="2.60">La Liga 2 (Spain) — 2.60</option>
-                                        <option value="2.50">Serie B (Italy) — 2.50</option>
-                                        <option value="2.90">2. Bundesliga (Germany) — 2.90</option>
-                                        <option value="2.55">Ligue 2 (France) — 2.55</option>
-										<option value="2.70">Segunda Federación (Spain D4) — 2.70</option>
-										<option value="2.58">Tercera Federación (Spain D5) — 2.58</option>
-										<option value="2.80">National League (England D5) — 2.80</option>
-<option value="2.90">Regionalliga (Germany D4) — 2.90</option>
-                                    </optgroup>
-                                    <optgroup label="🌎 อเมริกาใต้">
-    <option value="2.45">Brasileirão Série A (Brazil) — 2.45</option>
-    <option value="2.20">Brasileirão Série B (Brazil D2) — 2.20</option>
-    <option value="2.15">Liga Profesional (Argentina) — 2.15</option>
-    <option value="1.95">Primera Nacional (Argentina D2) — 1.95</option>
-    <option value="2.12">Copa Libertadores (CONMEBOL) — 2.12</option>
-    <option value="2.25">Copa Sudamericana (CONMEBOL) — 2.25</option>
-    <option value="2.40">Categoría Primera A (Colombia) — 2.40</option>
-    <option value="2.55">Primera División (Chile) — 2.55</option>
-    <option value="2.50">Liga 1 (Peru) — 2.50</option>
-    <option value="2.35">LigaPro Serie A (Ecuador) — 2.35</option>
-    <option value="2.45">Primera División (Uruguay) — 2.45</option>
-    <option value="2.40">División Profesional (Paraguay) — 2.40</option>
-</optgroup>
-                                    </optgroup>
-                                    <optgroup label="🌎 อเมริกาเหนือ/กลาง">
-    <option value="3.05">MLS (USA / Canada) — 3.05</option>
-    <option value="2.72">USL Championship (USA D2) — 2.72</option>
-    <option value="2.85">MLS Next Pro (USA D3) — 2.85</option>
-    <option value="2.75">Liga MX (Mexico) — 2.75</option>
-    <option value="2.65">Liga de Expansión MX (Mexico D2) — 2.65</option>
-    <option value="2.92">CONCACAF Champions Cup — 2.92</option>
-    <option value="2.60">Canadian Premier League (Canada) — 2.60</option>
-    <option value="2.65">Primera División (Costa Rica) — 2.65</option>
-    <option value="2.77">LPF (Panama) — 2.77</option>
-    <option value="2.21">Liga Prom (Panama D2) — 2.21</option>
-    <option value="2.45">Liga Nacional (Honduras) — 2.45</option>
-    <option value="2.40">Liga Nacional (Guatemala) — 2.40</option>
-</optgroup>
-                                    </optgroup>
-                                    <optgroup label="🌏 เอเชีย">
-    <option value="3.19">AFC Champions League Elite (Asia) — 3.19</option>
-    <option value="2.66">J1 League (Japan) — 2.66</option>
-    <option value="2.60">J2 League (Japan) — 2.60</option>
-    <option value="2.78">J3 League (Japan D3) — 2.78</option>
-    <option value="2.50">K League 1 (South Korea) — 2.50</option>
-    <option value="2.75">K League 2 (South Korea) — 2.75</option>
-    <option value="3.18">Chinese Super League (China) — 3.18</option>
-    <option value="3.03">Saudi Pro League (Saudi Arabia) — 3.03</option>
-    <option value="2.80">UAE Pro League (UAE) — 2.80</option>
-    <option value="2.85">Qatar Stars League (Qatar) — 2.85</option>
-    <option value="2.30">Persian Gulf Pro League (Iran) — 2.30</option>
-    <option value="2.63">Uzbekistan Super League (Uzbekistan) — 2.63</option>
-    <option value="2.43">Indian Super League (India) — 2.43</option>
-    <option value="2.95">Thai League 1 (Thailand) — 2.95</option>
-    <option value="2.65">Thai League 2 (Thailand D2) — 2.65</option>
-    <option value="2.60">V.League 1 (Vietnam) — 2.60</option>
-    <option value="2.70">Liga 1 (Indonesia) — 2.70</option>
-    <option value="2.85">Malaysia Super League (Malaysia) — 2.85</option>
-    <option value="3.48">Singapore Premier League (Singapore) — 3.48</option>
-    <option value="2.95">A-League Men (Australia) — 2.95</option>
-</optgroup>
-                                    </optgroup>
-                                    <optgroup label="🌍 แอฟริกา">
-                                        <option value="2.15">Egyptian Premier League — 2.15</option>
-                                        <option value="2.25">Premier Soccer League (South Africa) — 2.25</option>
-                                        <option value="2.10">Botola Pro (Morocco) — 2.10</option>
-                                        <option value="2.05">Ligue 1 (Tunisia) — 2.05</option>
-                                        <option value="2.10">Ligue 1 (Algeria) — 2.10</option>
-                                        <option value="2.20">NPFL (Nigeria) — 2.20</option>
-                                        <option value="2.15">Premier League (Kenya) — 2.15</option>
-                                        <option value="2.10">Premier League (Ghana) — 2.10</option>
-                                    </optgroup>
-                                    <optgroup label="🌏 โอเชียเนีย">
-                                        <option value="3.10">National League (New Zealand) — 3.10</option>
-                                        <option value="3.30">Premier League (Fiji) — 3.30</option>
-                                    </optgroup>
-                                    <optgroup label="👩 บอลหญิง">
-                                        <option value="2.90">WSL (England Women) — 2.90</option>
-                                        <option value="2.75">NWSL (USA Women) — 2.75</option>
-                                        <option value="3.20">Frauen-Bundesliga (Germany Women) — 3.20</option>
-                                        <option value="3.00">Division 1 Féminine (France Women) — 3.00</option>
-                                        <option value="2.85">Liga F (Spain Women) — 2.85</option>
-                                        <option value="3.00">Serie A Femminile (Italy Women) — 3.00</option>
-                                        <option value="3.10">Damallsvenskan (Sweden Women) — 3.10</option>
-                                        <option value="3.20">Toppserien (Norway Women) — 3.20</option>
-                                        <option value="3.30">UEFA Women's Champions League — 3.30</option>
-                                        <option value="3.00">Women's World Cup — 3.00</option>
-                                    </optgroup>
-                                    <optgroup label="🧒 บอลเยาวชน">
-                                        <option value="3.20">U21 Leagues (ทั่วไป) — 3.20</option>
-                                        <option value="3.30">U19 Leagues (ทั่วไป) — 3.30</option>
-                                        <option value="3.40">U17 Leagues (ทั่วไป) — 3.40</option>
-                                        <option value="3.30">UEFA Youth League — 3.30</option>
-                                        <option value="3.25">Premier League 2 (England U21) — 3.25</option>
-                                        <option value="3.15">U20 World Cup — 3.15</option>
-                                        <option value="3.10">U17 World Cup — 3.10</option>
-                                    </optgroup>
-                                    <optgroup label="🤝 กระชับมิตร">
-                                        <option value="2.50">International Friendlies — 2.50</option>
-                                        <option value="3.20">Club Friendlies (พรีซีซั่น) — 3.20</option>
-                                    </optgroup>
-                                    <optgroup label="🏆 บอลถ้วย / ทัวร์นาเมนต์">
-                                        <option value="3.43">UEFA Champions League — 3.43</option>
-<option value="2.95">UEFA Europa League — 2.95</option>
-<option value="2.88">UEFA Conference League — 2.88</option>
-                                        <option value="2.90">FA Cup — 2.90</option>
-                                        <option value="2.95">EFL Cup (Carabao) — 2.95</option>
-                                        <option value="2.80">Copa del Rey — 2.80</option>
-                                        <option value="2.75">Coppa Italia — 2.75</option>
-                                        <option value="3.10">DFB Pokal — 3.10</option>
-                                        <option value="2.90">Coupe de France — 2.90</option>
-                                        <option value="2.45">Copa Libertadores — 2.45</option>
-                                        <option value="2.40">Copa Sudamericana — 2.40</option>
-                                        <option value="2.85">AFC Champions League — 2.85</option>
-                                        <option value="2.10">CAF Champions League — 2.10</option>
-                                        <option value="2.50">FIFA World Cup — 2.50</option>
-                                        <option value="2.50">UEFA Euro — 2.50</option>
-                                        <option value="2.30">Copa América — 2.30</option>
-                                        <option value="2.55">AFC Asian Cup — 2.55</option>
-                                        <option value="2.10">Africa Cup of Nations — 2.10</option>
-                                        <option value="2.55">CONCACAF Gold Cup — 2.55</option>
-                                        <option value="2.60">UEFA Nations League — 2.60</option>
-                                    </optgroup>
-                                    <optgroup label="⚙️ กำหนดเอง">
-                                        <option value="custom">กำหนดเอง (Custom)...</option>
-                                    </optgroup>
-                                </select>
-                                <div id="leagueGoalsCustomWrap" class="mt-2" style="display:none;">
-                                    <label class="form-label text-info" style="font-size:0.75rem;">⚙️ ใส่ค่าที่ต้องการ (0.5 – 6.0)</label>
-                                    <div class="stepper-group border-info">
-                                        <button type="button" class="btn-step" onclick="stepVal('leagueGoalsCustom', -0.1, 1)">−</button>
-                                        <input type="number" id="leagueGoalsCustom" class="form-control stepper-input auto-calc" value="2.70" step="0.1" min="0.5" max="6">
-                                        <button type="button" class="btn-step" onclick="stepVal('leagueGoalsCustom', 0.1, 1)">+</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3 g-2">
-                            <div class="col-6"><label class="form-label">ยิงเหย้า (Shots)</label><div class="stepper-group"><button type="button" class="btn-step" onclick="stepVal('shotsH', -1)">−</button><input type="number" id="shotsH" class="form-control stepper-input auto-calc" value="0" min="0" max="40"><button type="button" class="btn-step" onclick="stepVal('shotsH', 1)">+</button></div></div>
-                            <div class="col-6"><label class="form-label">ยิงเยือน (Shots)</label><div class="stepper-group"><button type="button" class="btn-step" onclick="stepVal('shotsA', -1)">−</button><input type="number" id="shotsA" class="form-control stepper-input auto-calc" value="0" min="0" max="40"><button type="button" class="btn-step" onclick="stepVal('shotsA', 1)">+</button></div></div>
-                        </div>
-
-                        <div class="row mb-3 g-2">
-                            <div class="col-6"><label class="form-label">เข้ากรอบเหย้า (SOT)</label><div class="stepper-group"><button type="button" class="btn-step" onclick="stepVal('sotH', -1)">−</button><input type="number" id="sotH" class="form-control stepper-input auto-calc" value="0" min="0" max="30"><button type="button" class="btn-step" onclick="stepVal('sotH', 1)">+</button></div></div>
-                            <div class="col-6"><label class="form-label">เข้ากรอบเยือน (SOT)</label><div class="stepper-group"><button type="button" class="btn-step" onclick="stepVal('sotA', -1)">−</button><input type="number" id="sotA" class="form-control stepper-input auto-calc" value="0" min="0" max="30"><button type="button" class="btn-step" onclick="stepVal('sotA', 1)">+</button></div></div>
-                        </div>
-
-                        <div class="row mb-3 g-2 bg-info bg-opacity-10 p-2 rounded-3 border border-info border-opacity-25">
-                            <div class="col-6"><label class="form-label text-info fw-bold">🚩 เตะมุมเหย้า</label><div class="stepper-group border-info"><button type="button" class="btn-step" onclick="stepVal('cornersH', -1)">−</button><input type="number" id="cornersH" class="form-control stepper-input text-info auto-calc" value="0" min="0" max="20"><button type="button" class="btn-step" onclick="stepVal('cornersH', 1)">+</button></div></div>
-                            <div class="col-6"><label class="form-label text-info fw-bold">🚩 เตะมุมเยือน</label><div class="stepper-group border-info"><button type="button" class="btn-step" onclick="stepVal('cornersA', -1)">−</button><input type="number" id="cornersA" class="form-control stepper-input text-info auto-calc" value="0" min="0" max="20"><button type="button" class="btn-step" onclick="stepVal('cornersA', 1)">+</button></div></div>
-                        </div>
-
-                        <div class="row mb-3 g-2 bg-danger bg-opacity-10 p-2 rounded-3 border border-danger border-opacity-25">
-                            <div class="col-6"><label class="form-label text-danger fw-bold">🟥 ใบแดงเหย้า</label><div class="stepper-group border-danger"><button type="button" class="btn-step" onclick="stepVal('redH', -1)">−</button><input type="number" id="redH" class="form-control stepper-input text-danger auto-calc" value="0" min="0" max="3"><button type="button" class="btn-step" onclick="stepVal('redH', 1)">+</button></div></div>
-                            <div class="col-6"><label class="form-label text-danger fw-bold">🟥 ใบแดงเยือน</label><div class="stepper-group border-danger"><button type="button" class="btn-step" onclick="stepVal('redA', -1)">−</button><input type="number" id="redA" class="form-control stepper-input text-danger auto-calc" value="0" min="0" max="3"><button type="button" class="btn-step" onclick="stepVal('redA', 1)">+</button></div></div>
-                        </div>
-
-                        <div class="text-center mb-2">
-                            <small class="adv-toggle" data-bs-toggle="collapse" data-bs-target="#advancedStats" aria-expanded="false">⚙️ เปิด/ปิด สถิติขั้นสูง (xG, Possession, DA, Subs)</small>
-                        </div>
-                        <div class="text-center mb-2">
-                            <small class="adv-toggle text-warning" data-bs-toggle="collapse" data-bs-target="#stoppageCfg" aria-expanded="false">🎛️ ตั้งค่าสูตรทดเจ็บ (Advanced)</small>
-                        </div>
-
-                        <div class="collapse" id="advancedStats">
-                            <div class="p-3 mb-3 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25">
-                                <div class="text-center mb-2" style="font-size:0.72rem;color:#94a3b8;">💡 ปล่อยว่าง = ระบบประเมินอัตโนมัติ</div>
-                                <div class="row mb-2 g-2">
-                                    <div class="col-6"><label class="form-label text-primary fw-bold">xG เหย้า (สะสม) <small class="text-muted fw-normal">(auto)</small></label><input type="number" id="xgH" class="form-control border-primary auto-calc" placeholder="เว้นว่าง = ประเมิน" step="0.01" min="0" max="10"></div>
-                                    <div class="col-6"><label class="form-label text-primary fw-bold">xG เยือน (สะสม) <small class="text-muted fw-normal">(auto)</small></label><input type="number" id="xgA" class="form-control border-primary auto-calc" placeholder="เว้นว่าง = ประเมิน" step="0.01" min="0" max="10"></div>
-                                </div>
-                                <div class="row mb-2 g-2">
-                                    <div class="col-6"><label class="form-label text-primary fw-bold">ครองบอลเหย้า (%)</label><input type="number" id="possH" class="form-control border-primary auto-calc" value="50" min="0" max="100" oninput="syncPossession('H')"></div>
-                                    <div class="col-6"><label class="form-label text-primary fw-bold">ครองบอลเยือน (%)</label><input type="number" id="possA" class="form-control border-primary auto-calc" value="50" min="0" max="100" oninput="syncPossession('A')"></div>
-                                </div>
-                                <div class="row g-2">
-                                    <div class="col-6"><label class="form-label text-primary fw-bold">บุกอันตราย (เหย้า)</label><div class="stepper-group border-primary"><button type="button" class="btn-step" onclick="stepVal('daH', -1)">−</button><input type="number" id="daH" class="form-control stepper-input auto-calc" value="0" min="0" max="999"><button type="button" class="btn-step" onclick="stepVal('daH', 1)">+</button></div></div>
-                                    <div class="col-6"><label class="form-label text-primary fw-bold">บุกอันตราย (เยือน)</label><div class="stepper-group border-primary"><button type="button" class="btn-step" onclick="stepVal('daA', -1)">−</button><input type="number" id="daA" class="form-control stepper-input auto-calc" value="0" min="0" max="999"><button type="button" class="btn-step" onclick="stepVal('daA', 1)">+</button></div></div>
-                                </div>
-                                <div class="border-top border-primary border-opacity-25 mt-2 pt-2">
-                                    <div class="text-center mb-1" style="font-size:0.72rem;color:#94a3b8;">🔄 เปลี่ยนตัว (ครึ่งแรก)</div>
-                                    <div class="row g-2">
-                                        <div class="col-6"><label class="form-label text-primary fw-bold">เหย้า</label><div class="stepper-group border-primary"><button type="button" class="btn-step" onclick="stepVal('subsH', -1)">−</button><input type="number" id="subsH" class="form-control stepper-input auto-calc" value="0" min="0" max="5"><button type="button" class="btn-step" onclick="stepVal('subsH', 1)">+</button></div></div>
-                                        <div class="col-6"><label class="form-label text-primary fw-bold">เยือน</label><div class="stepper-group border-primary"><button type="button" class="btn-step" onclick="stepVal('subsA', -1)">−</button><input type="number" id="subsA" class="form-control stepper-input auto-calc" value="0" min="0" max="5"><button type="button" class="btn-step" onclick="stepVal('subsA', 1)">+</button></div></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="collapse" id="stoppageCfg">
-                            <div class="p-3 mb-3 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span style="font-size:0.78rem;color:#fbbf24;font-weight:700;">🎛️ Stoppage Formula Weights (1H)</span>
-                                    <button type="button" class="icon-btn" onclick="resetStoppageCfg()">↺ Reset</button>
-                                </div>
-                                <div class="row mb-2 g-2">
-                                    <div class="col-6"><label class="form-label text-warning fw-bold" style="font-size:0.72rem;">Base (นาที)</label><div class="stepper-group border-warning"><button type="button" class="btn-step" onclick="stepVal('cfgBase', -0.1, 1)">−</button><input type="number" id="cfgBase" class="form-control stepper-input auto-calc" value="1.0" step="0.1" min="0" max="5"><button type="button" class="btn-step" onclick="stepVal('cfgBase', 0.1, 1)">+</button></div></div>
-                                    <div class="col-6"><label class="form-label text-warning fw-bold" style="font-size:0.72rem;">Goals × / ประตู</label><div class="stepper-group border-warning"><button type="button" class="btn-step" onclick="stepVal('cfgGoalsBonus', -0.1, 1)">−</button><input type="number" id="cfgGoalsBonus" class="form-control stepper-input auto-calc" value="0.4" step="0.1" min="0" max="2"><button type="button" class="btn-step" onclick="stepVal('cfgGoalsBonus', 0.1, 1)">+</button></div></div>
-                                </div>
-                                <div class="row mb-2 g-2">
-                                    <div class="col-6"><label class="form-label text-warning fw-bold" style="font-size:0.72rem;">Goals Cap (นาที)</label><div class="stepper-group border-warning"><button type="button" class="btn-step" onclick="stepVal('cfgGoalsCap', -0.5, 1)">−</button><input type="number" id="cfgGoalsCap" class="form-control stepper-input auto-calc" value="2" step="0.5" min="0" max="6"><button type="button" class="btn-step" onclick="stepVal('cfgGoalsCap', 0.5, 1)">+</button></div></div>
-                                    <div class="col-6"><label class="form-label text-warning fw-bold" style="font-size:0.72rem;">Red × / ใบ</label><div class="stepper-group border-warning"><button type="button" class="btn-step" onclick="stepVal('cfgRedBonus', -0.1, 1)">−</button><input type="number" id="cfgRedBonus" class="form-control stepper-input auto-calc" value="0.7" step="0.1" min="0" max="2"><button type="button" class="btn-step" onclick="stepVal('cfgRedBonus', 0.1, 1)">+</button></div></div>
-                                </div>
-                                <div class="row g-2">
-                                    <div class="col-6"><label class="form-label text-warning fw-bold" style="font-size:0.72rem;">Subs × / ครั้ง</label><div class="stepper-group border-warning"><button type="button" class="btn-step" onclick="stepVal('cfgSubsBonus', -0.1, 1)">−</button><input type="number" id="cfgSubsBonus" class="form-control stepper-input auto-calc" value="0.2" step="0.1" min="0" max="1"><button type="button" class="btn-step" onclick="stepVal('cfgSubsBonus', 0.1, 1)">+</button></div></div>
-                                    <div class="col-6"><label class="form-label text-warning fw-bold" style="font-size:0.72rem;">Max Cap (นาที)</label><div class="stepper-group border-warning"><button type="button" class="btn-step" onclick="stepVal('cfgMaxCap', -1)">−</button><input type="number" id="cfgMaxCap" class="form-control stepper-input auto-calc" value="8" min="1" max="15"><button type="button" class="btn-step" onclick="stepVal('cfgMaxCap', 1)">+</button></div></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row g-2 mt-2">
-                            <div class="col-7"><button type="button" class="btn btn-primary w-100" onclick="predict(true)">🚀 ประมวลผล</button></div>
-                            <div class="col-5"><button type="button" class="btn btn-reset w-100" onclick="resetForm()">🔄 ล้างค่า</button></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-7">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5>📊 ผลการคาดการณ์ (HALF TIME 45 นาที)</h5>
-                        <div class="d-flex gap-1 align-items-center">
-                            <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="เปิด/ปิดเสียง">🔕</button>
-                            <button class="icon-btn" onclick="copyResult(this)" title="คัดลอกผล">📋</button>
-                            <span id="matchHeaderBadge" class="badge bg-secondary" style="font-size:0.7rem;">พร้อมคำนวณ</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div id="results" class="d-none">
-                            <div id="signalsContainer"></div>
-                            <div class="section-title">🏆 ผลการแข่งขัน HALF TIME (1X2)</div>
-                            <div class="row text-center mb-3 g-2">
-                                <div class="col-4"><div class="result-card"><div class="text-muted small fw-bold" id="labelHome">เหย้า</div><div class="prob-text bg-home" id="resHome">0%</div></div></div>
-                                <div class="col-4"><div class="result-card"><div class="text-muted small fw-bold">เสมอ</div><div class="prob-text bg-draw" id="resDraw">0%</div></div></div>
-                                <div class="col-4"><div class="result-card"><div class="text-muted small fw-bold" id="labelAway">เยือน</div><div class="prob-text bg-away" id="resAway">0%</div></div></div>
-                            </div>
-                            <div class="section-title">ประตูถัดไป (1H) • BTTS • แรงกดดัน</div>
-                            <div class="row text-center mb-3 g-2">
-                                <div class="col-4"><div class="result-card"><small class="text-muted">ประตูถัดไป เหย้า</small><div class="prob-text text-success" id="nextHome" style="font-size:1.15rem;">-</div></div></div>
-                                <div class="col-4"><div class="result-card"><small class="text-muted">ประตูถัดไป เยือน</small><div class="prob-text text-danger" id="nextAway" style="font-size:1.15rem;">-</div></div></div>
-                                <div class="col-4"><div class="result-card"><small class="text-muted">ไม่มีประตูเพิ่ม</small><div class="prob-text text-secondary" id="nextNone" style="font-size:1.15rem;">-</div></div></div>
-                            </div>
-                            <div class="mb-3">
-                                <div class="d-flex justify-content-between fw-bold small"><span>⚖️ BTTS 1H</span><span id="btts1h" class="text-info">0%</span></div>
-                                <div class="progress"><div class="progress-bar bg-info" id="btts1hBar" style="width:0%"></div></div>
-                            </div>
-                            <div class="mb-3">
-                                <div class="d-flex justify-content-between fw-bold small"><span>🏋️ Pressure Index (1H)</span><span id="pressureLabel" class="text-warning">-</span></div>
-                                <div class="progress" style="height:10px !important;"><div class="progress-bar pressure-bar-home" id="pressureBarH" style="width:50%"></div><div class="progress-bar pressure-bar-away" id="pressureBarA" style="width:50%"></div></div>
-                                <div class="d-flex justify-content-between mt-1" style="font-size:0.7rem;color:var(--text-muted)"><span id="pressureHLabel">เหย้า</span><span id="pressureALabel">เยือน</span></div>
-                            </div>
-                            <div class="mb-3 px-2 py-1 rounded-3 bg-dark bg-opacity-25 border border-secondary border-opacity-25" style="font-size:0.78rem;">
-                                <span class="text-muted">Model xG (1H คงเหลือ):</span>
-                                <span class="text-success fw-bold" id="xghRem">-</span> vs
-                                <span class="text-danger fw-bold" id="xgaRem">-</span>
-                                <span class="text-muted float-end">รวม <span class="text-info fw-bold" id="xgTotalRem">-</span></span>
-                            </div>
-                            <div class="section-title">ประตูที่เหลือ 1H (Over/Under Remaining)</div>
-                            <div class="mb-2"><div class="d-flex justify-content-between fw-bold small"><span>สูง 0.5</span><span id="ou05" class="text-success">0%</span></div><div class="progress"><div class="progress-bar bg-success" id="ou05Bar" style="width: 0%"></div></div></div>
-                            <div class="mb-2"><div class="d-flex justify-content-between fw-bold small"><span>สูง 1.5</span><span id="ou15" class="text-warning">0%</span></div><div class="progress"><div class="progress-bar bg-warning" id="ou15Bar" style="width: 0%"></div></div></div>
-                            <div class="mb-3"><div class="d-flex justify-content-between fw-bold small"><span>สูง 2.5</span><span id="ou25" class="text-danger">0%</span></div><div class="progress"><div class="progress-bar bg-danger" id="ou25Bar" style="width: 0%"></div></div></div>
-                            <div class="section-title">🚩 วิเคราะห์ลูกเตะมุม (Total Corners HT)</div>
-                            <div class="row text-center mb-3 g-2">
-                                <div class="col-4"><div class="result-card bg-dark bg-opacity-25"><small class="text-muted">เหย้า (รวมคาด)</small><br><strong class="fs-5 text-success" id="expCornersH">-</strong></div></div>
-                                <div class="col-4"><div class="result-card bg-dark bg-opacity-25 border-info"><small class="text-info">รวม (คาด)</small><br><strong class="fs-5 text-info" id="expCornersTotal">-</strong></div></div>
-                                <div class="col-4"><div class="result-card bg-dark bg-opacity-25"><small class="text-muted">เยือน (รวมคาด)</small><br><strong class="fs-5 text-danger" id="expCornersA">-</strong></div></div>
-                            </div>
-                            <div class="mb-2"><div class="d-flex justify-content-between fw-bold small"><span>สูง 3.5 (รวม)</span><span id="co35" class="text-info">0%</span></div><div class="progress"><div class="progress-bar bg-info" id="co35Bar" style="width: 0%"></div></div></div>
-                            <div class="mb-2"><div class="d-flex justify-content-between fw-bold small"><span>สูง 4.5 (รวม)</span><span id="co45" class="text-primary">0%</span></div><div class="progress"><div class="progress-bar bg-primary" id="co45Bar" style="width: 0%"></div></div></div>
-                            <div class="mb-3"><div class="d-flex justify-content-between fw-bold small"><span>สูง 5.5 (รวม)</span><span id="co55" class="text-light">0%</span></div><div class="progress"><div class="progress-bar bg-dark" id="co55Bar" style="width: 0%"></div></div></div>
-                            <div class="section-title">สกอร์ HT ที่เป็นไปได้สูงสุด (Top 3 HT)</div>
-                            <div class="row text-center g-2" id="topScores"></div>
-                        </div>
-                        <div id="emptyState" class="text-center text-muted py-5">
-                            <h1 style="font-size: 4rem; opacity: 0.2;">⚽</h1>
-                            <h5 class="fw-light">กรอกข้อมูลหรือกดปุ่ม <span class="text-info">"+"</span> ด้านซ้าย</h5>
-                            <p class="small">ระบบจะคำนวณความน่าจะเป็นของผล HALF TIME 45 นาที</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-footer">Powered by <strong>JackZaa AI</strong> • First-Half Live Football Analytics</div>
+  <div class="summary">
+    <h2>📋 สรุปสเต็ปของคุณ</h2>
+    <div class="summary-list" id="summaryList"></div>
+    <div class="actions">
+      <button class="btn btn-submit" onclick="submitPicks()">✅ ยืนยันสเต็ป</button>
+      <button class="btn btn-reset" onclick="resetPicks()">🔄 ล้างทั้งหมด</button>
     </div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    const STORAGE_KEY = 'jz1h_predictor_v6';
-    const FIELD_IDS = ['teamH','teamA','scoreH','scoreA','ahLine','minute','stoppage','leagueGoals','leagueGoalsCustom',
-                       'shotsH','shotsA','sotH','sotA','cornersH','cornersA','redH','redA','subsH','subsA',
-                       'xgH','xgA','possH','possA','daH','daA','cfgBase','cfgGoalsBonus','cfgGoalsCap','cfgRedBonus','cfgSubsBonus','cfgMaxCap'];
-    const TOUCHED_FIELDS = ['stoppage', 'possH', 'possA', 'daH', 'daA'];
-    const STOPPAGE_CFG_DEFAULTS = { base: 1.0, goalsBonus: 0.4, goalsCap: 2, redBonus: 0.7, subsBonus: 0.2, maxCap: 8 };
+<script>
+  // ===== ฐานข้อมูลทีม 126 ทีม (6 ลีก) =====
+  // gfH = ประตูเฉลี่ยต่อนัดเมื่อเล่นเหย้า, gaH = เสียประตูเฉลี่ยต่อนัดเมื่อเล่นเหย้า
+  // gfA = ประตูเฉลี่ยต่อนัดเมื่อเล่นเยือน, gaA = เสียประตูเฉลี่ยต่อนัดเมื่อเล่นเยือน
+  // over25 = % Over 2.5 ในฤดูกาลนี้ (ข้อมูลภายใน)
+  const teamDB = {
 
-    let soundEnabled = false, timerRunning = false, timerInterval = null;
-    let lastSignalSignature = '', debounceTimer = null, lastChartBuckets = null, deferredInstallPrompt = null;
+    // ===== 1. พรีเมียร์ลีกอังกฤษ (20 ทีม) =====
+    "อาร์เซนอล":              { gfH: 2.00, gaH: 0.70, gfA: 1.60, gaA: 0.90, over25: 55 },
+    "แมนเชสเตอร์ ซิตี้":       { gfH: 2.40, gaH: 0.80, gfA: 2.00, gaA: 1.00, over25: 72 },
+    "ไบรท์ตัน":               { gfH: 1.60, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 54 },
+    "ลิเวอร์พูล":              { gfH: 1.25, gaH: 0.88, gfA: 1.57, gaA: 1.14, over25: 55 },
+    "เบรนท์ฟอร์ด":            { gfH: 2.00, gaH: 0.63, gfA: 1.71, gaA: 1.14, over25: 55 },
+    "ฮัลล์ ซิตี้":             { gfH: 1.43, gaH: 0.86, gfA: 1.29, gaA: 1.14, over25: 29 },
+    "ลีดส์ ยูไนเต็ด":          { gfH: 1.71, gaH: 0.57, gfA: 0.88, gaA: 1.00, over25: 36 },
+    "เชลซี":                  { gfH: 2.38, gaH: 1.63, gfA: 1.57, gaA: 2.00, over25: 60 },
+    "แอสตัน วิลลา":           { gfH: 1.38, gaH: 1.38, gfA: 2.29, gaA: 1.71, over25: 56 },
+    "นิวคาสเซิล":             { gfH: 1.25, gaH: 1.38, gfA: 1.57, gaA: 1.29, over25: 62 },
+    "บอร์นมัธ":               { gfH: 1.13, gaH: 0.75, gfA: 1.71, gaA: 2.14, over25: 37 },
+    "ท็อตแนม":                { gfH: 1.38, gaH: 1.00, gfA: 0.83, gaA: 0.83, over25: 65 },
+    "เอฟเวอร์ตัน":             { gfH: 1.57, gaH: 1.14, gfA: 0.75, gaA: 1.63, over25: 40 },
+    "น็อตติงแฮม ฟอเรสต์":     { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.30, over25: 41 },
+    "โคเวนทรี ซิตี้":           { gfH: 1.30, gaH: 1.20, gfA: 1.00, gaA: 1.40, over25: 45 },
+    "ฟูแล่ม":                 { gfH: 1.14, gaH: 1.71, gfA: 0.88, gaA: 1.00, over25: 48 },
+    "ซันเดอร์แลนด์":           { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 46 },
+    "อิปสวิช ทาวน์":           { gfH: 1.20, gaH: 1.30, gfA: 0.90, gaA: 1.50, over25: 42 },
+    "แมนเชสเตอร์ ยูไนเต็ด":   { gfH: 1.70, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 58 },
+    "คริสตัล พาเลซ":          { gfH: 1.40, gaH: 0.90, gfA: 1.10, gaA: 1.10, over25: 42 },
 
-    (function setupPWA() {
-        const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b1120"/><circle cx="256" cy="200" r="110" fill="none" stroke="#38bdf8" stroke-width="20"/><text x="256" y="400" font-family="Arial,Helvetica,sans-serif" font-size="170" font-weight="bold" text-anchor="middle" fill="#38bdf8">1H</text></svg>';
-        const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-        const appleLink = document.createElement('link');
-        appleLink.rel = 'apple-touch-icon'; appleLink.href = iconDataUri; document.head.appendChild(appleLink);
-        const manifest = { name: '1H Predictor Pro - JackZaa AI', short_name: '1H Predictor', description: 'First-Half Football Analytics Engine', start_url: '.', scope: '.', display: 'standalone', orientation: 'portrait', background_color: '#0b1120', theme_color: '#0b1120', icons: [{ src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }] };
-        document.getElementById('manifestLink').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
-        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById('installBtn').style.display = 'inline-block'; });
-        window.addEventListener('appinstalled', () => { document.getElementById('installBtn').style.display = 'none'; deferredInstallPrompt = null; });
-        const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-        if (isIos && !isStandalone) { const btn = document.getElementById('installBtn'); btn.style.display = 'inline-block'; btn.onclick = () => alert('วิธีติดตั้งบน iPhone/iPad:\n\n1. แตะ Share (แชร์)\n2. เลือก "เพิ่มไปที่หน้าจอโฮม"\n3. แตะ "เพิ่ม"'); }
-        if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').then(reg => console.log('SW registered')).catch(err => console.log('SW not available:', err.message)); }); }
-    })();
+    // ===== 2. แชมเปี้ยนชิพอังกฤษ (24 ทีม) =====
+    "มิดเดิลสโบรห์":           { gfH: 2.20, gaH: 1.10, gfA: 1.64, gaA: 1.18, over25: 55 },
+    "วูล์ฟแฮมป์ตัน":           { gfH: 2.09, gaH: 0.91, gfA: 1.40, gaA: 1.10, over25: 57 },
+    "สโต๊ค ซิตี้":             { gfH: 1.50, gaH: 1.10, gfA: 1.20, gaA: 1.40, over25: 52 },
+    "เวสต์บรอมวิช":           { gfH: 1.50, gaH: 0.80, gfA: 1.55, gaA: 1.09, over25: 43 },
+    "เบอร์มิงแฮม":             { gfH: 1.76, gaH: 1.14, gfA: 1.40, gaA: 1.20, over25: 67 },
+    "สวอนซี":                 { gfH: 1.70, gaH: 0.70, gfA: 1.55, gaA: 1.82, over25: 71 },
+    "เซาท์แธมป์ตัน":          { gfH: 1.90, gaH: 1.20, gfA: 1.50, gaA: 1.50, over25: 48 },
+    "เชฟฟิลด์ ยูไนเต็ด":       { gfH: 1.40, gaH: 1.00, gfA: 1.10, gaA: 1.20, over25: 57 },
+    "ควีนส์ ปาร์ค เรนเจอร์ส":  { gfH: 1.60, gaH: 1.20, gfA: 1.20, gaA: 1.50, over25: 60 },
+    "เวสต์แฮม":               { gfH: 2.00, gaH: 1.27, gfA: 2.00, gaA: 1.40, over25: 52 },
+    "โบลตัน":                 { gfH: 1.40, gaH: 1.20, gfA: 1.10, gaA: 1.40, over25: 48 },
+    "นอริช ซิตี้":             { gfH: 1.70, gaH: 1.50, gfA: 2.18, gaA: 1.55, over25: 72 },
+    "เร็กซ์แฮม":               { gfH: 1.40, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 40 },
+    "พอร์ทสมัธ":              { gfH: 1.10, gaH: 1.10, gfA: 1.50, gaA: 1.60, over25: 38 },
+    "แบล็คเบิร์น โรเวอร์ส":    { gfH: 1.55, gaH: 1.18, gfA: 1.20, gaA: 1.80, over25: 71 },
+    "คาร์ดิฟฟ์":               { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 44 },
+    "ชาร์ลตัน":               { gfH: 1.30, gaH: 1.20, gfA: 1.00, gaA: 1.40, over25: 46 },
+    "มิลลวอลล์":              { gfH: 1.38, gaH: 1.67, gfA: 1.00, gaA: 1.50, over25: 71 },
+    "ลินคอล์น ซิตี้":           { gfH: 1.70, gaH: 1.10, gfA: 1.30, gaA: 1.40, over25: 70 },
+    "บริสตอล ซิตี้":            { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 47 },
+    "ดาร์บี้ เคาน์ตี้":          { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.30, over25: 42 },
+    "วอตฟอร์ด":               { gfH: 1.00, gaH: 1.20, gfA: 0.82, gaA: 2.18, over25: 46 },
+    "เบิร์นลี่ย์":              { gfH: 1.40, gaH: 1.00, gfA: 1.10, gaA: 1.30, over25: 44 },
+    "เพรสตัน":                { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.20, over25: 40 },
 
-    const installPWA = async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; document.getElementById('installBtn').style.display = 'none'; };
+    // ===== 3. ลีกวันอังกฤษ (24 ทีม) =====
+    "สต็อคพอร์ท เคาน์ตี้":     { gfH: 1.89, gaH: 0.95, gfA: 1.40, gaA: 1.20, over25: 53 },
+    "ฮัดเดอร์สฟิลด์":          { gfH: 1.83, gaH: 0.83, gfA: 1.30, gaA: 1.20, over25: 56 },
+    "อ็อกซ์ฟอร์ด ยูไนเต็ด":    { gfH: 1.50, gaH: 1.10, gfA: 1.20, gaA: 1.30, over25: 61 },
+    "ลูตัน ทาวน์":             { gfH: 1.89, gaH: 1.50, gfA: 1.40, gaA: 1.40, over25: 67 },
+    "แบรดฟอร์ด ซิตี้":          { gfH: 1.11, gaH: 0.78, gfA: 1.00, gaA: 1.20, over25: 33 },
+    "เชฟฟิลด์ เวนส์เดย์":      { gfH: 1.53, gaH: 1.21, gfA: 1.20, gaA: 1.30, over25: 53 },
+    "เคมบริดจ์ ยูไนเต็ด":       { gfH: 1.50, gaH: 1.61, gfA: 1.10, gaA: 1.40, over25: 72 },
+    "เลย์ตัน โอเรียนท์":        { gfH: 1.59, gaH: 1.06, gfA: 1.20, gaA: 1.30, over25: 53 },
+    "เลสเตอร์ ซิตี้":            { gfH: 1.60, gaH: 1.00, gfA: 1.30, gaA: 1.20, over25: 50 },
+    "เรดดิ้ง":                  { gfH: 1.89, gaH: 1.26, gfA: 1.40, gaA: 1.30, over25: 58 },
+    "พลีมัธ อาร์ไกล์":          { gfH: 1.26, gaH: 1.47, gfA: 1.10, gaA: 1.40, over25: 47 },
+    "มิลตัน คีนส์ ดอนส์":      { gfH: 1.89, gaH: 1.39, gfA: 1.40, gaA: 1.30, over25: 50 },
+    "สตีเวนิจ":                { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 42 },
+    "วีคอมบ์ วอนเดอร์เรอร์ส":  { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 41 },
+    "เบอร์ตัน อัลเบี้ยน":       { gfH: 1.20, gaH: 1.10, gfA: 0.90, gaA: 1.30, over25: 40 },
+    "แมนส์ฟิลด์ ทาวน์":        { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 45 },
+    "เอเอฟซี วิมเบิลดัน":      { gfH: 1.20, gaH: 1.00, gfA: 0.90, gaA: 1.20, over25: 33 },
+    "วีแกน แอธเลติก":          { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 42 },
+    "น็อตต์ส เคาน์ตี้":          { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.20, over25: 40 },
+    "ดองคัสเตอร์ โรเวอร์ส":    { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 43 },
+    "แบล็คพูล":               { gfH: 1.40, gaH: 1.20, gfA: 1.10, gaA: 1.40, over25: 47 },
+    "ปีเตอร์โบโรห์ ยูไนเต็ด":   { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 46 },
+    "บรอมลีย์":                { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 42 },
+    "บาร์นสลีย์":              { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 41 },
 
-    const onLeagueChange = () => {
-        const select = document.getElementById('leagueGoals');
-        const customWrap = document.getElementById('leagueGoalsCustomWrap');
-        customWrap.style.display = select.value === 'custom' ? 'block' : 'none';
-        predict(true);
+    // ===== 4. บุนเดสลีกาเยอรมัน (18 ทีม) =====
+    "โบรุสเซีย ดอร์ทมุนด์":     { gfH: 2.14, gaH: 1.00, gfA: 1.33, gaA: 0.67, over25: 54 },
+    "บาเยิร์น มิวนิก":          { gfH: 3.67, gaH: 0.83, gfA: 1.43, gaA: 1.14, over25: 69 },
+    "ไฟรบวร์ก":               { gfH: 2.43, gaH: 1.14, gfA: 1.83, gaA: 1.00, over25: 69 },
+    "แอร์เบ ไลป์ซิก":          { gfH: 4.00, gaH: 0.83, gfA: 1.71, gaA: 2.57, over25: 85 },
+    "ไบเออร์ เลเวอร์คูเซิน":   { gfH: 2.46, gaH: 1.46, gfA: 2.00, gaA: 1.20, over25: 92 },
+    "แวร์เดอร์ เบรเมน":        { gfH: 2.43, gaH: 1.57, gfA: 1.33, gaA: 2.00, over25: 77 },
+    "ไอน์ทรัคท์ แฟรงก์เฟิร์ต":  { gfH: 1.67, gaH: 1.33, gfA: 1.71, gaA: 2.43, over25: 77 },
+    "เอาก์สบวร์ก":             { gfH: 2.00, gaH: 1.14, gfA: 2.83, gaA: 2.83, over25: 65 },
+    "เฟาเอฟเบ ชตุทท์การ์ท":    { gfH: 1.83, gaH: 1.33, gfA: 1.43, gaA: 2.14, over25: 62 },
+    "โคโลญจน์":               { gfH: 1.40, gaH: 1.20, gfA: 1.10, gaA: 1.40, over25: 48 },
+    "พาเดอร์บอร์น":            { gfH: 1.40, gaH: 1.20, gfA: 1.10, gaA: 1.40, over25: 49 },
+    "ไมนซ์ 05":               { gfH: 1.43, gaH: 2.43, gfA: 2.50, gaA: 1.83, over25: 85 },
+    "เอลเวอร์สแบร์ก":          { gfH: 2.83, gaH: 1.83, gfA: 1.29, gaA: 2.29, over25: 77 },
+    "ฮัมบูร์ก":                { gfH: 1.17, gaH: 1.67, gfA: 0.86, gaA: 2.57, over25: 53 },
+    "ฮอฟเฟนไฮม์":             { gfH: 1.60, gaH: 1.20, gfA: 1.30, gaA: 1.40, over25: 56 },
+    "ชัลเคอ 04":              { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 44 },
+    "ยูเนี่ยน เบอร์ลิน":        { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.20, over25: 41 },
+    "มึนเชนกลัดบัค":           { gfH: 1.50, gaH: 1.10, gfA: 1.20, gaA: 1.30, over25: 52 },
+
+    // ===== 5. ลาลีกาสเปน (20 ทีม) =====
+    "บาร์เซโลนา":              { gfH: 3.86, gaH: 1.29, gfA: 4.00, gaA: 1.00, over25: 68 },
+    "เรอัล มาดริด":            { gfH: 2.86, gaH: 0.86, gfA: 2.00, gaA: 1.00, over25: 60 },
+    "แอตเลติโก มาดริด":        { gfH: 2.18, gaH: 1.29, gfA: 1.80, gaA: 1.20, over25: 45 },
+    "เรอัล เบติส":             { gfH: 1.71, gaH: 1.29, gfA: 1.29, gaA: 1.14, over25: 52 },
+    "เซบียา":                  { gfH: 1.14, gaH: 1.14, gfA: 1.67, gaA: 2.00, over25: 44 },
+    "เรอัล โซเซียดาด":         { gfH: 1.33, gaH: 1.17, gfA: 2.14, gaA: 2.29, over25: 48 },
+    "แอธเลติก บิลเบา":         { gfH: 1.57, gaH: 0.86, gfA: 1.33, gaA: 1.50, over25: 46 },
+    "บียาร์เรอัล":              { gfH: 1.33, gaH: 1.17, gfA: 1.57, gaA: 1.57, over25: 52 },
+    "อาลาเบส":                 { gfH: 2.00, gaH: 1.00, gfA: 0.86, gaA: 1.71, over25: 43 },
+    "ราซิ่ง ซานตานเดร์":        { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 42 },
+    "ลาโครุนยา":               { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 43 },
+    "โอซาซูนา":                { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 45 },
+    "ราโย บาเยกาโน":           { gfH: 1.50, gaH: 1.33, gfA: 1.00, gaA: 2.00, over25: 46 },
+    "เอสปันญอล":               { gfH: 1.00, gaH: 1.17, gfA: 1.14, gaA: 1.00, over25: 45 },
+    "บาเลนเซีย":               { gfH: 1.40, gaH: 1.00, gfA: 1.00, gaA: 1.20, over25: 42 },
+    "เซลต้า บีโก":             { gfH: 1.29, gaH: 0.86, gfA: 0.33, gaA: 1.00, over25: 50 },
+    "เลบานเต้":                { gfH: 1.30, gaH: 1.20, gfA: 1.00, gaA: 1.40, over25: 44 },
+    "เคตาเฟ่":                 { gfH: 1.30, gaH: 1.00, gfA: 1.00, gaA: 1.20, over25: 41 },
+    "เอลเช่":                  { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 42 },
+    "มาลากา":                  { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 43 },
+
+    // ===== 6. เซเรียอา อิตาลี (20 ทีม) =====
+    "ลาซิโอ":                  { gfH: 2.13, gaH: 1.00, gfA: 2.43, gaA: 0.71, over25: 50 },
+    "อินเตอร์ มิลาน":           { gfH: 3.25, gaH: 1.25, gfA: 2.43, gaA: 2.00, over25: 62 },
+    "เอซี มิลาน":              { gfH: 2.71, gaH: 1.14, gfA: 1.50, gaA: 0.88, over25: 55 },
+    "โรมา":                    { gfH: 3.00, gaH: 0.71, gfA: 2.50, gaA: 1.13, over25: 48 },
+    "โคโม":                    { gfH: 1.71, gaH: 0.29, gfA: 1.63, gaA: 1.38, over25: 46 },
+    "โฟรซิโนเน่":              { gfH: 2.88, gaH: 1.25, gfA: 1.71, gaA: 2.29, over25: 44 },
+    "ยูเวนตุส":                 { gfH: 2.00, gaH: 0.75, gfA: 1.14, gaA: 1.57, over25: 45 },
+    "โบโลญญา":                 { gfH: 1.14, gaH: 1.29, gfA: 1.38, gaA: 1.00, over25: 48 },
+    "อาตาลันตา":               { gfH: 2.25, gaH: 1.88, gfA: 1.43, gaA: 1.71, over25: 64 },
+    "นาโปลี":                  { gfH: 1.38, gaH: 1.00, gfA: 1.29, gaA: 1.14, over25: 52 },
+    "เจนัว":                   { gfH: 1.25, gaH: 1.50, gfA: 0.71, gaA: 1.86, over25: 42 },
+    "คัลยารี":                 { gfH: 1.40, gaH: 1.20, gfA: 1.10, gaA: 1.40, over25: 46 },
+    "โตริโน":                  { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 45 },
+    "มอนซา":                   { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 43 },
+    "เลชเช่":                   { gfH: 1.40, gaH: 1.20, gfA: 1.10, gaA: 1.40, over25: 47 },
+    "ฟิออเรนตินา":             { gfH: 1.50, gaH: 1.00, gfA: 1.10, gaA: 1.20, over25: 46 },
+    "ซาสซูโอโล":               { gfH: 1.40, gaH: 1.20, gfA: 1.10, gaA: 1.40, over25: 48 },
+    "ปาร์มา":                  { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 43 },
+    "เวเนเซีย":                 { gfH: 1.30, gaH: 1.10, gfA: 1.00, gaA: 1.30, over25: 44 },
+    "อูดิเนเซ่":                { gfH: 1.40, gaH: 1.10, gfA: 1.10, gaA: 1.30, over25: 45 }
+  };
+
+  // ค่าเฉลี่ยลีก (ใช้เมื่อไม่รู้จักทีม)
+  const LEAGUE_AVG_HOME_GF = 1.5;
+  const LEAGUE_AVG_HOME_GA = 1.1;
+  const LEAGUE_AVG_AWAY_GF = 1.2;
+  const LEAGUE_AVG_AWAY_GA = 1.4;
+
+  // ===== ฟังก์ชันปัวซอง =====
+  function factorial(n) {
+    if (n <= 1) return 1;
+    let r = 1;
+    for (let i = 2; i <= n; i++) r *= i;
+    return r;
+  }
+  function poissonProb(k, lambda) {
+    return Math.exp(-lambda) * Math.pow(lambda, k) / factorial(k);
+  }
+  function poissonOverUnder(lambdaH, lambdaA) {
+    const maxGoals = 15;
+    let pUnder05 = 0, pUnder15 = 0, pUnder25 = 0, pUnder35 = 0;
+    for (let h = 0; h <= maxGoals; h++) {
+      const ph = poissonProb(h, lambdaH);
+      for (let a = 0; a <= maxGoals; a++) {
+        const pa = poissonProb(a, lambdaA);
+        const p = ph * pa;
+        const total = h + a;
+        if (total <= 0) pUnder05 += p;
+        if (total <= 1) pUnder15 += p;
+        if (total <= 2) pUnder25 += p;
+        if (total <= 3) pUnder35 += p;
+      }
+    }
+    return {
+      over05: 1 - pUnder05, over15: 1 - pUnder15,
+      over25: 1 - pUnder25, over35: 1 - pUnder35,
+      under05: pUnder05, under15: pUnder15,
+      under25: pUnder25, under35: pUnder35
     };
+  }
 
-    const stepVal = (id, delta, decimals = 0) => {
-        const el = document.getElementById(id);
-        el.dataset.userTouched = '1';
-        let current = parseFloat(el.value) || 0;
-        const min = el.hasAttribute('min') ? parseFloat(el.getAttribute('min')) : -Infinity;
-        const max = el.hasAttribute('max') ? parseFloat(el.getAttribute('max')) : Infinity;
-        let next = Math.min(max, Math.max(min, current + delta));
-        if (id === 'minute' && delta > 0) { const s = parseInt(document.getElementById('stoppage').value) || 2; if (next > 45 + s) next = 45 + s; }
-        el.value = decimals > 0 ? next.toFixed(decimals) : Math.round(next);
-        predict(true);
-    };
+  // ===== วิเคราะห์คู่ =====
+  function analyzeMatch(homeName, awayName) {
+    const home = teamDB[homeName.trim()];
+    const away = teamDB[awayName.trim()];
 
-    const syncPossession = (side) => {
-        const elH = document.getElementById('possH'), elA = document.getElementById('possA');
-        const activeEl = side === 'H' ? elH : elA;
-        if (activeEl.value.trim() === '') { elH.dataset.userTouched = '0'; elA.dataset.userTouched = '0'; return; }
-        elH.dataset.userTouched = '1'; elA.dataset.userTouched = '1';
-        if (side === 'H') { elA.value = 100 - Math.min(100, Math.max(0, parseInt(elH.value) || 0)); }
-        else { elH.value = 100 - Math.min(100, Math.max(0, parseInt(elA.value) || 0)); }
-    };
+    let lambdaH, lambdaA;
+    let known = 0;
 
-    const updateAhLabel = () => {
-        const ah = parseFloat(document.getElementById('ahLine').value) || 0;
-        const badge = document.getElementById('ahLabel');
-        if (ah < 0) { badge.textContent = `เหย้าต่อ ${Math.abs(ah)}`; badge.className = 'badge bg-success text-white'; }
-        else if (ah > 0) { badge.textContent = `เยือนต่อ ${ah}`; badge.className = 'badge bg-danger text-white'; }
-        else { badge.textContent = 'เสมอ (0.0)'; badge.className = 'badge bg-warning text-dark'; }
-    };
+    if (home) {
+      lambdaH = (home.gfH + (away ? away.gaA : LEAGUE_AVG_AWAY_GA)) / 2;
+      known++;
+    } else {
+      lambdaH = (LEAGUE_AVG_HOME_GF + (away ? away.gaA : LEAGUE_AVG_AWAY_GA)) / 2;
+    }
+    if (away) {
+      lambdaA = (away.gfA + (home ? home.gaH : LEAGUE_AVG_HOME_GA)) / 2;
+      known++;
+    } else {
+      lambdaA = (LEAGUE_AVG_AWAY_GF + (home ? home.gaH : LEAGUE_AVG_HOME_GA)) / 2;
+    }
 
-    const resetForm = () => {
-        ['teamH','teamA'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('scoreH').value = 0;
-        document.getElementById('scoreA').value = 0;
-        document.getElementById('ahLine').value = '0'; updateAhLabel();
-        document.getElementById('minute').value = 0;
-        document.getElementById('stoppage').value = 2;
-        document.getElementById('stoppage').dataset.userTouched = '0';
-        document.getElementById('stoppage').classList.remove('auto-estimated');
-        document.getElementById('stoppageMode').textContent = 'AUTO';
-        document.getElementById('stoppageMode').className = 'badge bg-secondary';
-        document.getElementById('minuteDisplay').innerHTML = '';
-        document.getElementById('leagueGoals').value = '2.70';
-        document.getElementById('leagueGoalsCustom').value = '2.70';
-        document.getElementById('leagueGoalsCustomWrap').style.display = 'none';
-        ['shotsH','shotsA','sotH','sotA','cornersH','cornersA','redH','redA','subsH','subsA','daH','daA'].forEach(id => document.getElementById(id).value = 0);
-        ['xgH','xgA'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('possH').value = 50;
-        document.getElementById('possA').value = 50;
-        document.getElementById('cfgBase').value = STOPPAGE_CFG_DEFAULTS.base;
-        document.getElementById('cfgGoalsBonus').value = STOPPAGE_CFG_DEFAULTS.goalsBonus;
-        document.getElementById('cfgGoalsCap').value = STOPPAGE_CFG_DEFAULTS.goalsCap;
-        document.getElementById('cfgRedBonus').value = STOPPAGE_CFG_DEFAULTS.redBonus;
-        document.getElementById('cfgSubsBonus').value = STOPPAGE_CFG_DEFAULTS.subsBonus;
-        document.getElementById('cfgMaxCap').value = STOPPAGE_CFG_DEFAULTS.maxCap;
-        ['possH','possA','daH','daA','xgH','xgA'].forEach(id => { const el = document.getElementById(id); el.dataset.userTouched = '0'; el.classList.remove('auto-estimated'); });
-        stopTimer();
-        try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
-        document.getElementById('results').classList.add('d-none');
-        document.getElementById('emptyState').classList.remove('d-none');
-        const badge = document.getElementById('matchHeaderBadge');
-        badge.textContent = 'พร้อมคำนวณ'; badge.className = 'badge bg-secondary';
-        lastSignalSignature = ''; lastChartBuckets = null;
-    };
+    if (home && away) {
+      const avgOver = (home.over25 + away.over25) / 2;
+      const adjust = 1 + (avgOver - 50) / 500;
+      lambdaH *= adjust;
+      lambdaA *= adjust;
+    }
 
-    const validateInputs = () => {
-        const shotsH = parseFloat(document.getElementById('shotsH').value) || 0;
-        const shotsA = parseFloat(document.getElementById('shotsA').value) || 0;
-        if (parseFloat(document.getElementById('sotH').value) > shotsH) document.getElementById('sotH').value = shotsH;
-        if (parseFloat(document.getElementById('sotA').value) > shotsA) document.getElementById('sotA').value = shotsA;
-    };
+    const probs = poissonOverUnder(lambdaH, lambdaA);
 
-    const toggleTimer = () => {
-        const btn = document.getElementById('timerBtn');
-        if (timerRunning) { stopTimer(); return; }
-        timerRunning = true; btn.textContent = '⏸'; btn.classList.add('running');
-        timerInterval = setInterval(() => {
-            const el = document.getElementById('minute');
-            let val = parseInt(el.value) || 0;
-            const stoppage = parseInt(document.getElementById('stoppage').value) || 2;
-            if (val < 0) val = 0;
-            if (val >= 45 + stoppage) { stopTimer(); return; }
-            el.value = val + 1; predict(false);
-        }, 60000);
-    };
-    const stopTimer = () => { if (timerInterval) clearInterval(timerInterval); timerInterval = null; timerRunning = false; const btn = document.getElementById('timerBtn'); if (btn) { btn.textContent = '▶'; btn.classList.remove('running'); } };
+    const options = [];
+    const recParts = [];
+    let recType = 'mix';
 
-    const toggleSound = () => {
-        soundEnabled = !soundEnabled;
-        const btn = document.getElementById('soundBtn');
-        btn.textContent = soundEnabled ? '🔔' : '🔕';
-        btn.classList.toggle('active', soundEnabled);
-        if (soundEnabled) playBeep();
-    };
-    const playBeep = () => {
-        if (!soundEnabled) return;
-        try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = 'sine'; osc.frequency.value = 880; gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25); osc.connect(gain).connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.25); } catch(e) {}
-        if (navigator.vibrate) navigator.vibrate(120);
-    };
+    if (probs.over05 >= 0.85) { options.push('over0.5'); recParts.push('Over 0.5'); }
+    if (probs.over15 >= 0.65) { options.push('over1.5'); recParts.push('Over 1.5'); }
+    if (probs.over25 >= 0.60) { options.push('over2.5'); recParts.push('Over 2.5'); }
+    if (probs.under25 >= 0.60) { options.push('under2.5'); recParts.push('Under 2.5'); }
+    if (probs.under35 >= 0.65) { options.push('under3.5'); recParts.push('Under 3.5'); }
+    if (probs.over35 >= 0.60) { options.push('over3.5'); recParts.push('Over 3.5'); }
 
-    const saveState = () => {
-        const data = {};
-        FIELD_IDS.forEach(id => { const el = document.getElementById(id); if (el) { data[id] = el.value; if (TOUCHED_FIELDS.includes(id)) data[id + '_touched'] = el.dataset.userTouched || '0'; } });
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
-    };
-    const loadState = () => {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return false;
-            const data = JSON.parse(raw);
-            let any = false;
-            FIELD_IDS.forEach(id => { const el = document.getElementById(id); if (el && data[id] !== undefined && data[id] !== '') { el.value = data[id]; if (TOUCHED_FIELDS.includes(id) && data[id + '_touched'] !== undefined) el.dataset.userTouched = data[id + '_touched']; any = true; } });
-            const ls = document.getElementById('leagueGoals');
-            if (ls && ls.value === 'custom') document.getElementById('leagueGoalsCustomWrap').style.display = 'block';
-            return any;
-        } catch(e) { return false; }
-    };
+    if (options.length === 0) {
+      const candidates = [
+        { key: 'over0.5', p: probs.over05 },
+        { key: 'over1.5', p: probs.over15 },
+        { key: 'over2.5', p: probs.over25 },
+        { key: 'under2.5', p: probs.under25 },
+        { key: 'under3.5', p: probs.under35 }
+      ];
+      candidates.sort((a, b) => b.p - a.p);
+      options.push(candidates[0].key);
+      const level = candidates[0].key.replace('over', '').replace('under', '');
+      recParts.push(`${candidates[0].key.startsWith('over') ? 'Over' : 'Under'} ${level}`);
+    }
 
-    const factorial = (n) => { if (n === 0 || n === 1) return 1; let res = 1; for (let i = 2; i <= n; i++) res *= i; return res; };
-    const poisson = (lambda, k) => { if (lambda <= 0) return k === 0 ? 1 : 0; return (Math.exp(-lambda) * Math.pow(lambda, k)) / factorial(k); };
-    const poissonOver = (mean, line) => { if (line < 0) return 1; if (mean <= 0) return 0; let p = 0; const floor = Math.floor(line); const maxK = Math.ceil(mean + 5 * Math.sqrt(mean)) + 5; for (let k = floor + 1; k <= maxK; k++) p += poisson(mean, k); return Math.min(1, p); };
+    const hasOver = options.some(o => o.startsWith('over'));
+    const hasUnder = options.some(o => o.startsWith('under'));
+    if (hasOver && hasUnder) recType = 'mix';
+    else if (hasOver) recType = 'over';
+    else recType = 'under';
 
-    const readStoppageCfg = () => { const read = (id, fb) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? fb : v; }; return { base: read('cfgBase', STOPPAGE_CFG_DEFAULTS.base), goalsBonus: read('cfgGoalsBonus', STOPPAGE_CFG_DEFAULTS.goalsBonus), goalsCap: read('cfgGoalsCap', STOPPAGE_CFG_DEFAULTS.goalsCap), redBonus: read('cfgRedBonus', STOPPAGE_CFG_DEFAULTS.redBonus), subsBonus: read('cfgSubsBonus', STOPPAGE_CFG_DEFAULTS.subsBonus), maxCap: read('cfgMaxCap', STOPPAGE_CFG_DEFAULTS.maxCap) }; };
-    const estimateStoppage = (scoreH, scoreA, redH, redA, subsH, subsA, minute, cfg) => {
-        const totalGoals = scoreH + scoreA, totalReds = redH + redA, totalSubs = subsH + subsA;
-        const base = cfg.base, goalsBonus = Math.min(cfg.goalsCap, totalGoals * cfg.goalsBonus), redBonus = totalReds * cfg.redBonus, subsBonus = totalSubs * cfg.subsBonus;
-        return Math.round(Math.min(cfg.maxCap, Math.max(1, base + goalsBonus + redBonus + subsBonus)));
-    };
-    const resetStoppageCfg = () => { document.getElementById('cfgBase').value = STOPPAGE_CFG_DEFAULTS.base; document.getElementById('cfgGoalsBonus').value = STOPPAGE_CFG_DEFAULTS.goalsBonus; document.getElementById('cfgGoalsCap').value = STOPPAGE_CFG_DEFAULTS.goalsCap; document.getElementById('cfgRedBonus').value = STOPPAGE_CFG_DEFAULTS.redBonus; document.getElementById('cfgSubsBonus').value = STOPPAGE_CFG_DEFAULTS.subsBonus; document.getElementById('cfgMaxCap').value = STOPPAGE_CFG_DEFAULTS.maxCap; predict(true); };
-
-    const drawGoalChart = (buckets) => {
-        lastChartBuckets = buckets;
-        const canvas = document.getElementById('goalChart');
-        if (!canvas) return;
-        const container = canvas.parentElement;
-        const rect = container.getBoundingClientRect();
-        if (rect.width === 0) return;
-        const dpr = window.devicePixelRatio || 1;
-        const cssW = rect.width - 8, cssH = rect.height - 8;
-        canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
-        canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cssW, cssH);
-        const pad = { top: 22, right: 10, bottom: 28, left: 34 };
-        const chartW = cssW - pad.left - pad.right, chartH = cssH - pad.top - pad.bottom;
-        if (chartW <= 0 || chartH <= 0) return;
-        const maxP = Math.max(...buckets.map(b => b.prob), 0.01);
-        const yMax = Math.min(1, Math.ceil(maxP * 10) / 10 + 0.05);
-        if (yMax <= 0) return;
-        ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.lineWidth = 1;
-        ctx.font = '10px Inter, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#94a3b8';
-        const steps = 4;
-        for (let i = 0; i <= steps; i++) { const y = pad.top + chartH * (1 - i / steps); ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(cssW - pad.right, y); ctx.stroke(); ctx.fillText((yMax * i / steps * 100).toFixed(0) + '%', pad.left - 4, y); }
-        const slotW = chartW / buckets.length, barW = slotW * 0.62, gap = slotW * 0.38;
-        const maxIdx = buckets.reduce((mi, b, i) => b.prob > buckets[mi].prob ? i : mi, 0);
-        buckets.forEach((b, i) => {
-            const x = pad.left + slotW * i + gap / 2;
-            const barH = Math.max(0, (b.prob / yMax) * chartH);
-            const y = pad.top + chartH - barH;
-            const grad = ctx.createLinearGradient(0, y, 0, pad.top + chartH);
-            if (i === maxIdx) { grad.addColorStop(0, '#38bdf8'); grad.addColorStop(1, '#0369a1'); }
-            else { grad.addColorStop(0, 'rgba(56,189,248,0.7)'); grad.addColorStop(1, 'rgba(56,189,248,0.15)'); }
-            ctx.fillStyle = grad; ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(x, y, barW, barH, [4, 4, 0, 0]); else ctx.rect(x, y, barW, barH);
-            ctx.fill();
-            if (b.prob >= 0.004) { ctx.fillStyle = i === maxIdx ? '#38bdf8' : '#cbd5e1'; ctx.font = (i === maxIdx ? 'bold ' : '') + '10px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText((b.prob * 100).toFixed(1) + '%', x + barW / 2, y - 3); }
-            ctx.fillStyle = '#94a3b8'; ctx.font = '10px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(b.label, x + barW / 2, pad.top + chartH + 5);
-        });
-        ctx.fillStyle = '#64748b'; ctx.font = '9px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('จำนวนประตูรวม (HT)', cssW / 2, cssH - 1);
-    };
-
-    const predict = (forceShow = false) => {
-        validateInputs();
-        const teamHName = document.getElementById('teamH').value.trim() || 'เหย้า';
-        const teamAName = document.getElementById('teamA').value.trim() || 'เยือน';
-        const scoreH = parseInt(document.getElementById('scoreH').value) || 0;
-        const scoreA = parseInt(document.getElementById('scoreA').value) || 0;
-        const ahLine = parseFloat(document.getElementById('ahLine').value) || 0;
-        let minute = parseInt(document.getElementById('minute').value) || 0;
-        minute = Math.max(0, Math.min(60, minute));
-
-        // ✅ League Goals: Resolve custom vs preset
-        const leagueSelectVal = document.getElementById('leagueGoals').value;
-        let leagueGoals;
-        if (leagueSelectVal === 'custom') {
-            leagueGoals = parseFloat(document.getElementById('leagueGoalsCustom').value) || 2.70;
-        } else {
-            leagueGoals = parseFloat(leagueSelectVal) || 2.70;
-        }
-        leagueGoals = Math.max(0.5, Math.min(6, leagueGoals));
-
-        const shotsH = parseInt(document.getElementById('shotsH').value) || 0;
-        const shotsA = parseInt(document.getElementById('shotsA').value) || 0;
-        const sotH = Math.min(shotsH, parseInt(document.getElementById('sotH').value) || 0);
-        const sotA = Math.min(shotsA, parseInt(document.getElementById('sotA').value) || 0);
-        const cornersH = parseInt(document.getElementById('cornersH').value) || 0;
-        const cornersA = parseInt(document.getElementById('cornersA').value) || 0;
-        const redH = parseInt(document.getElementById('redH').value) || 0;
-        const redA = parseInt(document.getElementById('redA').value) || 0;
-        const subsH = Math.min(5, parseInt(document.getElementById('subsH').value) || 0);
-        const subsA = Math.min(5, parseInt(document.getElementById('subsA').value) || 0);
-
-        const stoppageEl = document.getElementById('stoppage');
-        const stoppageTouched = stoppageEl.dataset.userTouched === '1';
-        const stoppageCfg = readStoppageCfg();
-        let stoppage;
-        if (stoppageTouched) {
-            stoppage = Math.max(0, Math.min(15, parseInt(stoppageEl.value) || 2));
-            stoppageEl.classList.remove('auto-estimated');
-        } else {
-            stoppage = estimateStoppage(scoreH, scoreA, redH, redA, subsH, subsA, minute, stoppageCfg);
-            if (document.activeElement !== stoppageEl) { stoppageEl.value = stoppage; stoppageEl.classList.add('auto-estimated'); }
-        }
-        const stoppageModeEl = document.getElementById('stoppageMode');
-        if (stoppageModeEl) { stoppageModeEl.textContent = stoppageTouched ? 'MANUAL' : 'AUTO'; stoppageModeEl.className = stoppageTouched ? 'badge bg-info text-dark' : 'badge bg-secondary'; }
-
-        // Cap minute at 45 + stoppage
-        minute = Math.min(minute, 45 + stoppage);
-
-        const xgHEl = document.getElementById('xgH'), xgAEl = document.getElementById('xgA');
-        const xgHIsInput = xgHEl.value.trim() !== '' && !isNaN(parseFloat(xgHEl.value));
-        const xgAIsInput = xgAEl.value.trim() !== '' && !isNaN(parseFloat(xgAEl.value));
-        let liveXgH = xgHIsInput ? Math.max(0, parseFloat(xgHEl.value)) : (sotH * 0.3) + (Math.max(0, shotsH - sotH) * 0.05);
-        let liveXgA = xgAIsInput ? Math.max(0, parseFloat(xgAEl.value)) : (sotA * 0.3) + (Math.max(0, shotsA - sotA) * 0.05);
-        if (document.activeElement !== xgHEl) xgHEl.classList.toggle('auto-estimated', !xgHIsInput);
-        if (document.activeElement !== xgAEl) xgAEl.classList.toggle('auto-estimated', !xgAIsInput);
-
-        const possHEl = document.getElementById('possH'), possAEl = document.getElementById('possA');
-        const possTouched = possHEl.dataset.userTouched === '1' || possAEl.dataset.userTouched === '1';
-        let possH, possA;
-        if (possTouched) {
-            possH = Math.max(0, Math.min(100, parseFloat(possHEl.value) || 50));
-            possA = Math.max(0, Math.min(100, parseFloat(possAEl.value) || 50));
-            possHEl.classList.remove('auto-estimated'); possAEl.classList.remove('auto-estimated');
-        } else if (shotsH + shotsA > 0) {
-            const shotShare = shotsH / (shotsH + shotsA);
-            const sotShare = (sotH + sotA) > 0 ? sotH / (sotH + sotA) : shotShare;
-            possH = 50 + ((shotShare * 0.5 + sotShare * 0.5) - 0.5) * 30;
-            possA = 100 - possH;
-            if (document.activeElement !== possHEl) { possHEl.value = Math.round(possH); possHEl.classList.add('auto-estimated'); }
-            if (document.activeElement !== possAEl) { possAEl.value = Math.round(possA); possAEl.classList.add('auto-estimated'); }
-        } else { possH = 50; possA = 50; possHEl.classList.add('auto-estimated'); possAEl.classList.add('auto-estimated'); }
-
-        const daHEl = document.getElementById('daH'), daAEl = document.getElementById('daA');
-        const daHInput = parseFloat(daHEl.value) || 0, daAInput = parseFloat(daAEl.value) || 0;
-        const daTouched = daHEl.dataset.userTouched === '1' || daAEl.dataset.userTouched === '1';
-        let daH, daA;
-        if (daTouched || (daHInput + daAInput > 0)) {
-            daH = Math.max(0, daHInput); daA = Math.max(0, daAInput);
-            daHEl.classList.remove('auto-estimated'); daAEl.classList.remove('auto-estimated');
-        } else if (shotsH + shotsA > 0 || cornersH + cornersA > 0) {
-            daH = shotsH * 8 + sotH * 4 + cornersH * 5;
-            daA = shotsA * 8 + sotA * 4 + cornersA * 5;
-            if (document.activeElement !== daHEl) { daHEl.value = Math.round(daH); daHEl.classList.add('auto-estimated'); }
-            if (document.activeElement !== daAEl) { daAEl.value = Math.round(daA); daAEl.classList.add('auto-estimated'); }
-        } else { daH = 0; daA = 0; daHEl.classList.add('auto-estimated'); daAEl.classList.add('auto-estimated'); }
-
-        // ✅ 1H share of full match goals (44%)
-        const total1HExpected = leagueGoals * 0.44;
-        const ahShift = Math.max(-0.32, Math.min(0.32, (-ahLine) * 0.16));
-        const shareH = 0.5 + ahShift, shareA = 0.5 - ahShift;
-        const base1HHome = total1HExpected * shareH, base1HAway = total1HExpected * shareA;
-        const remainingMin = Math.max(0, (45 + stoppage) - minute);
-        const full1HDuration = 45 + stoppage;
-        const baseRateH = base1HHome / full1HDuration, baseRateA = base1HAway / full1HDuration;
-        const elapsedMin = Math.max(1, minute);
-        const observedRateH = liveXgH / elapsedMin, observedRateA = liveXgA / elapsedMin;
-        // 1H weight: 0 at kickoff, ramps to 0.85 by minute 51
-        const observedWeight = Math.min(0.85, Math.max(0, minute) / 60);
-
-        let xgRateH = baseRateH * (1 - observedWeight) + observedRateH * observedWeight;
-        let xgRateA = baseRateA * (1 - observedWeight) + observedRateA * observedWeight;
-        if (xgRateH <= 0) xgRateH = 0.008;
-        if (xgRateA <= 0) xgRateA = 0.008;
-
-        let dominanceH = 0.5;
-        if (daH + daA > 0) dominanceH = (possH / Math.max(1, possH + possA)) * 0.4 + (daH / (daH + daA)) * 0.6;
-        else if (possH + possA > 0) dominanceH = possH / (possH + possA);
-        const domMultiplierH = 1 + (dominanceH - 0.5) * 0.5;
-        const domMultiplierA = 1 + ((1 - dominanceH) - 0.5) * 0.5;
-        xgRateH *= domMultiplierH; xgRateA *= domMultiplierA;
-        if (redH > redA) { xgRateA *= 1.22; xgRateH *= 0.82; }
-        else if (redA > redH) { xgRateH *= 1.22; xgRateA *= 0.82; }
-
-        const xgRemH = xgRateH * remainingMin, xgRemA = xgRateA * remainingMin;
-        const maxGoals = 8;
-        const joint = [];
-        for (let h = 0; h <= maxGoals; h++) { joint[h] = []; for (let a = 0; a <= maxGoals; a++) joint[h][a] = poisson(xgRemH, h) * poisson(xgRemA, a); }
-
-        let pHome = 0, pDraw = 0, pAway = 0, over05Rem = 0, over15Rem = 0, over25Rem = 0;
-        const topScoresList = [];
-        for (let h = 0; h <= maxGoals; h++) {
-            for (let a = 0; a <= maxGoals; a++) {
-                const p = joint[h][a], finalH = scoreH + h, finalA = scoreA + a;
-                if (finalH > finalA) pHome += p; else if (finalA > finalH) pAway += p; else pDraw += p;
-                const remGoals = h + a;
-                if (remGoals >= 1) over05Rem += p;
-                if (remGoals >= 2) over15Rem += p;
-                if (remGoals >= 3) over25Rem += p;
-                if (p > 0.0005) topScoresList.push({ score: `${finalH}-${finalA}`, prob: p });
-            }
-        }
-        topScoresList.sort((a, b) => b.prob - a.prob);
-        const top3 = topScoresList.slice(0, 3);
-        const sumTop3 = top3.reduce((s, item) => s + item.prob, 0);
-
-        const pNoMoreGoal = Math.exp(-(xgRemH + xgRemA));
-        const totalNextRate = xgRateH + xgRateA;
-        let pNextHome = 0, pNextAway = 0;
-        if (totalNextRate > 0) { pNextHome = (xgRateH / totalNextRate) * (1 - pNoMoreGoal); pNextAway = (xgRateA / totalNextRate) * (1 - pNoMoreGoal); }
-
-        const pHomeScoresRem = 1 - Math.exp(-xgRemH), pAwayScoresRem = 1 - Math.exp(-xgRemA);
-        let bttsHT;
-        if (scoreH >= 1 && scoreA >= 1) bttsHT = 1;
-        else if (scoreH >= 1) bttsHT = pAwayScoresRem;
-        else if (scoreA >= 1) bttsHT = pHomeScoresRem;
-        else bttsHT = pHomeScoresRem * pAwayScoresRem;
-
-        const pRawH = sotH * 3 + Math.max(0, shotsH - sotH) * 1 + cornersH * 0.5 + daH * 0.02;
-        const pRawA = sotA * 3 + Math.max(0, shotsA - sotA) * 1 + cornersA * 0.5 + daA * 0.02;
-        const pressureSum = pRawH + pRawA;
-        const pressureH = pressureSum > 0 ? pRawH / pressureSum : 0.5;
-        const pressureA = 1 - pressureH;
-
-        // ✅ 1H corners: 46% share of full match corners
-        const baseCornerMatch = 10.4, firstHalfCornerShare = 0.46;
-        const base1HTotalCorners = baseCornerMatch * firstHalfCornerShare;
-        const cornerShareH = 0.54 + (ahShift * 0.5), cornerShareA = 1 - cornerShareH;
-        const baseCornerRateH = (base1HTotalCorners / full1HDuration) * cornerShareH;
-        const baseCornerRateA = (base1HTotalCorners / full1HDuration) * cornerShareA;
-        const obsCornerRateH = cornersH / elapsedMin, obsCornerRateA = cornersA / elapsedMin;
-        let cornerRateH = baseCornerRateH * (1 - observedWeight) + obsCornerRateH * observedWeight;
-        let cornerRateA = baseCornerRateA * (1 - observedWeight) + obsCornerRateA * observedWeight;
-        cornerRateH *= domMultiplierH; cornerRateA *= domMultiplierA;
-        if (redH > redA) { cornerRateA *= 1.25; cornerRateH *= 0.85; }
-        else if (redA > redH) { cornerRateH *= 1.25; cornerRateA *= 0.85; }
-
-        const remCornersH = cornerRateH * remainingMin, remCornersA = cornerRateA * remainingMin;
-        const remCornersTotal = remCornersH + remCornersA;
-        const totalCurrentCorners = cornersH + cornersA;
-        const expTotalCornersH = cornersH + remCornersH;
-        const expTotalCornersA = cornersA + remCornersA;
-        const expTotalCornersFinal = totalCurrentCorners + remCornersTotal;
-        const co35Total = poissonOver(remCornersTotal, 3.5 - totalCurrentCorners);
-        const co45Total = poissonOver(remCornersTotal, 4.5 - totalCurrentCorners);
-        const co55Total = poissonOver(remCornersTotal, 5.5 - totalCurrentCorners);
-        const co25Rem = poissonOver(remCornersTotal, 2.5);
-
-        updateSignals({ minute, stoppage, remainingMin, scoreH, scoreA, ahLine, pHome, pDraw, pAway, over05Rem, over15Rem, over25Rem, remCornersTotal, co25Rem, sotH, sotA, cornersH, cornersA, xgTotal: xgRemH + xgRemA, teamHName, teamAName });
-
-        document.getElementById('results').classList.remove('d-none');
-        document.getElementById('emptyState').classList.add('d-none');
-
-        let minuteStr;
-        if (minute === 0) minuteStr = 'เริ่ม 1H';
-        else if (minute <= 45) minuteStr = minute + "'";
-        else minuteStr = `45+${minute - 45}'`;
-        const headerBadge = document.getElementById('matchHeaderBadge');
-        headerBadge.textContent = `${teamHName} ${scoreH}-${scoreA} ${teamAName} (${minuteStr})`;
-        headerBadge.className = 'badge bg-info text-dark fw-bold';
-
-        const mdEl = document.getElementById('minuteDisplay');
-        if (minute === 0) mdEl.innerHTML = `<span class="badge bg-info text-dark" style="font-size:0.62rem;">เริ่ม 1H</span>`;
-        else if (minute > 45) mdEl.innerHTML = `<span class="badge bg-warning text-dark" style="font-size:0.62rem;">45+${minute - 45}'</span>`;
-        else mdEl.innerHTML = '';
-
-        document.getElementById('labelHome').textContent = teamHName;
-        document.getElementById('labelAway').textContent = teamAName;
-        document.getElementById('resHome').textContent = (pHome * 100).toFixed(1) + '%';
-        document.getElementById('resDraw').textContent = (pDraw * 100).toFixed(1) + '%';
-        document.getElementById('resAway').textContent = (pAway * 100).toFixed(1) + '%';
-        document.getElementById('nextHome').textContent = (pNextHome * 100).toFixed(1) + '%';
-        document.getElementById('nextAway').textContent = (pNextAway * 100).toFixed(1) + '%';
-        document.getElementById('nextNone').textContent = (pNoMoreGoal * 100).toFixed(1) + '%';
-        document.getElementById('btts1h').textContent = (bttsHT * 100).toFixed(1) + '%';
-        document.getElementById('btts1hBar').style.width = (bttsHT * 100) + '%';
-        document.getElementById('pressureBarH').style.width = (pressureH * 100) + '%';
-        document.getElementById('pressureBarA').style.width = (pressureA * 100) + '%';
-        document.getElementById('pressureLabel').textContent = `${(pressureH * 100).toFixed(0)}% / ${(pressureA * 100).toFixed(0)}%`;
-        document.getElementById('pressureHLabel').textContent = `${teamHName} ${(pressureH * 100).toFixed(0)}%`;
-        document.getElementById('pressureALabel').textContent = `${teamAName} ${(pressureA * 100).toFixed(0)}%`;
-        document.getElementById('xghRem').textContent = xgRemH.toFixed(2);
-        document.getElementById('xgaRem').textContent = xgRemA.toFixed(2);
-        document.getElementById('xgTotalRem').textContent = (xgRemH + xgRemA).toFixed(2);
-
-        const setBar = (id, val) => { document.getElementById(id).textContent = (val * 100).toFixed(1) + '%'; document.getElementById(id + 'Bar').style.width = (val * 100) + '%'; };
-        setBar('ou05', over05Rem); setBar('ou15', over15Rem); setBar('ou25', over25Rem);
-        document.getElementById('expCornersH').textContent = expTotalCornersH.toFixed(1);
-        document.getElementById('expCornersTotal').textContent = expTotalCornersFinal.toFixed(1);
-        document.getElementById('expCornersA').textContent = expTotalCornersA.toFixed(1);
-        setBar('co35', co35Total); setBar('co45', co45Total); setBar('co55', co55Total);
-
-        const finalDist = {};
-        for (let h = 0; h <= maxGoals; h++) for (let a = 0; a <= maxGoals; a++) { const k = scoreH + scoreA + h + a; finalDist[k] = (finalDist[k] || 0) + joint[h][a]; }
-        let prob6plus = 0;
-        for (let k = 6; k <= 2 * maxGoals; k++) prob6plus += finalDist[k] || 0;
-        const buckets = [{ label: '0', prob: finalDist[0] || 0 }, { label: '1', prob: finalDist[1] || 0 }, { label: '2', prob: finalDist[2] || 0 }, { label: '3', prob: finalDist[3] || 0 }, { label: '4', prob: finalDist[4] || 0 }, { label: '5', prob: finalDist[5] || 0 }, { label: '6+', prob: prob6plus }];
-        requestAnimationFrame(() => drawGoalChart(buckets));
-
-        const topScoresContainer = document.getElementById('topScores');
-        topScoresContainer.innerHTML = '';
-        const colors = ['bg-score-1', 'bg-score-2', 'bg-score-3'];
-        top3.forEach((item, index) => {
-            const normProb = sumTop3 > 0 ? (item.prob / sumTop3) * 100 : 0;
-            topScoresContainer.innerHTML += `<div class="col-4"><div class="card border-0 ${colors[index]}"><div class="card-body p-2"><h4 class="mb-1 fw-bold">${item.score}</h4><div class="fw-bold fs-5">${normProb.toFixed(1)}%</div><small style="font-size:0.62rem; opacity:0.85">(จริง: ${(item.prob*100).toFixed(1)}%)</small></div></div></div>`;
-        });
-
-        saveState();
-    };
-
-    const updateSignals = (d) => {
-        const container = document.getElementById('signalsContainer');
-        const totalSot = d.sotH + d.sotA, totalCorners = d.cornersH + d.cornersA;
-        const signals = [];
-
-        if (d.minute >= 45 + d.stoppage) {
-            container.innerHTML = `<div class="signal-card info"><div class="sig-badge bg-secondary text-white">⏹️ จบครึ่งแรก 45 นาที</div><div class="sig-title">สรุป HT: ${d.teamHName} ${d.scoreH} - ${d.scoreA} ${d.teamAName}</div><div class="sig-desc">หมดครึ่งแรก${d.stoppage > 0 ? ` (ทดเจ็บ 1H ${d.stoppage} นาที)` : ''} • กด "ล้างค่า" เพื่อเริ่มคู่ถัดไป</div></div>`;
-            lastSignalSignature = 'HT'; return;
-        }
-        if (d.over05Rem >= 0.60 && d.remainingMin >= 5) signals.push({ type: 'hot', icon: '🔥', badge: 'ประตูเพิ่มใน 1H (Over 0.5 Remaining)', title: `ลุ้นประตูเพิ่มใน 1H โอกาส ${(d.over05Rem * 100).toFixed(1)}%`, desc: `เข้ากรอบรวม ${totalSot} ครั้ง • เตะมุม ${totalCorners} ครั้ง • เหลือเวลา ${d.remainingMin} นาที`, conf: Math.round(Math.min(95, d.over05Rem * 100 + 5)) });
-        if (d.over15Rem >= 0.50 && d.remainingMin >= 8) signals.push({ type: 'hot', icon: '⚡', badge: 'เกมเปิดแลก (Over 1.5 Remaining)', title: `ลุ้น 2 ประตูขึ้นไปใน 1H โอกาส ${(d.over15Rem * 100).toFixed(1)}%`, desc: `คาดการณ์ประตูรวมใน 1H อีก ${(d.xgTotal || 0).toFixed(2)} ลูก`, conf: Math.round(Math.min(90, d.over15Rem * 100)) });
-        if (d.co25Rem >= 0.60 && d.remainingMin >= 8) signals.push({ type: 'warn', icon: '🚩', badge: 'เตะมุม 1H สูง (Corners Remaining)', title: `คาดเตะมุมที่เหลือ ${d.remCornersTotal.toFixed(1)} ลูก (โอกาส >2.5 = ${(d.co25Rem * 100).toFixed(1)}%)`, desc: `เหมาะเข้าตลาดลูกเตะมุม 1H เหลือเวลา ${d.remainingMin} นาที`, conf: Math.round(Math.min(90, d.co25Rem * 100)) });
-        if (d.pHome >= 0.60 || d.pAway >= 0.60) { const favTeam = d.pHome > d.pAway ? d.teamHName : d.teamAName; const favProb = Math.max(d.pHome, d.pAway) * 100; signals.push({ type: 'hot', icon: '👑', badge: 'ทีมเต็งนำ HT', title: `${favTeam} คุมเกม (โอกาสนำครึ่งแรก ${favProb.toFixed(1)}%)`, desc: `ราคาต่อรอง (${d.ahLine}) + รูปเกมชี้ ${favTeam} มีแนวโน้มเบียดนำ`, conf: Math.round(Math.min(92, favProb)) }); }
-        if (d.pDraw >= 0.30 && d.minute >= 30 && d.over05Rem < 0.55) signals.push({ type: 'warn', icon: '🤝', badge: 'เสมอ HT มีโอกาส', title: `แนวโน้มเสมอครึ่งแรก ${(d.pDraw * 100).toFixed(1)}%`, desc: `เหลือ ${d.remainingMin} นาที • เกมรับเหนียว`, conf: Math.round(Math.min(85, d.pDraw * 100)) });
-        if (signals.length === 0) signals.push({ type: 'info', icon: '📡', badge: 'เกมสูสี / รอจังหวะ', title: `เสมอ ${(d.pDraw * 100).toFixed(1)}% | ประตูเพิ่มใน 1H = ${(d.over05Rem * 100).toFixed(1)}%`, desc: `อัปเดตสถิติเพิ่มเพื่อเพิ่มความแม่นยำ`, conf: 0 });
-
-        const signature = signals.map(s => s.badge).join('|');
-        if (signature !== lastSignalSignature && signals.some(s => s.type === 'hot' || s.type === 'warn')) playBeep();
-        lastSignalSignature = signature;
-
-        container.innerHTML = signals.map(s => {
-            const badgeClass = s.type === 'hot' ? 'bg-success text-white' : s.type === 'warn' ? 'bg-warning text-dark' : 'bg-info text-dark';
-            const confHtml = s.conf > 0 ? `<span class="sig-conf">CONF ${s.conf}%</span>` : '';
-            return `<div class="signal-card ${s.type}"><div class="d-flex justify-content-between align-items-start"><div class="sig-badge ${badgeClass}">${s.icon || '📌'} ${s.badge}</div>${confHtml}</div><div class="sig-title">${s.title}</div><div class="sig-desc">${s.desc}</div></div>`;
-        }).join('');
-    };
-
-    const copyResult = (btn) => {
-        const h = document.getElementById('labelHome').textContent, a = document.getElementById('labelAway').textContent;
-        const badge = document.getElementById('matchHeaderBadge').textContent;
-        const lg = document.getElementById('leagueGoals').value === 'custom' ? document.getElementById('leagueGoalsCustom').value : document.getElementById('leagueGoals').value;
-        const txt = [`⚽ 1H Predictor Pro — ${badge}`, `───────────────`, `League avg (full): ${lg}`, `HALF TIME 1X2: ${h} ${document.getElementById('resHome').textContent} | เสมอ ${document.getElementById('resDraw').textContent} | ${a} ${document.getElementById('resAway').textContent}`, `1H Remaining O/U: >0.5 ${document.getElementById('ou05').textContent} | >1.5 ${document.getElementById('ou15').textContent} | >2.5 ${document.getElementById('ou25').textContent}`, `BTTS HT: ${document.getElementById('btts1h').textContent}`, `Corners Total (HT): ${document.getElementById('expCornersTotal').textContent} (>4.5 = ${document.getElementById('co45').textContent})`, `Next Goal (1H): H ${document.getElementById('nextHome').textContent} | A ${document.getElementById('nextAway').textContent}`, `────────────────`, `Powered by JackZaa AI`].join('\n');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(() => { if (btn) { const old = btn.textContent; btn.textContent = '✅'; setTimeout(() => btn.textContent = old, 1200); } }).catch(() => alert('คัดลอกไม่สำเร็จ'));
-        } else alert('เบราว์เซอร์ไม่รองรับการคัดลอกอัตโนมัติ');
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.auto-calc').forEach(el => {
-            el.addEventListener('input', () => { clearTimeout(debounceTimer); debounceTimer = setTimeout(() => predict(false), 100); });
-            el.addEventListener('change', () => predict(false));
-        });
-        ['daH', 'daA', 'possH', 'possA'].forEach(id => { const el = document.getElementById(id); el.addEventListener('input', () => { el.dataset.userTouched = el.value.trim() === '' ? '0' : '1'; }); });
-        const stoppageEl = document.getElementById('stoppage');
-        stoppageEl.addEventListener('input', () => { stoppageEl.dataset.userTouched = stoppageEl.value.trim() === '' ? '0' : '1'; });
-        if (loadState()) { updateAhLabel(); predict(false); }
+    const probLines = [];
+    options.forEach(opt => {
+      const type = opt.startsWith('over') ? 'over' : 'under';
+      const lv = opt.replace('over', '').replace('under', '');
+      const key = type + lv.replace('.', '');
+      const p = probs[key] ? Math.round(probs[key] * 100) : null;
+      if (p !== null) {
+        probLines.push(`${type === 'over' ? 'Over' : 'Under'} ${lv}: <strong>${p}%</strong>`);
+      }
     });
 
-    let resizeTimeout;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimeout); resizeTimeout = setTimeout(() => { if (lastChartBuckets) drawGoalChart(lastChartBuckets); }, 200); });
-    window.addEventListener('beforeunload', saveState);
-    </script>
+    const probText = probLines.join(' / ') + (known < 2 ? ' (ประมาณการ)' : '');
+
+    return {
+      rec: recParts.join(' / '),
+      recType,
+      prob: probText,
+      options,
+      lambdaH: lambdaH.toFixed(2),
+      lambdaA: lambdaA.toFixed(2)
+    };
+  }
+
+  // ===== UI =====
+  const defaultMatches = Array.from({ length: 10 }, () => ({ home: "", away: "" }));
+  let analyses = defaultMatches.map(() => null);
+  const picks = {};
+
+  const tbody = document.getElementById('tbody');
+  const summaryEl = document.getElementById('summaryList');
+  const statusEl = document.getElementById('status');
+
+  function recClass(type) {
+    if (type === 'over') return 'rec-over';
+    if (type === 'under') return 'rec-under';
+    if (type === 'mix') return 'rec-mix';
+    return 'rec-none';
+  }
+
+  function renderTable() {
+    tbody.innerHTML = '';
+    defaultMatches.forEach((m, i) => {
+      const tr = document.createElement('tr');
+      const a = analyses[i];
+
+      let recHtml = '<span class="rec rec-none">— ยังไม่วิเคราะห์ —</span>';
+      let probHtml = '<span class="prob">—</span>';
+      let pickHtml = '<span class="prob">—</span>';
+
+      if (a) {
+        recHtml = `<span class="rec ${recClass(a.recType)}">${a.rec}</span>`;
+        probHtml = `<span class="prob">${a.prob}<br><small style="color:#7f9bb5;">λH=${a.lambdaH}, λA=${a.lambdaA}</small></span>`;
+        pickHtml = a.options.map(opt => {
+          const type = opt.startsWith('over') ? 'over' : 'under';
+          const level = opt.replace('over', '').replace('under', '');
+          const active = picks[`${i}_${opt}`] ? 'active' : '';
+          return `<button class="pick-btn ${type} ${active}" data-idx="${i}" data-opt="${opt}">${type.toUpperCase()} ${level}</button>`;
+        }).join('');
+      }
+
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td><input class="team-input" type="text" value="${m.home}" placeholder="ทีมเหย้า" data-idx="${i}" data-side="home"></td>
+        <td><input class="team-input" type="text" value="${m.away}" placeholder="ทีมเยือน" data-idx="${i}" data-side="away"></td>
+        <td>${recHtml}</td>
+        <td>${probHtml}</td>
+        <td class="pick-cell">${pickHtml}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll('.pick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        togglePick(Number(btn.dataset.idx), btn.dataset.opt);
+      });
+    });
+
+    tbody.querySelectorAll('.team-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const idx = Number(inp.dataset.idx);
+        defaultMatches[idx][inp.dataset.side] = inp.value;
+        analyses[idx] = null;
+        Object.keys(picks).forEach(k => {
+          if (k.startsWith(`${idx}_`)) delete picks[k];
+        });
+        renderSummary();
+      });
+    });
+  }
+
+  function analyzeAll() {
+    let count = 0, missing = [];
+    defaultMatches.forEach((m, i) => {
+      const home = (m.home || '').trim();
+      const away = (m.away || '').trim();
+      if (home && away) {
+        analyses[i] = analyzeMatch(home, away);
+        Object.keys(picks).forEach(k => {
+          if (k.startsWith(`${i}_`)) delete picks[k];
+        });
+        count++;
+      } else {
+        missing.push(i + 1);
+      }
+    });
+    renderTable();
+    renderSummary();
+    if (count === 0) {
+      statusEl.textContent = '⚠️ ยังไม่มีคู่ที่กรอกชื่อทีมครบทั้ง 2 ทีม';
+      statusEl.className = 'status warn';
+    } else if (missing.length > 0) {
+      statusEl.textContent = `🔍 วิเคราะห์แล้ว ${count} คู่ (คู่ที่ยังขาดชื่อทีม: ${missing.join(', ')})`;
+      statusEl.className = 'status info';
+    } else {
+      statusEl.textContent = `✅ วิเคราะห์ครบทั้ง ${count} คู่เรียบร้อย!`;
+      statusEl.className = 'status ok';
+    }
+  }
+
+  function togglePick(idx, opt) {
+    const a = analyses[idx];
+    if (!a) return;
+    a.options.forEach(o => delete picks[`${idx}_${o}`]);
+    picks[`${idx}_${opt}`] = true;
+    document.querySelectorAll(`.pick-btn[data-idx="${idx}"]`).forEach(b => b.classList.remove('active'));
+    const target = document.querySelector(`.pick-btn[data-idx="${idx}"][data-opt="${opt}"]`);
+    if (target) target.classList.add('active');
+    renderSummary();
+    statusEl.textContent = '';
+  }
+
+  function renderSummary() {
+    summaryEl.innerHTML = '';
+    defaultMatches.forEach((m, i) => {
+      const home = (m.home || '').trim() || `ทีมเหย้า ${i + 1}`;
+      const away = (m.away || '').trim() || `ทีมเยือน ${i + 1}`;
+      const a = analyses[i];
+      let pickLabel = '<span class="pick-none">— ยังไม่เลือก —</span>';
+      if (a) {
+        const picked = a.options.filter(opt => picks[`${i}_${opt}`]);
+        if (picked.length) {
+          pickLabel = picked.map(opt => {
+            const type = opt.startsWith('over') ? 'over' : 'under';
+            const level = opt.replace('over', '').replace('under', '');
+            const cls = type === 'over' ? 'pick-over' : 'pick-under';
+            return `<span class="${cls}">${type.toUpperCase()} ${level}</span>`;
+          }).join(' / ');
+        }
+      }
+      const div = document.createElement('div');
+      div.className = 'summary-item';
+      div.innerHTML = `คู่ที่ ${i + 1}: ${home} vs ${away}<br>→ ${pickLabel}`;
+      summaryEl.appendChild(div);
+    });
+  }
+
+  function submitPicks() {
+    const missing = [];
+    defaultMatches.forEach((m, i) => {
+      const a = analyses[i];
+      const hasPick = a && a.options.some(opt => picks[`${i}_${opt}`]);
+      if (!hasPick) missing.push(i + 1);
+    });
+    if (missing.length > 0) {
+      statusEl.textContent = `⚠️ ยังไม่ได้เลือกผลทายคู่ที่: ${missing.join(', ')}`;
+      statusEl.className = 'status warn';
+      return;
+    }
+    statusEl.textContent = `✅ บันทึกสเต็ปครบ ${defaultMatches.length} คู่เรียบร้อย!`;
+    statusEl.className = 'status ok';
+    console.log('สเต็ปที่เลือก:', picks);
+  }
+
+  function resetPicks() {
+    for (const k in picks) delete picks[k];
+    analyses = defaultMatches.map(() => null);
+    renderTable();
+    renderSummary();
+    statusEl.textContent = '🔄 ล้างการวิเคราะห์และการเลือกทั้งหมดแล้ว';
+    statusEl.className = 'status';
+  }
+
+  renderTable();
+  renderSummary();
+</script>
 </body>
 </html>
