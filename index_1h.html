@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson v4)</title>
+<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson v5)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -202,12 +202,12 @@
 </head>
 <body>
 <div class="container">
-  <h1>⚽ วิเคราะห์สเต็ปบอล 10 คู่ (v4)</h1>
-  <p class="subtitle">เน้นเส้นหลัก Over 2.5, 2.5-3, 3 (ตัดเส้นต่ำ 0.5/1 ที่ไม่คุ้มราคาออก)</p>
+  <h1>⚽ วิเคราะห์สเต็ปบอล 10 คู่ (v5)</h1>
+  <p class="subtitle">Over แสดง 2 เส้นสูงสุด (2.5, 2.5-3, 3, 3-3.5) / Under แสดงเฉพาะเส้นสูงสุด 1 เส้น</p>
   <div class="model-badge">
-    <span>Poisson Calibrated v4</span>
-    <span>Asian Lines: 2.5 / 2.5-3 / 3 / 3-3.5</span>
-    <span>ตัดเส้นต่ำ &lt; 1.5 ออก</span>
+    <span>Poisson Calibrated v5</span>
+    <span>Over 2 เส้น + Under 1 เส้น</span>
+    <span>ตัดเส้นต่ำ &lt; 2.5 ออก</span>
   </div>
 
   <div class="toolbar">
@@ -734,7 +734,6 @@
     return Math.exp(-lambda) * Math.pow(lambda, k) / factorial(k);
   }
 
-  // คำนวณความน่าจะเป็นตรงจาก λH, λA และเส้นแบบ Asian
   function calcLineProbExact(lambdaH, lambdaA, line) {
     let v;
     if (line.includes('-')) {
@@ -770,7 +769,7 @@
   }
 
   // ============================================================
-  // ===== วิเคราะห์คู่ (v4 - ปรับเส้นคำแนะนำไม่ให้ต่ำเกิน) =====
+  // ===== วิเคราะห์คู่ (v5 - Over 2 เส้น, Under 1 เส้น) =====
   // ============================================================
   function analyzeMatch(homeName, awayName) {
     if (normalizeName(homeName) === normalizeName(awayName)) {
@@ -794,18 +793,16 @@
     const aGf = away ? away.gfA : LEAGUE_AVG_AWAY_GF;
     const aGa = away ? away.gaA : LEAGUE_AVG_AWAY_GA;
 
-    // λ ปรับจูนตามราคาตลาด (Over 2.5 ~ 55-58%)
     let lambdaH = ((hGf * aGa) / LEAGUE_AVG_HOME_GF) * 0.88 + ((hGf + aGa) / 2) * 0.12;
     let lambdaA = ((aGf * hGa) / LEAGUE_AVG_AWAY_GF) * 0.88 + ((aGf + hGa) / 2) * 0.12;
 
     const hOver = home ? home.over25 : LEAGUE_AVG_OVER25;
     const aOver = away ? away.over25 : LEAGUE_AVG_OVER25;
     const avgOver = (hOver + aOver) / 2;
-    const adjust = 1 + (avgOver - 50) / 350; // ปรับให้ Over สูงสมจริงขึ้น
+    const adjust = 1 + (avgOver - 50) / 350;
     lambdaH *= adjust;
     lambdaA *= adjust;
 
-    // ---- เส้นที่ใช้ (ตัด 0.5, 1, 1.5 ออก เน้นเส้นหลัก 2.5 ขึ้นไป) ----
     const allLines = [
       '2', '2-2.5', '2.5', '2.5-3',
       '3', '3-3.5', '3.5', '4'
@@ -821,20 +818,17 @@
     const overList = allProbs.filter(x => x.type === 'over').sort((a, b) => b.pct - a.pct);
     const underList = allProbs.filter(x => x.type === 'under').sort((a, b) => b.pct - a.pct);
 
-    // ---- เลือก 2 Over + 2 Under ที่ตรงกับเส้นหลัก (2.5, 2.5-3, 3, 3-3.5) ----
-    // กรองเฉพาะเส้นที่ต้องการสำหรับ Over
+    // Over 2 เส้นสูงสุด
     const targetOverLines = ['2.5', '2.5-3', '3', '3-3.5'];
     const filteredOver = overList.filter(x => targetOverLines.includes(x.line));
-
-    // เอา 2 อันดับแรกของ Over ที่อยู่ในเส้นเป้าหมาย
     let finalOver = filteredOver.slice(0, 2);
-    if (finalOver.length === 0) finalOver = overList.slice(0, 2); // fallback
+    if (finalOver.length === 0) finalOver = overList.slice(0, 2);
 
-    // สำหรับ Under ให้เลือกจากเส้นที่สมเหตุสมผล (2-2.5, 2.5, 2.5-3, 3)
+    // Under 1 เส้นสูงสุด
     const targetUnderLines = ['2', '2-2.5', '2.5', '2.5-3', '3'];
-    let filteredUnder = underList.filter(x => targetUnderLines.includes(x.line));
-    let finalUnder = filteredUnder.slice(0, 2);
-    if (finalUnder.length === 0) finalUnder = underList.slice(0, 2); // fallback
+    const filteredUnder = underList.filter(x => targetUnderLines.includes(x.line));
+    let finalUnder = filteredUnder.slice(0, 1);
+    if (finalUnder.length === 0) finalUnder = underList.slice(0, 1);
 
     const options = [];
     const recParts = [];
