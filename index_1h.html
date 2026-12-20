@@ -127,11 +127,26 @@
     white-space: nowrap;
     line-height: 1.4;
   }
-  /* ===== ACCENT ใหม่: สีเขียว ===== */
+  /* ===== ACCENT: สีเขียว ===== */
   .rec-over { background: rgba(46,204,113,0.22); color: #7ee8a2; border: 1px solid #2ecc71; }
   .rec-none { background: rgba(120,140,170,0.12); color: #9aa9bc; border: 1px dashed #5f7a9c; }
   .prob { color: #a8c2de; font-size: 0.74rem; line-height: 1.5; }
   .prob strong { color: #6fd3ff; }
+
+  /* ===== ผลเสมอ ===== */
+  .draw-label {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    font-weight: bold;
+    background: rgba(255,180,0,0.18);
+    color: #ffcc66;
+    border: 1px solid rgba(255,180,0,0.45);
+    line-height: 1.4;
+  }
+  .draw-label strong { color: #ffd700; }
 
   .pick-cell { white-space: nowrap; max-width: 340px; }
   .pick-btn {
@@ -152,7 +167,7 @@
   }
   .pick-btn:hover { border-color: #ffd700; }
   .pick-btn:active { transform: scale(0.96); }
-  /* ===== ACCENT ใหม่: active เป็นเขียว ===== */
+  /* ===== ACCENT: active เขียว ===== */
   .pick-btn.active.over {
     background: linear-gradient(135deg, #2ecc71, #1e9e54);
     border-color: #2ecc71;
@@ -183,7 +198,6 @@
     line-height: 1.5;
     border: 1px solid rgba(90,130,190,0.15);
   }
-  /* ===== ACCENT ใหม่: pick-over เป็นเขียว ===== */
   .pick-over { color: #7ee8a2; font-weight: bold; }
   .pick-none { color: #7a8a9e; }
   .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
@@ -369,11 +383,12 @@
 <body>
 <div class="container">
   <h1>⚽ วิเคราะห์สเต็ปบอล 10 คู่ (Dixon-Coles v6)</h1>
-  <p class="subtitle">Over 4 เส้นสูงสุด (2, 2.5, 2.5-3, 3, 3-3.5, 3.5) — Dixon-Coles + Home Advantage + RHO ตามลีก</p>
+  <p class="subtitle">Over 4 เส้นสูงสุด (2, 2.5, 2.5-3, 3, 3-3.5, 3.5) — Dixon-Coles + Home Advantage + RHO ตามลีก + ผลเสมอ (ตัด 0-0)</p>
   <div class="model-badge">
     <span>Dixon-Coles</span>
     <span>Home Adv ×1.10 / ×0.92</span>
     <span>RHO ตามลีก</span>
+    <span>ผลเสมอ (ตัด 0-0)</span>
   </div>
 
   <div class="toolbar">
@@ -435,7 +450,7 @@
     "แมนเชสเตอร์ ยูไนเต็ด (Manchester United)": { gfH: 1.70, gaH: 1.10, gfA: 1.30, gaA: 1.30, over25: 58, league: "พรีเมียร์ลีก" },
     "คริสตัล พาเลซ (Crystal Palace)":          { gfH: 1.40, gaH: 0.90, gfA: 1.10, gaA: 1.10, over25: 42, league: "พรีเมียร์ลีก" },
 
-// ===== 2. แชมเปี้ยนชิพอังกฤษ (24 ทีม) =====
+ // ===== 2. แชมเปี้ยนชิพอังกฤษ (24 ทีม) =====
 "มิดเดิลสโบรห์":           { gfH: 2.20, gaH: 1.10, gfA: 1.64, gaA: 1.18, over25: 55, league: "แชมเปี้ยนชิพ" },
 "วูล์ฟแฮมป์ตัน":           { gfH: 2.09, gaH: 0.91, gfA: 1.40, gaA: 1.10, over25: 57, league: "แชมเปี้ยนชิพ" },
 "สโต๊ค ซิตี้":             { gfH: 1.50, gaH: 1.10, gfA: 1.20, gaA: 1.40, over25: 52, league: "แชมเปี้ยนชิพ" },
@@ -890,7 +905,7 @@
 "CD Fuerte San Francisco (ฟูเอร์เต ซาน ฟรานซิสโก)": { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 52, league: "เอลซัลวาดอร์" },
 "INCA-Aruba (อินกา-อารูบา)":                  { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 38, league: "เอลซัลวาดอร์" },
 
-/// ===== 23. U-21 Jリーグ (11 ทีม) =====
+// ===== 23. U-21 Jリーグ (11 ทีม) =====
 "อุราวะ เรดส์ (Urawa Reds)":              { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 50, league: "U-21 Jリーグ" },
 "เอฟซี โตเกียว (FC Tokyo)":               { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 50, league: "U-21 Jリーグ" },
 "โตเกียว เวอร์ดี (Tokyo Verdy)":           { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 50, league: "U-21 Jリーグ" },
@@ -902,6 +917,7 @@
 "วิสเซล โกเบ (Vissel Kobe)":              { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 50, league: "U-21 Jリーグ" },
 "ฟาจิอาโน่ โอกายาม่า (Fagiano Okayama)":  { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 50, league: "U-21 Jリーグ" },
 "วี-วาเรน นางาซากิ (V-Varen Nagasaki)":   { gfH: 1.3, gaH: 1.1, gfA: 1.1, gaA: 1.3, over25: 50, league: "U-21 Jリーグ" },
+
 // ===== 24. เจ ลีก J1 (20 ทีม) =====
 // อ้างอิง: J.League Data Site 2026/27 (ประตูรวม/เสียรวม), FootyStats (Over 2.5 เฉลี่ยลีก ~55%)
 // gfH/gaH/gfA/gaA ประมาณจากประตูรวม/เสียรวม แบ่งเหย้า 55% / เยือน 45%
@@ -951,6 +967,7 @@
 "เวนท์ฟอเร่ท โคฟุ (Ventforet Kofu)":          { gfH: 0.40, gaH: 1.15, gfA: 0.33, gaA: 0.94, over25: 52, league: "J2" },
   };
 
+  // ===== ค่าเฉลี่ยลีก =====
   const LEAGUE_AVG_HOME_GF = 1.60;
   const LEAGUE_AVG_HOME_GA = 1.20;
   const LEAGUE_AVG_AWAY_GF = 1.30;
@@ -961,7 +978,6 @@
   const HOME_ADV_DEFENSE = 0.92;
   const DEFAULT_RHO = -0.10;
 
-     // ===== LEAGUE_RHO map (ค่าที่ fit/แนะนำต่อลีก) =====
   const LEAGUE_RHO = {
     'พรีเมียร์ลีก':      -0.10,
     'แชมเปี้ยนชิพ':      -0.11,
@@ -981,12 +997,12 @@
     'ฮอนดูลัส':          -0.10,
     'นิการากัว':          -0.11,
     'เอลซัลวาดอร์':      -0.11,
+    'ญี่ปุ่น U21':       -0.10,
     'U-21 Jリーグ':      -0.10,
-    'J1':                   -0.08,   
-    'J2':                   -0.11,
+    'J1':                -0.08,
+    'J2':                -0.11,
   };
 
-  // ===== LEAGUE_OVER25 map (over25 เฉลี่ยของลีก ใช้คำนวณ RHO อัตโนมัติ) =====
   const LEAGUE_OVER25 = {
     'พรีเมียร์ลีก':      49,
     'แชมเปี้ยนชิพ':      58,
@@ -1006,8 +1022,9 @@
     'ฮอนดูลัส':          48,
     'นิการากัว':          52,
     'เอลซัลวาดอร์':      48,
+    'ญี่ปุ่น U21':       45,
     'U-21 Jリーグ':      50,
-    'J1':                  55,
+    'J1':                55,
     'J2':                49,
   };
 
@@ -1108,6 +1125,36 @@
     return { over: pOver / sum, under: pUnder / sum };
   }
 
+  // ============================================================
+  // ===== คำนวณผลเสมอ (1X2) — ตัดสกอร์ 0-0 ออก =====
+  // ============================================================
+  function calcResultProbs(lambdaH, lambdaA, rho = DEFAULT_RHO, exclude00 = true) {
+    const maxGoals = 15;
+    let pHome = 0, pDraw = 0, pAway = 0;
+
+    for (let h = 0; h <= maxGoals; h++) {
+      const ph = poissonProb(h, lambdaH);
+      for (let a = 0; a <= maxGoals; a++) {
+        // ตัดสกอร์ 0-0 ออก (เฉพาะผลเสมอ)
+        if (exclude00 && h === 0 && a === 0) continue;
+
+        const pa = poissonProb(a, lambdaA);
+        const tau = dixonColesTau(h, a, lambdaH, lambdaA, rho);
+        const p = ph * pa * tau;
+
+        if (h > a) pHome += p;
+        else if (h === a) pDraw += p;
+        else pAway += p;
+      }
+    }
+    const sum = pHome + pDraw + pAway;
+    return {
+      home: pHome / sum,
+      draw: pDraw / sum,
+      away: pAway / sum
+    };
+  }
+
   function getLeagueRHO(league, matchAvgOver) {
     if (league && LEAGUE_RHO[league] !== undefined) {
       return { rho: LEAGUE_RHO[league], source: 'map', over25Used: LEAGUE_OVER25[league] };
@@ -1130,7 +1177,8 @@
         rec: '—', recType: 'none',
         prob: '⚠️ ทีมเหย้าและทีมเยือนเป็นทีมเดียวกัน',
         options: [], lambdaH: '0.00', lambdaA: '0.00',
-        lambdaLabel: '', warnings: ['ทีมซ้ำ'], rho: DEFAULT_RHO, rhoSource: 'default'
+        lambdaLabel: '', warnings: ['ทีมซ้ำ'], rho: DEFAULT_RHO, rhoSource: 'default',
+        resultProbs: { home: 0, draw: 0, away: 0 }
       };
     }
 
@@ -1195,10 +1243,19 @@
 
     const recType = 'over';
 
+    // ===== คำนวณผลเสมอ (ตัด 0-0) =====
+    const resultProbs = calcResultProbs(lambdaH, lambdaA, rho, true);
+
     const probLines = [];
     finalOver.forEach(x => {
       probLines.push(`Over ${x.line}: <strong>${x.pct}%</strong>`);
     });
+
+    // ===== แสดงผลเสมอใน prob =====
+    const drawPct = (resultProbs.draw * 100).toFixed(1);
+    const homePct = (resultProbs.home * 100).toFixed(1);
+    const awayPct = (resultProbs.away * 100).toFixed(1);
+    probLines.push(`<span class="draw-label">เสมอ <strong>${drawPct}%</strong> (ตัด 0-0) • เหย้า ${homePct}% / เยือน ${awayPct}%</span>`);
 
     let rhoLabel;
     if (rhoSource === 'map') {
@@ -1229,10 +1286,14 @@
       lambdaLabel,
       warnings,
       rho,
-      rhoSource
+      rhoSource,
+      resultProbs
     };
   }
 
+  // ============================================================
+  // ===== UI =====
+  // ============================================================
   const defaultMatches = Array.from({ length: 10 }, () => ({ home: "", away: "" }));
   let analyses = defaultMatches.map(() => null);
   const picks = {};
