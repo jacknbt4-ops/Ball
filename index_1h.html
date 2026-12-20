@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over/Under (Poisson v5)</title>
+<title>วิเคราะห์สเต็ปบอล 10 คู่ - Over Only 4 ตัวเลือก (Poisson v5)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -116,8 +116,6 @@
     line-height: 1.4;
   }
   .rec-over { background: rgba(232,62,140,0.25); color: #ff8fab; border: 1px solid #e83e8c; }
-  .rec-under { background: rgba(23,162,184,0.25); color: #4dd0e1; border: 1px solid #17a2b8; }
-  .rec-mix { background: rgba(255,215,0,0.2); color: #ffd700; border: 1px solid #ffd700; }
   .rec-none { background: rgba(255,255,255,0.1); color: #aaa; border: 1px dashed #777; }
   .prob { color: #b0c4de; font-size: 0.76rem; line-height: 1.5; }
   .prob strong { color: #7fdbff; }
@@ -141,11 +139,6 @@
     background: #e83e8c;
     border-color: #e83e8c;
     box-shadow: 0 0 10px rgba(232,62,140,0.6);
-  }
-  .pick-btn.active.under {
-    background: #17a2b8;
-    border-color: #17a2b8;
-    box-shadow: 0 0 10px rgba(23,162,184,0.6);
   }
   .pick-btn.split {
     font-style: italic;
@@ -172,7 +165,6 @@
     line-height: 1.5;
   }
   .pick-over { color: #ff8fab; font-weight: bold; }
-  .pick-under { color: #4dd0e1; font-weight: bold; }
   .pick-none { color: #999; }
   .actions { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
   .btn {
@@ -202,12 +194,12 @@
 </head>
 <body>
 <div class="container">
-  <h1>⚽ วิเคราะห์สเต็ปบอล 10 คู่ (v5)</h1>
-  <p class="subtitle">Over แสดง 2 เส้นสูงสุด (2.5, 2.5-3, 3, 3-3.5) / Under แสดงเฉพาะเส้นสูงสุด 1 เส้น</p>
+  <h1>⚽ วิเคราะห์สเต็ปบอล 10 คู่ (v5 - Over Only)</h1>
+  <p class="subtitle">แสดง Over 4 เส้นสูงสุด (2, 2.5, 2.5-3, 3, 3-3.5, 3.5) — ตัด Under ออกทั้งหมด</p>
   <div class="model-badge">
     <span>Poisson Calibrated v5</span>
-    <span>Over 2 เส้น + Under 1 เส้น</span>
-    <span>ตัดเส้นต่ำ &lt; 2.5 ออก</span>
+    <span>Over Only 4 ตัวเลือก</span>
+    <span>รวม Over 2 &amp; Over 3</span>
   </div>
 
   <div class="toolbar">
@@ -674,7 +666,9 @@
   const LEAGUE_AVG_AWAY_GF = 1.30;
   const LEAGUE_AVG_AWAY_GA = 1.50;
   const LEAGUE_AVG_OVER25 = 54;
-  const THRESHOLD = 55;
+
+  // ===== จำนวนตัวเลือกที่แสดง =====
+  const NUM_OVER_OPTIONS = 4;
 
   // ============================================================
   // ===== ค้นหาทีม =====
@@ -769,7 +763,7 @@
   }
 
   // ============================================================
-  // ===== วิเคราะห์คู่ (v5 - Over 2 เส้น, Under 1 เส้น) =====
+  // ===== วิเคราะห์คู่ (v5 - Over Only 4 ตัวเลือก) =====
   // ============================================================
   function analyzeMatch(homeName, awayName) {
     if (normalizeName(homeName) === normalizeName(awayName)) {
@@ -810,25 +804,17 @@
 
     const allProbs = [];
     allLines.forEach(line => {
-      const { over, under } = calcLineProbExact(lambdaH, lambdaA, line);
+      const { over } = calcLineProbExact(lambdaH, lambdaA, line);
       allProbs.push({ type: 'over', line, pct: Math.round(over * 100) });
-      allProbs.push({ type: 'under', line, pct: Math.round(under * 100) });
     });
 
     const overList = allProbs.filter(x => x.type === 'over').sort((a, b) => b.pct - a.pct);
-    const underList = allProbs.filter(x => x.type === 'under').sort((a, b) => b.pct - a.pct);
 
-    // Over 2 เส้นสูงสุด
-    const targetOverLines = ['2.5', '2.5-3', '3', '3-3.5'];
+    // Over 4 เส้นสูงสุด (รวม 2, 2.5, 2.5-3, 3, 3-3.5, 3.5)
+    const targetOverLines = ['2', '2.5', '2.5-3', '3', '3-3.5', '3.5'];
     const filteredOver = overList.filter(x => targetOverLines.includes(x.line));
-    let finalOver = filteredOver.slice(0, 2);
-    if (finalOver.length === 0) finalOver = overList.slice(0, 2);
-
-    // Under 1 เส้นสูงสุด
-    const targetUnderLines = ['2', '2-2.5', '2.5', '2.5-3', '3'];
-    const filteredUnder = underList.filter(x => targetUnderLines.includes(x.line));
-    let finalUnder = filteredUnder.slice(0, 1);
-    if (finalUnder.length === 0) finalUnder = underList.slice(0, 1);
+    let finalOver = filteredOver.slice(0, NUM_OVER_OPTIONS);
+    if (finalOver.length === 0) finalOver = overList.slice(0, NUM_OVER_OPTIONS);
 
     const options = [];
     const recParts = [];
@@ -837,24 +823,12 @@
       options.push(`over${x.line}`);
       recParts.push(`Over ${x.line}`);
     });
-    finalUnder.forEach(x => {
-      options.push(`under${x.line}`);
-      recParts.push(`Under ${x.line}`);
-    });
 
-    let recType = 'mix';
-    const hasOver = options.some(o => o.startsWith('over'));
-    const hasUnder = options.some(o => o.startsWith('under'));
-    if (hasOver && hasUnder) recType = 'mix';
-    else if (hasOver) recType = 'over';
-    else recType = 'under';
+    const recType = 'over';
 
     const probLines = [];
     finalOver.forEach(x => {
       probLines.push(`Over ${x.line}: <strong>${x.pct}%</strong>`);
-    });
-    finalUnder.forEach(x => {
-      probLines.push(`Under ${x.line}: <strong>${x.pct}%</strong>`);
     });
 
     const lambdaLabel = `ประตูคาด: เหย้า <strong>${lambdaH.toFixed(2)}</strong> / เยือน <strong>${lambdaA.toFixed(2)}</strong>`;
@@ -890,8 +864,6 @@
 
   function recClass(type) {
     if (type === 'over') return 'rec-over';
-    if (type === 'under') return 'rec-under';
-    if (type === 'mix') return 'rec-mix';
     return 'rec-none';
   }
 
@@ -909,11 +881,10 @@
         recHtml = `<span class="rec ${recClass(a.recType)}">${a.rec}</span>`;
         probHtml = `<span class="prob">${a.prob}<br><small style="color:#7f9bb5;">${a.lambdaLabel}</small></span>`;
         pickHtml = a.options.map(opt => {
-          const type = opt.startsWith('over') ? 'over' : 'under';
-          const level = opt.replace('over', '').replace('under', '');
+          const level = opt.replace('over', '');
           const active = picks[`${i}_${opt}`] ? 'active' : '';
           const isSplit = level.includes('-') ? 'split' : '';
-          return `<button class="pick-btn ${type} ${isSplit} ${active}" data-idx="${i}" data-opt="${opt}">${type.toUpperCase()} ${level}</button>`;
+          return `<button class="pick-btn over ${isSplit} ${active}" data-idx="${i}" data-opt="${opt}">OVER ${level}</button>`;
         }).join('');
       }
 
@@ -999,10 +970,8 @@
         const picked = a.options.filter(opt => picks[`${i}_${opt}`]);
         if (picked.length) {
           pickLabel = picked.map(opt => {
-            const type = opt.startsWith('over') ? 'over' : 'under';
-            const level = opt.replace('over', '').replace('under', '');
-            const cls = type === 'over' ? 'pick-over' : 'pick-under';
-            return `<span class="${cls}">${type.toUpperCase()} ${level}</span>`;
+            const level = opt.replace('over', '');
+            return `<span class="pick-over">OVER ${level}</span>`;
           }).join(' / ');
         }
       }
