@@ -127,13 +127,11 @@
     white-space: nowrap;
     line-height: 1.4;
   }
-  /* ===== ACCENT: สีเขียว ===== */
   .rec-over { background: rgba(46,204,113,0.22); color: #7ee8a2; border: 1px solid #2ecc71; }
   .rec-none { background: rgba(120,140,170,0.12); color: #9aa9bc; border: 1px dashed #5f7a9c; }
   .prob { color: #a8c2de; font-size: 0.74rem; line-height: 1.5; }
   .prob strong { color: #6fd3ff; }
 
-  /* ===== ผลเสมอ ===== */
   .draw-label {
     display: inline-block;
     margin-top: 4px;
@@ -167,7 +165,6 @@
   }
   .pick-btn:hover { border-color: #ffd700; }
   .pick-btn:active { transform: scale(0.96); }
-  /* ===== ACCENT: active เขียว ===== */
   .pick-btn.active.over {
     background: linear-gradient(135deg, #2ecc71, #1e9e54);
     border-color: #2ecc71;
@@ -309,8 +306,18 @@
     /* ===== ซ่อน rec (คอลัมน์ 4) ===== */
     tbody td:nth-child(4) { display: none; }
 
-    /* ===== ซ่อน prob (คอลัมน์ 5) ===== */
-    tbody td:nth-child(5) { display: none; }
+    /* ===== แสดง prob (คอลัมน์ 5) บนมือถือ ===== */
+    tbody td:nth-child(5) {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(90,130,190,0.25);
+    }
+    tbody td:nth-child(5)::before {
+      content: "📊 ";
+      color: #8fb4e0;
+    }
+    .prob { font-size: 0.78rem; line-height: 1.55; }
+    .draw-label { font-size: 0.72rem; padding: 4px 9px; }
 
     /* ===== ปุ่มเลือก (คอลัมน์ 6) ===== */
     tbody td:nth-child(6) {
@@ -363,6 +370,8 @@
       min-height: 38px;
       min-width: 66px;
     }
+    .prob { font-size: 0.74rem; }
+    .draw-label { font-size: 0.68rem; }
     .summary-list { font-size: 0.72rem; }
     .btn { font-size: 0.84rem; }
   }
@@ -967,7 +976,6 @@
 "เวนท์ฟอเร่ท โคฟุ (Ventforet Kofu)":          { gfH: 0.40, gaH: 1.15, gfA: 0.33, gaA: 0.94, over25: 52, league: "J2" },
   };
 
-  // ===== ค่าเฉลี่ยลีก =====
   const LEAGUE_AVG_HOME_GF = 1.60;
   const LEAGUE_AVG_HOME_GA = 1.20;
   const LEAGUE_AVG_AWAY_GF = 1.30;
@@ -1135,7 +1143,6 @@
     for (let h = 0; h <= maxGoals; h++) {
       const ph = poissonProb(h, lambdaH);
       for (let a = 0; a <= maxGoals; a++) {
-        // ตัดสกอร์ 0-0 ออก (เฉพาะผลเสมอ)
         if (exclude00 && h === 0 && a === 0) continue;
 
         const pa = poissonProb(a, lambdaA);
@@ -1243,7 +1250,6 @@
 
     const recType = 'over';
 
-    // ===== คำนวณผลเสมอ (ตัด 0-0) =====
     const resultProbs = calcResultProbs(lambdaH, lambdaA, rho, true);
 
     const probLines = [];
@@ -1251,7 +1257,6 @@
       probLines.push(`Over ${x.line}: <strong>${x.pct}%</strong>`);
     });
 
-    // ===== แสดงผลเสมอใน prob =====
     const drawPct = (resultProbs.draw * 100).toFixed(1);
     const homePct = (resultProbs.home * 100).toFixed(1);
     const awayPct = (resultProbs.away * 100).toFixed(1);
@@ -1291,9 +1296,6 @@
     };
   }
 
-  // ============================================================
-  // ===== UI =====
-  // ============================================================
   const defaultMatches = Array.from({ length: 10 }, () => ({ home: "", away: "" }));
   let analyses = defaultMatches.map(() => null);
   const picks = {};
