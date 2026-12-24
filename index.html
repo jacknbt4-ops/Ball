@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v28.2 — Neon Glow</title>
+<title>JackAI Scanner v28.3 — Neon Glow</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
@@ -282,10 +282,6 @@ hr{border:none; border-top:1px solid var(--line); margin:16px 0}
   25%{transform:translateX(-5px)}
   75%{transform:translateX(5px)}
 }
-
-/* ==========================================
-   ✨ SUBTLE NEON — only headings glow softly
-   ========================================== */
 h5, h6 { text-shadow: 0 0 6px currentColor; }
 .form-group-title { text-shadow: 0 0 6px currentColor; }
 .brand { text-shadow: 0 0 8px rgba(255,255,255,0.5); }
@@ -301,10 +297,6 @@ h5, h6 { text-shadow: 0 0 6px currentColor; }
 .corner-total b { text-shadow: 0 0 6px rgba(245,158,11,0.6); }
 .minute-info { text-shadow: 0 0 5px rgba(245,158,11,0.5); }
 .conf { text-shadow: 0 0 5px rgba(16,185,129,0.5); }
-
-/* ==========================================
-   📦 FORM GROUPS (5 sections)
-   ========================================== */
 .form-group {
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid var(--line);
@@ -337,9 +329,10 @@ h5, h6 { text-shadow: 0 0 6px currentColor; }
   align-items: center;
   gap: 8px;
 }
-.form-group .row:last-child {
-  margin-bottom: 0;
-}
+.form-group .row:last-child { margin-bottom: 0; }
+.over-line-row{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:10px}
+.over-line-item{font-size:.8rem; font-weight:800; color:var(--text-strong); background:rgba(0,0,0,0.3); border:1px solid var(--line); padding:5px 12px; border-radius:20px}
+.over-line-item b{color:var(--yellow)}
 </style>
 </head>
 <body>
@@ -358,7 +351,7 @@ h5, h6 { text-shadow: 0 0 6px currentColor; }
 </div>
 
 <nav>
-  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28.2 · Neon</span></div>
+  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28.3 · Neon</span></div>
   <div class="nav-user">
     <span>👤 <span class="email" id="navEmail">-</span></span>
     <button onclick="doLogout()">ออกจากระบบ</button>
@@ -544,12 +537,12 @@ h5, h6 { text-shadow: 0 0 6px currentColor; }
       <h6>⚽ คาดการณ์จำนวนประตู (Goals)</h6>
       <div class="row r2" style="gap:20px">
         <div>
-          <div style="font-size:.8rem;font-weight:800;color:var(--orange);margin-bottom:8px;text-align:center">⏱️ ครึ่งแรก (HT) · Top Over 3</div>
+          <div style="font-size:.8rem;font-weight:800;color:var(--orange);margin-bottom:8px;text-align:center">⏱️ ครึ่งแรก (HT) · Over 1, 2, 3</div>
           <div id="htGoalsChart" class="chart-container"></div>
           <div style="text-align:center; margin-top:10px" id="htOver3Label"></div>
         </div>
         <div>
-          <div style="font-size:.8rem;font-weight:800;color:var(--orange);margin-bottom:8px;text-align:center">⏱️ ครึ่งหลัง (FT) · Top Over 7</div>
+          <div style="font-size:.8rem;font-weight:800;color:var(--orange);margin-bottom:8px;text-align:center">⏱️ ครึ่งหลัง (FT) · Over 4, 5, 6</div>
           <div id="ftGoalsChart" class="chart-container"></div>
           <div style="text-align:center; margin-top:10px" id="ftOver7Label"></div>
         </div>
@@ -713,7 +706,8 @@ var LEAGUES = {
   'primeira liga': makeLeague('โปรตุเกส พรีเมียร่าลีกา', 2.70, 9.9),
   'polish cup': makeLeague('โปแลนด์ คัพ', 2.70, 9.6),
   'poland ekstraklasa': makeLeague('โปแลนด์ เอ๊กสแตร๊กลาซ่า', 2.70, 10.0),
-  'thai league': makeLeague('🇹🇭 ไทยลีก', 2.85, 9.2),
+  'thai league': makeLeague('🇹🇭 ไทยลีก', 2.85, 9.2, 0.35),
+  'thai league u21': makeLeague('🇹🇭 ไทยลีก ยู21', 2.80, 9.5, 0.35),
   'taiwan football premier league': makeLeague('ไต้หวัน ฟุตบอล พรีเมียร์ลีก', 2.55, 9.1),
   'tercera federacion': makeLeague('เตร์เซรา เฟเดอราซิออน (สเปน)', 2.20, 8.5),
   'tunisian professional league 1': makeLeague('ตูนิเซีย โปรเฟสชั่นแนล ลีก 1', 2.40, 9.0),
@@ -778,7 +772,7 @@ function initLeagueSearch() {
   document.addEventListener('click', function(e) { if (!e.target.closest('.league-wrap')) listBox.classList.remove('show'); });
 }
 
-function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore) {
+function renderGoalsChart(containerId, labelId, lambda, thresholds, currentScore) {
   var container = $(containerId), labelBox = $(labelId);
   if (!container) return;
   var html = '';
@@ -786,13 +780,18 @@ function renderGoalsChart(containerId, labelId, lambda, threshold, currentScore)
     var targetScore = currentScore + i;
     var pCumulative = (i === 0) ? 1.0 : (1 - poissonCDF(lambda, i - 1));
     var pct = pCumulative * 100;
-    var isHighlight = targetScore >= threshold;
+    var isHighlight = thresholds.indexOf(targetScore) !== -1;
     html += '<div class="bar-wrap"><div class="bar ' + (isHighlight ? 'highlight' : '') + '" style="height:' + Math.max(5, pct) + '%;"><div class="bar-pct">' + pct.toFixed(1) + '%</div></div><div class="bar-label">' + targetScore + '</div></div>';
   }
   container.innerHTML = html;
-  var needed = threshold - currentScore, pOver = (needed <= 0) ? 1 : (1 - poissonCDF(lambda, needed - 1));
-  pOver = clamp(pOver, 0, 1);
-  if (labelBox) labelBox.innerHTML = 'โอกาสเกิด <b>Over ' + threshold + '</b>: <span class="over-badge">' + (pOver * 100).toFixed(1) + '%</span>';
+  var labelParts = [];
+  thresholds.forEach(function(th){
+    var needed = th - currentScore;
+    var pOver = (needed <= 0) ? 1 : (1 - poissonCDF(lambda, needed - 1));
+    pOver = clamp(pOver, 0, 1);
+    labelParts.push('<div class="over-line-item">Over ' + th + ': <b>' + (pOver * 100).toFixed(1) + '%</b></div>');
+  });
+  if (labelBox) labelBox.innerHTML = '<div class="over-line-row">' + labelParts.join('') + '</div>';
 }
 
 function getCornerTimeWeight(minute) {
@@ -1068,9 +1067,9 @@ function predict(){
     if (minute > 10) paceMultiplier = clamp(1 + ((actualGoalsSoFar - expectedXg1H_so_far) * 0.2), 0.5, 1.5);
     xgHT_rem = expectedXg1H_full * (1 - minute / totalFirstHalfTime) * paceMultiplier;
     xgHT_rem = Math.max(0.01, xgHT_rem);
-    renderGoalsChart('htGoalsChart', 'htOver3Label', xgHT_rem, 3, currentTotalScore);
+    renderGoalsChart('htGoalsChart', 'htOver3Label', xgHT_rem, [1, 2, 3], currentTotalScore);
   }
-  renderGoalsChart('ftGoalsChart', 'ftOver7Label', totalXg_rem, 7, currentTotalScore);
+  renderGoalsChart('ftGoalsChart', 'ftOver7Label', totalXg_rem, [4, 5, 6], currentTotalScore);
 
   var htCorner = predictCornersTotal(lg, minute, totalCorners, false, hCorners, aCorners, htStoppage, ftStoppage);
   var ftCorner = predictCornersTotal(lg, minute, totalCorners, true, hCorners, aCorners, htStoppage, ftStoppage);
@@ -1266,7 +1265,6 @@ async function sendAI(){
 
   var d = window._matchData;
 
-  // ✅ สร้าง context เปรียบเทียบ "สิ่งที่เหลือ" ของ HT และ FT — ส่งเสมอทุกคำถาม
   var htRemainMin = Math.max(0, d.totalFirstHalfTime - d.minute);
   var ftRemainMin = Math.max(0, d.totalMatchTime - d.minute);
   var remainingCtx = '\n[คาดการณ์สิ่งที่เหลือ — ต้องใช้เทียบทุกคำตอบ]\n';
@@ -1282,11 +1280,9 @@ async function sendAI(){
   remainingCtx += '- ถ้าถามเรื่องประตู → เทียบประตูที่เหลือ HT vs FT\n';
   remainingCtx += '- ถ้าถามเรื่องเตะมุม → เทียบเตะมุมที่เหลือ HT vs FT (เฉพาะเมื่อถูกถามเรื่องเตะมุม)\n';
 
-  // ✅ ตรวจสอบว่าผู้ใช้ถามเรื่องเตะมุมหรือไม่
   var isCornerQuestion = /เตะมุม|corner|คอร์เนอร์|ลูกมุม/i.test(q);
 
   var cornerCtx = '';
-  // ✅ แนบข้อมูลเตะมุมเฉพาะเมื่อถูกถามเท่านั้น
   if (isCornerQuestion && d.htCornerTop3) {
     var hc = d.hCorners || 0, ac = d.aCorners || 0;
     var totalCornersNow = hc + ac;
@@ -1417,110 +1413,83 @@ async function sendAI(){
 3. "FT กี่ลูก" → ตอบ "คาดการณ์ FT ~X.X ลูก" + 3 อันดับ
 4. "ทีมไหนมากกว่า" → เทียบสถานะปัจจุบัน (เหย้า X vs เยือน Y)
 5. "over/under เตะมุม X.5" → เทียบค่าคาดการณ์ (HT หรือ FT) กับเส้น
-   • คาดการณ์ > X.5 → ✅ Over
-   • คาดการณ์ < X.5 → ✅ Under
-6. ห้ามตอบ "ไม่มีข้อมูล" เด็ดขาด — มีข้อมูลใน context แล้ว
-7. ต้องใส่ตัวเลขจริง เช่น "HT ~5.2 ลูก", "เหย้า 5 vs เยือน 3"
+   • คาดการณ์ > X.5 → ✅ แนะนำ Over
+   • คาดการณ์ < X.5 → ✅ แนะนำ Under
+   • ห้ามตอบทั้งสองแบบ`;
 
-━━━ ความยาว ━━━
-• แต่ละหัวข้อไม่เกิน 3 บรรทัด
-• ตอบให้จบทุกคำถาม ห้ามตัดกลางประโยค
-• ถ้ายาวเกิน ให้สรุปสั้นลงก่อน`;
+  var apiUrl, apiBody;
+  if (currentProvider === 'gemini') {
+    apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?alt=sse&key=' + encodeURIComponent(key);
+    apiBody = JSON.stringify({
+      system_instruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ parts: [{ text: ctx }] }],
+      generationConfig: { temperature: 0.55, maxOutputTokens: 2048 }
+    });
+  } else {
+    apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
+    apiBody = JSON.stringify({
+      model: 'llama-3.3-70b-versatile',
+      stream: true,
+      temperature: 0.55,
+      max_tokens: 2048,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: ctx }
+      ]
+    });
+  }
 
-  var maxRetries = 3;
-  var onRetry = function(attempt, total, waitTime){ typing.textContent = '⏳ เซิร์ฟเวอร์ตอบกลับช้า กำลังลองใหม่ใน ' + (waitTime/1000) + ' วินาที...'; };
-
-  var groqSystemPrompt = `You are a professional football analyst. Answer in Thai ONLY.
-
-━━━ STEP-BY-STEP THINKING (silent — do NOT show) ━━━
-1. What is the current score? Who is leading?
-2. What is the user asking? (HT / FT / BOTH?)
-3. Which numbers from the context support my answer?
-4. What is the single most accurate recommendation?
-
-━━━ HARD RULES ━━━
-1. Current score is the most important fact. Always answer based on it first.
-2. NEVER recommend a leading team to "win" — they already are. Use "maintain lead" / "not lose" instead.
-3. If score is NOT a draw → answer "who wins" based on CURRENT SCORE, not model pH/pD/pA.
-4. If score IS a draw → you may use pH/pD/pA as supporting info.
-5. Use ONLY numbers that appear in the context. Do NOT invent numbers.
-6. NEVER print "xG" or any decimal derived from xG. Only % numbers allowed.
-7. For corners → use exact numbers from [ข้อมูลลูกเตะมุม]. Never say "no data".
-
-━━━ HT vs FT COMPARISON (MANDATORY) ━━━
-- Every answer MUST compare "remaining" HT vs FT using [คาดการณ์สิ่งที่เหลือ].
-- State clearly: "HT remaining ~X goals / FT remaining ~Y goals".
-- Conclude which half is more interesting with 1 short reason.
-- If user asks about corners → compare remaining corners HT vs FT.
-- If user does NOT ask about corners → do NOT mention corners, but still compare goals HT vs FT.
-
-━━━ CORNER RULE (CRITICAL) ━━━
-- NEVER mention corners unless the user explicitly asks about corners.
-- If the user did not ask about corners → do not mention corners at all.
-- If the user asks about corners → use ONLY the [ข้อมูลลูกเตะมุม] data.
-
-━━━ OUTPUT FORMAT — STRICT ━━━
-- For EACH bet/topic, pick ONLY ONE:
-    ✅ แนะนำ  (probability ≥ 50%)
-    ❌ ไม่แนะนำ  (probability < 50%)
-- NEVER output both ✅ and ❌ for the same bet/topic.
-- Follow with ONE short reason + ONE % number.
-- If analyzing both halves → use headers 【HT】 and 【FT】.
-- If multiple bets → each bet has only ONE of ✅ or ❌.
-- End with: 👉 เดิมพันที่แนะนำ: [1-2 bets]
-- Keep each section under 3 lines. Complete every sentence.`;
+  var headers = { 'Content-Type': 'application/json' };
+  if (currentProvider === 'groq') headers['Authorization'] = 'Bearer ' + key;
 
   try {
-    if (currentProvider === 'gemini') {
-      var modelName = 'gemini-3.5-flash-lite'; 
-      var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent?alt=sse&key=' + encodeURIComponent(key);
-      var body = {
-        contents: [{ parts: [{ text: ctx }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        generationConfig: { maxOutputTokens: 2048, temperature: 0.2, topP: 0.9 }
-      };
-      var res = await fetchWithRetry(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, maxRetries, onRetry);
-      typing.remove(); $('gmMessages').appendChild(aiMsgEl);
-      var finishReason = await readSSEStream(res, function(json){
-        var text = json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
-        if (text) { aiMsgEl.textContent += text; $('gmMessages').scrollTop = $('gmMessages').scrollHeight; }
-        var fr = json.candidates && json.candidates[0] && json.candidates[0].finishReason;
-        if (fr) json.__finishReason = fr;
-        return text;
-      });
-      if (finishReason === 'MAX_TOKENS') aiMsgEl.textContent += '\n\n⚠️ (คำตอบถูกตัด — กรุณาถามใหม่แยกทีละคำถาม)';
-    } else {
-      var url2 = 'https://api.groq.com/openai/v1/chat/completions';
-      var body2 = {
-        model: 'openai/gpt-oss-120b',
-        messages: [
-          { role: 'system', content: groqSystemPrompt },
-          { role: 'user', content: ctx }
-        ],
-        temperature: 0.2,
-        max_tokens: 2048,
-        stream: true
-      };
-      var res2 = await fetchWithRetry(url2, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify(body2) }, maxRetries, onRetry);
-      typing.remove(); $('gmMessages').appendChild(aiMsgEl);
-      await readSSEStream(res2, function(json){
-        var text = json.choices && json.choices[0] && json.choices[0].delta && json.choices[0].delta.content;
-        if (text) { aiMsgEl.textContent += text; $('gmMessages').scrollTop = $('gmMessages').scrollHeight; }
-      });
+    var res = await fetchWithRetry(apiUrl, {
+      method: 'POST',
+      headers: headers,
+      body: apiBody
+    }, 3, async function(attempt, max, wait){
+      typing.textContent = '⏳ รอเซิร์ฟเวอร์... (ลอง ' + attempt + '/' + (max-1) + ')';
+    });
+
+    typing.remove();
+    $('gmMessages').appendChild(aiMsgEl);
+    var fullText = '';
+
+    await readSSEStream(res, function(json){
+      var deltaText = '';
+      if (currentProvider === 'gemini') {
+        if (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts) {
+          json.candidates[0].content.parts.forEach(function(part){ if (part.text) deltaText += part.text; });
+        }
+      } else {
+        if (json.choices && json.choices[0] && json.choices[0].delta && json.choices[0].delta.content) {
+          deltaText = json.choices[0].delta.content;
+        }
+      }
+      if (deltaText) {
+        fullText += deltaText;
+        aiMsgEl.textContent = fullText;
+        $('gmMessages').scrollTop = $('gmMessages').scrollHeight;
+      }
+    });
+
+    if (!fullText) {
+      aiMsgEl.textContent = '⚠️ ไม่ได้รับคำตอบจาก AI';
+      aiMsgEl.className = 'gm-msg error';
     }
   } catch (err) {
     if (typing.parentNode) typing.remove();
-    addMsg('❌ เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : 'ไม่ทราบสาเหตุ'), 'error');
+    var errEl = document.createElement('div');
+    errEl.className = 'gm-msg error';
+    errEl.textContent = '❌ เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : 'ไม่ทราบสาเหตุ');
+    $('gmMessages').appendChild(errEl);
   } finally {
     $('gmSendBtn').disabled = false;
   }
 }
 
-// Init
-document.addEventListener('DOMContentLoaded', function(){
-  initLeagueSearch();
-  switchProvider('gemini');
-});
+// Initialize league search
+initLeagueSearch();
 </script>
 </body>
 </html>
