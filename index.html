@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JackAI Scanner v28.4 — Neon Glow</title>
+<title>JackAI Scanner v28.7 — Neon Glow</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
@@ -284,6 +284,78 @@ h5, h6 { text-shadow: 0 0 6px currentColor; }
 .over-line-row{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:10px}
 .over-line-item{font-size:.8rem; font-weight:800; color:var(--text-strong); background:rgba(0,0,0,0.3); border:1px solid var(--line); padding:5px 12px; border-radius:20px}
 .over-line-item b{color:var(--yellow)}
+
+/* CI Box */
+.ci-box{
+  margin-top:10px;
+  background:linear-gradient(145deg, rgba(16,185,129,0.08) 0%, rgba(59,130,246,0.06) 100%);
+  border:1px solid rgba(16,185,129,0.3);
+  border-radius:12px;
+  padding:12px 14px;
+  box-shadow:0 2px 12px rgba(16,185,129,0.08);
+}
+.ci-header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font-size:.72rem;
+  font-weight:800;
+  color:var(--green);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:10px;
+  text-shadow:0 0 6px rgba(16,185,129,0.4);
+}
+.ci-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+}
+.ci-cell{
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 6px;
+  text-align:center;
+  transition:all .2s;
+}
+.ci-cell:hover{transform:translateY(-1px); border-color:var(--green);}
+.ci-cell .ci-k{
+  font-size:.6rem;
+  font-weight:800;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:3px;
+}
+.ci-cell .ci-v{
+  font-size:1rem;
+  font-weight:900;
+  color:var(--text-strong);
+  line-height:1.1;
+}
+.ci-cell .ci-unit{
+  font-size:.6rem;
+  font-weight:700;
+  color:var(--muted);
+  margin-top:2px;
+}
+.ci-cell.p10 .ci-v{ color:var(--blue); }
+.ci-cell.p50 .ci-v{ color:var(--yellow); text-shadow:0 0 6px rgba(251,191,36,0.5); }
+.ci-cell.p90 .ci-v{ color:var(--green); text-shadow:0 0 6px rgba(16,185,129,0.5); }
+.ci-cell.p10{ border-color:rgba(59,130,246,0.3); }
+.ci-cell.p50{ border-color:rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); }
+.ci-cell.p90{ border-color:rgba(16,185,129,0.3); }
+.ci-footer{
+  text-align:center;
+  font-size:.68rem;
+  font-weight:700;
+  color:var(--muted);
+  margin-top:8px;
+  letter-spacing:.3px;
+}
+.ci-footer b{ color:var(--orange); }
 </style>
 </head>
 <body>
@@ -302,7 +374,7 @@ h5, h6 { text-shadow: 0 0 6px currentColor; }
 </div>
 
 <nav>
-  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28.4 · Neon</span></div>
+  <div class="brand">⚽ JACK<span>AI</span> SCANNER <span class="badge-v">v28.7 · Neon</span></div>
   <div class="nav-user">
     <span>👤 <span class="email" id="navEmail">-</span></span>
     <button onclick="doLogout()">ออกจากระบบ</button>
@@ -447,11 +519,13 @@ h5, h6 { text-shadow: 0 0 6px currentColor; }
           <div style="font-size:.8rem;font-weight:800;color:var(--orange);margin-bottom:8px;text-align:center">⏱️ ครึ่งแรก (HT) · คาดการณ์ ณ นาที 45</div>
           <div id="htCornerRank" class="corner-rank"></div>
           <div class="corner-total" id="htCornerTotal"></div>
+          <div id="htCornerCI"></div>
         </div>
         <div>
           <div style="font-size:.8rem;font-weight:800;color:var(--orange);margin-bottom:8px;text-align:center">⏱️ ครึ่งหลัง (FT) · คาดการณ์ ณ นาที 90</div>
           <div id="ftCornerRank" class="corner-rank"></div>
           <div class="corner-total" id="ftCornerTotal"></div>
+          <div id="ftCornerCI"></div>
         </div>
       </div>
     </div>
@@ -585,7 +659,7 @@ var LEAGUES = {
   'primeira liga': makeLeague('โปรตุเกส พรีเมียร่าลีกา', 2.70, 9.9),
   'polish cup': makeLeague('โปแลนด์ คัพ', 2.70, 9.6),
   'poland ekstraklasa': makeLeague('โปแลนด์ เอ๊กสแตร๊กลาซ่า', 2.70, 10.0),
-   'australia championship': makeLeague('ออสเตรเลีย แชมเปี้ยนชิพ', 2.85, 10.0),
+  'australia championship': makeLeague('ออสเตรเลีย แชมเปี้ยนชิพ', 2.85, 10.0),
   'australia a-league': makeLeague('ออสเตรเลีย เอ ลีก', 2.85, 10.2),
   'australia women a-league': makeLeague('ออสเตรเลีย หญิง เอ ลีก', 2.85, 9.5),
   'argentina primera': makeLeague('อาร์เจนตินา ปริเมรา ดิวิชั่น', 2.30, 9.3),
@@ -623,7 +697,7 @@ var LEAGUES = {
   'international friendly': makeLeague('กระชับมิตร ทีมชาติ', 2.80, 9.8),
   'indian super league': makeLeague('อินเดีย ซูเปอร์ลีก', 2.60, 9.4),
   'indian i-league': makeLeague('อินเดีย ไอ-ลีก (I-League)', 2.50, 9.2),
-  'indonesian liga 1': makeLeague('อินโดนีเซีย ลีกา )', 2.60, 9.3),
+  'indonesian liga 1': makeLeague('อินโดนีเซีย ลีกา ', 2.60, 9.3),
   'indonesia super league': makeLeague('🇮🇩 อินโดนีเซีย ซูเปอร์ ลีก', 2.75, 9.4, 0.35),
   'israel premier league': makeLeague('อิสราเอล พรีเมียร์ ลีก', 2.45, 9.3),
   'j1 league': makeLeague('เจลีก (ญี่ปุ่น)', 2.70, 9.9),
@@ -766,7 +840,7 @@ function getCornerTimeWeight(minute) {
   return 1.5;
 }
 
-function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners, aCorners, htStoppage, ftStoppage) {
+function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, htStoppage, ftStoppage) {
   htStoppage = htStoppage || 0;
   ftStoppage = ftStoppage || 0;
 
@@ -775,10 +849,26 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners,
   var totalFirstHalfTime = 45 + htStoppage;
   var totalMatchTime = 90 + ftStoppage;
 
+  // Pace factor จากยอดรวมปัจจุบัน
   var actualPaceFactor = 1.0;
   if (minute >= 15 && currentCorners > 0) {
     var expectedSoFar = avgPerGame * (minute / 90);
     actualPaceFactor = clamp(currentCorners / Math.max(expectedSoFar, 0.5), 0.5, 2.0);
+  }
+
+  // Pace factor สำหรับ FT — ใช้ยอดรวมเป็น proxy ของครึ่งแรก
+  var htPaceFactor = 1.0;
+  if (isSecondHalf && currentCorners > 0) {
+    var expectedHT = avgPerGame * (totalFirstHalfTime / 90);
+    htPaceFactor = clamp(currentCorners / Math.max(expectedHT, 0.5), 0.5, 2.0);
+  }
+
+  var blendedPace;
+  if (isSecondHalf) {
+    // FT: 20% pace รวม + 80% pace จากยอดรวม (proxy ครึ่งแรก)
+    blendedPace = (actualPaceFactor * 0.2) + (htPaceFactor * 0.8);
+  } else {
+    blendedPace = actualPaceFactor;
   }
 
   var baseCorners = currentCorners;
@@ -787,11 +877,11 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners,
   if (!isSecondHalf) {
     var timeRemaining = Math.max(0, totalFirstHalfTime - minute);
     var weight = getCornerTimeWeight(Math.min(minute, 45));
-    expectedRemaining = perMinRate * timeRemaining * weight * actualPaceFactor;
+    expectedRemaining = perMinRate * timeRemaining * weight * blendedPace;
   } else {
     var timeRemaining = Math.max(0, totalMatchTime - minute);
     var weight2 = getCornerTimeWeight(minute);
-    expectedRemaining = perMinRate * timeRemaining * weight2 * actualPaceFactor;
+    expectedRemaining = perMinRate * timeRemaining * weight2 * blendedPace;
   }
 
   var maxC = 30, probs = [], sum = 0;
@@ -805,10 +895,49 @@ function predictCornersTotal(lg, minute, currentCorners, isSecondHalf, hCorners,
   return {
     top3: probs.slice(0, 3),
     expectedTotal: baseCorners + expectedRemaining,
-    paceFactor: actualPaceFactor,
+    paceFactor: blendedPace,
+    htPaceFactor: htPaceFactor,
     baseCorners: baseCorners,
     expectedRemaining: expectedRemaining
   };
+}
+
+function monteCarloCorners(expectedRemaining, baseCorners, nSims) {
+  nSims = nSims || 10000;
+  var samples = new Array(nSims);
+  for (var s = 0; s < nSims; s++) {
+    var L = Math.exp(-expectedRemaining), k = 0, p = 1;
+    do { k++; p *= Math.random(); } while (p > L);
+    samples[s] = baseCorners + (k - 1);
+  }
+  samples.sort(function(a, b){ return a - b; });
+  function pct(arr, q){ return arr[Math.min(arr.length - 1, Math.floor(q * arr.length))]; }
+  var mean = 0; for (var i = 0; i < nSims; i++) mean += samples[i]; mean /= nSims;
+  var variance = 0; for (var j = 0; j < nSims; j++) variance += Math.pow(samples[j] - mean, 2); variance /= nSims;
+  return {
+    mean: mean,
+    sd: Math.sqrt(variance),
+    p10: pct(samples, 0.10),
+    p50: pct(samples, 0.50),
+    p90: pct(samples, 0.90),
+    samples: samples
+  };
+}
+
+function renderCornerCI(containerId, ci, halfLabel) {
+  var el = $(containerId);
+  if (!el) return;
+  var label = halfLabel || '';
+  el.innerHTML =
+    '<div class="ci-box">' +
+      '<div class="ci-header">🎯 ช่วงความเชื่อมั่น 90%' + (label ? ' · ' + label : '') + '</div>' +
+      '<div class="ci-row">' +
+        '<div class="ci-cell p10"><div class="ci-k">P10 (ต่ำสุด)</div><div class="ci-v">' + ci.p10 + '</div><div class="ci-unit">ลูก</div></div>' +
+        '<div class="ci-cell p50"><div class="ci-k">P50 (ค่ากลาง)</div><div class="ci-v">' + ci.p50 + '</div><div class="ci-unit">ลูก</div></div>' +
+        '<div class="ci-cell p90"><div class="ci-k">P90 (สูงสุด)</div><div class="ci-v">' + ci.p90 + '</div><div class="ci-unit">ลูก</div></div>' +
+      '</div>' +
+      '<div class="ci-footer">SD <b>±' + ci.sd.toFixed(1) + '</b> · จำลอง <b>' + ci.samples.length.toLocaleString() + '</b> รอบ</div>' +
+    '</div>';
 }
 
 function renderCornerRank(containerId, totalId, top3, expectedTotal) {
@@ -863,7 +992,11 @@ function copySummary(){
   lines.push('─────────────────');
   lines.push('📊 เหย้า ' + (d.pH*100).toFixed(1) + '% | เสมอ ' + (d.pD*100).toFixed(1) + '% | เยือน ' + (d.pA*100).toFixed(1) + '%');
   lines.push('⚽ Over 2.5 ' + (d.pOver25*100).toFixed(1) + '% | Under 2.5 ' + (d.pUnder25*100).toFixed(1) + '%');
+  lines.push('🚩 เตะมุมปัจจุบัน ' + d.hCorners + '-' + d.aCorners);
   lines.push('🚩 เตะมุม HT ~' + d.htCornerExpected.toFixed(1) + ' | FT ~' + d.ftCornerExpected.toFixed(1));
+  lines.push('🎯 HT CI 90%: ' + d.htCornerMC.p10 + '–' + d.htCornerMC.p90 + ' ลูก (ค่ากลาง ' + d.htCornerMC.p50 + ' · SD ±' + d.htCornerMC.sd.toFixed(1) + ')');
+  lines.push('🎯 FT CI 90%: ' + d.ftCornerMC.p10 + '–' + d.ftCornerMC.p90 + ' ลูก (ค่ากลาง ' + d.ftCornerMC.p50 + ' · SD ±' + d.ftCornerMC.sd.toFixed(1) + ')');
+  lines.push('📊 Pace: รวม ' + d.htCornerPaceFactor.toFixed(2) + 'x | ครึ่งแรก(proxy) ' + d.ftCornerPaceFactorHT.toFixed(2) + 'x');
   if (d.valueBets && d.valueBets.length > 0) {
     lines.push('💎 Value Bets:');
     d.valueBets.forEach(function(vb){
@@ -1030,10 +1163,15 @@ function predict(){
   }
   renderGoalsChart('ftGoalsChart', 'ftOver7Label', totalXg_rem, [4, 5, 6], currentTotalScore);
 
-  var htCorner = predictCornersTotal(lg, minute, totalCorners, false, hCorners, aCorners, htStoppage, ftStoppage);
-  var ftCorner = predictCornersTotal(lg, minute, totalCorners, true, hCorners, aCorners, htStoppage, ftStoppage);
+  var htCorner = predictCornersTotal(lg, minute, totalCorners, false, htStoppage, ftStoppage);
+  var ftCorner = predictCornersTotal(lg, minute, totalCorners, true, htStoppage, ftStoppage);
   renderCornerRank('htCornerRank', 'htCornerTotal', htCorner.top3, htCorner.expectedTotal);
   renderCornerRank('ftCornerRank', 'ftCornerTotal', ftCorner.top3, ftCorner.expectedTotal);
+
+  var htMC = monteCarloCorners(htCorner.expectedRemaining, htCorner.baseCorners, 10000);
+  var ftMC = monteCarloCorners(ftCorner.expectedRemaining, ftCorner.baseCorners, 10000);
+  renderCornerCI('htCornerCI', htMC, 'HT');
+  renderCornerCI('ftCornerCI', ftMC, 'FT');
 
   var pOver25, pUnder25;
   if (currentTotalScore >= 3) {
@@ -1066,7 +1204,8 @@ function predict(){
     htStoppage: htStoppage, ftStoppage: ftStoppage,
     totalFirstHalfTime: totalFirstHalfTime, totalMatchTime: totalMatchTime,
     timeRemaining: timeRemaining,
-    hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot, hCorners: hCorners, aCorners: aCorners,
+    hShots: hShots, aShots: aShots, hSot: hSot, aSot: aSot,
+    hCorners: hCorners, aCorners: aCorners,
     xgH_rem: xgH_rem, xgA_rem: xgA_rem, pH: pH, pD: pD, pA: pA,
     pOver25: pOver25, pUnder25: pUnder25,
     htCornerTop3: htCorner.top3, ftCornerTop3: ftCorner.top3,
@@ -1075,12 +1214,16 @@ function predict(){
     scoreStatus: scoreStatus, scoreDiff: scoreDiff,
     htCornerPaceFactor: htCorner.paceFactor,
     ftCornerPaceFactor: ftCorner.paceFactor,
+    htCornerPaceFactorHT: htCorner.paceFactor,
+    ftCornerPaceFactorHT: ftCorner.htPaceFactor,
     htCornerBase: htCorner.baseCorners,
     ftCornerBase: ftCorner.baseCorners,
     htCornerRemaining: htCorner.expectedRemaining,
     ftCornerRemaining: ftCorner.expectedRemaining,
     htXgRemaining: xgHT_rem,
-    totalXg_rem: totalXg_rem
+    totalXg_rem: totalXg_rem,
+    htCornerMC: { mean: htMC.mean, sd: htMC.sd, p10: htMC.p10, p50: htMC.p50, p90: htMC.p90 },
+    ftCornerMC: { mean: ftMC.mean, sd: ftMC.sd, p10: ftMC.p10, p50: ftMC.p50, p90: ftMC.p90 }
   };
 
   var vbHtml = '';
